@@ -1,0 +1,558 @@
+[
+  {
+    "id": "C5.D1",
+    "status": "covered",
+    "decls": [
+      "Marcus.C5.D1"
+    ],
+    "delta": "equal",
+    "lean_summary": "Nat.card (K →+* ℝ) = r (= nrRealPlaces K); the embeddings K →+* ℂ that are not real number 2s (s = nrComplexPlaces K); and r + 2s = [K:ℚ].",
+    "delta_note": "",
+    "upstream": [
+      "NumberField.InfinitePlace.card_real_embeddings",
+      "NumberField.InfinitePlace.card_complex_embeddings",
+      "NumberField.InfinitePlace.card_add_two_mul_card_eq_rank"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C5.D2",
+    "status": "covered",
+    "decls": [
+      "Marcus.C5.D2.embed",
+      "Marcus.C5.D2"
+    ],
+    "delta": "representation",
+    "lean_summary": "C5.D2.embed : K →+ (mixedEmbedding.index K → ℝ) is the mixed embedding read in the coordinates of mixedEmbedding.stdBasis. C5.D2: the index type has n = [K:ℚ] elements; the map is injective; its coordinate at a real place w is σ_w(α); its two coordinates at a complex place w are Re τ_w(α) and Im τ_w(α) (τ_w = w.embedding); and the index type is in bijection with K →+* ℂ, matching these coordinates with σ_i, τ_j, τ̄_j.",
+    "delta_note": "Marcus's ℝⁿ is realized as functions on the n-element type mixedEmbedding.index K = {real places} ⊕ {complex places} × Fin 2 instead of on {1,…,n}; the order of the coordinates plays no role. The dossier's τ_1, …, τ_s are s non-real embeddings, one from each conjugate pair; here τ_w is Mathlib's InfinitePlace.embedding w for the complex place w.",
+    "upstream": [
+      "NumberField.mixedEmbedding",
+      "NumberField.mixedEmbedding.stdBasis",
+      "NumberField.mixedEmbedding.index",
+      "NumberField.mixedEmbedding_injective",
+      "NumberField.InfinitePlace.embedding_of_isReal",
+      "NumberField.ComplexEmbedding.conjugate"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C5.D3",
+    "status": "covered",
+    "decls": [
+      "Marcus.C5.D3.IsLattice",
+      "Marcus.C5.D3",
+      "Marcus.C5.D3.covolume"
+    ],
+    "delta": "equal",
+    "lean_summary": "C5.D3.IsLattice L m: the ℤ-submodule L of a real vector space is the ℤ-span of m vectors that are linearly independent over ℝ (Marcus's definition). C5.D3: for L ⊆ ℝⁿ, IsLattice L n ↔ L is discrete and IsZLattice ℝ L (Mathlib's full lattice). C5.D3.covolume: for a basis v of ℝⁿ, ZLattice.covolume (span ℤ (range v)) = |det(v_ij)|, Marcus's volume of the fundamental parallelotope.",
+    "delta_note": "Marcus's covolume is Mathlib's ZLattice.covolume for Lebesgue measure; C5.D3.covolume identifies it with |det|.",
+    "upstream": [
+      "ZLattice.covolume",
+      "IsZLattice",
+      "ZLattice.rank",
+      "Module.Basis.ofZLatticeBasis",
+      "ZLattice.covolume_eq_measure_fundamentalDomain",
+      "ZSpan.volume_real_fundamentalDomain"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C5.D4",
+    "status": "covered",
+    "decls": [
+      "Marcus.C5.D4.CentrallySymmetric",
+      "Marcus.C5.D4"
+    ],
+    "delta": "equal",
+    "lean_summary": "C5.D4.CentrallySymmetric X := ∀ x ∈ X, -x ∈ X. C5.D4: Mathlib's Convex ℝ X holds iff t x + (1 - t) y ∈ X for all x, y ∈ X and t ∈ [0, 1]; and CentrallySymmetric X ↔ -X = X.",
+    "delta_note": "",
+    "upstream": [
+      "Convex"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C5.D5",
+    "status": "covered",
+    "decls": [
+      "Marcus.C5.D5"
+    ],
+    "delta": "equal",
+    "lean_summary": "U is (𝓞 K)ˣ. An element ζ ∈ K is a root of unity (ζⁿ = 1 for some n > 0) iff it is the image of an element of NumberField.Units.torsion K; this group W_K is finite and cyclic.",
+    "delta_note": "",
+    "upstream": [
+      "NumberField.Units.torsion",
+      "CommGroup.mem_torsion",
+      "isOfFinOrder_iff_pow_eq_one"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C5.D6",
+    "status": "covered",
+    "decls": [
+      "Marcus.C5.D6.Log",
+      "Marcus.C5.D6.H",
+      "Marcus.C5.D6.mem_H",
+      "Marcus.C5.D6"
+    ],
+    "delta": "equal",
+    "lean_summary": "C5.D6.Log : Additive Kˣ →+ (InfinitePlace K → ℝ), Log(α)_w = mult(w) · log w(α); C5.D6.H = {x : ∑_w x_w = 0} (C5.D6.mem_H). C5.D6: there are r + s infinite places; Log(α)_w = log|σ_w(α)| at a real place and 2 log|τ_w(α)| at a complex place; Log maps the units of 𝓞 K into H; and finrank ℝ H = r + s - 1.",
+    "delta_note": "Coordinates are indexed by the infinite places (G1); Marcus's ln is Real.log.",
+    "upstream": [
+      "NumberField.Units.sum_mult_mul_log",
+      "NumberField.InfinitePlace.card_eq_nrRealPlaces_add_nrComplexPlaces",
+      "NumberField.InfinitePlace.norm_embedding_eq",
+      "NumberField.InfinitePlace.norm_embedding_of_isReal",
+      "LinearMap.finrank_range_add_finrank_ker"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C5.D7",
+    "status": "covered",
+    "decls": [
+      "Marcus.C5.D7.IsFundamentalSystem",
+      "Marcus.C5.D7",
+      "Marcus.C5.D7.card",
+      "Marcus.C5.D7.fundSystem"
+    ],
+    "delta": "equal",
+    "lean_summary": "C5.D7.IsFundamentalSystem u: the subgroup generated by u is a complement of W_K = torsion K in (𝓞 K)ˣ and m ↦ ∏ u_i^{m_i} is injective (u is a free basis of that complement). C5.D7: this holds iff every unit is uniquely ζ ∏ u_i^{m_i} with ζ ∈ W_K, m_i ∈ ℤ. C5.D7.card: a fundamental system has r + s - 1 members. C5.D7.fundSystem: Mathlib's NumberField.Units.fundSystem is one.",
+    "delta_note": "",
+    "upstream": [
+      "NumberField.Units.fundSystem",
+      "NumberField.Units.exist_unique_eq_mul_prod",
+      "NumberField.Units.unitLattice_rank",
+      "NumberField.Units.dirichletUnitTheorem.logEmbedding_eq_zero_iff",
+      "Subgroup.IsComplement'"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C5.D8",
+    "status": "covered",
+    "decls": [
+      "Marcus.C5.D8"
+    ],
+    "delta": "equal",
+    "lean_summary": "For TauCeti integral forms f, g (TauCeti.BinaryQuadraticForm ℤ): f(x, y) = a x² + b x y + c y²; disc f = b² - 4ac; g = γ • f for some γ ∈ SL₂(ℤ) iff g(x, y) = f(p x + q y, r x + s y) for integers p, q, r, s with p s - q r = 1; and (disc f < 0 ∧ a > 0) iff f(x, y) > 0 at every nonzero integral point.",
+    "delta_note": "TauCeti's form type stores (a, b, c); the theorem identifies its SL₂(ℤ)-action with Marcus's proper equivalence by unimodular substitution, and Marcus's positive-definite condition (d < 0, a > 0) with positivity.",
+    "upstream": [
+      "TauCeti.BinaryQuadraticForm.eval_def",
+      "TauCeti.BinaryQuadraticForm.eval_smul",
+      "TauCeti.BinaryQuadraticForm.discrim_def",
+      "Matrix.det_fin_two"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C5.D9",
+    "status": "covered",
+    "decls": [
+      "Marcus.C5.D9"
+    ],
+    "delta": "equal",
+    "lean_summary": "TauCeti's NarrowClassGroup K: NarrowClassGroup.mk from the invertible fractional ideals of 𝓞 K is surjective, and mk I = mk J iff J = I · (x) for some x ∈ Kˣ with σ(x) > 0 for every real embedding σ : K →+* ℝ (a totally positive principal ideal).",
+    "delta_note": "",
+    "upstream": [
+      "NumberField.NarrowClassGroup",
+      "NumberField.NarrowClassGroup.mk_surjective",
+      "NumberField.NarrowClassGroup.mk_eq_mk_iff",
+      "NumberField.mem_narrowPrincipalSubgroup"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T35",
+    "status": "covered",
+    "decls": [
+      "Marcus.T35"
+    ],
+    "delta": "equal",
+    "lean_summary": "There is c > 0 (depending only on K) such that every nonzero ideal I of 𝓞 K contains α ≠ 0 with |N(α)| ≤ c · ‖I‖ (N = Algebra.norm ℤ, ‖I‖ = Ideal.absNorm I).",
+    "delta_note": "",
+    "upstream": [
+      "NumberField.exists_ne_zero_mem_ideal_of_norm_le_mul_sqrt_discr",
+      "FractionalIdeal.coeIdeal_absNorm",
+      "Algebra.coe_norm_int"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T35.C1",
+    "status": "covered",
+    "decls": [
+      "Marcus.T35.C1"
+    ],
+    "delta": "equal",
+    "lean_summary": "For any constant c with the property of T35: every ideal class C of 𝓞 K is ClassGroup.mk0 J for a nonzero integral ideal J with ‖J‖ ≤ c; and ClassGroup (𝓞 K) is finite.",
+    "delta_note": "",
+    "upstream": [
+      "ClassGroup.mk0_surjective",
+      "ClassGroup.mk0_eq_mk0_inv_iff",
+      "Ideal.absNorm_span_singleton",
+      "NumberField.RingOfIntegers.instFintypeClassGroup"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T35.C2",
+    "status": "covered",
+    "decls": [
+      "Marcus.T35.C2"
+    ],
+    "delta": "equal",
+    "lean_summary": "(a) Every nonzero ideal I of 𝓞 K has I^k principal for some 1 ≤ k ≤ h = classNumber K. (b) There is a number field L with Algebra K L and FiniteDimensional K L such that I·𝓞 L (Ideal.map (algebraMap (𝓞 K) (𝓞 L)) I) is principal for every ideal I of 𝓞 K.",
+    "delta_note": "L is built by Marcus's construction: choose representatives I_C of the h classes, generators a_C of I_C^h, and h-th roots β_C in an algebraic closure; L = K(β_C); then I_C·𝓞 L = (β_C) by unique factorization of ideals (no Hilbert class field is used).",
+    "upstream": [
+      "ClassGroup.mk0_eq_one_iff",
+      "ClassGroup.mk0_eq_mk0_iff",
+      "ClassGroup.mk0_surjective",
+      "pow_card_eq_one",
+      "IsAlgClosed.exists_pow_nat_eq",
+      "IntermediateField.finiteDimensional_adjoin",
+      "NumberField.of_module_finite",
+      "UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd",
+      "Ideal.dvd_iff_le",
+      "Ideal.map_pow",
+      "Ideal.map_span"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C5.L1",
+    "status": "covered",
+    "decls": [
+      "Marcus.C5.L1"
+    ],
+    "delta": "equal",
+    "lean_summary": "For an additive subgroup L ⊆ ℝⁿ (Fin n → ℝ): (∃ m, L is an m-dimensional lattice in the sense of C5.D3.IsLattice) ↔ every bounded B ⊆ ℝⁿ meets L in a finite set.",
+    "delta_note": "",
+    "upstream": [
+      "ZSpan.setFinite_inter",
+      "Module.Basis.extend",
+      "Real.finrank_eq_int_finrank_of_discrete",
+      "linearIndependent_iff_card_eq_finrank_span",
+      "discreteTopology_iff_isOpen_singleton_zero",
+      "Module.finBasis"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C5.L2",
+    "status": "covered",
+    "decls": [
+      "Marcus.C5.L2"
+    ],
+    "delta": "representation",
+    "lean_summary": "For a nonzero ideal I of 𝓞 K, its image under C5.D2.embed is an n-dimensional lattice (C5.D3.IsLattice, n = [K:ℚ]); for every ℤ-basis (α_i) of I its covolume equals 2^{-s} √|disc(α_1, …, α_n)| (Algebra.discr ℤ); and the covolume equals 2^{-s} ‖I‖ √|d_K|.",
+    "delta_note": "ℝⁿ is realized on the index type of C5.D2; the covolume is ZLattice.covolume for Lebesgue measure (the parallelotope volume by C5.D3.covolume); disc of a basis is Algebra.discr ℤ, the trace-form discriminant. The covolume is transported from Mathlib's covolume_idealLattice in the mixed space along the coordinate map of stdBasis, proved volume preserving here; disc(I) = ‖I‖² d_K is proved from Ideal.natAbs_det_basis_change and Algebra.discr_of_matrix_vecMul.",
+    "upstream": [
+      "NumberField.mixedEmbedding.covolume_idealLattice",
+      "NumberField.mixedEmbedding.idealLattice",
+      "NumberField.mixedEmbedding.volume_fundamentalDomain_stdBasis",
+      "ZLattice.covolume_comap",
+      "ZSpan.fundamentalDomain_ae_parallelepiped",
+      "Module.Basis.addHaar_eq_iff",
+      "Module.Basis.map_addHaar",
+      "Ideal.natAbs_det_basis_change",
+      "Ideal.selfBasis",
+      "Algebra.discr_of_matrix_vecMul",
+      "NumberField.discr_eq_discr",
+      "FractionalIdeal.coeIdeal_absNorm"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T36",
+    "status": "covered",
+    "decls": [
+      "Marcus.T36"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For an n-dimensional lattice L ⊆ ℝⁿ (C5.D3.IsLattice L n) and a centrally symmetric convex X ⊆ ℝⁿ: if 2ⁿ · covol(L) < vol(X), then X contains a nonzero point of L; and if n ≥ 1, X is compact and 2ⁿ · covol(L) ≤ vol(X), the same holds.",
+    "delta_note": "X need not be bounded or measurable (vol is Lebesgue outer measure), so the strict case is more general than Marcus's. The compact case is stated for n ≥ 1 (see transcription_issue). V is ZLattice.covolume, which equals |det| by C5.D3.covolume.",
+    "upstream": [
+      "MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure",
+      "MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_le_measure",
+      "ZSpan.isAddFundamentalDomain'",
+      "ZSpan.volume_fundamentalDomain"
+    ],
+    "gap": "",
+    "transcription_issue": "Read literally for all n ≥ 0, the compact case is false at n = 0: in ℝ⁰ = {0} the lattice L = {0} has covolume 1, and X = {0} is bounded, compact, centrally symmetric and convex with vol(X) = 1 = 2⁰ · 1, yet X contains no nonzero point of L. Formalized reading: the compact case for n ≥ 1; the strict case for all n."
+  },
+  {
+    "id": "T36.C1",
+    "status": "covered",
+    "decls": [
+      "Marcus.T36.C1"
+    ],
+    "delta": "equal",
+    "lean_summary": "Every nonzero ideal I of 𝓞 K contains α ≠ 0 with |N(α)| ≤ (4/π)^s ‖I‖ √|d_K|.",
+    "delta_note": "",
+    "upstream": [
+      "NumberField.exists_ne_zero_mem_ideal_of_norm_le_mul_sqrt_discr",
+      "Nat.factorial_le_pow"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T36.C2",
+    "status": "covered",
+    "decls": [
+      "Marcus.T36.C2"
+    ],
+    "delta": "equal",
+    "lean_summary": "Every ideal class of 𝓞 K contains a nonzero integral ideal J with ‖J‖ ≤ (4/π)^s √|d_K|.",
+    "delta_note": "",
+    "upstream": [
+      "NumberField.exists_ne_zero_mem_ideal_of_norm_le_mul_sqrt_discr",
+      "ClassGroup.mk0_surjective",
+      "ClassGroup.mk0_eq_mk0_inv_iff",
+      "Nat.factorial_le_pow"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T37",
+    "status": "covered",
+    "decls": [
+      "Marcus.T37"
+    ],
+    "delta": "equal",
+    "lean_summary": "Every nonzero ideal I of 𝓞 K contains α ≠ 0 with |N(α)| ≤ (n!/nⁿ)(4/π)^s ‖I‖ √|d_K|.",
+    "delta_note": "",
+    "upstream": [
+      "NumberField.exists_ne_zero_mem_ideal_of_norm_le_mul_sqrt_discr"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T37.C1",
+    "status": "covered",
+    "decls": [
+      "Marcus.T37.C1"
+    ],
+    "delta": "equal",
+    "lean_summary": "Every ideal class of 𝓞 K contains a nonzero integral ideal J with ‖J‖ ≤ (n!/nⁿ)(4/π)^s √|d_K|.",
+    "delta_note": "",
+    "upstream": [
+      "NumberField.exists_ne_zero_mem_ideal_of_norm_le_mul_sqrt_discr",
+      "ClassGroup.mk0_surjective",
+      "ClassGroup.mk0_eq_mk0_inv_iff"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T37.C2",
+    "status": "covered",
+    "decls": [
+      "Marcus.T37.C2"
+    ],
+    "delta": "equal",
+    "lean_summary": "If n = [K:ℚ] > 1: (π/4)^{2s} (nⁿ/n!)² ≤ |d_K|; this bound is > 1; and there are a rational prime p and a prime Q of 𝓞 K lying over p with ramification index e(Q|p) > 1.",
+    "delta_note": "",
+    "upstream": [
+      "NumberField.abs_discr_ge'",
+      "NumberField.exists_not_isUnramifiedIn",
+      "Algebra.isUnramifiedIn_iff_forall_ramificationIdx_eq_one",
+      "Ideal.ramificationIdx_pos"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C5.L3",
+    "status": "covered",
+    "decls": [
+      "Marcus.C5.L3"
+    ],
+    "delta": "equal",
+    "lean_summary": "For Log = C5.D6.Log on units: Log(uv) = Log u + Log v; Log u ∈ H; the image Log(U), as a ℤ-submodule of ℝ^{r+s}, is an m-dimensional lattice (C5.D3.IsLattice) for some m ≤ r + s - 1; Log u = 0 ↔ uⁿ = 1 for some n > 0 ↔ u ∈ torsion K; and torsion K is finite and cyclic.",
+    "delta_note": "",
+    "upstream": [
+      "NumberField.Units.dirichletUnitTheorem.logEmbedding_eq_zero_iff",
+      "NumberField.Units.unitLattice",
+      "NumberField.Units.basisUnitLattice",
+      "NumberField.Units.logEmbedding_fundSystem",
+      "NumberField.Units.exist_unique_eq_mul_prod",
+      "NumberField.Units.rank",
+      "CommGroup.mem_torsion"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C5.L4",
+    "status": "covered",
+    "decls": [
+      "Marcus.C5.L4"
+    ],
+    "delta": "equal",
+    "lean_summary": "Every subspace W ≤ H containing Log(U) equals H; span_ℝ Log(U) = H; and Log(U) is an (r + s - 1)-dimensional lattice.",
+    "delta_note": "",
+    "upstream": [
+      "NumberField.Units.logEmbedding_fundSystem",
+      "NumberField.Units.basisUnitLattice",
+      "NumberField.Units.exist_unique_eq_mul_prod",
+      "Submodule.eq_of_le_of_finrank_eq"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T38",
+    "status": "covered",
+    "decls": [
+      "Marcus.T38"
+    ],
+    "delta": "equal",
+    "lean_summary": "(𝓞 K)ˣ ≃* torsion K × ℤ^{r+s-1} (Multiplicative (Fin (r+s-1) → ℤ)); and there are units u_1, …, u_{r+s-1} such that every unit is uniquely ζ ∏ u_i^{m_i} with ζ ∈ W_K = torsion K and m ∈ ℤ^{r+s-1}.",
+    "delta_note": "",
+    "upstream": [
+      "NumberField.Units.exist_unique_eq_mul_prod",
+      "NumberField.Units.fundSystem",
+      "NumberField.Units.rank",
+      "MulEquiv.ofBijective"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "X34",
+    "status": "covered",
+    "decls": [
+      "Marcus.X34",
+      "Marcus.X34.dedekind"
+    ],
+    "delta": "stronger",
+    "lean_summary": "X34: for R = 𝓞 K, UFD ↔ PID and PID ↔ classNumber K = 1. X34.dedekind: for every Dedekind domain R, UFD ↔ PID and PID ↔ Nat.card (ClassGroup R) = 1.",
+    "delta_note": "X34 is Marcus's statement for number rings; X34.dedekind extends it to all Dedekind domains (with h(R) read as the cardinality of the class group).",
+    "upstream": [
+      "IsPrincipalIdealRing.of_isDedekindDomain_of_uniqueFactorizationMonoid",
+      "NumberField.classNumber_eq_one_iff",
+      "ClassGroup.mk0_eq_one_iff",
+      "ClassGroup.mk0_surjective"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "X35",
+    "status": "partial",
+    "decls": [
+      "Marcus.X35",
+      "Marcus.X35.cubic",
+      "Marcus.X35.cubic_exists"
+    ],
+    "delta": "weaker",
+    "lean_summary": "X35: h(ℚ(√-d)) = 1 for d = 1, 2, 3, 7, 11, 19, 43, 67, 163; h(ℚ(√2)) = h(ℚ(√5)) = 1; h(ℚ(√-5)) = 2 (fields as QuadraticAlgebra ℚ m 0). X35.cubic: every number field generated by a root of x³ - x - 1 has class number 1. X35.cubic_exists: such a field exists (ℚ[x]/(x³ - x - 1)).",
+    "delta_note": "",
+    "upstream": [
+      "TauCeti.classNumber_eq_one_of_mem_heegnerNumbers",
+      "QuadraticAlgebra.classNumber_eq_one_of_mod_four_ne_one_of_natAbs_le_two",
+      "QuadraticAlgebra.classNumber_eq_one_of_mod_four_eq_one_of_natAbs_le_nine",
+      "TauCeti.NumberField.SqrtNegFive.classNumber_eq_two",
+      "TauCeti.NumberField.Cubic23.exists_minpoly_eq_and_adjoin_eq_top_of_root",
+      "TauCeti.NumberField.Cubic23.classNumber_eq_one"
+    ],
+    "gap": "The class numbers of the pure cubic fields ℚ(∛2) and ℚ(∛6) named in the dossier are not formalized: this needs their rings of integers (ℤ[∛2], ℤ[∛6]) and an analysis of the primes below their Minkowski bounds, none of which exists upstream at our pin (TauCeti's cubic example is only the discriminant -23 field, which gives the x³ - x - 1 case). The dossier names no particular quadratic field; the quadratic part is covered by the h = 1 fields listed and by ℚ(√-5) with h = 2."
+  },
+  {
+    "id": "X36",
+    "status": "covered",
+    "decls": [
+      "Marcus.X36",
+      "Marcus.X36.imaginary",
+      "Marcus.X36.real"
+    ],
+    "delta": "representation",
+    "lean_summary": "X36.imaginary: for a fundamental discriminant -n < 0 and K = ℚ(√-n): disc K = -n; the order of discriminant -n is the maximal order; TauCeti's form-to-ideal map from proper classes of primitive positive-definite forms of discriminant -n to its Picard group is bijective; that Picard group is ≃* ClassGroup (𝓞 K); hence form classes ≃ ideal classes. X36.real: for a fundamental discriminant D > 0 and K = ℚ(√D): disc K = D; the order of discriminant D is the maximal order; the form-to-ideal map from proper classes of primitive forms of discriminant D to its narrow Picard group is bijective; that group is ≃* the narrow class group Cl⁺(K); hence form classes ≃ Cl⁺(K). X36: for D > 0, every positive-definite form of discriminant -D is SL₂(ℤ)-equivalent to a reduced form, a reduced form is the only reduced form in its class, and a reduced form satisfies |b| ≤ a ≤ c and a ≤ √(D/3).",
+    "delta_note": "A quadratic field is modelled as ℚ(√D) = QuadraticAlgebra ℚ D 0 for its fundamental discriminant D = disc R (every quadratic field is isomorphic to one of these). For D < 0, Cl⁺ = Cl since there is no real embedding. Form classes are SL₂(ℤ)-orbits of primitive forms (every form of fundamental discriminant is primitive), positive-definite ones for D < 0. TauCeti's IsReducedForm adds the boundary normalization b ≥ 0 when |b| = a or a = c, which gives uniqueness.",
+    "upstream": [
+      "TauCeti.BinaryQuadraticForm.posDefProperClassToPic_injective",
+      "TauCeti.BinaryQuadraticForm.posDefProperClassToPic_surjective",
+      "TauCeti.BinaryQuadraticForm.posDefProperClassEquivPic",
+      "TauCeti.BinaryQuadraticForm.properClassEquivNarrowPic",
+      "TauCeti.BinaryQuadraticForm.properClassToNarrowPic_surjective",
+      "TauCeti.QuadraticOrder.numberFieldOrder_eq_maximal_iff",
+      "TauCeti.QuadraticOrder.numberFieldOrder_discr",
+      "TauCeti.GlobalNumberFields.NumberFieldOrder.discr_maximal",
+      "TauCeti.GlobalNumberFields.maximalOrderPicEquiv",
+      "TauCeti.GlobalNumberFields.maximalOrderNarrowPicEquiv",
+      "TauCeti.BinaryQuadraticForm.exists_smul_isReducedForm",
+      "TauCeti.BinaryQuadraticForm.orbit_mk_injOn_isReducedForm"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "X37",
+    "status": "covered",
+    "decls": [
+      "Marcus.X37"
+    ],
+    "delta": "representation",
+    "lean_summary": "For all r, s ≥ 0 and t > 0: the volume of {(x, z) ∈ ℝ^r × ℂ^s : ∑ |x_i| + 2 ∑ ‖z_j‖ ≤ t} is 2^r (π/2)^s tⁿ / n! with n = r + 2s.",
+    "delta_note": "The region is taken in ℝ^r × ℂ^s with Lebesgue (Haar) volume, writing y_j + i z_j for the pair (y_j, z_j), so √(y_j² + z_j²) = ‖y_j + i z_j‖ and ℂ ≅ ℝ² is measure preserving. The proof follows Mathlib's convexBodySum_volume, which proves the case (r, s) = (r(K), s(K)).",
+    "upstream": [
+      "MeasureTheory.measure_lt_one_eq_integral_div_gamma",
+      "MeasureTheory.measure_le_eq_lt",
+      "MeasureTheory.Measure.addHaar_smul",
+      "MeasureTheory.integral_fintype_prod_volume_eq_pow",
+      "MeasureTheory.integral_prod_mul",
+      "Complex.integral_exp_neg_mul_rpow",
+      "integral_exp_neg_rpow",
+      "Real.Gamma_nat_eq_factorial",
+      "NumberField.mixedEmbedding.convexBodySum_volume"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "X38",
+    "status": "covered",
+    "decls": [
+      "Marcus.X38",
+      "Marcus.X38.imaginary",
+      "Marcus.X38.real",
+      "Marcus.X38.units_iff_pell",
+      "Marcus.X38.pell",
+      "Marcus.X38.negPell",
+      "Marcus.X38.fundamentalUnits"
+    ],
+    "delta": "representation",
+    "lean_summary": "X38.imaginary: for an imaginary quadratic field K = ℚ(√d) (d < 0 squarefree) every unit of 𝓞 K is a root of unity and #(𝓞 K)ˣ is 4 (d = -1), 6 (d = -3) or 2. X38.real: a real quadratic field has a unit ε of infinite order such that every unit is ±εⁿ (n ∈ ℤ). X38.units_iff_pell: for squarefree non-square d and K = ℚ(√d), the units of 𝓞 K are exactly the (a + b√d)/2 with a² - d b² = ±4 when d ≡ 1 (mod 4), and exactly the a + b√d with a² - d b² = ±1 otherwise (a, b ∈ ℤ). X38.pell: for d > 0 non-square, x² - d y² = 1 iff x + y√d is a unit of ℤ[√d] of norm 1; units of ℤ[√d] have norm ±1; the solutions of Pell's equation are exactly ±εⁿ for a fundamental solution ε. X38.negPell: x² - d y² = -1 is solvable iff 𝓞 ℚ(√d) has a unit of norm -1. X38.fundamentalUnits: 1 + √2 and (1 + √5)/2 generate the units of ℚ(√2) and ℚ(√5) modulo ±1. X38: for a CM field K with maximal real subfield K⁺, the index [U : W U⁺] is 1 or 2.",
+    "delta_note": "Quadratic fields are given either abstractly (a number field of degree 2 with a generator θ, θ² = d) or as the model ℚ(√d) = QuadraticAlgebra ℚ d 0; Pell's equation uses Mathlib's ℤ√d and Pell.Solution₁. The CM index is the index in (𝓞 K)ˣ of the subgroup generated by the units of K⁺ (IsCMField.realUnits K) and the roots of unity (torsion K).",
+    "upstream": [
+      "TauCeti.NumberField.Units.card_units_of_isTotallyComplex",
+      "TauCeti.NumberField.Units.torsion_eq_top_of_isTotallyComplex",
+      "TauCeti.NumberField.Units.torsion_eq_one_or_neg_one_of_isReal",
+      "NumberField.Units.exist_unique_eq_mul_prod",
+      "QuadraticAlgebra.isIntegral_iff_of_mod_four_eq_one",
+      "QuadraticAlgebra.isIntegral_iff_of_mod_four_ne_one",
+      "NumberField.isUnit_iff_norm",
+      "RingOfIntegers.coe_norm",
+      "Algebra.norm_quadraticAlgebra_apply",
+      "Pell.IsFundamental.exists_of_not_isSquare",
+      "Pell.IsFundamental.eq_zpow_or_neg_zpow",
+      "Zsqrtd.norm_eq_one_iff",
+      "Zsqrtd.isUnit_iff_norm_isUnit",
+      "NumberField.isTotallyComplex_of_minpoly_eq_X_sq_sub_C_of_neg",
+      "NumberField.exists_sq_sub_mul_sq_eq_neg_one_iff_exists_norm_eq_neg_one",
+      "TauCeti.NumberField.Sqrt2.closure_sup_torsion_eq_top",
+      "TauCeti.NumberField.Sqrt5.closure_sup_torsion_eq_top",
+      "NumberField.IsCMField.indexRealUnits_eq_one_or_two"
+    ],
+    "gap": "",
+    "transcription_issue": "The dossier wording names three topics (units of imaginary quadratic fields; units of real quadratic fields and Pell's equation; the unit index of a CM field over its maximal real subfield) but transcribes no individual claim, so as written it is not a mathematical statement. Formalized reading: for each topic, its standard complete result, namely (1) the unit group of an imaginary quadratic field is its finite group of roots of unity, of order 4, 6 or 2; (2) the unit group of a real quadratic field is ±ε^ℤ for a unit ε of infinite order, the units of every quadratic number ring are the solutions of the Pell-type equations a² - d b² = ±4 (d ≡ 1 mod 4) or ±1 (otherwise), and the solutions of Pell's equation x² - d y² = 1 are ±εⁿ for a fundamental solution ε; (3) the CM unit index is 1 or 2."
+  },
+  {
+    "id": "X39",
+    "status": "covered",
+    "decls": [
+      "Marcus.X39"
+    ],
+    "delta": "equal",
+    "lean_summary": "For every real B, the set of number fields K ⊆ ℂ (finite-dimensional IntermediateField ℚ ℂ) with |disc K| ≤ B is finite.",
+    "delta_note": "Number fields inside ℂ are the finite-dimensional intermediate fields of ℂ/ℚ (G1, G6).",
+    "upstream": [
+      "NumberField.finite_of_discr_bdd"
+    ],
+    "gap": ""
+  }
+]
