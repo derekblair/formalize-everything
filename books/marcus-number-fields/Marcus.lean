@@ -41,6 +41,7 @@ import Marcus.Ch6.Defs
 import Marcus.Ch6.Exercises
 import Marcus.Ch6.Regulator
 import Marcus.Ch7.Characters
+import Marcus.Ch7.CyclotomicUnits
 import Marcus.Ch7.DedekindZeta
 import Marcus.Ch7.Defs
 import Marcus.Ch7.Density
