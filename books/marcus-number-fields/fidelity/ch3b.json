@@ -1,0 +1,318 @@
+[
+ {
+  "id": "T24",
+  "status": "covered",
+  "decls": [
+   "Marcus.T24"
+  ],
+  "delta": "equal",
+  "lean_summary": "For a number field K and a rational prime p: if some prime ideal Q of 𝓞 K lying over pℤ has ramification index e(Q|p) > 1, then (p : ℤ) divides disc(𝓞 K) = NumberField.discr K.",
+  "delta_note": "'p ramifies in R' is unfolded as: some prime Q of 𝓞 K over pℤ has e(Q|p) > 1.",
+  "upstream": [
+   "NumberField.not_dvd_discr_iff_forall_liesOver",
+   "NumberField.discr"
+  ],
+  "gap": ""
+ },
+ {
+  "id": "T24.C1",
+  "status": "covered",
+  "decls": [
+   "Marcus.T24.C1"
+  ],
+  "delta": "equal",
+  "lean_summary": "For a number field K, the set of rational primes p having a prime Q of 𝓞 K over pℤ with e(Q|p) > 1 is finite.",
+  "delta_note": "Proved by bounding the set by the divisors of |disc K| via T24.",
+  "upstream": [
+   "NumberField.discr_ne_zero"
+  ],
+  "gap": ""
+ },
+ {
+  "id": "T24.C2",
+  "status": "covered",
+  "decls": [
+   "Marcus.T24.C2"
+  ],
+  "delta": "equal",
+  "lean_summary": "For number fields K ⊆ L, the set of prime ideals P of 𝓞 K having a prime Q of 𝓞 L over P with e(Q|P) > 1 is finite.",
+  "delta_note": "The set ranges over all prime ideals P of 𝓞 K; allowing P = 0 changes the set by at most one element, so finiteness is equivalent to Marcus's statement about nonzero primes.",
+  "upstream": [
+   "differentIdeal_ne_bot",
+   "Ideal.finite_factors",
+   "TauCeti.ramificationIdx_sub_one_le_multiplicity_differentIdeal"
+  ],
+  "gap": ""
+ },
+ {
+  "id": "T24.C3",
+  "status": "covered",
+  "decls": [
+   "Marcus.T24.C3"
+  ],
+  "delta": "stronger",
+  "lean_summary": "For α ∈ 𝓞 K with ℚ(α) = K: (i) for every f ∈ ℤ[X] with f(α) = 0, every rational prime p that ramifies in 𝓞 K divides N^K_ℚ(f'(α)); (ii) disc(1, α, …, α^(n−1)) = ε · N^K_ℚ(f'(α)) with ε = ±1, for f = minpoly ℤ α.",
+  "delta_note": "Part (i) holds for every integer polynomial vanishing at α, not only the minimal polynomial (the ℚ-minimal polynomial of α ∈ 𝓞 K has integer coefficients and is minpoly ℤ α, so the dossier statement is the special case f = minpoly ℤ α). disc(f) is represented as the discriminant of the power basis 1, α, …, α^(n−1), which equals the polynomial discriminant of the minimal polynomial; ± is an explicit ε ∈ {1, −1}.",
+  "upstream": [
+   "aeval_derivative_mem_differentIdeal",
+   "Ideal.absNorm_dvd_norm_of_mem",
+   "Algebra.discr_powerBasis_eq_norm",
+   "minpoly.isIntegrallyClosed_dvd"
+  ],
+  "gap": ""
+ },
+ {
+  "id": "T25",
+  "status": "covered",
+  "decls": [
+   "Marcus.T25.a",
+   "Marcus.T25.b",
+   "Marcus.T25.c",
+   "Marcus.T25.d",
+   "Marcus.T25.e",
+   "Marcus.T25.f"
+  ],
+  "delta": "stronger",
+  "lean_summary": "In K = ℚ(√m), modelled as QuadraticAlgebra ℚ m 0 with m squarefree and not a square, and √m any s ∈ 𝓞 K with s = ω: (a) every prime p ∣ m has p𝓞K = (p, √m)² with (p, √m) maximal; (b) if m ≡ 3 (mod 4), 2𝓞K = (2, 1+√m)², maximal; (c) if m ≡ 1 (mod 8), 2𝓞K = (2, (1+√m)/2)(2, (1−√m)/2), distinct maximal ideals; (d) if m ≡ 5 (mod 8), 2𝓞K is prime; (e) for odd p ∤ m with p ∣ c² − m, p𝓞K = (p, c+√m)(p, c−√m), distinct maximal ideals; (f) for odd p with m not a square mod p, p𝓞K is prime.",
+  "delta_note": "Stronger: every factor is also proved maximal. Representation: ℚ[√d] is TauCeti's QuadraticAlgebra ℚ m 0; 'd ≠ 1 squarefree' is Squarefree m plus ¬IsSquare m (equivalent for squarefree m); (d/p) = 1 is p ∤ m with p ∣ c² − m, and (d/p) = −1 is 'm is not a square mod p'. Case (a)(1) and the d ≡ 2 (mod 4) half of (b)(1) are both T25.a (any prime p ∣ m).",
+  "upstream": [
+   "QuadraticAlgebra.span_natCast_integralSqrt_sq_eq_span_natCast",
+   "QuadraticAlgebra.isMaximal_span_natCast_integralSqrt_sub",
+   "QuadraticAlgebra.span_two_integralSqrt_sub_one_sq_eq_span_two",
+   "QuadraticAlgebra.span_natCast_halfGen_sub_mul_span_natCast_halfGen_sub",
+   "QuadraticAlgebra.isMaximal_span_natCast_halfGen_sub",
+   "QuadraticAlgebra.isMaximal_span_natCast_iff_of_mod_four_eq_one",
+   "QuadraticAlgebra.isMaximal_span_natCast_iff_of_mod_four_ne_one"
+  ],
+  "gap": "",
+  "transcription_issue": "Clause (b)(1) reads 'if 2 ∣ d, 2R = (2, √d)² (d ≡ 2 mod 4) or (2, 1+√d)² (d ≡ 3 mod 4)'. The hypothesis 2 ∣ d contradicts its own second sub-case: d ≡ 3 (mod 4) is odd. For example d = 3: 2 ∤ 3, yet (2, 1+√3)² = (4, 2+2√3, 4+2√3) = (2), so 2 ramifies. The clause describes the ramified case d ≢ 1 (mod 4). Formalized reading: d ≡ 2 (mod 4) ⇒ 2R = (2, √d)² (T25.a with p = 2) and d ≡ 3 (mod 4) ⇒ 2R = (2, 1+√d)² (T25.b)."
+ },
+ {
+  "id": "T26",
+  "status": "covered",
+  "decls": [
+   "Marcus.T26"
+  ],
+  "delta": "representation",
+  "lean_summary": "For an m-th cyclotomic field K, a prime p and m = p^k·n with p ∤ n: p𝓞K = (∏ Q)^φ(p^k) over the finset of primes above p; this finset is exactly the set of nonzero primes of 𝓞 K over pℤ; each such Q has e(Q|p) = φ(p^k) and f(Q|p) = ord_n(p) (orderOf p in ZMod n); and the number of them is φ(n)/ord_n(p).",
+  "delta_note": "R = ℤ[ω] is taken as 𝓞 K for any K with IsCyclotomicExtension {m} ℚ K (Mathlib identifies 𝓞 K with ℤ[ζ_m]); the distinct primes Q_1, …, Q_r are the elements of IsDedekindDomain.primesOverFinset; the order of p modulo n is orderOf (p : ZMod n). The value e(Q|p) = φ(p^k) is recorded as well.",
+  "upstream": [
+   "TauCeti.NumberField.span_natCast_eq_prod_primesOverFinset_pow",
+   "TauCeti.NumberField.ramificationIdxIn_eq_totient",
+   "TauCeti.NumberField.inertiaDegIn_eq_orderOf",
+   "TauCeti.NumberField.ncard_primesOver_mul_orderOf_eq_totient_of_eq_pow_mul",
+   "Ideal.ramificationIdxIn_eq_ramificationIdx",
+   "Ideal.inertiaDegIn_eq_inertiaDeg",
+   "IsDedekindDomain.mem_primesOverFinset_iff"
+  ],
+  "gap": ""
+ },
+ {
+  "id": "T26.C",
+  "status": "covered",
+  "decls": [
+   "Marcus.T26.C.a",
+   "Marcus.T26.C.b"
+  ],
+  "delta": "representation",
+  "lean_summary": "For an m-th cyclotomic field K (m ≠ 0) and a prime p: (a) the number of primes of 𝓞 K over p equals [K : ℚ] iff p ≡ 1 (mod m) or p = m = 2; (b) some prime of 𝓞 K over p has e > 1 iff p ∣ m and not (p = 2 and m ≡ 2 mod 4).",
+  "delta_note": "'p splits completely' is represented as 'there are [K : ℚ] primes of 𝓞 K over p' (equivalent to e = f = 1 for all of them by Σ e f = [K : ℚ]); 'p ramifies' as 'some prime over p has e > 1'. The splitting clause carries the exception p = m = 2 (see transcription_issue).",
+  "upstream": [
+   "TauCeti.NumberField.ncard_primesOver_eq_totient_iff",
+   "TauCeti.NumberField.ncard_primesOver_eq_totient_iff_of_mod_four_eq_two",
+   "TauCeti.Nat.totient_prime_pow_eq_one_iff",
+   "TauCeti.NumberField.ramificationIdxIn_eq_totient",
+   "IsCyclotomicExtension.Rat.finrank"
+  ],
+  "gap": "",
+  "transcription_issue": "The clause 'p splits completely in ℤ[ω_m] iff p ≡ 1 (mod m)' is false for p = m = 2: ω₂ = −1, so ℤ[ω₂] = ℤ and 2 splits completely (degree 1), but 2 ≢ 1 (mod 2). This is the only exception: for m ≡ 2 (mod 4), ℚ(ω_m) = ℚ(ω_{m/2}), and for odd p, p ≡ 1 (mod m/2) iff p ≡ 1 (mod m), while p = 2 splits completely iff m/2 = 1. Formalized reading: p splits completely iff p ≡ 1 (mod m) or p = m = 2 (T26.C.a). The ramification clause is correct as stated (T26.C.b)."
+ },
+ {
+  "id": "T27",
+  "status": "covered",
+  "decls": [
+   "Marcus.T27.a",
+   "Marcus.T27.b"
+  ],
+  "delta": "stronger",
+  "lean_summary": "For number fields K, L with α ∈ 𝓞 L, g ∈ (𝓞 K)[X] mapping to the K-minimal polynomial of α, a nonzero maximal ideal P of 𝓞 K, and monic G_i ∈ (𝓞 K)[X] whose reductions mod P are irreducible and pairwise distinct with ḡ = ∏ Ḡ_i^(e_i), e_i > 0: if P𝓞L + 𝔣 = 𝓞L for the conductor 𝔣 of (𝓞 K)[α] (T27.a), or if P lies over a rational prime p with p ∤ |𝓞 L / (𝓞 K)[α]| (T27.b), then each Q_i = P𝓞L + G_i(α)𝓞L is a nonzero prime over P with f(Q_i|P) = deg G_i, the Q_i are distinct, and P𝓞L = ∏ Q_i^(e_i).",
+  "delta_note": "Stronger: L = K[α] is not assumed (the conductor or index hypothesis suffices), and T27.b states the index form for an arbitrary base 𝓞 K, of which the dossier's case R = ℤ, p ∤ (S : ℤ[α]) is the special case K = ℚ. 'Relatively prime to the conductor' is P𝓞L ⊔ conductor = ⊤; monic lifts with distinct irreducible reductions are the factorization data; deg f̄_i = deg G_i since G_i is monic.",
+  "upstream": [
+   "TauCeti.KummerDedekind.primesOverEquivNormalizedFactorsMinPolyMk",
+   "TauCeti.KummerDedekind.primesOverEquivNormalizedFactorsMinPolyMk_symm_apply_coe",
+   "TauCeti.KummerDedekind.inertiaDeg_primesOverEquivNormalizedFactorsMinPolyMk_symm_apply",
+   "TauCeti.KummerDedekind.ramificationIdx_primesOverEquivNormalizedFactorsMinPolyMk_symm_apply",
+   "Ideal.map_algebraMap_eq_finsetProd_pow",
+   "minpoly.isIntegrallyClosed_eq_field_fractions"
+  ],
+  "gap": ""
+ },
+ {
+  "id": "X17",
+  "status": "covered",
+  "decls": [
+   "Marcus.X17.a",
+   "Marcus.X17.b",
+   "Marcus.X17.c",
+   "Marcus.X17.d",
+   "Marcus.X17.e",
+   "Marcus.X17.f",
+   "Marcus.X17.g"
+  ],
+  "delta": "representation",
+  "lean_summary": "ℤ[∛2]: in any commutative ring with α³ = 2, 5 = (5, α+2)(5, α²+3α−1) (X17.a); in ℤ[x]/(x³−2) these two factors are maximal with residue fields of orders 5 and 25 (X17.d), and 2 = (α)³, 3 = (α+1)³ with (α), (α+1) maximal of residue orders 2, 3 (X17.e). x³ − x − 1: in any commutative ring with α³ = α + 1, 23 = (23, α−10)²(23, α−3) with (23, α−10, α−3) = (1) (X17.b); in ℤ[x]/(x³−x−1) both factors are coprime maximal ideals of residue order 23 (X17.f); disc(x³−x−1) = −23 (X17.g). Dedekind's cubic (θ ∈ 𝓞 K with minpoly x³−x²−2x−8 generating K): 2𝓞K = P₁P₂P₃ with distinct maximal P_i, 2 divides |𝓞 K / ℤ[β]| for every β ∈ 𝓞 K generating K, and ℤ[β] ≠ 𝓞 K for all β (X17.c).",
+  "delta_note": "ℤ[∛2] is modelled as ℤ[x]/(x³−2) and ℤ[α] (α³ = α+1) as ℤ[x]/(x³−x−1) (AdjoinRoot); these are isomorphic because x³−2 and x³−x−1 are monic and irreducible over ℚ. 'Splitting' is made explicit for the primes 2, 3, 5 of ℤ[∛2] (2 and 3 are the primes dividing its discriminant −108) and for 23, the only prime dividing the discriminant −23 of x³−x−1; the factorization identities hold in every commutative ring containing such a root. In Dedekind's example the index (R : ℤ[β]) is taken for β generating K, the only β for which it is finite.",
+  "upstream": [
+   "TauCeti.NumberField.dedekindCubic_map_span_two_eq",
+   "TauCeti.NumberField.isMaximal_dedekindPrimeOne",
+   "TauCeti.NumberField.dedekindPrimeOne_ne_dedekindPrimeTwo",
+   "TauCeti.NumberField.dedekindCubic_isCommonIndexDivisor_two",
+   "TauCeti.NumberField.isCommonIndexDivisor_iff",
+   "TauCeti.NumberField.IntegralPrimitiveElement.index_def",
+   "TauCeti.NumberField.dedekindCubic_not_isMonogenic",
+   "AdjoinRoot.lift",
+   "AdjoinRoot.powerBasis'",
+   "Polynomial.irreducible_of_degree_le_three_of_not_isRoot",
+   "Polynomial.discr_of_degree_eq_three"
+  ],
+  "gap": ""
+ },
+ {
+  "id": "X18",
+  "status": "covered",
+  "decls": [
+   "Marcus.X18.a",
+   "Marcus.X18.b",
+   "Marcus.X18.c",
+   "Marcus.X18.d",
+   "Marcus.X18.e"
+  ],
+  "delta": "representation",
+  "lean_summary": "For number fields K, L with K → L and N = Ideal.relNorm (𝓞 K): N(Q) = P^f(Q|P) for a maximal Q of 𝓞 L over a maximal P of 𝓞 K; N(IJ) = N(I)N(J); N(α𝓞L) = (Algebra.intNorm α)𝓞K with intNorm α equal in K to the field norm N^L_K(α); N(I𝓞L) = I^[L:K]; ‖N(I)‖ = ‖I‖ for the absolute norm.",
+  "delta_note": "N^L_K is Mathlib's Ideal.relNorm, defined as the ideal generated by the norms of elements; since it is multiplicative (X18.b) and equals P^f on primes (X18.a), it coincides with the norm determined by those two properties. The element norm N^L_K(α) ∈ 𝓞 K is Algebra.intNorm, identified with the field norm. ‖·‖ is Ideal.absNorm. Primes are maximal ideals (nonzero primes of 𝓞 L).",
+  "upstream": [
+   "Ideal.relNorm",
+   "Ideal.relNorm_eq_pow_of_isMaximal",
+   "Ideal.relNorm_singleton",
+   "Ideal.relNorm_algebraMap",
+   "Ideal.absNorm_relNorm",
+   "Algebra.intNorm",
+   "Algebra.algebraMap_intNorm",
+   "IsFractionRing.finrank_eq"
+  ],
+  "gap": ""
+ },
+ {
+  "id": "X19",
+  "status": "covered",
+  "decls": [
+   "Marcus.X19"
+  ],
+  "delta": "representation",
+  "lean_summary": "For a number field K and a prime p: p^(Σ_Q (e(Q|p) − 1) f(Q|p)) divides disc(𝓞 K), the sum over the primes Q of 𝓞 K above p; and if p ∤ e(Q|p) for every such Q, then p^(Σ + 1) does not divide disc(𝓞 K).",
+  "delta_note": "'Exact equality in the tame case' is stated as: the p-power p^Σ divides disc(𝓞 K) and p^(Σ+1) does not, i.e. v_p(disc) = Σ (e_i − 1) f_i.",
+  "upstream": [
+   "TauCeti.multiplicity_relDiscr",
+   "TauCeti.ramificationIdx_sub_one_le_multiplicity_differentIdeal",
+   "TauCeti.multiplicity_differentIdeal_eq_ramificationIdx_sub_one_iff",
+   "TauCeti.NumberField.relDiscr_int_ringOfIntegers"
+  ],
+  "gap": ""
+ },
+ {
+  "id": "X20",
+  "status": "open",
+  "decls": [],
+  "delta": "none",
+  "lean_summary": "",
+  "delta_note": "",
+  "upstream": [],
+  "gap": "Not formalized. The splitting law for ℚ(∛m) is a statement about its ring of integers, whose integral basis depends on m = hk² and on whether m ≡ ±1 (mod 9); neither Mathlib nor TauCeti (at the pinned commits) describes this ring, and the dossier forbids substituting the discriminant −23 cubic. With the index of ℤ[∛m] known, T27.b would give the law for primes p ∤ 3hk; the primes dividing 3hk need the explicit basis."
+ },
+ {
+  "id": "X22",
+  "status": "covered",
+  "decls": [
+   "Marcus.X22"
+  ],
+  "delta": "representation",
+  "lean_summary": "For every number field K, the set of rational primes p such that the number of prime ideals of 𝓞 K over pℤ equals [K : ℚ] is infinite.",
+  "delta_note": "'p splits completely in R' is represented as 'p has [K : ℚ] primes of 𝓞 K above it', equivalent to e = f = 1 for each of them by Σ e f = [K : ℚ]. The proof uses Chebotarev's density theorem in the Galois closure of K (normal closure inside an algebraic closure) rather than Schur's elementary argument; the statement is unaffected.",
+  "upstream": [
+   "NumberField.Chebotarev.infinite_frobeniusPrimeSet",
+   "NumberField.Chebotarev.frobeniusPrimeSet_one_eq_setOf_ncard_primesOver_eq_finrank",
+   "Ideal.ncard_primesOver_eq_finrank_iff_forall_ramificationIdx_eq_one_and_inertiaDeg_eq_one",
+   "Ideal.ramificationIdx_tower",
+   "Ideal.inertiaDeg_tower",
+   "Ideal.primesOver_under_ringOfIntegers_rat_eq",
+   "Rat.HeightOneSpectrum.liesOver_span_absNorm",
+   "IntermediateField.normalClosure"
+  ],
+  "gap": ""
+ },
+ {
+  "id": "X23",
+  "status": "covered",
+  "decls": [
+   "Marcus.X23"
+  ],
+  "delta": "representation",
+  "lean_summary": "For a Dedekind domain R with fraction field K: every nonzero fractional ideal I satisfies I·I⁻¹ = 1 with I⁻¹ = {x ∈ K : x·I ⊆ R}; a fractional ideal is a unit iff it is nonzero; every nonzero fractional ideal is ∏_v v^(n_v) for a unique finitely supported n : HeightOneSpectrum R →₀ ℤ; and there is a group isomorphism (FractionalIdeal R⁰ K)ˣ ≃* Multiplicative (HeightOneSpectrum R →₀ ℤ) sending each nonzero prime v to the basis vector at v.",
+  "delta_note": "'Free abelian group generated by the nonzero primes' is expressed as an explicit isomorphism with the free abelian group ℤ^(⊕ nonzero primes) (finitely supported functions on HeightOneSpectrum R, the nonzero primes), matching each prime with its basis vector, together with unique factorization with integer exponents.",
+  "upstream": [
+   "FractionalIdeal.count",
+   "FractionalIdeal.count_mul",
+   "FractionalIdeal.count_finsuppProd",
+   "FractionalIdeal.finprod_heightOneSpectrum_factorization'",
+   "FractionalIdeal.finite_factors",
+   "FractionalIdeal.mem_inv_iff"
+  ],
+  "gap": ""
+ },
+ {
+  "id": "X24",
+  "status": "covered",
+  "decls": [
+   "Marcus.X24.a",
+   "Marcus.X24.b",
+   "Marcus.X24.c",
+   "Marcus.X24.d",
+   "Marcus.X24.e",
+   "Marcus.X24.f"
+  ],
+  "delta": "representation",
+  "lean_summary": "For number fields K ⊆ L with R = 𝓞 K, S = 𝓞 L and T = trace: every K-basis of L has a dual basis under T, and the R-dual of the R-span of a basis is the R-span of its dual basis (X24.a); S* = {x : T(xS) ⊆ R} is the fractional ideal FractionalIdeal.dual, and diff(S|R) = {x ∈ L : x S* ⊆ S} consists of elements of S (X24.b); for L = K[α], α ∈ S: (R[α])* = f'(α)⁻¹R[α], {x : x (R[α])* ⊆ S} = f'(α)S and f'(α) ∈ diff(S|R) (X24.c), and if S = R[α] then diff(S|R) = (f'(α)) (X24.d); Q^(e(Q|P)−1) divides diff(S|R) (X24.e); for M ⊆ K ⊆ L, diff(𝓞L|𝓞M) = diff(𝓞L|𝓞K)·diff(𝓞K|𝓞M)𝓞L (X24.f).",
+  "delta_note": "diff(S|R) is Mathlib's differentIdeal (𝓞 K) (𝓞 L); its identification with (S*)⁻¹ is the elementwise description {x : x S* ⊆ S} (the inverse of the fractional ideal S* in a Dedekind domain). In the tower law diff(S|R) is extended to T by Ideal.map. Dual bases are Module.Basis objects.",
+  "upstream": [
+   "LinearMap.BilinForm.dualBasis",
+   "LinearMap.BilinForm.dualSubmodule_span_of_basis",
+   "FractionalIdeal.dual",
+   "coeIdeal_differentIdeal",
+   "traceForm_dualSubmodule_adjoin",
+   "aeval_derivative_mem_differentIdeal",
+   "conductor_mul_differentIdeal",
+   "differentIdeal_eq_differentIdeal_mul_differentIdeal",
+   "TauCeti.ramificationIdx_sub_one_le_multiplicity_differentIdeal"
+  ],
+  "gap": ""
+ },
+ {
+  "id": "X25",
+  "status": "partial",
+  "decls": [
+   "Marcus.X25.a",
+   "Marcus.X25.b",
+   "Marcus.X25.c"
+  ],
+  "delta": "weaker",
+  "lean_summary": "For a number field K: ‖diff(𝓞 K)‖ = |disc(𝓞 K)| (X25.a) and N^K_ℚ(diff(𝓞 K | ℤ)) = disc(𝓞 K)ℤ (X25.b). For number fields K ⊆ L: |disc(𝓞 L)| = |disc(𝓞 K)|^[L:K] · ‖diff(𝓞 L | 𝓞 K)‖, and disc(𝓞 K)^[L:K] divides disc(𝓞 L) (X25.c).",
+  "delta_note": "The base field ℚ case of N(diff(S|R)) = disc(S|R) and the tower formula are proved; the general relative identity is not.",
+  "upstream": [
+   "NumberField.absNorm_differentIdeal",
+   "NumberField.natAbs_discr_eq_absNorm_differentIdeal_mul_natAbs_discr_pow",
+   "TauCeti.NumberField.relDiscr_int_ringOfIntegers",
+   "TauCeti.relDiscr_def"
+  ],
+  "gap": "N^L_K(diff(S|R)) = disc(S|R) for a general base field K is not formalized: Mathlib and TauCeti have no relative discriminant ideal defined from discriminants of K-bases of L contained in S (TauCeti's relDiscr is defined as the relative norm of the different, so the identity would hold by definition and say nothing). Only the case K = ℚ (X25.a, X25.b) and the derived tower formula (X25.c) are proved."
+ }
+]

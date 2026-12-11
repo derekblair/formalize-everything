@@ -1,0 +1,2679 @@
+[
+  {
+    "name": "PythagoreanTriple.classified",
+    "line": 516,
+    "declaration": "theorem classified : h.IsClassified := by",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/PythagoreanTriples.lean",
+    "dossier_name": "PythagoreanTriple.classified",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free at the stated ingredient scope. The Gaussian integer EuclideanDomain instance is anonymous at L229; the named type and Euclidean remainder lemma below are source-verifiable pins. Its generated instance identifier is not guessed. The p = 3 cyclotomic units theorem is additional support for the file-only citation.",
+    "dossier_lines": [
+      639
+    ],
+    "row_id": "D639",
+    "code_sorry_count": 0,
+    "source_sha256": "831bd1d2a456681c97f7cbcdac24f02792a592facff76701793a8ed19cc6bc24"
+  },
+  {
+    "name": "GaussianInt",
+    "line": 50,
+    "declaration": "abbrev GaussianInt : Type :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/Zsqrtd/GaussianInt.lean",
+    "dossier_name": "GaussianInt",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free at the stated ingredient scope. The Gaussian integer EuclideanDomain instance is anonymous at L229; the named type and Euclidean remainder lemma below are source-verifiable pins. Its generated instance identifier is not guessed. The p = 3 cyclotomic units theorem is additional support for the file-only citation.",
+    "dossier_lines": [
+      639
+    ],
+    "row_id": "D639",
+    "code_sorry_count": 0,
+    "source_sha256": "a535a9accd3032eb3b467c4c6ee814e5c09c0b58c7fa74d456ae160920960284"
+  },
+  {
+    "name": "GaussianInt.norm_mod_lt",
+    "line": 204,
+    "declaration": "theorem norm_mod_lt (x : ℤ[i]) {y : ℤ[i]} (hy : y ≠ 0) : (x % y).norm < y.norm :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/Zsqrtd/GaussianInt.lean",
+    "dossier_name": "GaussianInt.norm_mod_lt",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free at the stated ingredient scope. The Gaussian integer EuclideanDomain instance is anonymous at L229; the named type and Euclidean remainder lemma below are source-verifiable pins. Its generated instance identifier is not guessed. The p = 3 cyclotomic units theorem is additional support for the file-only citation.",
+    "dossier_lines": [
+      639
+    ],
+    "row_id": "D639",
+    "code_sorry_count": 0,
+    "source_sha256": "a535a9accd3032eb3b467c4c6ee814e5c09c0b58c7fa74d456ae160920960284"
+  },
+  {
+    "name": "Nat.Prime.sq_add_sq",
+    "line": 36,
+    "declaration": "theorem Nat.Prime.sq_add_sq {p : ℕ} [Fact p.Prime] (hp : p % 4 ≠ 3) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/SumTwoSquares.lean",
+    "dossier_name": "Nat.Prime.sq_add_sq",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free at the stated ingredient scope. The Gaussian integer EuclideanDomain instance is anonymous at L229; the named type and Euclidean remainder lemma below are source-verifiable pins. Its generated instance identifier is not guessed. The p = 3 cyclotomic units theorem is additional support for the file-only citation.",
+    "dossier_lines": [
+      639
+    ],
+    "row_id": "D639",
+    "code_sorry_count": 0,
+    "source_sha256": "398af89a91679e3646645928430678c3226a929b699a43aef4565c9207d74882"
+  },
+  {
+    "name": "fermatLastTheoremThree_case_1",
+    "line": 69,
+    "declaration": "theorem fermatLastTheoremThree_case_1 {a b c : ℤ} (hdvd : ¬ 3 ∣ a * b * c) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/FLT/Three.lean",
+    "dossier_name": "fermatLastTheoremThree_case_1",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free at the stated ingredient scope. The Gaussian integer EuclideanDomain instance is anonymous at L229; the named type and Euclidean remainder lemma below are source-verifiable pins. Its generated instance identifier is not guessed. The p = 3 cyclotomic units theorem is additional support for the file-only citation.",
+    "dossier_lines": [
+      639
+    ],
+    "row_id": "D639",
+    "code_sorry_count": 0,
+    "source_sha256": "9a9c1a96c9aec9a69c74afa275b04f77e525da4fd3d39d94d317a9ce9979f43d"
+  },
+  {
+    "name": "fermatLastTheoremThree",
+    "line": 752,
+    "declaration": "public theorem fermatLastTheoremThree : FermatLastTheoremFor 3 := by",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/FLT/Three.lean",
+    "dossier_name": "fermatLastTheoremThree",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free at the stated ingredient scope. The Gaussian integer EuclideanDomain instance is anonymous at L229; the named type and Euclidean remainder lemma below are source-verifiable pins. Its generated instance identifier is not guessed. The p = 3 cyclotomic units theorem is additional support for the file-only citation.",
+    "dossier_lines": [
+      639
+    ],
+    "row_id": "D639",
+    "code_sorry_count": 0,
+    "source_sha256": "9a9c1a96c9aec9a69c74afa275b04f77e525da4fd3d39d94d317a9ce9979f43d"
+  },
+  {
+    "name": "fermatLastTheoremFour",
+    "line": 266,
+    "declaration": "theorem fermatLastTheoremFour : FermatLastTheoremFor 4 := by",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/FLT/Four.lean",
+    "dossier_name": "fermatLastTheoremFour",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free at the stated ingredient scope. The Gaussian integer EuclideanDomain instance is anonymous at L229; the named type and Euclidean remainder lemma below are source-verifiable pins. Its generated instance identifier is not guessed. The p = 3 cyclotomic units theorem is additional support for the file-only citation.",
+    "dossier_lines": [
+      639
+    ],
+    "row_id": "D639",
+    "code_sorry_count": 0,
+    "source_sha256": "24c211a6a15385cc953e65362bd0f82d2c1002a4b2e5635bfcec093e9763aa21"
+  },
+  {
+    "name": "IsCyclotomicExtension.Rat.Three.Units.mem",
+    "line": 51,
+    "declaration": "theorem Units.mem [NumberField K] [IsCyclotomicExtension {3} ℚ K] :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Cyclotomic/Three.lean",
+    "dossier_name": "IsCyclotomicExtension.Rat.Three.Units.mem",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free at the stated ingredient scope. The Gaussian integer EuclideanDomain instance is anonymous at L229; the named type and Euclidean remainder lemma below are source-verifiable pins. Its generated instance identifier is not guessed. The p = 3 cyclotomic units theorem is additional support for the file-only citation.",
+    "dossier_lines": [
+      639
+    ],
+    "row_id": "D639",
+    "code_sorry_count": 0,
+    "source_sha256": "76282b305725d7b89af381a3deb94f9f4975c0ae54dd13caaee9be131a4e7864"
+  },
+  {
+    "name": "IsCyclotomicExtension.Rat.ncard_primesOver_of_prime_pow",
+    "line": 136,
+    "declaration": "theorem ncard_primesOver_of_prime_pow :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Cyclotomic/Ideal.lean",
+    "dossier_name": "IsCyclotomicExtension.Rat.ncard_primesOver_of_prime_pow",
+    "status": "OPEN target; sorry-free ingredient only",
+    "note": "OPEN: Kummer's unit lemma u / conjugate(u) = ω^k; Case-I FLT for regular primes p ≥ 5; and non-UFD of ℤ[ω₂₃]. The two pins below are ingredients only and do not cover any of these open targets. No completed #check target exists in the dossier for these statements; the dossier's joint implementation budget is ~350–450 LOC.",
+    "dossier_lines": [
+      640
+    ],
+    "row_id": "D640",
+    "code_sorry_count": 0,
+    "source_sha256": "35fd6f944081e6e43a59c28aeba920558cd05f7d77a086949b2f7cdd036260dc"
+  },
+  {
+    "name": "IsCyclotomicExtension.Rat.three_pid",
+    "line": 35,
+    "declaration": "theorem three_pid [IsCyclotomicExtension {3} ℚ K] : IsPrincipalIdealRing (𝓞 K) := by",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Cyclotomic/PID.lean",
+    "dossier_name": "IsCyclotomicExtension.Rat.three_pid",
+    "status": "OPEN target; sorry-free ingredient only",
+    "note": "OPEN: Kummer's unit lemma u / conjugate(u) = ω^k; Case-I FLT for regular primes p ≥ 5; and non-UFD of ℤ[ω₂₃]. The two pins below are ingredients only and do not cover any of these open targets. No completed #check target exists in the dossier for these statements; the dossier's joint implementation budget is ~350–450 LOC.",
+    "dossier_lines": [
+      640
+    ],
+    "row_id": "D640",
+    "code_sorry_count": 0,
+    "source_sha256": "14527971ad3eb40ae2a44e6c2bc2fa14e419b5e0e549d36c4cb7e0add44f2c51"
+  },
+  {
+    "name": "NumberField.RingOfIntegers.minpoly_coe",
+    "line": 264,
+    "declaration": "theorem minpoly_coe (x : 𝓞 K) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Basic.lean",
+    "dossier_name": "NumberField.RingOfIntegers.minpoly_coe",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. QuadraticAlgebra.Int.algEquivIntegralClosure and QuadraticNumberFields.RingOfIntegers.ringOfIntegers_classification expand the dossier's shorthand. The discriminant file-only citation is anchored by discr_formula.",
+    "dossier_lines": [
+      641
+    ],
+    "row_id": "D641",
+    "code_sorry_count": 0,
+    "source_sha256": "274c1010666fcdd4a1b6d9cdc120d54f3b54fe2a8cdf57bf40f0a363aa2229ff"
+  },
+  {
+    "name": "NumberField.RingOfIntegers.isIntegral_coe",
+    "line": 268,
+    "declaration": "theorem isIntegral_coe (x : 𝓞 K) : IsIntegral ℤ (algebraMap _ K x) :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Basic.lean",
+    "dossier_name": "NumberField.RingOfIntegers.isIntegral_coe",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. QuadraticAlgebra.Int.algEquivIntegralClosure and QuadraticNumberFields.RingOfIntegers.ringOfIntegers_classification expand the dossier's shorthand. The discriminant file-only citation is anchored by discr_formula.",
+    "dossier_lines": [
+      641
+    ],
+    "row_id": "D641",
+    "code_sorry_count": 0,
+    "source_sha256": "274c1010666fcdd4a1b6d9cdc120d54f3b54fe2a8cdf57bf40f0a363aa2229ff"
+  },
+  {
+    "name": "QuadraticAlgebra.Int.isIntegralClosure_iff",
+    "line": 254,
+    "declaration": "protected theorem isIntegralClosure_iff :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/Algebra/QuadraticAlgebra/Int.lean",
+    "dossier_name": "QuadraticAlgebra.Int.isIntegralClosure_iff",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. QuadraticAlgebra.Int.algEquivIntegralClosure and QuadraticNumberFields.RingOfIntegers.ringOfIntegers_classification expand the dossier's shorthand. The discriminant file-only citation is anchored by discr_formula.",
+    "dossier_lines": [
+      641
+    ],
+    "row_id": "D641",
+    "code_sorry_count": 0,
+    "source_sha256": "8afc961361182adcd795b4b7ffe05836f15575c14da022e82b082a1ce0f5a249"
+  },
+  {
+    "name": "QuadraticAlgebra.Int.algEquivIntegralClosure",
+    "line": 281,
+    "declaration": "noncomputable def algEquivIntegralClosure (h : Int.IsFundamentalDiscr (discr a b)) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/Algebra/QuadraticAlgebra/Int.lean",
+    "dossier_name": "algEquivIntegralClosure",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. QuadraticAlgebra.Int.algEquivIntegralClosure and QuadraticNumberFields.RingOfIntegers.ringOfIntegers_classification expand the dossier's shorthand. The discriminant file-only citation is anchored by discr_formula.",
+    "dossier_lines": [
+      641
+    ],
+    "row_id": "D641",
+    "code_sorry_count": 0,
+    "source_sha256": "8afc961361182adcd795b4b7ffe05836f15575c14da022e82b082a1ce0f5a249"
+  },
+  {
+    "name": "QuadraticNumberFields.RingOfIntegers.ringOfIntegers_classification",
+    "line": 190,
+    "declaration": "theorem ringOfIntegers_classification :",
+    "private": false,
+    "repo": "WangFrankie/QuadraticNumberFields",
+    "sha": "a458ae67",
+    "path": "QuadraticNumberFields/RingOfIntegers/Classification.lean",
+    "dossier_name": "ringOfIntegers_classification",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. QuadraticAlgebra.Int.algEquivIntegralClosure and QuadraticNumberFields.RingOfIntegers.ringOfIntegers_classification expand the dossier's shorthand. The discriminant file-only citation is anchored by discr_formula.",
+    "dossier_lines": [
+      641
+    ],
+    "row_id": "D641",
+    "code_sorry_count": 0,
+    "source_sha256": "1e6de9042686d2935420ac917ba3d946f63373ad7952dbd436842354aa876fca"
+  },
+  {
+    "name": "QuadraticNumberFields.RingOfIntegers.discr_formula",
+    "line": 138,
+    "declaration": "theorem discr_formula :",
+    "private": false,
+    "repo": "WangFrankie/QuadraticNumberFields",
+    "sha": "a458ae67",
+    "path": "QuadraticNumberFields/RingOfIntegers/Discriminant.lean",
+    "dossier_name": "QuadraticNumberFields.RingOfIntegers.discr_formula",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. QuadraticAlgebra.Int.algEquivIntegralClosure and QuadraticNumberFields.RingOfIntegers.ringOfIntegers_classification expand the dossier's shorthand. The discriminant file-only citation is anchored by discr_formula.",
+    "dossier_lines": [
+      641
+    ],
+    "row_id": "D641",
+    "code_sorry_count": 0,
+    "source_sha256": "1804b0a08e5974cfbb1492a22fe9b1b415601f816d07f6169f6063e54e408b56"
+  },
+  {
+    "name": "IsIntegral.of_finite",
+    "line": 71,
+    "declaration": "theorem IsIntegral.of_finite [Module.Finite R B] (x : B) : IsIntegral R x :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/IntegralClosure/Algebra/Basic.lean",
+    "dossier_name": "IsIntegral.of_finite",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free.",
+    "dossier_lines": [
+      642
+    ],
+    "row_id": "D642",
+    "code_sorry_count": 0,
+    "source_sha256": "fc4b42475a5c78514c29cad6cd0bd04c1682ba21cefade7a474f35f603e7b1f0"
+  },
+  {
+    "name": "IsIntegral.of_mem_of_fg",
+    "line": 88,
+    "declaration": "theorem IsIntegral.of_mem_of_fg (S : Subalgebra R B)",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/IntegralClosure/Algebra/Basic.lean",
+    "dossier_name": "IsIntegral.of_mem_of_fg",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free.",
+    "dossier_lines": [
+      642
+    ],
+    "row_id": "D642",
+    "code_sorry_count": 0,
+    "source_sha256": "fc4b42475a5c78514c29cad6cd0bd04c1682ba21cefade7a474f35f603e7b1f0"
+  },
+  {
+    "name": "IsIntegralClosure.tower_top",
+    "line": 567,
+    "declaration": "lemma IsIntegralClosure.tower_top {B C : Type*} [CommSemiring C] [CommRing B]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/IntegralClosure/IsIntegralClosure/Basic.lean",
+    "dossier_name": "IsIntegralClosure.tower_top",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free.",
+    "dossier_lines": [
+      642
+    ],
+    "row_id": "D642",
+    "code_sorry_count": 0,
+    "source_sha256": "c86487ea5cc7b53cd5eaa1195f5e92fb653d9c9835c058a5d9763a9f3b273fea"
+  },
+  {
+    "name": "NumberField.RingOfIntegers.algebraMap.injective",
+    "line": 383,
+    "declaration": "theorem algebraMap.injective : Function.Injective (algebraMap (𝓞 K) (𝓞 L)) :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Basic.lean",
+    "dossier_name": "NumberField.RingOfIntegers.algebraMap.injective",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free.",
+    "dossier_lines": [
+      642
+    ],
+    "row_id": "D642",
+    "code_sorry_count": 0,
+    "source_sha256": "274c1010666fcdd4a1b6d9cdc120d54f3b54fe2a8cdf57bf40f0a363aa2229ff"
+  },
+  {
+    "name": "IsCyclotomicExtension.autEquivPow",
+    "line": 76,
+    "declaration": "noncomputable def autEquivPow (h : Irreducible (cyclotomic n K)) : Gal(L/K) ≃* (ZMod n)ˣ :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/Cyclotomic/Gal.lean",
+    "dossier_name": "IsCyclotomicExtension.autEquivPow",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free.",
+    "dossier_lines": [
+      643
+    ],
+    "row_id": "D643",
+    "code_sorry_count": 0,
+    "source_sha256": "4bef5f9019925bdbe05ab2c2b139d15ff7b5f1cf8f11d6676882af85b5968a4f"
+  },
+  {
+    "name": "IsCyclotomicExtension.Rat.galEquivZMod",
+    "line": 60,
+    "declaration": "noncomputable abbrev galEquivZMod : Gal(K/ℚ) ≃* (ZMod n)ˣ :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Cyclotomic/Galois.lean",
+    "dossier_name": "IsCyclotomicExtension.Rat.galEquivZMod",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free.",
+    "dossier_lines": [
+      643
+    ],
+    "row_id": "D643",
+    "code_sorry_count": 0,
+    "source_sha256": "d4bd64c6a6b6a784a795d6d2f2c1616fa01ff57fffc364a70ef709d7116aff0e"
+  },
+  {
+    "name": "Algebra.trace_eq_matrix_trace",
+    "line": 86,
+    "declaration": "theorem trace_eq_matrix_trace [DecidableEq ι] (b : Basis ι R S) (s : S) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Trace/Defs.lean",
+    "dossier_name": "Algebra.trace_eq_matrix_trace",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. trace_eq_sum_embeddings is genuinely a root declaration, with no Algebra prefix.",
+    "dossier_lines": [
+      644
+    ],
+    "row_id": "D644",
+    "code_sorry_count": 0,
+    "source_sha256": "1676bdf7d5cc47ccee772650c7405c25d033adb6e9e1e4321ad4253d6c73e11f"
+  },
+  {
+    "name": "trace_eq_sum_embeddings",
+    "line": 250,
+    "declaration": "theorem trace_eq_sum_embeddings [FiniteDimensional K L] [Algebra.IsSeparable K L] {x : L} :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Trace/Basic.lean",
+    "dossier_name": "trace_eq_sum_embeddings",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. trace_eq_sum_embeddings is genuinely a root declaration, with no Algebra prefix.",
+    "dossier_lines": [
+      644
+    ],
+    "row_id": "D644",
+    "code_sorry_count": 0,
+    "source_sha256": "57b92eca102fefaa6bf329af12bcaa252d4871ea6820bddd3fc9fe76deab16a7"
+  },
+  {
+    "name": "Algebra.norm_eq_matrix_det",
+    "line": 82,
+    "declaration": "theorem norm_eq_matrix_det [Fintype ι] [DecidableEq ι] (b : Basis ι R S) (s : S) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Norm/Defs.lean",
+    "dossier_name": "Algebra.norm_eq_matrix_det",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. trace_eq_sum_embeddings is genuinely a root declaration, with no Algebra prefix.",
+    "dossier_lines": [
+      644
+    ],
+    "row_id": "D644",
+    "code_sorry_count": 0,
+    "source_sha256": "ba73e51d2933653331e3b4f89f7199209cc5d2d18bdca587b709c9b6f31ecf9d"
+  },
+  {
+    "name": "Algebra.norm_norm",
+    "line": 200,
+    "declaration": "theorem Algebra.norm_norm {A} [Ring A] [Algebra R A] [Algebra S A]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Norm/Transitivity.lean",
+    "dossier_name": "Algebra.norm_norm",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. trace_eq_sum_embeddings is genuinely a root declaration, with no Algebra prefix.",
+    "dossier_lines": [
+      644
+    ],
+    "row_id": "D644",
+    "code_sorry_count": 0,
+    "source_sha256": "7435dbefd8d1a1f92793a23a002d1f291f5eb2917728d922d50a1b48db201166"
+  },
+  {
+    "name": "Algebra.norm_eq_prod_embeddings",
+    "line": 261,
+    "declaration": "theorem norm_eq_prod_embeddings [Algebra.IsSeparable K L] [IsAlgClosed E]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Norm/Transitivity.lean",
+    "dossier_name": "Algebra.norm_eq_prod_embeddings",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. trace_eq_sum_embeddings is genuinely a root declaration, with no Algebra prefix.",
+    "dossier_lines": [
+      644
+    ],
+    "row_id": "D644",
+    "code_sorry_count": 0,
+    "source_sha256": "7435dbefd8d1a1f92793a23a002d1f291f5eb2917728d922d50a1b48db201166"
+  },
+  {
+    "name": "NumberField.RingOfIntegers.norm",
+    "line": 51,
+    "declaration": "noncomputable def norm : 𝓞 L →* 𝓞 K :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Norm.lean",
+    "dossier_name": "NumberField.RingOfIntegers.norm",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. trace_eq_sum_embeddings is genuinely a root declaration, with no Algebra prefix.",
+    "dossier_lines": [
+      644
+    ],
+    "row_id": "D644",
+    "code_sorry_count": 0,
+    "source_sha256": "f8750ff52edb3797807b702e9f7236d4f8cabda2490aca6767ee9573bb94b367"
+  },
+  {
+    "name": "NumberField.isUnit_iff_norm",
+    "line": 58,
+    "declaration": "theorem NumberField.isUnit_iff_norm [NumberField K] {x : 𝓞 K} :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Units/Basic.lean",
+    "dossier_name": "NumberField.isUnit_iff_norm",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. trace_eq_sum_embeddings is genuinely a root declaration, with no Algebra prefix.",
+    "dossier_lines": [
+      644
+    ],
+    "row_id": "D644",
+    "code_sorry_count": 0,
+    "source_sha256": "d642200bf0b75b7748bf701dae095e2c5739a94b7ef194b568f010065367e728"
+  },
+  {
+    "name": "Algebra.discr_def",
+    "line": 71,
+    "declaration": "theorem discr_def [Fintype ι] (b : ι → B) : discr A b = (traceMatrix A b).det := rfl",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Discriminant.lean",
+    "dossier_name": "Algebra.discr_def",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free for the discriminant, integral basis, and index ingredients; **adapter needed for Theorem 13 (50–100 LOC)**. The verified basis and index theorems do not themselves state Marcus's triangular integral basis. The adapter must construct the triangular form and its normalization; its eventual book-level declaration is not yet present and is UNVERIFIED. This budget is planning, not a completed proof claim (NB2-v3).",
+    "dossier_lines": [
+      645
+    ],
+    "row_id": "D645",
+    "code_sorry_count": 0,
+    "source_sha256": "96610d1a164509580b14179dae79571d2933c35f74519502e9012c463bfb722c"
+  },
+  {
+    "name": "Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two",
+    "line": 144,
+    "declaration": "theorem discr_eq_det_embeddingsMatrixReindex_pow_two",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Discriminant.lean",
+    "dossier_name": "Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free for the discriminant, integral basis, and index ingredients; **adapter needed for Theorem 13 (50–100 LOC)**. The verified basis and index theorems do not themselves state Marcus's triangular integral basis. The adapter must construct the triangular form and its normalization; its eventual book-level declaration is not yet present and is UNVERIFIED. This budget is planning, not a completed proof claim (NB2-v3).",
+    "dossier_lines": [
+      645
+    ],
+    "row_id": "D645",
+    "code_sorry_count": 0,
+    "source_sha256": "96610d1a164509580b14179dae79571d2933c35f74519502e9012c463bfb722c"
+  },
+  {
+    "name": "Algebra.discr_powerBasis_eq_prod",
+    "line": 151,
+    "declaration": "theorem discr_powerBasis_eq_prod (e : Fin pb.dim ≃ (L →ₐ[K] E)) [Algebra.IsSeparable K L] :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Discriminant.lean",
+    "dossier_name": "Algebra.discr_powerBasis_eq_prod",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free for the discriminant, integral basis, and index ingredients; **adapter needed for Theorem 13 (50–100 LOC)**. The verified basis and index theorems do not themselves state Marcus's triangular integral basis. The adapter must construct the triangular form and its normalization; its eventual book-level declaration is not yet present and is UNVERIFIED. This budget is planning, not a completed proof claim (NB2-v3).",
+    "dossier_lines": [
+      645
+    ],
+    "row_id": "D645",
+    "code_sorry_count": 0,
+    "source_sha256": "96610d1a164509580b14179dae79571d2933c35f74519502e9012c463bfb722c"
+  },
+  {
+    "name": "Algebra.discr_powerBasis_eq_norm",
+    "line": 198,
+    "declaration": "theorem discr_powerBasis_eq_norm [Algebra.IsSeparable K L] :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Discriminant.lean",
+    "dossier_name": "Algebra.discr_powerBasis_eq_norm",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free for the discriminant, integral basis, and index ingredients; **adapter needed for Theorem 13 (50–100 LOC)**. The verified basis and index theorems do not themselves state Marcus's triangular integral basis. The adapter must construct the triangular form and its normalization; its eventual book-level declaration is not yet present and is UNVERIFIED. This budget is planning, not a completed proof claim (NB2-v3).",
+    "dossier_lines": [
+      645
+    ],
+    "row_id": "D645",
+    "code_sorry_count": 0,
+    "source_sha256": "96610d1a164509580b14179dae79571d2933c35f74519502e9012c463bfb722c"
+  },
+  {
+    "name": "NumberField.RingOfIntegers.basis",
+    "line": 327,
+    "declaration": "noncomputable def basis : Basis (Free.ChooseBasisIndex ℤ (𝓞 K)) ℤ (𝓞 K) :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Basic.lean",
+    "dossier_name": "NumberField.RingOfIntegers.basis",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free for the discriminant, integral basis, and index ingredients; **adapter needed for Theorem 13 (50–100 LOC)**. The verified basis and index theorems do not themselves state Marcus's triangular integral basis. The adapter must construct the triangular form and its normalization; its eventual book-level declaration is not yet present and is UNVERIFIED. This budget is planning, not a completed proof claim (NB2-v3).",
+    "dossier_lines": [
+      645
+    ],
+    "row_id": "D645",
+    "code_sorry_count": 0,
+    "source_sha256": "274c1010666fcdd4a1b6d9cdc120d54f3b54fe2a8cdf57bf40f0a363aa2229ff"
+  },
+  {
+    "name": "NumberField.RingOfIntegers.rank",
+    "line": 416,
+    "declaration": "theorem RingOfIntegers.rank : Module.finrank ℤ (𝓞 K) = Module.finrank ℚ K :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Basic.lean",
+    "dossier_name": "NumberField.RingOfIntegers.rank",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free for the discriminant, integral basis, and index ingredients; **adapter needed for Theorem 13 (50–100 LOC)**. The verified basis and index theorems do not themselves state Marcus's triangular integral basis. The adapter must construct the triangular form and its normalization; its eventual book-level declaration is not yet present and is UNVERIFIED. This budget is planning, not a completed proof claim (NB2-v3).",
+    "dossier_lines": [
+      645
+    ],
+    "row_id": "D645",
+    "code_sorry_count": 0,
+    "source_sha256": "274c1010666fcdd4a1b6d9cdc120d54f3b54fe2a8cdf57bf40f0a363aa2229ff"
+  },
+  {
+    "name": "NumberField.discr_ne_zero",
+    "line": 41,
+    "declaration": "theorem discr_ne_zero : discr K ≠ 0 := by",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Discriminant/Defs.lean",
+    "dossier_name": "NumberField.discr_ne_zero",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free for the discriminant, integral basis, and index ingredients; **adapter needed for Theorem 13 (50–100 LOC)**. The verified basis and index theorems do not themselves state Marcus's triangular integral basis. The adapter must construct the triangular form and its normalization; its eventual book-level declaration is not yet present and is UNVERIFIED. This budget is planning, not a completed proof claim (NB2-v3).",
+    "dossier_lines": [
+      645
+    ],
+    "row_id": "D645",
+    "code_sorry_count": 0,
+    "source_sha256": "f77569aab06be3e18ab24d34ea678de4b77d12016a7af4ca642305af7c13922d"
+  },
+  {
+    "name": "NumberField.discr_eq_discr",
+    "line": 45,
+    "declaration": "theorem discr_eq_discr {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Basis ι ℤ (𝓞 K)) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Discriminant/Defs.lean",
+    "dossier_name": "NumberField.discr_eq_discr",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free for the discriminant, integral basis, and index ingredients; **adapter needed for Theorem 13 (50–100 LOC)**. The verified basis and index theorems do not themselves state Marcus's triangular integral basis. The adapter must construct the triangular form and its normalization; its eventual book-level declaration is not yet present and is UNVERIFIED. This budget is planning, not a completed proof claim (NB2-v3).",
+    "dossier_lines": [
+      645
+    ],
+    "row_id": "D645",
+    "code_sorry_count": 0,
+    "source_sha256": "f77569aab06be3e18ab24d34ea678de4b77d12016a7af4ca642305af7c13922d"
+  },
+  {
+    "name": "Algebra.discr_eq_discr_of_toMatrix_coeff_isIntegral",
+    "line": 98,
+    "declaration": "theorem Algebra.discr_eq_discr_of_toMatrix_coeff_isIntegral [NumberField K]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Discriminant/Defs.lean",
+    "dossier_name": "Algebra.discr_eq_discr_of_toMatrix_coeff_isIntegral",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free for the discriminant, integral basis, and index ingredients; **adapter needed for Theorem 13 (50–100 LOC)**. The verified basis and index theorems do not themselves state Marcus's triangular integral basis. The adapter must construct the triangular form and its normalization; its eventual book-level declaration is not yet present and is UNVERIFIED. This budget is planning, not a completed proof claim (NB2-v3).",
+    "dossier_lines": [
+      645
+    ],
+    "row_id": "D645",
+    "code_sorry_count": 0,
+    "source_sha256": "f77569aab06be3e18ab24d34ea678de4b77d12016a7af4ca642305af7c13922d"
+  },
+  {
+    "name": "Submodule.discr_eq_cardQuot_sq_mul_discr",
+    "line": 130,
+    "declaration": "theorem Submodule.discr_eq_cardQuot_sq_mul_discr (L : Submodule ℤ (𝓞 K)) (b : Basis ι ℤ L)",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/Discriminant/OfIntegralBasis.lean",
+    "dossier_name": "Submodule.discr_eq_cardQuot_sq_mul_discr",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free for the discriminant, integral basis, and index ingredients; **adapter needed for Theorem 13 (50–100 LOC)**. The verified basis and index theorems do not themselves state Marcus's triangular integral basis. The adapter must construct the triangular form and its normalization; its eventual book-level declaration is not yet present and is UNVERIFIED. This budget is planning, not a completed proof claim (NB2-v3).",
+    "dossier_lines": [
+      645
+    ],
+    "row_id": "D645",
+    "code_sorry_count": 0,
+    "source_sha256": "7cd18d9361cb42798b822cf2814cc14be8d385295e6c069897c675d732ff6df6"
+  },
+  {
+    "name": "IsCyclotomicExtension.Rat.isIntegralClosure_adjoin_singleton_of_prime_pow",
+    "line": 82,
+    "declaration": "theorem isIntegralClosure_adjoin_singleton_of_prime_pow [hcycl : IsCyclotomicExtension {p ^ k} ℚ K]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Cyclotomic/Basic.lean",
+    "dossier_name": "isIntegralClosure_adjoin_singleton_of_prime_pow",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free for Theorem 10, the cyclotomic integral-closure corollary and the coprime-discriminant compositum corollary; **adapter needed for general Theorem 12 (50–100 LOC)**. The cited coprime result is not the general T ⊆ (1/d)RS denominator statement. The adapter must supply that containment through the integral-basis/trace argument; its eventual book-level declaration is not yet present and is UNVERIFIED (NB2-v3).",
+    "dossier_lines": [
+      646
+    ],
+    "row_id": "D646",
+    "code_sorry_count": 0,
+    "source_sha256": "1aa6c1c29f0ff3fb6f1e0f51fb533a47911ff426c35cc278ec2d2d85e89193ae"
+  },
+  {
+    "name": "IsCyclotomicExtension.Rat.isIntegralClosure_adjoin_singleton_of_prime",
+    "line": 127,
+    "declaration": "theorem isIntegralClosure_adjoin_singleton_of_prime [hcycl : IsCyclotomicExtension {p} ℚ K]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Cyclotomic/Basic.lean",
+    "dossier_name": "isIntegralClosure_adjoin_singleton_of_prime",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free for Theorem 10, the cyclotomic integral-closure corollary and the coprime-discriminant compositum corollary; **adapter needed for general Theorem 12 (50–100 LOC)**. The cited coprime result is not the general T ⊆ (1/d)RS denominator statement. The adapter must supply that containment through the integral-basis/trace argument; its eventual book-level declaration is not yet present and is UNVERIFIED (NB2-v3).",
+    "dossier_lines": [
+      646
+    ],
+    "row_id": "D646",
+    "code_sorry_count": 0,
+    "source_sha256": "1aa6c1c29f0ff3fb6f1e0f51fb533a47911ff426c35cc278ec2d2d85e89193ae"
+  },
+  {
+    "name": "IsCyclotomicExtension.Rat.isIntegralClosure_adjoin_singleton",
+    "line": 802,
+    "declaration": "theorem isIntegralClosure_adjoin_singleton {ζ : K} [hcycl : IsCyclotomicExtension {n} ℚ K]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Cyclotomic/Basic.lean",
+    "dossier_name": "isIntegralClosure_adjoin_singleton",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free for Theorem 10, the cyclotomic integral-closure corollary and the coprime-discriminant compositum corollary; **adapter needed for general Theorem 12 (50–100 LOC)**. The cited coprime result is not the general T ⊆ (1/d)RS denominator statement. The adapter must supply that containment through the integral-basis/trace argument; its eventual book-level declaration is not yet present and is UNVERIFIED (NB2-v3).",
+    "dossier_lines": [
+      646
+    ],
+    "row_id": "D646",
+    "code_sorry_count": 0,
+    "source_sha256": "1aa6c1c29f0ff3fb6f1e0f51fb533a47911ff426c35cc278ec2d2d85e89193ae"
+  },
+  {
+    "name": "IsCyclotomicExtension.discr_prime_pow_ne_two",
+    "line": 63,
+    "declaration": "theorem discr_prime_pow_ne_two [IsCyclotomicExtension {p ^ (k + 1)} K L] [hp : Fact p.Prime]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/Cyclotomic/Discriminant.lean",
+    "dossier_name": "IsCyclotomicExtension.discr_prime_pow_ne_two",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free for Theorem 10, the cyclotomic integral-closure corollary and the coprime-discriminant compositum corollary; **adapter needed for general Theorem 12 (50–100 LOC)**. The cited coprime result is not the general T ⊆ (1/d)RS denominator statement. The adapter must supply that containment through the integral-basis/trace argument; its eventual book-level declaration is not yet present and is UNVERIFIED (NB2-v3).",
+    "dossier_lines": [
+      646
+    ],
+    "row_id": "D646",
+    "code_sorry_count": 0,
+    "source_sha256": "9644256851e348c5808b4e7fb3dc3fc2ffb4fc117694aa11e3c71c5976f40bdb"
+  },
+  {
+    "name": "IsCyclotomicExtension.discr_odd_prime",
+    "line": 195,
+    "declaration": "theorem discr_odd_prime [IsCyclotomicExtension {p} K L] [hp : Fact p.Prime]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/Cyclotomic/Discriminant.lean",
+    "dossier_name": "IsCyclotomicExtension.discr_odd_prime",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free for Theorem 10, the cyclotomic integral-closure corollary and the coprime-discriminant compositum corollary; **adapter needed for general Theorem 12 (50–100 LOC)**. The cited coprime result is not the general T ⊆ (1/d)RS denominator statement. The adapter must supply that containment through the integral-basis/trace argument; its eventual book-level declaration is not yet present and is UNVERIFIED (NB2-v3).",
+    "dossier_lines": [
+      646
+    ],
+    "row_id": "D646",
+    "code_sorry_count": 0,
+    "source_sha256": "9644256851e348c5808b4e7fb3dc3fc2ffb4fc117694aa11e3c71c5976f40bdb"
+  },
+  {
+    "name": "IsDedekindDomain.adjoin_union_eq_top_of_isCoprime_differentialIdeal",
+    "line": 274,
+    "declaration": "theorem adjoin_union_eq_top_of_isCoprime_differentialIdeal [Module.Free A R₂]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/LinearDisjoint.lean",
+    "dossier_name": "IsDedekindDomain.adjoin_union_eq_top_of_isCoprime_differentialIdeal",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free for Theorem 10, the cyclotomic integral-closure corollary and the coprime-discriminant compositum corollary; **adapter needed for general Theorem 12 (50–100 LOC)**. The cited coprime result is not the general T ⊆ (1/d)RS denominator statement. The adapter must supply that containment through the integral-basis/trace argument; its eventual book-level declaration is not yet present and is UNVERIFIED (NB2-v3).",
+    "dossier_lines": [
+      646
+    ],
+    "row_id": "D646",
+    "code_sorry_count": 0,
+    "source_sha256": "3494a950b4b19f768ed49aef3cc9f38688e48475e296829cab1c77bab27b8f91"
+  },
+  {
+    "name": "NumberField.natAbs_discr_eq_natAbs_discr_pow_mul_natAbs_discr_pow",
+    "line": 149,
+    "declaration": "theorem natAbs_discr_eq_natAbs_discr_pow_mul_natAbs_discr_pow (K₁ K₂ : IntermediateField ℚ L)",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Discriminant/Different.lean",
+    "dossier_name": "NumberField.natAbs_discr_eq_natAbs_discr_pow_mul_natAbs_discr_pow",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free for Theorem 10, the cyclotomic integral-closure corollary and the coprime-discriminant compositum corollary; **adapter needed for general Theorem 12 (50–100 LOC)**. The cited coprime result is not the general T ⊆ (1/d)RS denominator statement. The adapter must supply that containment through the integral-basis/trace argument; its eventual book-level declaration is not yet present and is UNVERIFIED (NB2-v3).",
+    "dossier_lines": [
+      646
+    ],
+    "row_id": "D646",
+    "code_sorry_count": 0,
+    "source_sha256": "f17bd4cfb16c210a3c5cba2b6c9bd86a00db61a902380f426ac783047974d15f"
+  },
+  {
+    "name": "TauCeti.NumberField.relDiscr_tower",
+    "line": 43,
+    "declaration": "theorem relDiscr_tower {L M : Type*} [Field L] [NumberField L] [Field M] [NumberField M]",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/Discriminant/Relative.lean",
+    "dossier_name": "TauCeti.NumberField.relDiscr_tower",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free for Theorem 10, the cyclotomic integral-closure corollary and the coprime-discriminant compositum corollary; **adapter needed for general Theorem 12 (50–100 LOC)**. The cited coprime result is not the general T ⊆ (1/d)RS denominator statement. The adapter must supply that containment through the integral-basis/trace argument; its eventual book-level declaration is not yet present and is UNVERIFIED (NB2-v3).",
+    "dossier_lines": [
+      646
+    ],
+    "row_id": "D646",
+    "code_sorry_count": 0,
+    "source_sha256": "1324e408c8675a168391e6cae23f060cd7ae9c2a607c26ab00b4746e4ac02c89"
+  },
+  {
+    "name": "IsCyclotomicExtension.galEquivProd",
+    "line": 237,
+    "declaration": "noncomputable def galEquivProd (hcop : ((NumberField.discr L).natAbs).Coprime m)",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/Cyclotomic/Compositum.lean",
+    "dossier_name": "IsCyclotomicExtension.galEquivProd",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free for Theorem 10, the cyclotomic integral-closure corollary and the coprime-discriminant compositum corollary; **adapter needed for general Theorem 12 (50–100 LOC)**. The cited coprime result is not the general T ⊆ (1/d)RS denominator statement. The adapter must supply that containment through the integral-basis/trace argument; its eventual book-level declaration is not yet present and is UNVERIFIED (NB2-v3).",
+    "dossier_lines": [
+      646
+    ],
+    "row_id": "D646",
+    "code_sorry_count": 0,
+    "source_sha256": "261d134532f15b07d53596753e2855c0f62ec7229dd4984dfd5ac67c95222e20"
+  },
+  {
+    "name": "NumberField.Embeddings.pow_eq_one_of_norm_le_one",
+    "line": 124,
+    "declaration": "theorem pow_eq_one_of_norm_le_one {x : K} (hx₀ : x ≠ 0) (hxi : IsIntegral ℤ x)",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/InfinitePlace/Embeddings.lean",
+    "dossier_name": "NumberField.Embeddings.pow_eq_one_of_norm_le_one",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free; coprime composita #13 also use the preceding row's LinearDisjoint/Different/Compositum pins.",
+    "dossier_lines": [
+      647
+    ],
+    "row_id": "D647",
+    "code_sorry_count": 0,
+    "source_sha256": "240a64cc64b442b159751a0b7d8f51cf495c497905ecef5f034ae2a0018fdba2"
+  },
+  {
+    "name": "NumberField.sign_discr",
+    "line": 58,
+    "declaration": "theorem sign_discr :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Discriminant/Basic.lean",
+    "dossier_name": "NumberField.sign_discr",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free; coprime composita #13 also use the preceding row's LinearDisjoint/Different/Compositum pins.",
+    "dossier_lines": [
+      647
+    ],
+    "row_id": "D647",
+    "code_sorry_count": 0,
+    "source_sha256": "c29c5a4fe34874e3544866a50b0fde24e3c89c6483edd15e3c0f08d09c4d4780"
+  },
+  {
+    "name": "TauCeti.NumberField.discr_emod_four_eq_zero_or_one",
+    "line": 107,
+    "declaration": "theorem discr_emod_four_eq_zero_or_one (K : Type*) [Field K] [NumberField K] :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/Discriminant/Stickelberger.lean",
+    "dossier_name": "TauCeti.NumberField.discr_emod_four_eq_zero_or_one",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free; coprime composita #13 also use the preceding row's LinearDisjoint/Different/Compositum pins.",
+    "dossier_lines": [
+      647
+    ],
+    "row_id": "D647",
+    "code_sorry_count": 0,
+    "source_sha256": "b36ba8a3b581c977f3772ba3df0516d28ca14eceee9d86fffaf496e6daf5e473"
+  },
+  {
+    "name": "TauCeti.NumberField.exists_discr_eq_sq_sub_four_mul",
+    "line": 97,
+    "declaration": "theorem exists_discr_eq_sq_sub_four_mul (K : Type*) [Field K] [NumberField K] :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/Discriminant/Stickelberger.lean",
+    "dossier_name": "exists_discr_eq_sq_sub_four_mul",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free; coprime composita #13 also use the preceding row's LinearDisjoint/Different/Compositum pins.",
+    "dossier_lines": [
+      647
+    ],
+    "row_id": "D647",
+    "code_sorry_count": 0,
+    "source_sha256": "b36ba8a3b581c977f3772ba3df0516d28ca14eceee9d86fffaf496e6daf5e473"
+  },
+  {
+    "name": "TauCeti.NumberField.relDiscr_tower",
+    "line": 43,
+    "declaration": "theorem relDiscr_tower {L M : Type*} [Field L] [NumberField L] [Field M] [NumberField M]",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/Discriminant/Relative.lean",
+    "dossier_name": "TauCeti.NumberField.relDiscr_tower",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free; coprime composita #13 also use the preceding row's LinearDisjoint/Different/Compositum pins.",
+    "dossier_lines": [
+      647
+    ],
+    "row_id": "D647",
+    "code_sorry_count": 0,
+    "source_sha256": "1324e408c8675a168391e6cae23f060cd7ae9c2a607c26ab00b4746e4ac02c89"
+  },
+  {
+    "name": "TauCeti.IsCyclotomicExtension.Rat.mem_maximalRealSubfield_iff_star_eq",
+    "line": 96,
+    "declaration": "theorem mem_maximalRealSubfield_iff_star_eq (φ : K →+* ℂ) (x : K) :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/Cyclotomic/MaximalRealSubfield.lean",
+    "dossier_name": "TauCeti.IsCyclotomicExtension.Rat.mem_maximalRealSubfield_iff_star_eq",
+    "status": "OPEN target; sorry-free ingredient only",
+    "note": "OPEN for all five listed exercise bundles. The maximalRealSubfield pin below characterizes the field fixed by conjugation only: it does not calculate its ring of integers, so #14 remains OPEN. No completed declaration is claimed for the other open bundles.",
+    "dossier_lines": [
+      648
+    ],
+    "row_id": "D648",
+    "code_sorry_count": 0,
+    "source_sha256": "ed3a3515239f3c3b8a9735b1e11482b186c9a1205d254190091a0fabc6b0b59c"
+  },
+  {
+    "name": "IsDedekindDomain",
+    "line": 149,
+    "declaration": "class IsDedekindDomain : Prop",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/Basic.lean",
+    "dossier_name": "IsDedekindDomain",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. The anonymous/derived Dedekind-domain instances are represented by the named predicate and APIs. The additionally inspected IsDedekindDomain.exists_eq_span_pair in the dossier-listed Factorization.lean directly supplies the two-generator half of Theorem 17; atlas supplies the quotient-PID half. This adds a source anchor at the same frozen commit, without changing a repository pin.",
+    "dossier_lines": [
+      649
+    ],
+    "row_id": "D649",
+    "code_sorry_count": 0,
+    "source_sha256": "973a53a52dd7a3f918b933f545914ad7407b3786e77d7831a67ac03f3739965f"
+  },
+  {
+    "name": "FractionalIdeal.mul_inv_cancel_of_le_one",
+    "line": 158,
+    "declaration": "theorem mul_inv_cancel_of_le_one (hI0 : I ≠ ⊥) (hI : (I * (I : FractionalIdeal A⁰ K)⁻¹)⁻¹ ≤ 1) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/Ideal/Basic.lean",
+    "dossier_name": "FractionalIdeal.mul_inv_cancel_of_le_one",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. The anonymous/derived Dedekind-domain instances are represented by the named predicate and APIs. The additionally inspected IsDedekindDomain.exists_eq_span_pair in the dossier-listed Factorization.lean directly supplies the two-generator half of Theorem 17; atlas supplies the quotient-PID half. This adds a source anchor at the same frozen commit, without changing a repository pin.",
+    "dossier_lines": [
+      649
+    ],
+    "row_id": "D649",
+    "code_sorry_count": 0,
+    "source_sha256": "488ec686dd97f507c84a198b2440ce65aa19ed347daedb0aaec8c9b7d40b52a5"
+  },
+  {
+    "name": "Ideal.dvd_iff_le",
+    "line": 387,
+    "declaration": "theorem Ideal.dvd_iff_le {I J : Ideal A} : I ∣ J ↔ J ≤ I :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/Ideal/Basic.lean",
+    "dossier_name": "Ideal.dvd_iff_le",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. The anonymous/derived Dedekind-domain instances are represented by the named predicate and APIs. The additionally inspected IsDedekindDomain.exists_eq_span_pair in the dossier-listed Factorization.lean directly supplies the two-generator half of Theorem 17; atlas supplies the quotient-PID half. This adds a source anchor at the same frozen commit, without changing a repository pin.",
+    "dossier_lines": [
+      649
+    ],
+    "row_id": "D649",
+    "code_sorry_count": 0,
+    "source_sha256": "488ec686dd97f507c84a198b2440ce65aa19ed347daedb0aaec8c9b7d40b52a5"
+  },
+  {
+    "name": "Ideal.uniqueFactorizationMonoid",
+    "line": 428,
+    "declaration": "instance Ideal.uniqueFactorizationMonoid : UniqueFactorizationMonoid (Ideal A) :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/Ideal/Basic.lean",
+    "dossier_name": "Ideal.uniqueFactorizationMonoid",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. The anonymous/derived Dedekind-domain instances are represented by the named predicate and APIs. The additionally inspected IsDedekindDomain.exists_eq_span_pair in the dossier-listed Factorization.lean directly supplies the two-generator half of Theorem 17; atlas supplies the quotient-PID half. This adds a source anchor at the same frozen commit, without changing a repository pin.",
+    "dossier_lines": [
+      649
+    ],
+    "row_id": "D649",
+    "code_sorry_count": 0,
+    "source_sha256": "488ec686dd97f507c84a198b2440ce65aa19ed347daedb0aaec8c9b7d40b52a5"
+  },
+  {
+    "name": "Ideal.gcd_eq_sup",
+    "line": 340,
+    "declaration": "theorem gcd_eq_sup (I J : Ideal A) : gcd I J = I ⊔ J := rfl",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/Ideal/Lemmas.lean",
+    "dossier_name": "Ideal.gcd_eq_sup",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. The anonymous/derived Dedekind-domain instances are represented by the named predicate and APIs. The additionally inspected IsDedekindDomain.exists_eq_span_pair in the dossier-listed Factorization.lean directly supplies the two-generator half of Theorem 17; atlas supplies the quotient-PID half. This adds a source anchor at the same frozen commit, without changing a repository pin.",
+    "dossier_lines": [
+      649
+    ],
+    "row_id": "D649",
+    "code_sorry_count": 0,
+    "source_sha256": "e6a7a08e0d3a4811db64f7c11715fa308106088c84c90cb5a41a5943274664fb"
+  },
+  {
+    "name": "Ideal.isCoprime_iff_gcd",
+    "line": 345,
+    "declaration": "theorem isCoprime_iff_gcd {I J : Ideal A} : IsCoprime I J ↔ gcd I J = 1 := by",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/Ideal/Lemmas.lean",
+    "dossier_name": "Ideal.isCoprime_iff_gcd",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. The anonymous/derived Dedekind-domain instances are represented by the named predicate and APIs. The additionally inspected IsDedekindDomain.exists_eq_span_pair in the dossier-listed Factorization.lean directly supplies the two-generator half of Theorem 17; atlas supplies the quotient-PID half. This adds a source anchor at the same frozen commit, without changing a repository pin.",
+    "dossier_lines": [
+      649
+    ],
+    "row_id": "D649",
+    "code_sorry_count": 0,
+    "source_sha256": "e6a7a08e0d3a4811db64f7c11715fa308106088c84c90cb5a41a5943274664fb"
+  },
+  {
+    "name": "IsPrincipalIdealRing.of_isDedekindDomain_of_uniqueFactorizationMonoid",
+    "line": 244,
+    "declaration": "theorem IsPrincipalIdealRing.of_isDedekindDomain_of_uniqueFactorizationMonoid",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/PID.lean",
+    "dossier_name": "IsPrincipalIdealRing.of_isDedekindDomain_of_uniqueFactorizationMonoid",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. The anonymous/derived Dedekind-domain instances are represented by the named predicate and APIs. The additionally inspected IsDedekindDomain.exists_eq_span_pair in the dossier-listed Factorization.lean directly supplies the two-generator half of Theorem 17; atlas supplies the quotient-PID half. This adds a source anchor at the same frozen commit, without changing a repository pin.",
+    "dossier_lines": [
+      649
+    ],
+    "row_id": "D649",
+    "code_sorry_count": 0,
+    "source_sha256": "294587f40497e6b18a7ee92027ad19327e457d8be496ba3f4aa6361f330d8b2b"
+  },
+  {
+    "name": "IsPrincipalIdealRing.of_finite_primes",
+    "line": 167,
+    "declaration": "theorem IsPrincipalIdealRing.of_finite_primes [IsDedekindDomain R]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/PID.lean",
+    "dossier_name": "IsPrincipalIdealRing.of_finite_primes",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. The anonymous/derived Dedekind-domain instances are represented by the named predicate and APIs. The additionally inspected IsDedekindDomain.exists_eq_span_pair in the dossier-listed Factorization.lean directly supplies the two-generator half of Theorem 17; atlas supplies the quotient-PID half. This adds a source anchor at the same frozen commit, without changing a repository pin.",
+    "dossier_lines": [
+      649
+    ],
+    "row_id": "D649",
+    "code_sorry_count": 0,
+    "source_sha256": "294587f40497e6b18a7ee92027ad19327e457d8be496ba3f4aa6361f330d8b2b"
+  },
+  {
+    "name": "Ideal.quotientInfRingEquivPiQuotient",
+    "line": 248,
+    "declaration": "noncomputable def quotientInfRingEquivPiQuotient (f : ι → Ideal R)",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Ideal/Quotient/Operations.lean",
+    "dossier_name": "Ideal.quotientInfRingEquivPiQuotient",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. The anonymous/derived Dedekind-domain instances are represented by the named predicate and APIs. The additionally inspected IsDedekindDomain.exists_eq_span_pair in the dossier-listed Factorization.lean directly supplies the two-generator half of Theorem 17; atlas supplies the quotient-PID half. This adds a source anchor at the same frozen commit, without changing a repository pin.",
+    "dossier_lines": [
+      649
+    ],
+    "row_id": "D649",
+    "code_sorry_count": 0,
+    "source_sha256": "90cbc7f60b4b6d777c89e9bb09699c5b269b0576a7c95716a11e07cc81614dab"
+  },
+  {
+    "name": "IsDedekindDomain.isPrincipalIdealRing_quotient",
+    "line": 16,
+    "declaration": "theorem IsDedekindDomain.isPrincipalIdealRing_quotient {A : Type*} [CommRing A]",
+    "private": false,
+    "repo": "facebookresearch/atlas-lean",
+    "sha": "18d1aa39",
+    "path": "MathlibExt/RingTheory/DedekindDomain/PrincipalIdealQuotient.lean",
+    "dossier_name": "IsDedekindDomain.isPrincipalIdealRing_quotient",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. The anonymous/derived Dedekind-domain instances are represented by the named predicate and APIs. The additionally inspected IsDedekindDomain.exists_eq_span_pair in the dossier-listed Factorization.lean directly supplies the two-generator half of Theorem 17; atlas supplies the quotient-PID half. This adds a source anchor at the same frozen commit, without changing a repository pin.",
+    "dossier_lines": [
+      649
+    ],
+    "row_id": "D649",
+    "code_sorry_count": 0,
+    "source_sha256": "3a90f81a628bc8e724d56da8f8e425f8cfee6a6add98b41bb7354c4d63dc33da"
+  },
+  {
+    "name": "IsDedekindDomain.exists_eq_span_pair",
+    "line": 660,
+    "declaration": "lemma IsDedekindDomain.exists_eq_span_pair {I : Ideal R} {x : R} (hxI : x ∈ I) (hx : x ≠ 0) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/Factorization.lean",
+    "dossier_name": "IsDedekindDomain.exists_eq_span_pair",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. The anonymous/derived Dedekind-domain instances are represented by the named predicate and APIs. The additionally inspected IsDedekindDomain.exists_eq_span_pair in the dossier-listed Factorization.lean directly supplies the two-generator half of Theorem 17; atlas supplies the quotient-PID half. This adds a source anchor at the same frozen commit, without changing a repository pin.",
+    "dossier_lines": [
+      649
+    ],
+    "row_id": "D649",
+    "code_sorry_count": 0,
+    "source_sha256": "9bbb2e4cfc338893de9aa1f170a038dfddf841bfcbe1f3eb29abe9804292764d"
+  },
+  {
+    "name": "Ideal.sum_ramification_inertia",
+    "line": 608,
+    "declaration": "theorem sum_ramification_inertia {p : Ideal R} [p.IsMaximal] (hp0 : p ≠ ⊥) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/RamificationInertia/Basic.lean",
+    "dossier_name": "Ideal.sum_ramification_inertia",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. Ideal.absNorm is explicitly defined as a MonoidWithZeroHom at L261, so multiplicativity is the bundled map_mul law; MonoidWithZeroHom is a type description in the dossier, not an extra theorem declaration.",
+    "dossier_lines": [
+      650
+    ],
+    "row_id": "D650",
+    "code_sorry_count": 0,
+    "source_sha256": "7dd708dd58e990e979fe136f735923e0a77e19f255f48e99cb5a247a024c1f7b"
+  },
+  {
+    "name": "Ideal.ramificationIdx'_algebra_tower",
+    "line": 398,
+    "declaration": "theorem ramificationIdx'_algebra_tower [IsDedekindDomain S] [IsDedekindDomain T]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/RamificationInertia/Ramification.lean",
+    "dossier_name": "Ideal.ramificationIdx'_algebra_tower",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. Ideal.absNorm is explicitly defined as a MonoidWithZeroHom at L261, so multiplicativity is the bundled map_mul law; MonoidWithZeroHom is a type description in the dossier, not an extra theorem declaration.",
+    "dossier_lines": [
+      650
+    ],
+    "row_id": "D650",
+    "code_sorry_count": 0,
+    "source_sha256": "1c492e22b39fc8e5e8e7dd0c00a5e86ac973b760695ed14c5a331b9cfa6202bc"
+  },
+  {
+    "name": "Ideal.inertiaDeg'_algebra_tower",
+    "line": 227,
+    "declaration": "theorem inertiaDeg'_algebra_tower (p : Ideal R) (P : Ideal S) (I : Ideal T) [p.IsMaximal]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/RamificationInertia/Inertia.lean",
+    "dossier_name": "Ideal.inertiaDeg'_algebra_tower",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. Ideal.absNorm is explicitly defined as a MonoidWithZeroHom at L261, so multiplicativity is the bundled map_mul law; MonoidWithZeroHom is a type description in the dossier, not an extra theorem declaration.",
+    "dossier_lines": [
+      650
+    ],
+    "row_id": "D650",
+    "code_sorry_count": 0,
+    "source_sha256": "7d31262c4d8a89d4655b5333fd442766d5e9ea3228ef0e7e9e8957182333f3d4"
+  },
+  {
+    "name": "Ideal.isPretransitive_of_isGaloisGroup",
+    "line": 132,
+    "declaration": "instance isPretransitive_of_isGaloisGroup : MulAction.IsPretransitive G (primesOver p B) where",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/RamificationInertia/Galois.lean",
+    "dossier_name": "Ideal.isPretransitive_of_isGaloisGroup",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. Ideal.absNorm is explicitly defined as a MonoidWithZeroHom at L261, so multiplicativity is the bundled map_mul law; MonoidWithZeroHom is a type description in the dossier, not an extra theorem declaration.",
+    "dossier_lines": [
+      650
+    ],
+    "row_id": "D650",
+    "code_sorry_count": 0,
+    "source_sha256": "8e098eb9ef652057f428751dd6cd949294602e8463c662f712cdd3bf5977d592"
+  },
+  {
+    "name": "Ideal.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn",
+    "line": 222,
+    "declaration": "theorem ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/RamificationInertia/Galois.lean",
+    "dossier_name": "Ideal.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. Ideal.absNorm is explicitly defined as a MonoidWithZeroHom at L261, so multiplicativity is the bundled map_mul law; MonoidWithZeroHom is a type description in the dossier, not an extra theorem declaration.",
+    "dossier_lines": [
+      650
+    ],
+    "row_id": "D650",
+    "code_sorry_count": 0,
+    "source_sha256": "8e098eb9ef652057f428751dd6cd949294602e8463c662f712cdd3bf5977d592"
+  },
+  {
+    "name": "Ideal.absNorm",
+    "line": 261,
+    "declaration": "noncomputable def Ideal.absNorm [IsDedekindDomain S] :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Ideal/Norm/AbsNorm.lean",
+    "dossier_name": "Ideal.absNorm",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. Ideal.absNorm is explicitly defined as a MonoidWithZeroHom at L261, so multiplicativity is the bundled map_mul law; MonoidWithZeroHom is a type description in the dossier, not an extra theorem declaration.",
+    "dossier_lines": [
+      650
+    ],
+    "row_id": "D650",
+    "code_sorry_count": 0,
+    "source_sha256": "923cc6299d443a1af14a2a4e44e9cffb638a046a41baaa4c7d38874d1df36b27"
+  },
+  {
+    "name": "Ideal.absNorm_apply",
+    "line": 288,
+    "declaration": "theorem Ideal.absNorm_apply [IsDedekindDomain S] [Infinite S] (I : Ideal S) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Ideal/Norm/AbsNorm.lean",
+    "dossier_name": "Ideal.absNorm_apply",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. Ideal.absNorm is explicitly defined as a MonoidWithZeroHom at L261, so multiplicativity is the bundled map_mul law; MonoidWithZeroHom is a type description in the dossier, not an extra theorem declaration.",
+    "dossier_lines": [
+      650
+    ],
+    "row_id": "D650",
+    "code_sorry_count": 0,
+    "source_sha256": "923cc6299d443a1af14a2a4e44e9cffb638a046a41baaa4c7d38874d1df36b27"
+  },
+  {
+    "name": "differentIdeal",
+    "line": 481,
+    "declaration": "noncomputable def differentIdeal : Ideal B :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/Different.lean",
+    "dossier_name": "differentIdeal",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. differentIdeal, aeval_derivative_mem_differentIdeal, not_dvd_differentIdeal_iff, and differentIdeal_eq_differentIdeal_mul_differentIdeal are genuinely root declarations.",
+    "dossier_lines": [
+      651
+    ],
+    "row_id": "D651",
+    "code_sorry_count": 0,
+    "source_sha256": "783729cd2249e64ca5ca9b884de76fb43ac8e50f6bcd641023e1fa40605699c1"
+  },
+  {
+    "name": "aeval_derivative_mem_differentIdeal",
+    "line": 677,
+    "declaration": "lemma aeval_derivative_mem_differentIdeal",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/Different.lean",
+    "dossier_name": "aeval_derivative_mem_differentIdeal",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. differentIdeal, aeval_derivative_mem_differentIdeal, not_dvd_differentIdeal_iff, and differentIdeal_eq_differentIdeal_mul_differentIdeal are genuinely root declarations.",
+    "dossier_lines": [
+      651
+    ],
+    "row_id": "D651",
+    "code_sorry_count": 0,
+    "source_sha256": "783729cd2249e64ca5ca9b884de76fb43ac8e50f6bcd641023e1fa40605699c1"
+  },
+  {
+    "name": "not_dvd_differentIdeal_iff",
+    "line": 916,
+    "declaration": "theorem not_dvd_differentIdeal_iff",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/Different.lean",
+    "dossier_name": "not_dvd_differentIdeal_iff",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. differentIdeal, aeval_derivative_mem_differentIdeal, not_dvd_differentIdeal_iff, and differentIdeal_eq_differentIdeal_mul_differentIdeal are genuinely root declarations.",
+    "dossier_lines": [
+      651
+    ],
+    "row_id": "D651",
+    "code_sorry_count": 0,
+    "source_sha256": "783729cd2249e64ca5ca9b884de76fb43ac8e50f6bcd641023e1fa40605699c1"
+  },
+  {
+    "name": "differentIdeal_eq_differentIdeal_mul_differentIdeal",
+    "line": 572,
+    "declaration": "theorem differentIdeal_eq_differentIdeal_mul_differentIdeal (C : Type*) [IsDomain B] [CommRing C]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/Different.lean",
+    "dossier_name": "differentIdeal_eq_differentIdeal_mul_differentIdeal",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. differentIdeal, aeval_derivative_mem_differentIdeal, not_dvd_differentIdeal_iff, and differentIdeal_eq_differentIdeal_mul_differentIdeal are genuinely root declarations.",
+    "dossier_lines": [
+      651
+    ],
+    "row_id": "D651",
+    "code_sorry_count": 0,
+    "source_sha256": "783729cd2249e64ca5ca9b884de76fb43ac8e50f6bcd641023e1fa40605699c1"
+  },
+  {
+    "name": "NumberField.absNorm_differentIdeal",
+    "line": 42,
+    "declaration": "lemma absNorm_differentIdeal : (differentIdeal ℤ 𝒪).absNorm = (discr K).natAbs := by",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Discriminant/Different.lean",
+    "dossier_name": "NumberField.absNorm_differentIdeal",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. differentIdeal, aeval_derivative_mem_differentIdeal, not_dvd_differentIdeal_iff, and differentIdeal_eq_differentIdeal_mul_differentIdeal are genuinely root declarations.",
+    "dossier_lines": [
+      651
+    ],
+    "row_id": "D651",
+    "code_sorry_count": 0,
+    "source_sha256": "f17bd4cfb16c210a3c5cba2b6c9bd86a00db61a902380f426ac783047974d15f"
+  },
+  {
+    "name": "NumberField.not_dvd_discr_iff_isUnramifiedIn",
+    "line": 191,
+    "declaration": "lemma not_dvd_discr_iff_isUnramifiedIn [IsIntegralClosure 𝒪 ℤ K] {p : ℤ} (hp : Prime p) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Discriminant/Different.lean",
+    "dossier_name": "NumberField.not_dvd_discr_iff_isUnramifiedIn",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. differentIdeal, aeval_derivative_mem_differentIdeal, not_dvd_differentIdeal_iff, and differentIdeal_eq_differentIdeal_mul_differentIdeal are genuinely root declarations.",
+    "dossier_lines": [
+      651
+    ],
+    "row_id": "D651",
+    "code_sorry_count": 0,
+    "source_sha256": "f17bd4cfb16c210a3c5cba2b6c9bd86a00db61a902380f426ac783047974d15f"
+  },
+  {
+    "name": "NumberField.not_dvd_discr_iff_forall_liesOver",
+    "line": 165,
+    "declaration": "lemma not_dvd_discr_iff_forall_liesOver [IsIntegralClosure 𝒪 ℤ K] {p : ℤ} (hp : Prime p) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Discriminant/Different.lean",
+    "dossier_name": "NumberField.not_dvd_discr_iff_forall_liesOver",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. differentIdeal, aeval_derivative_mem_differentIdeal, not_dvd_differentIdeal_iff, and differentIdeal_eq_differentIdeal_mul_differentIdeal are genuinely root declarations.",
+    "dossier_lines": [
+      651
+    ],
+    "row_id": "D651",
+    "code_sorry_count": 0,
+    "source_sha256": "f17bd4cfb16c210a3c5cba2b6c9bd86a00db61a902380f426ac783047974d15f"
+  },
+  {
+    "name": "TauCeti.NumberField.dvd_relDiscr_iff_exists_one_lt_ramificationIdx",
+    "line": 36,
+    "declaration": "theorem dvd_relDiscr_iff_exists_one_lt_ramificationIdx {p : Ideal (𝓞 K)} [p.IsPrime] :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/Discriminant/Ramification.lean",
+    "dossier_name": "TauCeti.NumberField.dvd_relDiscr_iff_exists_one_lt_ramificationIdx",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. differentIdeal, aeval_derivative_mem_differentIdeal, not_dvd_differentIdeal_iff, and differentIdeal_eq_differentIdeal_mul_differentIdeal are genuinely root declarations.",
+    "dossier_lines": [
+      651
+    ],
+    "row_id": "D651",
+    "code_sorry_count": 0,
+    "source_sha256": "65a7322e59f9ff97d8c8e46969d5a67771e539fa906dee2bdc07b378cf1ab3dd"
+  },
+  {
+    "name": "TauCeti.NumberField.relDiscr_tower",
+    "line": 43,
+    "declaration": "theorem relDiscr_tower {L M : Type*} [Field L] [NumberField L] [Field M] [NumberField M]",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/Discriminant/Relative.lean",
+    "dossier_name": "TauCeti.NumberField.relDiscr_tower",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. differentIdeal, aeval_derivative_mem_differentIdeal, not_dvd_differentIdeal_iff, and differentIdeal_eq_differentIdeal_mul_differentIdeal are genuinely root declarations.",
+    "dossier_lines": [
+      651
+    ],
+    "row_id": "D651",
+    "code_sorry_count": 0,
+    "source_sha256": "1324e408c8675a168391e6cae23f060cd7ae9c2a607c26ab00b4746e4ac02c89"
+  },
+  {
+    "name": "QuadraticNumberFields.Splitting.isSplit_iff_legendreSym_eq_one",
+    "line": 113,
+    "declaration": "theorem isSplit_iff_legendreSym_eq_one",
+    "private": false,
+    "repo": "WangFrankie/QuadraticNumberFields",
+    "sha": "a458ae67",
+    "path": "QuadraticNumberFields/Splitting/Qsqrtd/OddPrime.lean",
+    "dossier_name": "isSplit_iff_legendreSym_eq_one",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free at the stated row scope. **NB2-v3 strengthened Theorem 26:** retain the dossier's prime-power pins and add the general n = p^(k+1)m formulas at L398, L406, L410, L415; TauCeti's n = p^k m versions include the unramified k = 0 case. The Dedekind cubic pins prove the non-monogenic/common-index-divisor example Ex. 3.25; they do not cover the open pure-cubic splitting bundle #20.",
+    "dossier_lines": [
+      652
+    ],
+    "row_id": "D652",
+    "code_sorry_count": 0,
+    "source_sha256": "1910f4f1a2ae7dec9954fcbdde3dfd2eeda1536988269717e19d55cca4a79136"
+  },
+  {
+    "name": "QuadraticNumberFields.Splitting.isInert_iff_legendreSym_eq_neg_one",
+    "line": 174,
+    "declaration": "theorem isInert_iff_legendreSym_eq_neg_one",
+    "private": false,
+    "repo": "WangFrankie/QuadraticNumberFields",
+    "sha": "a458ae67",
+    "path": "QuadraticNumberFields/Splitting/Qsqrtd/OddPrime.lean",
+    "dossier_name": "isInert_iff_legendreSym_eq_neg_one",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free at the stated row scope. **NB2-v3 strengthened Theorem 26:** retain the dossier's prime-power pins and add the general n = p^(k+1)m formulas at L398, L406, L410, L415; TauCeti's n = p^k m versions include the unramified k = 0 case. The Dedekind cubic pins prove the non-monogenic/common-index-divisor example Ex. 3.25; they do not cover the open pure-cubic splitting bundle #20.",
+    "dossier_lines": [
+      652
+    ],
+    "row_id": "D652",
+    "code_sorry_count": 0,
+    "source_sha256": "1910f4f1a2ae7dec9954fcbdde3dfd2eeda1536988269717e19d55cca4a79136"
+  },
+  {
+    "name": "QuadraticNumberFields.Splitting.isRamified_of_odd_dvd",
+    "line": 270,
+    "declaration": "theorem isRamified_of_odd_dvd",
+    "private": false,
+    "repo": "WangFrankie/QuadraticNumberFields",
+    "sha": "a458ae67",
+    "path": "QuadraticNumberFields/Splitting/Qsqrtd/OddPrime.lean",
+    "dossier_name": "isRamified_of_odd_dvd",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free at the stated row scope. **NB2-v3 strengthened Theorem 26:** retain the dossier's prime-power pins and add the general n = p^(k+1)m formulas at L398, L406, L410, L415; TauCeti's n = p^k m versions include the unramified k = 0 case. The Dedekind cubic pins prove the non-monogenic/common-index-divisor example Ex. 3.25; they do not cover the open pure-cubic splitting bundle #20.",
+    "dossier_lines": [
+      652
+    ],
+    "row_id": "D652",
+    "code_sorry_count": 0,
+    "source_sha256": "1910f4f1a2ae7dec9954fcbdde3dfd2eeda1536988269717e19d55cca4a79136"
+  },
+  {
+    "name": "QuadraticNumberFields.Splitting.isRamified_two_of_mod_four_ne_one",
+    "line": 185,
+    "declaration": "theorem isRamified_two_of_mod_four_ne_one (hd4 : d % 4 ≠ 1) :",
+    "private": false,
+    "repo": "WangFrankie/QuadraticNumberFields",
+    "sha": "a458ae67",
+    "path": "QuadraticNumberFields/Splitting/Qsqrtd/Two.lean",
+    "dossier_name": "isRamified_two_of_mod_four_ne_one",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free at the stated row scope. **NB2-v3 strengthened Theorem 26:** retain the dossier's prime-power pins and add the general n = p^(k+1)m formulas at L398, L406, L410, L415; TauCeti's n = p^k m versions include the unramified k = 0 case. The Dedekind cubic pins prove the non-monogenic/common-index-divisor example Ex. 3.25; they do not cover the open pure-cubic splitting bundle #20.",
+    "dossier_lines": [
+      652
+    ],
+    "row_id": "D652",
+    "code_sorry_count": 0,
+    "source_sha256": "e9f13e1cffc98cde878cc2283036c213d8af33bce9a6ccad92dfe019198591f1"
+  },
+  {
+    "name": "QuadraticNumberFields.Splitting.isInert_two_of_mod_eight_eq_five",
+    "line": 207,
+    "declaration": "theorem isInert_two_of_mod_eight_eq_five (hd8 : d % 8 = 5) :",
+    "private": false,
+    "repo": "WangFrankie/QuadraticNumberFields",
+    "sha": "a458ae67",
+    "path": "QuadraticNumberFields/Splitting/Qsqrtd/Two.lean",
+    "dossier_name": "isInert_two_of_mod_eight_eq_five",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free at the stated row scope. **NB2-v3 strengthened Theorem 26:** retain the dossier's prime-power pins and add the general n = p^(k+1)m formulas at L398, L406, L410, L415; TauCeti's n = p^k m versions include the unramified k = 0 case. The Dedekind cubic pins prove the non-monogenic/common-index-divisor example Ex. 3.25; they do not cover the open pure-cubic splitting bundle #20.",
+    "dossier_lines": [
+      652
+    ],
+    "row_id": "D652",
+    "code_sorry_count": 0,
+    "source_sha256": "e9f13e1cffc98cde878cc2283036c213d8af33bce9a6ccad92dfe019198591f1"
+  },
+  {
+    "name": "QuadraticNumberFields.Splitting.isSplit_two_of_mod_eight_eq_one",
+    "line": 226,
+    "declaration": "theorem isSplit_two_of_mod_eight_eq_one (hd8 : d % 8 = 1) :",
+    "private": false,
+    "repo": "WangFrankie/QuadraticNumberFields",
+    "sha": "a458ae67",
+    "path": "QuadraticNumberFields/Splitting/Qsqrtd/Two.lean",
+    "dossier_name": "isSplit_two_of_mod_eight_eq_one",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free at the stated row scope. **NB2-v3 strengthened Theorem 26:** retain the dossier's prime-power pins and add the general n = p^(k+1)m formulas at L398, L406, L410, L415; TauCeti's n = p^k m versions include the unramified k = 0 case. The Dedekind cubic pins prove the non-monogenic/common-index-divisor example Ex. 3.25; they do not cover the open pure-cubic splitting bundle #20.",
+    "dossier_lines": [
+      652
+    ],
+    "row_id": "D652",
+    "code_sorry_count": 0,
+    "source_sha256": "e9f13e1cffc98cde878cc2283036c213d8af33bce9a6ccad92dfe019198591f1"
+  },
+  {
+    "name": "QuadraticAlgebra.isPrime_and_natCast_mem_iff_of_mod_four_ne_one",
+    "line": 183,
+    "declaration": "theorem isPrime_and_natCast_mem_iff_of_mod_four_ne_one",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/Quadratic/PrimeDecomposition.lean",
+    "dossier_name": "QuadraticAlgebra.isPrime_and_natCast_mem_iff_of_mod_four_ne_one",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free at the stated row scope. **NB2-v3 strengthened Theorem 26:** retain the dossier's prime-power pins and add the general n = p^(k+1)m formulas at L398, L406, L410, L415; TauCeti's n = p^k m versions include the unramified k = 0 case. The Dedekind cubic pins prove the non-monogenic/common-index-divisor example Ex. 3.25; they do not cover the open pure-cubic splitting bundle #20.",
+    "dossier_lines": [
+      652
+    ],
+    "row_id": "D652",
+    "code_sorry_count": 0,
+    "source_sha256": "b59dd4c4231f54ed8916b36d7448803f648c4508b84e41c3dec2de3235a254ec"
+  },
+  {
+    "name": "QuadraticAlgebra.isPrime_and_natCast_mem_iff_of_mod_four_eq_one",
+    "line": 307,
+    "declaration": "theorem isPrime_and_natCast_mem_iff_of_mod_four_eq_one",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/Quadratic/PrimeDecomposition.lean",
+    "dossier_name": "QuadraticAlgebra.isPrime_and_natCast_mem_iff_of_mod_four_eq_one",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free at the stated row scope. **NB2-v3 strengthened Theorem 26:** retain the dossier's prime-power pins and add the general n = p^(k+1)m formulas at L398, L406, L410, L415; TauCeti's n = p^k m versions include the unramified k = 0 case. The Dedekind cubic pins prove the non-monogenic/common-index-divisor example Ex. 3.25; they do not cover the open pure-cubic splitting bundle #20.",
+    "dossier_lines": [
+      652
+    ],
+    "row_id": "D652",
+    "code_sorry_count": 0,
+    "source_sha256": "b59dd4c4231f54ed8916b36d7448803f648c4508b84e41c3dec2de3235a254ec"
+  },
+  {
+    "name": "IsCyclotomicExtension.Rat.ncard_primesOver_of_prime_pow",
+    "line": 136,
+    "declaration": "theorem ncard_primesOver_of_prime_pow :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Cyclotomic/Ideal.lean",
+    "dossier_name": "ncard_primesOver_of_prime_pow",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free at the stated row scope. **NB2-v3 strengthened Theorem 26:** retain the dossier's prime-power pins and add the general n = p^(k+1)m formulas at L398, L406, L410, L415; TauCeti's n = p^k m versions include the unramified k = 0 case. The Dedekind cubic pins prove the non-monogenic/common-index-divisor example Ex. 3.25; they do not cover the open pure-cubic splitting bundle #20.",
+    "dossier_lines": [
+      652
+    ],
+    "row_id": "D652",
+    "code_sorry_count": 0,
+    "source_sha256": "35fd6f944081e6e43a59c28aeba920558cd05f7d77a086949b2f7cdd036260dc"
+  },
+  {
+    "name": "IsCyclotomicExtension.Rat.inertiaDeg_eq_of_prime_pow",
+    "line": 158,
+    "declaration": "theorem inertiaDeg_eq_of_prime_pow (P : Ideal (𝓞 K)) [hP₁ : P.IsPrime] [hP₂ : P.LiesOver 𝒑] :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Cyclotomic/Ideal.lean",
+    "dossier_name": "inertiaDeg_eq_of_prime_pow",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free at the stated row scope. **NB2-v3 strengthened Theorem 26:** retain the dossier's prime-power pins and add the general n = p^(k+1)m formulas at L398, L406, L410, L415; TauCeti's n = p^k m versions include the unramified k = 0 case. The Dedekind cubic pins prove the non-monogenic/common-index-divisor example Ex. 3.25; they do not cover the open pure-cubic splitting bundle #20.",
+    "dossier_lines": [
+      652
+    ],
+    "row_id": "D652",
+    "code_sorry_count": 0,
+    "source_sha256": "35fd6f944081e6e43a59c28aeba920558cd05f7d77a086949b2f7cdd036260dc"
+  },
+  {
+    "name": "IsCyclotomicExtension.Rat.ramificationIdx_eq_of_prime_pow",
+    "line": 163,
+    "declaration": "theorem ramificationIdx_eq_of_prime_pow (P : Ideal (𝓞 K)) [hP₁ : P.IsPrime] [hP₂ : P.LiesOver 𝒑] :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Cyclotomic/Ideal.lean",
+    "dossier_name": "ramificationIdx_eq_of_prime_pow",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free at the stated row scope. **NB2-v3 strengthened Theorem 26:** retain the dossier's prime-power pins and add the general n = p^(k+1)m formulas at L398, L406, L410, L415; TauCeti's n = p^k m versions include the unramified k = 0 case. The Dedekind cubic pins prove the non-monogenic/common-index-divisor example Ex. 3.25; they do not cover the open pure-cubic splitting bundle #20.",
+    "dossier_lines": [
+      652
+    ],
+    "row_id": "D652",
+    "code_sorry_count": 0,
+    "source_sha256": "35fd6f944081e6e43a59c28aeba920558cd05f7d77a086949b2f7cdd036260dc"
+  },
+  {
+    "name": "IsCyclotomicExtension.Rat.inertiaDegIn_eq",
+    "line": 398,
+    "declaration": "theorem inertiaDegIn_eq (hn : n = p ^ (k + 1) * m) (hm : ¬ p ∣ m) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Cyclotomic/Ideal.lean",
+    "dossier_name": "IsCyclotomicExtension.Rat.inertiaDegIn_eq",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free at the stated row scope. **NB2-v3 strengthened Theorem 26:** retain the dossier's prime-power pins and add the general n = p^(k+1)m formulas at L398, L406, L410, L415; TauCeti's n = p^k m versions include the unramified k = 0 case. The Dedekind cubic pins prove the non-monogenic/common-index-divisor example Ex. 3.25; they do not cover the open pure-cubic splitting bundle #20.",
+    "dossier_lines": [
+      652
+    ],
+    "row_id": "D652",
+    "code_sorry_count": 0,
+    "source_sha256": "35fd6f944081e6e43a59c28aeba920558cd05f7d77a086949b2f7cdd036260dc"
+  },
+  {
+    "name": "IsCyclotomicExtension.Rat.ramificationIdxIn_eq",
+    "line": 406,
+    "declaration": "theorem ramificationIdxIn_eq (hn : n = p ^ (k + 1) * m) (hm : ¬ p ∣ m) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Cyclotomic/Ideal.lean",
+    "dossier_name": "IsCyclotomicExtension.Rat.ramificationIdxIn_eq",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free at the stated row scope. **NB2-v3 strengthened Theorem 26:** retain the dossier's prime-power pins and add the general n = p^(k+1)m formulas at L398, L406, L410, L415; TauCeti's n = p^k m versions include the unramified k = 0 case. The Dedekind cubic pins prove the non-monogenic/common-index-divisor example Ex. 3.25; they do not cover the open pure-cubic splitting bundle #20.",
+    "dossier_lines": [
+      652
+    ],
+    "row_id": "D652",
+    "code_sorry_count": 0,
+    "source_sha256": "35fd6f944081e6e43a59c28aeba920558cd05f7d77a086949b2f7cdd036260dc"
+  },
+  {
+    "name": "IsCyclotomicExtension.Rat.inertiaDeg_eq",
+    "line": 410,
+    "declaration": "theorem inertiaDeg_eq (hn : n = p ^ (k + 1) * m) (hm : ¬ p ∣ m) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Cyclotomic/Ideal.lean",
+    "dossier_name": "IsCyclotomicExtension.Rat.inertiaDeg_eq",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free at the stated row scope. **NB2-v3 strengthened Theorem 26:** retain the dossier's prime-power pins and add the general n = p^(k+1)m formulas at L398, L406, L410, L415; TauCeti's n = p^k m versions include the unramified k = 0 case. The Dedekind cubic pins prove the non-monogenic/common-index-divisor example Ex. 3.25; they do not cover the open pure-cubic splitting bundle #20.",
+    "dossier_lines": [
+      652
+    ],
+    "row_id": "D652",
+    "code_sorry_count": 0,
+    "source_sha256": "35fd6f944081e6e43a59c28aeba920558cd05f7d77a086949b2f7cdd036260dc"
+  },
+  {
+    "name": "IsCyclotomicExtension.Rat.ramificationIdx_eq",
+    "line": 415,
+    "declaration": "theorem ramificationIdx_eq (hn : n = p ^ (k + 1) * m) (hm : ¬ p ∣ m) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Cyclotomic/Ideal.lean",
+    "dossier_name": "IsCyclotomicExtension.Rat.ramificationIdx_eq",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free at the stated row scope. **NB2-v3 strengthened Theorem 26:** retain the dossier's prime-power pins and add the general n = p^(k+1)m formulas at L398, L406, L410, L415; TauCeti's n = p^k m versions include the unramified k = 0 case. The Dedekind cubic pins prove the non-monogenic/common-index-divisor example Ex. 3.25; they do not cover the open pure-cubic splitting bundle #20.",
+    "dossier_lines": [
+      652
+    ],
+    "row_id": "D652",
+    "code_sorry_count": 0,
+    "source_sha256": "35fd6f944081e6e43a59c28aeba920558cd05f7d77a086949b2f7cdd036260dc"
+  },
+  {
+    "name": "KummerDedekind.normalizedFactors_ideal_map_eq_normalizedFactors_min_poly_mk_map",
+    "line": 134,
+    "declaration": "theorem normalizedFactors_ideal_map_eq_normalizedFactors_min_poly_mk_map (hI : IsMaximal I)",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/KummerDedekind.lean",
+    "dossier_name": "KummerDedekind.normalizedFactors_ideal_map_eq_normalizedFactors_min_poly_mk_map",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free at the stated row scope. **NB2-v3 strengthened Theorem 26:** retain the dossier's prime-power pins and add the general n = p^(k+1)m formulas at L398, L406, L410, L415; TauCeti's n = p^k m versions include the unramified k = 0 case. The Dedekind cubic pins prove the non-monogenic/common-index-divisor example Ex. 3.25; they do not cover the open pure-cubic splitting bundle #20.",
+    "dossier_lines": [
+      652
+    ],
+    "row_id": "D652",
+    "code_sorry_count": 0,
+    "source_sha256": "5c8bab149fb037c3e3b881ed67f1fe2d3bce0ed14d6f856ff94bdf9161784968"
+  },
+  {
+    "name": "NumberField.Ideal.primesOverSpanEquivMonicFactorsMod",
+    "line": 195,
+    "declaration": "def primesOverSpanEquivMonicFactorsMod (hp : ¬ p ∣ exponent θ) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Ideal/KummerDedekind.lean",
+    "dossier_name": "NumberField.Ideal.primesOverSpanEquivMonicFactorsMod",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free at the stated row scope. **NB2-v3 strengthened Theorem 26:** retain the dossier's prime-power pins and add the general n = p^(k+1)m formulas at L398, L406, L410, L415; TauCeti's n = p^k m versions include the unramified k = 0 case. The Dedekind cubic pins prove the non-monogenic/common-index-divisor example Ex. 3.25; they do not cover the open pure-cubic splitting bundle #20.",
+    "dossier_lines": [
+      652
+    ],
+    "row_id": "D652",
+    "code_sorry_count": 0,
+    "source_sha256": "dfb1d495eba878b09bb1b84f0828e997c2f2b1de5f0fdbe93a790e6409d3783d"
+  },
+  {
+    "name": "TauCeti.NumberField.dedekindCubic_not_isMonogenic",
+    "line": 547,
+    "declaration": "theorem dedekindCubic_not_isMonogenic : ¬ IsMonogenic K :=",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/WorkedExamples/DedekindCubic/PrimesOverTwo.lean",
+    "dossier_name": "dedekindCubic_not_isMonogenic",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free at the stated row scope. **NB2-v3 strengthened Theorem 26:** retain the dossier's prime-power pins and add the general n = p^(k+1)m formulas at L398, L406, L410, L415; TauCeti's n = p^k m versions include the unramified k = 0 case. The Dedekind cubic pins prove the non-monogenic/common-index-divisor example Ex. 3.25; they do not cover the open pure-cubic splitting bundle #20.",
+    "dossier_lines": [
+      652
+    ],
+    "row_id": "D652",
+    "code_sorry_count": 0,
+    "source_sha256": "bfa81fa1b05fda272c60659e6a6b372e0cc64dfeeab4995e1c15f6eac794fffe"
+  },
+  {
+    "name": "TauCeti.NumberField.dedekindCubic_isCommonIndexDivisor_two",
+    "line": 533,
+    "declaration": "theorem dedekindCubic_isCommonIndexDivisor_two : IsCommonIndexDivisor 2 K := by",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/WorkedExamples/DedekindCubic/PrimesOverTwo.lean",
+    "dossier_name": "dedekindCubic_isCommonIndexDivisor_two",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free at the stated row scope. **NB2-v3 strengthened Theorem 26:** retain the dossier's prime-power pins and add the general n = p^(k+1)m formulas at L398, L406, L410, L415; TauCeti's n = p^k m versions include the unramified k = 0 case. The Dedekind cubic pins prove the non-monogenic/common-index-divisor example Ex. 3.25; they do not cover the open pure-cubic splitting bundle #20.",
+    "dossier_lines": [
+      652
+    ],
+    "row_id": "D652",
+    "code_sorry_count": 0,
+    "source_sha256": "bfa81fa1b05fda272c60659e6a6b372e0cc64dfeeab4995e1c15f6eac794fffe"
+  },
+  {
+    "name": "TauCeti.NumberField.ramificationIdxIn_eq_totient",
+    "line": 81,
+    "declaration": "theorem ramificationIdxIn_eq_totient (hn : n = p ^ k * m) (hm : ¬ p ∣ m) :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/Cyclotomic/Splitting.lean",
+    "dossier_name": "TauCeti.NumberField.ramificationIdxIn_eq_totient",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free at the stated row scope. **NB2-v3 strengthened Theorem 26:** retain the dossier's prime-power pins and add the general n = p^(k+1)m formulas at L398, L406, L410, L415; TauCeti's n = p^k m versions include the unramified k = 0 case. The Dedekind cubic pins prove the non-monogenic/common-index-divisor example Ex. 3.25; they do not cover the open pure-cubic splitting bundle #20.",
+    "dossier_lines": [
+      652
+    ],
+    "row_id": "D652",
+    "code_sorry_count": 0,
+    "source_sha256": "b989b52b7706159a7ff3736997df266b7afc58360244eb9dd983dfdfdb05c785"
+  },
+  {
+    "name": "TauCeti.NumberField.inertiaDegIn_eq_orderOf",
+    "line": 96,
+    "declaration": "theorem inertiaDegIn_eq_orderOf (hn : n = p ^ k * m) (hm : ¬ p ∣ m) :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/Cyclotomic/Splitting.lean",
+    "dossier_name": "TauCeti.NumberField.inertiaDegIn_eq_orderOf",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free at the stated row scope. **NB2-v3 strengthened Theorem 26:** retain the dossier's prime-power pins and add the general n = p^(k+1)m formulas at L398, L406, L410, L415; TauCeti's n = p^k m versions include the unramified k = 0 case. The Dedekind cubic pins prove the non-monogenic/common-index-divisor example Ex. 3.25; they do not cover the open pure-cubic splitting bundle #20.",
+    "dossier_lines": [
+      652
+    ],
+    "row_id": "D652",
+    "code_sorry_count": 0,
+    "source_sha256": "b989b52b7706159a7ff3736997df266b7afc58360244eb9dd983dfdfdb05c785"
+  },
+  {
+    "name": "TauCeti.NumberField.ncard_primesOver_mul_orderOf_eq_totient_of_eq_pow_mul",
+    "line": 109,
+    "declaration": "theorem ncard_primesOver_mul_orderOf_eq_totient_of_eq_pow_mul (hn : n = p ^ k * m)",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/Cyclotomic/Splitting.lean",
+    "dossier_name": "TauCeti.NumberField.ncard_primesOver_mul_orderOf_eq_totient_of_eq_pow_mul",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free at the stated row scope. **NB2-v3 strengthened Theorem 26:** retain the dossier's prime-power pins and add the general n = p^(k+1)m formulas at L398, L406, L410, L415; TauCeti's n = p^k m versions include the unramified k = 0 case. The Dedekind cubic pins prove the non-monogenic/common-index-divisor example Ex. 3.25; they do not cover the open pure-cubic splitting bundle #20.",
+    "dossier_lines": [
+      652
+    ],
+    "row_id": "D652",
+    "code_sorry_count": 0,
+    "source_sha256": "b989b52b7706159a7ff3736997df266b7afc58360244eb9dd983dfdfdb05c785"
+  },
+  {
+    "name": "Ideal.card_stabilizer_eq_card_inertia_mul_finrank",
+    "line": 285,
+    "declaration": "theorem card_stabilizer_eq_card_inertia_mul_finrank (p : Ideal R) [p.IsPrime]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/RamificationInertia/Galois.lean",
+    "dossier_name": "Ideal.card_stabilizer_eq_card_inertia_mul_finrank",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. IsDecompositionField and IsInertiaField and their namespaces are rooted globally, not under Ideal.",
+    "dossier_lines": [
+      653
+    ],
+    "row_id": "D653",
+    "code_sorry_count": 0,
+    "source_sha256": "8e098eb9ef652057f428751dd6cd949294602e8463c662f712cdd3bf5977d592"
+  },
+  {
+    "name": "Ideal.card_inertia_eq_ramificationIdxIn",
+    "line": 315,
+    "declaration": "lemma card_inertia_eq_ramificationIdxIn [IsDomain R] [IsDomain S] [Module.Finite R S] [Flat R S]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/RamificationInertia/Galois.lean",
+    "dossier_name": "Ideal.card_inertia_eq_ramificationIdxIn",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. IsDecompositionField and IsInertiaField and their namespaces are rooted globally, not under Ideal.",
+    "dossier_lines": [
+      653
+    ],
+    "row_id": "D653",
+    "code_sorry_count": 0,
+    "source_sha256": "8e098eb9ef652057f428751dd6cd949294602e8463c662f712cdd3bf5977d592"
+  },
+  {
+    "name": "Ideal.card_stabilizer_eq",
+    "line": 328,
+    "declaration": "lemma card_stabilizer_eq [IsDomain R] [IsDomain S] [Module.Finite R S] [Flat R S]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/RamificationInertia/Galois.lean",
+    "dossier_name": "Ideal.card_stabilizer_eq",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. IsDecompositionField and IsInertiaField and their namespaces are rooted globally, not under Ideal.",
+    "dossier_lines": [
+      653
+    ],
+    "row_id": "D653",
+    "code_sorry_count": 0,
+    "source_sha256": "8e098eb9ef652057f428751dd6cd949294602e8463c662f712cdd3bf5977d592"
+  },
+  {
+    "name": "IsDecompositionField",
+    "line": 201,
+    "declaration": "class IsDecompositionField [MulSemiringAction Gal(L/K) B] extends",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/RamificationInertia/HilbertTheory.lean",
+    "dossier_name": "IsDecompositionField",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. IsDecompositionField and IsInertiaField and their namespaces are rooted globally, not under Ideal.",
+    "dossier_lines": [
+      653
+    ],
+    "row_id": "D653",
+    "code_sorry_count": 0,
+    "source_sha256": "8b0b8326330645a954830ebc7281bb3acd7c5956a0cf6b19d7f522890f41b33d"
+  },
+  {
+    "name": "IsInertiaField",
+    "line": 215,
+    "declaration": "class IsInertiaField [MulSemiringAction Gal(L/K) B] extends",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/RamificationInertia/HilbertTheory.lean",
+    "dossier_name": "IsInertiaField",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. IsDecompositionField and IsInertiaField and their namespaces are rooted globally, not under Ideal.",
+    "dossier_lines": [
+      653
+    ],
+    "row_id": "D653",
+    "code_sorry_count": 0,
+    "source_sha256": "8b0b8326330645a954830ebc7281bb3acd7c5956a0cf6b19d7f522890f41b33d"
+  },
+  {
+    "name": "IsDecompositionField.ramificationIdx_eq",
+    "line": 465,
+    "declaration": "theorem ramificationIdx_eq :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/RamificationInertia/HilbertTheory.lean",
+    "dossier_name": "IsDecompositionField.ramificationIdx_eq",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. IsDecompositionField and IsInertiaField and their namespaces are rooted globally, not under Ideal.",
+    "dossier_lines": [
+      653
+    ],
+    "row_id": "D653",
+    "code_sorry_count": 0,
+    "source_sha256": "8b0b8326330645a954830ebc7281bb3acd7c5956a0cf6b19d7f522890f41b33d"
+  },
+  {
+    "name": "IsDecompositionField.inertiaDeg_eq",
+    "line": 478,
+    "declaration": "theorem inertiaDeg_eq :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/RamificationInertia/HilbertTheory.lean",
+    "dossier_name": "IsDecompositionField.inertiaDeg_eq",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. IsDecompositionField and IsInertiaField and their namespaces are rooted globally, not under Ideal.",
+    "dossier_lines": [
+      653
+    ],
+    "row_id": "D653",
+    "code_sorry_count": 0,
+    "source_sha256": "8b0b8326330645a954830ebc7281bb3acd7c5956a0cf6b19d7f522890f41b33d"
+  },
+  {
+    "name": "IsInertiaField.rank_decompositionField",
+    "line": 366,
+    "declaration": "theorem IsInertiaField.rank_decompositionField [IsGalois K L] [Algebra K D] [Algebra K E]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/RamificationInertia/HilbertTheory.lean",
+    "dossier_name": "IsInertiaField.rank_decompositionField",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. IsDecompositionField and IsInertiaField and their namespaces are rooted globally, not under Ideal.",
+    "dossier_lines": [
+      653
+    ],
+    "row_id": "D653",
+    "code_sorry_count": 0,
+    "source_sha256": "8b0b8326330645a954830ebc7281bb3acd7c5956a0cf6b19d7f522890f41b33d"
+  },
+  {
+    "name": "legendreSym.quadratic_reciprocity",
+    "line": 107,
+    "declaration": "theorem quadratic_reciprocity (hp : p ≠ 2) (hq : q ≠ 2) (hpq : p ≠ q) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/LegendreSymbol/QuadraticReciprocity.lean",
+    "dossier_name": "legendreSym.quadratic_reciprocity",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free for the quadratic and Jacobi reciprocity corollaries; **adapter needed for Theorem 30 (25–75 LOC)**. Translate the cyclotomic Galois equivalence and splitting/Frobenius API into the degree-d fixed subfield criterion q is a d-th power modulo p. Neither reciprocity theorem itself states this general criterion. The eventual book-level declaration is not yet present and is UNVERIFIED (NB2-v3).",
+    "dossier_lines": [
+      654
+    ],
+    "row_id": "D654",
+    "code_sorry_count": 0,
+    "source_sha256": "f54684f36726ce802dd1c2759fc778cd4ff4aeff1df6ade7b161ac2f375e7b34"
+  },
+  {
+    "name": "jacobiSym.quadratic_reciprocity",
+    "line": 423,
+    "declaration": "theorem quadratic_reciprocity {a b : ℕ} (ha : Odd a) (hb : Odd b) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/LegendreSymbol/JacobiSymbol.lean",
+    "dossier_name": "jacobiSym.quadratic_reciprocity",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free for the quadratic and Jacobi reciprocity corollaries; **adapter needed for Theorem 30 (25–75 LOC)**. Translate the cyclotomic Galois equivalence and splitting/Frobenius API into the degree-d fixed subfield criterion q is a d-th power modulo p. Neither reciprocity theorem itself states this general criterion. The eventual book-level declaration is not yet present and is UNVERIFIED (NB2-v3).",
+    "dossier_lines": [
+      654
+    ],
+    "row_id": "D654",
+    "code_sorry_count": 0,
+    "source_sha256": "3b7e2821bef3b9681718f46a834a091bae70fc744b200feb0595a50d1e4fd7d6"
+  },
+  {
+    "name": "IsCyclotomicExtension.autEquivPow",
+    "line": 76,
+    "declaration": "noncomputable def autEquivPow (h : Irreducible (cyclotomic n K)) : Gal(L/K) ≃* (ZMod n)ˣ :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/Cyclotomic/Gal.lean",
+    "dossier_name": "IsCyclotomicExtension.autEquivPow",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free for the quadratic and Jacobi reciprocity corollaries; **adapter needed for Theorem 30 (25–75 LOC)**. Translate the cyclotomic Galois equivalence and splitting/Frobenius API into the degree-d fixed subfield criterion q is a d-th power modulo p. Neither reciprocity theorem itself states this general criterion. The eventual book-level declaration is not yet present and is UNVERIFIED (NB2-v3).",
+    "dossier_lines": [
+      654
+    ],
+    "row_id": "D654",
+    "code_sorry_count": 0,
+    "source_sha256": "4bef5f9019925bdbe05ab2c2b139d15ff7b5f1cf8f11d6676882af85b5968a4f"
+  },
+  {
+    "name": "AlgHom.IsArithFrobAt",
+    "line": 55,
+    "declaration": "def AlgHom.IsArithFrobAt (φ : S →ₐ[R] S) (Q : Ideal S) : Prop :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Frobenius.lean",
+    "dossier_name": "AlgHom.IsArithFrobAt",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. AlgHom.IsArithFrobAt is distinct from the root IsArithFrobAt predicate; arithFrobAt and isConj_arithFrobAt are also root declarations.",
+    "dossier_lines": [
+      655
+    ],
+    "row_id": "D655",
+    "code_sorry_count": 0,
+    "source_sha256": "c4a42e3f654e903ab9b0651b1c23c4b5c6a5f59c627cb5603f29806c7465759a"
+  },
+  {
+    "name": "IsArithFrobAt",
+    "line": 184,
+    "declaration": "abbrev IsArithFrobAt {M : Type*} [Monoid M] [MulSemiringAction M S] [SMulCommClass M R S]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Frobenius.lean",
+    "dossier_name": "IsArithFrobAt",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. AlgHom.IsArithFrobAt is distinct from the root IsArithFrobAt predicate; arithFrobAt and isConj_arithFrobAt are also root declarations.",
+    "dossier_lines": [
+      655
+    ],
+    "row_id": "D655",
+    "code_sorry_count": 0,
+    "source_sha256": "c4a42e3f654e903ab9b0651b1c23c4b5c6a5f59c627cb5603f29806c7465759a"
+  },
+  {
+    "name": "arithFrobAt",
+    "line": 261,
+    "declaration": "def _root_.arithFrobAt [Q.IsPrime] [Finite (S ⧸ Q)] : G :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Frobenius.lean",
+    "dossier_name": "arithFrobAt",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. AlgHom.IsArithFrobAt is distinct from the root IsArithFrobAt predicate; arithFrobAt and isConj_arithFrobAt are also root declarations.",
+    "dossier_lines": [
+      655
+    ],
+    "row_id": "D655",
+    "code_sorry_count": 0,
+    "source_sha256": "c4a42e3f654e903ab9b0651b1c23c4b5c6a5f59c627cb5603f29806c7465759a"
+  },
+  {
+    "name": "isConj_arithFrobAt",
+    "line": 273,
+    "declaration": "lemma _root_.isConj_arithFrobAt",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Frobenius.lean",
+    "dossier_name": "isConj_arithFrobAt",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. AlgHom.IsArithFrobAt is distinct from the root IsArithFrobAt predicate; arithFrobAt and isConj_arithFrobAt are also root declarations.",
+    "dossier_lines": [
+      655
+    ],
+    "row_id": "D655",
+    "code_sorry_count": 0,
+    "source_sha256": "c4a42e3f654e903ab9b0651b1c23c4b5c6a5f59c627cb5603f29806c7465759a"
+  },
+  {
+    "name": "Ideal.ncard_primesOver_sup_eq_finrank_iff",
+    "line": 115,
+    "declaration": "theorem ncard_primesOver_sup_eq_finrank_iff (p : Ideal (𝓞 K)) [p.IsPrime]",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/SplitsCompletely/GaloisClosure.lean",
+    "dossier_name": "ncard_primesOver_sup_eq_finrank_iff",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. AlgHom.IsArithFrobAt is distinct from the root IsArithFrobAt predicate; arithFrobAt and isConj_arithFrobAt are also root declarations.",
+    "dossier_lines": [
+      655
+    ],
+    "row_id": "D655",
+    "code_sorry_count": 0,
+    "source_sha256": "766f16bcce9cb35667e93439820d647f3850d5b4a1cfebf9053579f01d5bb455"
+  },
+  {
+    "name": "Ideal.ncard_primesOver_normalClosure_eq_finrank_iff",
+    "line": 162,
+    "declaration": "theorem ncard_primesOver_normalClosure_eq_finrank_iff (p : Ideal (𝓞 K)) [p.IsPrime]",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/SplitsCompletely/GaloisClosure.lean",
+    "dossier_name": "ncard_primesOver_normalClosure_eq_finrank_iff",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. AlgHom.IsArithFrobAt is distinct from the root IsArithFrobAt predicate; arithFrobAt and isConj_arithFrobAt are also root declarations.",
+    "dossier_lines": [
+      655
+    ],
+    "row_id": "D655",
+    "code_sorry_count": 0,
+    "source_sha256": "766f16bcce9cb35667e93439820d647f3850d5b4a1cfebf9053579f01d5bb455"
+  },
+  {
+    "name": "Ideal.isUnramifiedIn_sup_iff",
+    "line": 210,
+    "declaration": "theorem isUnramifiedIn_sup_iff (p : Ideal (𝓞 K)) (E₁ E₂ : IntermediateField K M) :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/SplitsCompletely/GaloisClosure.lean",
+    "dossier_name": "isUnramifiedIn_sup_iff",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. AlgHom.IsArithFrobAt is distinct from the root IsArithFrobAt predicate; arithFrobAt and isConj_arithFrobAt are also root declarations.",
+    "dossier_lines": [
+      655
+    ],
+    "row_id": "D655",
+    "code_sorry_count": 0,
+    "source_sha256": "766f16bcce9cb35667e93439820d647f3850d5b4a1cfebf9053579f01d5bb455"
+  },
+  {
+    "name": "Ideal.isUnramifiedIn_normalClosure_iff",
+    "line": 248,
+    "declaration": "theorem isUnramifiedIn_normalClosure_iff (p : Ideal (𝓞 K)) (E : IntermediateField K M) :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/SplitsCompletely/GaloisClosure.lean",
+    "dossier_name": "isUnramifiedIn_normalClosure_iff",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. AlgHom.IsArithFrobAt is distinct from the root IsArithFrobAt predicate; arithFrobAt and isConj_arithFrobAt are also root declarations.",
+    "dossier_lines": [
+      655
+    ],
+    "row_id": "D655",
+    "code_sorry_count": 0,
+    "source_sha256": "766f16bcce9cb35667e93439820d647f3850d5b4a1cfebf9053579f01d5bb455"
+  },
+  {
+    "name": "Ideal.ramificationIdx_under_fixedField_smul_eq_relIndex",
+    "line": 62,
+    "declaration": "theorem ramificationIdx_under_fixedField_smul_eq_relIndex (Q : Ideal (𝓞 M)) [Q.IsPrime]",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/RamificationInertia/DoubleCoset/Invariants.lean",
+    "dossier_name": "Ideal.ramificationIdx_under_fixedField_smul_eq_relIndex",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. AlgHom.IsArithFrobAt is distinct from the root IsArithFrobAt predicate; arithFrobAt and isConj_arithFrobAt are also root declarations.",
+    "dossier_lines": [
+      655
+    ],
+    "row_id": "D655",
+    "code_sorry_count": 0,
+    "source_sha256": "bef173dc5c8767187ce2eba81a94189efc10d5c1de3d603895892616e7dde445"
+  },
+  {
+    "name": "Ideal.sum_ramificationIdx_mul_inertiaDeg_doubleCoset_eq_finrank",
+    "line": 71,
+    "declaration": "theorem sum_ramificationIdx_mul_inertiaDeg_doubleCoset_eq_finrank",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/RamificationInertia/DoubleCoset/Invariants.lean",
+    "dossier_name": "Ideal.sum_ramificationIdx_mul_inertiaDeg_doubleCoset_eq_finrank",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. AlgHom.IsArithFrobAt is distinct from the root IsArithFrobAt predicate; arithFrobAt and isConj_arithFrobAt are also root declarations.",
+    "dossier_lines": [
+      655
+    ],
+    "row_id": "D655",
+    "code_sorry_count": 0,
+    "source_sha256": "bef173dc5c8767187ce2eba81a94189efc10d5c1de3d603895892616e7dde445"
+  },
+  {
+    "name": "TauCeti.NumberField.factorizationType_eq_cycleType_isArithFrobAt",
+    "line": 192,
+    "declaration": "theorem factorizationType_eq_cycleType_isArithFrobAt",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/Frobenius/CycleType.lean",
+    "dossier_name": "factorizationType_eq_cycleType_isArithFrobAt",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. AlgHom.IsArithFrobAt is distinct from the root IsArithFrobAt predicate; arithFrobAt and isConj_arithFrobAt are also root declarations.",
+    "dossier_lines": [
+      655
+    ],
+    "row_id": "D655",
+    "code_sorry_count": 0,
+    "source_sha256": "82697c958d394f942d5de0fcd0b3dd4ee7dbbc37b5998041dc2353b66bf7deeb"
+  },
+  {
+    "name": "IsDedekindDomain.HeightOneSpectrum.multiplicity_differentIdeal_eq_finsum_card_ramificationGroup_sub_one",
+    "line": 239,
+    "declaration": "theorem multiplicity_differentIdeal_eq_finsum_card_ramificationGroup_sub_one :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/LocalGlobal/Different/Exponent.lean",
+    "dossier_name": "multiplicity_differentIdeal_eq_finsum_card_ramificationGroup_sub_one",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free for the named higher-ramification/different/Kronecker–Weber ingredients. Every multiplicity_differentIdeal_* shorthand below expands to IsDedekindDomain.HeightOneSpectrum; the row retains the dossier's grouped exercise scope.",
+    "dossier_lines": [
+      656
+    ],
+    "row_id": "D656",
+    "code_sorry_count": 0,
+    "source_sha256": "84468c122be7a950bd64c346aaba30ad3a6bab28e3c8212fb9f615a3cba5148e"
+  },
+  {
+    "name": "IsDedekindDomain.HeightOneSpectrum.multiplicity_differentIdeal_eq_ramificationIdx_sub_one_iff_isTamelyRamified",
+    "line": 42,
+    "declaration": "theorem multiplicity_differentIdeal_eq_ramificationIdx_sub_one_iff_isTamelyRamified :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/LocalGlobal/Different/Tame.lean",
+    "dossier_name": "multiplicity_differentIdeal_eq_ramificationIdx_sub_one_iff_isTamelyRamified",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free for the named higher-ramification/different/Kronecker–Weber ingredients. Every multiplicity_differentIdeal_* shorthand below expands to IsDedekindDomain.HeightOneSpectrum; the row retains the dossier's grouped exercise scope.",
+    "dossier_lines": [
+      656
+    ],
+    "row_id": "D656",
+    "code_sorry_count": 0,
+    "source_sha256": "8be6a2abc598d12c508ebdaeb746333c62279fc23cf9fa766420025183dca139"
+  },
+  {
+    "name": "IsDedekindDomain.HeightOneSpectrum.multiplicity_differentIdeal_le_ramificationIdx_sub_one_add_multiplicity_span",
+    "line": 47,
+    "declaration": "theorem multiplicity_differentIdeal_le_ramificationIdx_sub_one_add_multiplicity_span :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/LocalGlobal/Different/Wild.lean",
+    "dossier_name": "multiplicity_differentIdeal_le_ramificationIdx_sub_one_add_multiplicity_span",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free for the named higher-ramification/different/Kronecker–Weber ingredients. Every multiplicity_differentIdeal_* shorthand below expands to IsDedekindDomain.HeightOneSpectrum; the row retains the dossier's grouped exercise scope.",
+    "dossier_lines": [
+      656
+    ],
+    "row_id": "D656",
+    "code_sorry_count": 0,
+    "source_sha256": "7179d160a70e0b2ea8256e510ee5c632cfda24499d8b2906e9b1557b60909624"
+  },
+  {
+    "name": "TauCeti.ClassFieldTheory.kroneckerWeber",
+    "line": 178,
+    "declaration": "theorem kroneckerWeber (E : Type) [Field E] [NumberField E] [IsAbelianGalois ℚ E] :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/ClassFieldTheory/ClassFields/KroneckerWeber.lean",
+    "dossier_name": "TauCeti.ClassFieldTheory.kroneckerWeber",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free for the named higher-ramification/different/Kronecker–Weber ingredients. Every multiplicity_differentIdeal_* shorthand below expands to IsDedekindDomain.HeightOneSpectrum; the row retains the dossier's grouped exercise scope.",
+    "dossier_lines": [
+      656
+    ],
+    "row_id": "D656",
+    "code_sorry_count": 0,
+    "source_sha256": "d5ded6a9112aeef4be2b9a48bb587ca437d3ff0dab21a25e4a609242ee7b3a20"
+  },
+  {
+    "name": "Ideal.relNorm",
+    "line": 270,
+    "declaration": "noncomputable def relNorm : Ideal S →*₀ Ideal R where",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Ideal/Norm/RelNorm.lean",
+    "dossier_name": "Ideal.relNorm",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. Multiplicativity is bundled in Ideal.relNorm : Ideal S →*₀ Ideal R; the remaining identities have the direct pins below. Number-field specialization supplies the standard separability/freeness hypotheses.",
+    "dossier_lines": [
+      220
+    ],
+    "row_id": "NB2-18",
+    "code_sorry_count": 0,
+    "source_sha256": "ce1a9a66e0c1f15ab4b07923a3f4773f9c11ac55cfc01664920f10e7ae6fb848"
+  },
+  {
+    "name": "Ideal.relNorm_singleton",
+    "line": 301,
+    "declaration": "theorem relNorm_singleton (r : S) : relNorm R (span ({r} : Set S)) = span {Algebra.intNorm R S r} :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Ideal/Norm/RelNorm.lean",
+    "dossier_name": "Ideal.relNorm_singleton",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. Multiplicativity is bundled in Ideal.relNorm : Ideal S →*₀ Ideal R; the remaining identities have the direct pins below. Number-field specialization supplies the standard separability/freeness hypotheses.",
+    "dossier_lines": [
+      220
+    ],
+    "row_id": "NB2-18",
+    "code_sorry_count": 0,
+    "source_sha256": "ce1a9a66e0c1f15ab4b07923a3f4773f9c11ac55cfc01664920f10e7ae6fb848"
+  },
+  {
+    "name": "Ideal.relNorm_algebraMap",
+    "line": 354,
+    "declaration": "theorem relNorm_algebraMap (I : Ideal R) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Ideal/Norm/RelNorm.lean",
+    "dossier_name": "Ideal.relNorm_algebraMap",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. Multiplicativity is bundled in Ideal.relNorm : Ideal S →*₀ Ideal R; the remaining identities have the direct pins below. Number-field specialization supplies the standard separability/freeness hypotheses.",
+    "dossier_lines": [
+      220
+    ],
+    "row_id": "NB2-18",
+    "code_sorry_count": 0,
+    "source_sha256": "ce1a9a66e0c1f15ab4b07923a3f4773f9c11ac55cfc01664920f10e7ae6fb848"
+  },
+  {
+    "name": "Ideal.relNorm_eq_pow_of_isMaximal",
+    "line": 439,
+    "declaration": "theorem relNorm_eq_pow_of_isMaximal [Algebra.IsSeparable (FractionRing R) (FractionRing S)]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Ideal/Norm/RelNorm.lean",
+    "dossier_name": "Ideal.relNorm_eq_pow_of_isMaximal",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. Multiplicativity is bundled in Ideal.relNorm : Ideal S →*₀ Ideal R; the remaining identities have the direct pins below. Number-field specialization supplies the standard separability/freeness hypotheses.",
+    "dossier_lines": [
+      220
+    ],
+    "row_id": "NB2-18",
+    "code_sorry_count": 0,
+    "source_sha256": "ce1a9a66e0c1f15ab4b07923a3f4773f9c11ac55cfc01664920f10e7ae6fb848"
+  },
+  {
+    "name": "Ideal.absNorm_relNorm",
+    "line": 463,
+    "declaration": "theorem absNorm_relNorm (I : Ideal S) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Ideal/Norm/RelNorm.lean",
+    "dossier_name": "Ideal.absNorm_relNorm",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. Multiplicativity is bundled in Ideal.relNorm : Ideal S →*₀ Ideal R; the remaining identities have the direct pins below. Number-field specialization supplies the standard separability/freeness hypotheses.",
+    "dossier_lines": [
+      220
+    ],
+    "row_id": "NB2-18",
+    "code_sorry_count": 0,
+    "source_sha256": "ce1a9a66e0c1f15ab4b07923a3f4773f9c11ac55cfc01664920f10e7ae6fb848"
+  },
+  {
+    "name": "TauCeti.multiplicity_relDiscr",
+    "line": 52,
+    "declaration": "theorem multiplicity_relDiscr (p : Ideal A) [p.IsMaximal] (hp : p ≠ ⊥)",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/RingTheory/DedekindDomain/Discriminant/Valuation.lean",
+    "dossier_name": "TauCeti.multiplicity_relDiscr",
+    "status": "COVERED sorry-free",
+    "note": "**Adapter needed (25–50 LOC)** over COVERED sorry-free ingredients: combine the weighted-sum discriminant valuation with e−1 ≤ different exponent, specialize A = ℤ, and use tame equality. This is the missing exercise pin, not a claim that the final summed divisibility statement is already a single declaration. The review-required completion of §3.2 exposed this assembly explicitly.",
+    "dossier_lines": [
+      221
+    ],
+    "row_id": "NB2-19",
+    "code_sorry_count": 0,
+    "source_sha256": "c4929739d195a62bf78adaf539efd5578f907e6c01574ab0f435d2e74dbcdf41"
+  },
+  {
+    "name": "TauCeti.ramificationIdx_sub_one_le_multiplicity_differentIdeal",
+    "line": 56,
+    "declaration": "theorem ramificationIdx_sub_one_le_multiplicity_differentIdeal (P : Ideal B) [P.IsPrime] :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/RingTheory/DedekindDomain/Different/Basic.lean",
+    "dossier_name": "TauCeti.ramificationIdx_sub_one_le_multiplicity_differentIdeal",
+    "status": "COVERED sorry-free",
+    "note": "**Adapter needed (25–50 LOC)** over COVERED sorry-free ingredients: combine the weighted-sum discriminant valuation with e−1 ≤ different exponent, specialize A = ℤ, and use tame equality. This is the missing exercise pin, not a claim that the final summed divisibility statement is already a single declaration. The review-required completion of §3.2 exposed this assembly explicitly.",
+    "dossier_lines": [
+      221
+    ],
+    "row_id": "NB2-19",
+    "code_sorry_count": 0,
+    "source_sha256": "e48b4b30f04d62ceab7b5dce22fc3a2b69d9ed3520d304b4ae817d10fd37cb43"
+  },
+  {
+    "name": "TauCeti.multiplicity_differentIdeal_eq_ramificationIdx_sub_one_iff",
+    "line": 165,
+    "declaration": "theorem multiplicity_differentIdeal_eq_ramificationIdx_sub_one_iff :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/RingTheory/DedekindDomain/Different.lean",
+    "dossier_name": "TauCeti.multiplicity_differentIdeal_eq_ramificationIdx_sub_one_iff",
+    "status": "COVERED sorry-free",
+    "note": "**Adapter needed (25–50 LOC)** over COVERED sorry-free ingredients: combine the weighted-sum discriminant valuation with e−1 ≤ different exponent, specialize A = ℤ, and use tame equality. This is the missing exercise pin, not a claim that the final summed divisibility statement is already a single declaration. The review-required completion of §3.2 exposed this assembly explicitly.",
+    "dossier_lines": [
+      221
+    ],
+    "row_id": "NB2-19",
+    "code_sorry_count": 0,
+    "source_sha256": "32a0783fe6d295c4e043bb2ea617fd855b9b5e69a18aa1928b716f2daa9cb0e7"
+  },
+  {
+    "name": "TauCeti.NumberField.relDiscr_int_ringOfIntegers",
+    "line": 37,
+    "declaration": "theorem relDiscr_int_ringOfIntegers :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/Discriminant/Relative.lean",
+    "dossier_name": "TauCeti.NumberField.relDiscr_int_ringOfIntegers",
+    "status": "COVERED sorry-free",
+    "note": "**Adapter needed (25–50 LOC)** over COVERED sorry-free ingredients: combine the weighted-sum discriminant valuation with e−1 ≤ different exponent, specialize A = ℤ, and use tame equality. This is the missing exercise pin, not a claim that the final summed divisibility statement is already a single declaration. The review-required completion of §3.2 exposed this assembly explicitly.",
+    "dossier_lines": [
+      221
+    ],
+    "row_id": "NB2-19",
+    "code_sorry_count": 0,
+    "source_sha256": "1324e408c8675a168391e6cae23f060cd7ae9c2a607c26ab00b4746e4ac02c89"
+  },
+  {
+    "name": "NumberField.Chebotarev.infinite_frobeniusPrimeSet",
+    "line": 74,
+    "declaration": "theorem infinite_frobeniusPrimeSet (C : ConjClasses (L ≃ₐ[K] L)) :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/Chebotarev/Density/Chebotarev.lean",
+    "dossier_name": "NumberField.Chebotarev.infinite_frobeniusPrimeSet",
+    "status": "COVERED sorry-free",
+    "note": "**Adapter needed (10–30 LOC)** over COVERED sorry-free ingredients: use the identity Frobenius class for the normal closure over ℚ, transfer through the displayed set equality and normal-closure criterion, then identify primes of ℤ with rational primes. This covers the mathematical statement via Chebotarev; it does not formalize Schur's particular elementary proof.",
+    "dossier_lines": [
+      224
+    ],
+    "row_id": "NB2-22",
+    "code_sorry_count": 0,
+    "source_sha256": "c1c3e65d721cd567e1765bc1598561bd24dba83d930c8eb6e8a88cb01dc9acc6"
+  },
+  {
+    "name": "NumberField.Chebotarev.frobeniusPrimeSet_one_eq_setOf_ncard_primesOver_eq_finrank",
+    "line": 115,
+    "declaration": "theorem frobeniusPrimeSet_one_eq_setOf_ncard_primesOver_eq_finrank :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/Chebotarev/SplitsCompletely.lean",
+    "dossier_name": "NumberField.Chebotarev.frobeniusPrimeSet_one_eq_setOf_ncard_primesOver_eq_finrank",
+    "status": "COVERED sorry-free",
+    "note": "**Adapter needed (10–30 LOC)** over COVERED sorry-free ingredients: use the identity Frobenius class for the normal closure over ℚ, transfer through the displayed set equality and normal-closure criterion, then identify primes of ℤ with rational primes. This covers the mathematical statement via Chebotarev; it does not formalize Schur's particular elementary proof.",
+    "dossier_lines": [
+      224
+    ],
+    "row_id": "NB2-22",
+    "code_sorry_count": 0,
+    "source_sha256": "22e7a7829873612f86bac10a881eb5395cde04368a5834f89cc9c4dfcdc816e4"
+  },
+  {
+    "name": "Ideal.ncard_primesOver_normalClosure_eq_finrank_iff",
+    "line": 162,
+    "declaration": "theorem ncard_primesOver_normalClosure_eq_finrank_iff (p : Ideal (𝓞 K)) [p.IsPrime]",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/SplitsCompletely/GaloisClosure.lean",
+    "dossier_name": "Ideal.ncard_primesOver_normalClosure_eq_finrank_iff",
+    "status": "COVERED sorry-free",
+    "note": "**Adapter needed (10–30 LOC)** over COVERED sorry-free ingredients: use the identity Frobenius class for the normal closure over ℚ, transfer through the displayed set equality and normal-closure criterion, then identify primes of ℤ with rational primes. This covers the mathematical statement via Chebotarev; it does not formalize Schur's particular elementary proof.",
+    "dossier_lines": [
+      224
+    ],
+    "row_id": "NB2-22",
+    "code_sorry_count": 0,
+    "source_sha256": "766f16bcce9cb35667e93439820d647f3850d5b4a1cfebf9053579f01d5bb455"
+  },
+  {
+    "name": "FractionalIdeal.count",
+    "line": 306,
+    "declaration": "def count (I : FractionalIdeal R⁰ K) : ℤ :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/Factorization.lean",
+    "dossier_name": "FractionalIdeal.count",
+    "status": "COVERED sorry-free",
+    "note": "**Adapter needed (25–50 LOC)** if the book statement is packaged as an explicit group equivalence with finitely supported integer functions. COVERED sorry-free factorization, finite support, multiplicativity and coordinate reconstruction below provide the two inverse maps. No pre-existing named equivalence is inferred from those ingredients.",
+    "dossier_lines": [
+      225
+    ],
+    "row_id": "NB2-23",
+    "code_sorry_count": 0,
+    "source_sha256": "9bbb2e4cfc338893de9aa1f170a038dfddf841bfcbe1f3eb29abe9804292764d"
+  },
+  {
+    "name": "FractionalIdeal.count_mul",
+    "line": 361,
+    "declaration": "theorem count_mul {I I' : FractionalIdeal R⁰ K} (hI : I ≠ 0) (hI' : I' ≠ 0) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/Factorization.lean",
+    "dossier_name": "FractionalIdeal.count_mul",
+    "status": "COVERED sorry-free",
+    "note": "**Adapter needed (25–50 LOC)** if the book statement is packaged as an explicit group equivalence with finitely supported integer functions. COVERED sorry-free factorization, finite support, multiplicativity and coordinate reconstruction below provide the two inverse maps. No pre-existing named equivalence is inferred from those ingredients.",
+    "dossier_lines": [
+      225
+    ],
+    "row_id": "NB2-23",
+    "code_sorry_count": 0,
+    "source_sha256": "9bbb2e4cfc338893de9aa1f170a038dfddf841bfcbe1f3eb29abe9804292764d"
+  },
+  {
+    "name": "FractionalIdeal.count_finsuppProd",
+    "line": 510,
+    "declaration": "theorem count_finsuppProd (exps : HeightOneSpectrum R →₀ ℤ) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/Factorization.lean",
+    "dossier_name": "FractionalIdeal.count_finsuppProd",
+    "status": "COVERED sorry-free",
+    "note": "**Adapter needed (25–50 LOC)** if the book statement is packaged as an explicit group equivalence with finitely supported integer functions. COVERED sorry-free factorization, finite support, multiplicativity and coordinate reconstruction below provide the two inverse maps. No pre-existing named equivalence is inferred from those ingredients.",
+    "dossier_lines": [
+      225
+    ],
+    "row_id": "NB2-23",
+    "code_sorry_count": 0,
+    "source_sha256": "9bbb2e4cfc338893de9aa1f170a038dfddf841bfcbe1f3eb29abe9804292764d"
+  },
+  {
+    "name": "FractionalIdeal.finprod_heightOneSpectrum_factorization'",
+    "line": 555,
+    "declaration": "theorem finprod_heightOneSpectrum_factorization' {I : FractionalIdeal R⁰ K} (hI : I ≠ 0) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/Factorization.lean",
+    "dossier_name": "FractionalIdeal.finprod_heightOneSpectrum_factorization'",
+    "status": "COVERED sorry-free",
+    "note": "**Adapter needed (25–50 LOC)** if the book statement is packaged as an explicit group equivalence with finitely supported integer functions. COVERED sorry-free factorization, finite support, multiplicativity and coordinate reconstruction below provide the two inverse maps. No pre-existing named equivalence is inferred from those ingredients.",
+    "dossier_lines": [
+      225
+    ],
+    "row_id": "NB2-23",
+    "code_sorry_count": 0,
+    "source_sha256": "9bbb2e4cfc338893de9aa1f170a038dfddf841bfcbe1f3eb29abe9804292764d"
+  },
+  {
+    "name": "FractionalIdeal.finite_factors",
+    "line": 593,
+    "declaration": "theorem finite_factors (I : FractionalIdeal R⁰ K) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/Factorization.lean",
+    "dossier_name": "FractionalIdeal.finite_factors",
+    "status": "COVERED sorry-free",
+    "note": "**Adapter needed (25–50 LOC)** if the book statement is packaged as an explicit group equivalence with finitely supported integer functions. COVERED sorry-free factorization, finite support, multiplicativity and coordinate reconstruction below provide the two inverse maps. No pre-existing named equivalence is inferred from those ingredients.",
+    "dossier_lines": [
+      225
+    ],
+    "row_id": "NB2-23",
+    "code_sorry_count": 0,
+    "source_sha256": "9bbb2e4cfc338893de9aa1f170a038dfddf841bfcbe1f3eb29abe9804292764d"
+  },
+  {
+    "name": "linearIndependent_monoidHom",
+    "line": 517,
+    "declaration": "theorem linearIndependent_monoidHom (G : Type*) [MulOneClass G] (L : Type*) [CommRing L]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/LinearAlgebra/LinearIndependent/Basic.lean",
+    "dossier_name": "linearIndependent_monoidHom",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. Both declarations are genuinely root declarations; the algebra-hom theorem specializes to the embeddings, while the monoid-hom theorem is the stronger Dedekind independence statement.",
+    "dossier_lines": [
+      262
+    ],
+    "row_id": "NB2-28",
+    "code_sorry_count": 0,
+    "source_sha256": "010a23756aee5ee5a18bfacd38c305572791bd525386db5cde4bbdf28a0c74dd"
+  },
+  {
+    "name": "linearIndependent_algHom_toLinearMap",
+    "line": 480,
+    "declaration": "lemma linearIndependent_algHom_toLinearMap",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/LinearAlgebra/LinearIndependent/Lemmas.lean",
+    "dossier_name": "linearIndependent_algHom_toLinearMap",
+    "status": "COVERED sorry-free",
+    "note": "COVERED sorry-free. Both declarations are genuinely root declarations; the algebra-hom theorem specializes to the embeddings, while the monoid-hom theorem is the stronger Dedekind independence statement.",
+    "dossier_lines": [
+      262
+    ],
+    "row_id": "NB2-28",
+    "code_sorry_count": 0,
+    "source_sha256": "ee1030001d1e38b092f44e64d712ce757d4f876eaeedf54d03faed247681a83f"
+  },
+  {
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/Zsqrtd/GaussianInt.lean",
+    "line": 229,
+    "name": null,
+    "dossier_name": "anonymous EuclideanDomain instance",
+    "status": "UNVERIFIED",
+    "note": "Source proves EuclideanDomain GaussianInt; compiler-generated declaration name is not written in source, so no guessed #check identifier. No elaborator run.",
+    "dossier_lines": [
+      639
+    ]
+  }
+]

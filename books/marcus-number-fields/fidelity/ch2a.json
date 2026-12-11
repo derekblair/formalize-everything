@@ -1,0 +1,496 @@
+[
+  {
+    "id": "C2.D1",
+    "status": "covered",
+    "decls": [
+      "Marcus.C2.D1"
+    ],
+    "delta": "equal",
+    "lean_summary": "For every subfield F of ℂ, `NumberField F ↔ FiniteDimensional ℚ F`; and every abstract number field K (G1) is ring-isomorphic to a subfield F ⊆ ℂ with `finrank ℚ F = finrank ℚ K` finite.",
+    "delta_note": "Identifies Mathlib's `NumberField` class, used abstractly under G1, with Marcus's subfields of ℂ of finite degree, in both directions.",
+    "upstream": [
+      "NumberField",
+      "RingHom.rangeRestrictFieldEquiv",
+      "RingEquiv.toRatAlgEquiv",
+      "LinearEquiv.finiteDimensional",
+      "LinearEquiv.finrank_eq"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C2.D2",
+    "status": "covered",
+    "decls": [
+      "Marcus.C2.D2"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For α ∈ ℂ, `IsIntegral ℤ α ↔ ∃ f : ℤ[X], f.Monic ∧ aeval α f = 0`; for every subfield F ⊆ ℂ the image of `𝓞 F` in ℂ is `{α | IsIntegral ℤ α} ∩ F`; and for any field K with an embedding σ : K →+* ℂ, `σ(𝓞 K) = {α | IsIntegral ℤ α} ∩ σ(K)`.",
+    "delta_note": "The identification of the number ring with K ∩ 𝔸 is proved for every subfield of ℂ and every field embedded in ℂ, without assuming finite degree; Marcus states it for number fields.",
+    "upstream": [
+      "IsIntegral",
+      "NumberField.RingOfIntegers",
+      "isIntegral_algHom_iff",
+      "RingHom.toIntAlgHom",
+      "NumberField.RingOfIntegers.isIntegral_coe"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C2.D3",
+    "status": "covered",
+    "decls": [
+      "Marcus.C2.D3"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For z ∈ ℂ, `IsAlgebraic ℚ z ↔ ∃ f : ℚ[X], f ≠ 0 ∧ aeval z f = 0`, and the algebraic numbers are `algebraicClosure ℚ ℂ`, an algebraic closure of ℚ. For α algebraic over a field K (in any extension L), `minpoly K α` is monic, vanishes at α, has degree ≤ that of every monic f ∈ K[X] with f(α) = 0, and is the only monic polynomial with these properties.",
+    "delta_note": "The minimal-polynomial part is stated for an arbitrary field extension L/K rather than for K ⊆ ℂ. The statement that the algebraic numbers form an algebraic closure of ℚ in ℂ covers the 'algebraic closure' in the node title.",
+    "upstream": [
+      "IsAlgebraic",
+      "minpoly",
+      "mem_algebraicClosure_iff",
+      "algebraicClosure.isAlgClosure",
+      "minpoly.monic",
+      "minpoly.aeval",
+      "minpoly.min",
+      "minpoly.unique"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C2.D4",
+    "status": "covered",
+    "decls": [
+      "Marcus.C2.D4"
+    ],
+    "delta": "equal",
+    "lean_summary": "For m > 0 and ω = exp(2πi/m) ∈ ℂ: ω is a primitive m-th root of unity, `Algebra.adjoin ℚ {ω}` equals the field ℚ(ω), ℚ(ω) satisfies `IsCyclotomicExtension {m} ℚ` and is ℚ-isomorphic to `CyclotomicField m ℚ`, and `Nat.totient m = Nat.card (ZMod m)ˣ`.",
+    "delta_note": "Links Marcus's ℚ[ω_m] ⊂ ℂ to the G3 representations (`IsCyclotomicExtension`, `CyclotomicField`) and φ to `Nat.totient`.",
+    "upstream": [
+      "Complex.isPrimitiveRoot_exp",
+      "IntermediateField.adjoin_simple_toSubalgebra_of_isAlgebraic",
+      "IntermediateField.isCyclotomicExtension_singleton_iff_eq_adjoin",
+      "IsCyclotomicExtension.algEquiv",
+      "CyclotomicField.isCyclotomicExtension",
+      "ZMod.card_units_eq_totient"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C2.D5",
+    "status": "covered",
+    "decls": [
+      "Marcus.C2.D5"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For a number field F: `Fintype.card (F →+* ℂ) = finrank ℚ F`, and `Algebra.trace ℚ F α`, `Algebra.norm ℚ α` (cast to ℂ) are the sum and the product of σ α over the complex embeddings σ. For a finite extension L/K of characteristic-0 fields with K embedded in ℂ (`[Algebra K ℂ]`): there are `finrank K L` embeddings `L →ₐ[K] ℂ`, and `Algebra.trace K L α`, `Algebra.norm K α` map to the sum and the product of their values at α.",
+    "delta_note": "Mathlib defines trace and norm through the matrix of multiplication by α; this theorem identifies them with Marcus's sums and products over embeddings. The relative case is proved for any finite extension of characteristic-0 fields, not only for number fields.",
+    "upstream": [
+      "trace_eq_sum_embeddings",
+      "Algebra.norm_eq_prod_embeddings",
+      "NumberField.Embeddings.card",
+      "AlgHom.card",
+      "RingHom.equivRatAlgHom"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C2.D6",
+    "status": "covered",
+    "decls": [
+      "Marcus.C2.D6"
+    ],
+    "delta": "equal",
+    "lean_summary": "For a number field K, an enumeration σ : ι ≃ (K →+* ℂ) of its complex embeddings and α : ι → K: `(Algebra.discr ℚ α : ℂ) = (det [σ i (α j)]) ^ 2` and `Algebra.discr ℚ α = det [Algebra.trace ℚ K (α i * α j)]`.",
+    "delta_note": "The index type ι is in bijection with the n = [K:ℚ] embeddings, so α is an n-tuple as in Marcus.",
+    "upstream": [
+      "Algebra.discr",
+      "Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two",
+      "Algebra.discr_def",
+      "RingHom.equivRatAlgHom"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C2.D7",
+    "status": "covered",
+    "decls": [
+      "Marcus.C2.D7"
+    ],
+    "delta": "equal",
+    "lean_summary": "𝓞 K has a ℤ-basis indexed by `Fin (finrank ℚ K)`; every ℤ-basis b of 𝓞 K has `finrank ℚ K` elements and satisfies `Algebra.discr ℚ (fun i => (b i : K)) = NumberField.discr K`.",
+    "delta_note": "Marcus's disc(R) = disc(K) is Mathlib's `NumberField.discr K`; the equality for every integral basis shows that it does not depend on the choice of basis.",
+    "upstream": [
+      "NumberField.discr",
+      "NumberField.discr_eq_of_integralBasis",
+      "NumberField.RingOfIntegers.rank",
+      "Module.finBasisOfFinrankEq",
+      "Module.finrank_eq_card_basis"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C2.D8",
+    "status": "covered",
+    "decls": [
+      "Marcus.C2.D8"
+    ],
+    "delta": "representation",
+    "lean_summary": "(a) For a free ℤ-module G of finite rank and a ℤ-submodule H with `finrank ℤ H = finrank ℤ G`: G ⧸ H is finite and `H.cardQuot = Nat.card (G ⧸ H) ≠ 0`. (b) For α ∈ 𝓞 K with `(minpoly ℚ α).natDegree = finrank ℚ K = n`: the index `cardQuot` of ℤ[α] in 𝓞 K is nonzero and `Algebra.discr ℚ (fun i : Fin n => α ^ i) = cardQuot ^ 2 * NumberField.discr K`.",
+    "delta_note": "Subgroups of a free abelian group are ℤ-submodules, and (G : H) is `Submodule.cardQuot` (the `AddSubgroup.index`), proved equal to |G/H|; ℤ[α] is `Subalgebra.toSubmodule (Algebra.adjoin ℤ {α})`. The index formula comes from TauCeti's `Submodule.discr_eq_cardQuot_sq_mul_discr`, applied to the power basis of ℤ[α].",
+    "upstream": [
+      "Submodule.cardQuot",
+      "Submodule.cardQuot_apply",
+      "Submodule.finiteQuotientOfFreeOfRankEq",
+      "AddSubgroup.index_ne_zero_of_finite",
+      "Submodule.discr_eq_cardQuot_sq_mul_discr",
+      "Algebra.adjoin.powerBasis'",
+      "NumberField.RingOfIntegers.minpoly_coe",
+      "minpoly.isIntegrallyClosed_eq_field_fractions'",
+      "NumberField.RingOfIntegers.rank"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C2.D9",
+    "status": "covered",
+    "decls": [
+      "Marcus.C2.D9"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For any field F and α : Fin n → F, `Polynomial.discr (∏ i, (X - C (α i))) = ∏ r, ∏ s ∈ Finset.Ioi r, (α r - α s) ^ 2`.",
+    "delta_note": "A monic polynomial of degree n with roots α₁, …, αₙ (with multiplicity) is ∏ (x − αᵢ), so this is Marcus's formula over any field, ℂ included. It identifies Mathlib's `Polynomial.discr` (a signed Sylvester-type determinant) with Marcus's root-product definition. The pinned Mathlib/TauCeti have no such formula; it is proved here from `Polynomial.resultant_deriv` and `Polynomial.resultant_eq_prod_eval`.",
+    "upstream": [
+      "Polynomial.discr",
+      "Polynomial.resultant_deriv",
+      "Polynomial.resultant_eq_prod_eval",
+      "Lagrange.eval_nodal_derivative_eval_node_eq",
+      "Lagrange.eval_nodal",
+      "Polynomial.roots_multiset_prod_X_sub_C",
+      "Polynomial.discr_C"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C2.D10",
+    "status": "covered",
+    "decls": [
+      "Marcus.C2.D10.IsPureCubicField",
+      "Marcus.C2.D10"
+    ],
+    "delta": "equal",
+    "lean_summary": "`C2.D10.IsPureCubicField K` (K a field of characteristic 0): there are m ∈ ℤ that is not a cube and θ ∈ K with θ³ = m and ℚ(θ) = K. Theorem: such a K is a number field of degree 3, and x³ − m is irreducible over ℚ and is the minimal polynomial of θ.",
+    "delta_note": "No upstream notion; defined in the node namespace. Under G1 the field is abstract and θ is any cube root of m that generates it; every such field is isomorphic to ℚ[∛m] ⊂ ℂ because x³ − m is irreducible.",
+    "upstream": [
+      "Polynomial.irreducible_of_degree_le_three_of_not_isRoot",
+      "IsIntegrallyClosed.isIntegral_iff",
+      "minpoly.eq_of_irreducible_of_monic",
+      "IntermediateField.adjoin.finrank",
+      "IntermediateField.finrank_top'"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C2.D11",
+    "status": "covered",
+    "decls": [
+      "Marcus.C2.D11.IsBiquadraticField",
+      "Marcus.C2.D11"
+    ],
+    "delta": "equal",
+    "lean_summary": "`C2.D11.IsBiquadraticField K`: there are distinct squarefree m, n ≠ 1 and a, b ∈ K with a² = m, b² = n and ℚ(a) ⊔ ℚ(b) = K (the compositum). Theorem: such a K is a number field of degree 4, and ℚ(a), ℚ(b) both have degree 2.",
+    "delta_note": "No upstream notion; defined in the node namespace, with the compositum as the supremum of intermediate fields (G1: abstract K, any square roots a, b).",
+    "upstream": [
+      "IntermediateField.adjoin_adjoin_left",
+      "IntermediateField.adjoin_union",
+      "IntermediateField.restrictScalars_eq_top_iff",
+      "IntermediateField.adjoin.finrank",
+      "Module.finrank_mul_finrank",
+      "minpoly.eq_of_irreducible_of_monic",
+      "Polynomial.irreducible_of_degree_le_three_of_not_isRoot",
+      "IntermediateField.adjoin_simple_toSubalgebra_of_isAlgebraic"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T1",
+    "status": "covered",
+    "decls": [
+      "Marcus.T1"
+    ],
+    "delta": "stronger",
+    "lean_summary": "In any field L of characteristic 0, for α algebraic over ℚ: `IsIntegral ℤ α ↔ ∀ i, ∃ z : ℤ, (minpoly ℚ α).coeff i = z`.",
+    "delta_note": "Stated in every characteristic-0 field L instead of ℂ, as the iff that Marcus gives as the equivalent form. The hypothesis that α is algebraic over ℚ only makes the minimal polynomial meaningful; it holds automatically when α ∈ 𝔸.",
+    "upstream": [
+      "minpoly.isIntegrallyClosed_eq_field_fractions'",
+      "Polynomial.lifts_iff_coeff_lifts",
+      "Polynomial.lifts_and_degree_eq_and_monic",
+      "minpoly.aeval"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T1.C1",
+    "status": "covered",
+    "decls": [
+      "Marcus.T1.C1"
+    ],
+    "delta": "stronger",
+    "lean_summary": "In any field L of characteristic 0: `{x | IsIntegral ℤ x} ∩ Set.range ((↑) : ℚ → L) = Set.range ((↑) : ℤ → L)`.",
+    "delta_note": "Stated in every characteristic-0 field L instead of ℂ.",
+    "upstream": [
+      "IsIntegrallyClosed.isIntegral_iff",
+      "isIntegral_algebraMap_iff"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T1.C2",
+    "status": "covered",
+    "decls": [
+      "Marcus.T1.C2"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For squarefree m and a characteristic-0 field K = ℚ[t] with t² = m (`Algebra.adjoin ℚ {t} = ⊤`): if m % 4 ∈ {2, 3} then `integralClosure ℤ K = Algebra.adjoin ℤ {t}` and the integral elements are exactly the a + b t (a, b ∈ ℤ); if m % 4 = 1 then `integralClosure ℤ K = Algebra.adjoin ℤ {(1 + t) / 2}` and the integral elements are exactly the (a + b t) / 2 with a ≡ b (mod 2).",
+    "delta_note": "G1/G2 form of ℚ[√m] and 𝔸 ∩ K, with the explicit descriptions of the elements as extra conclusions. The pinned upstream `QuadraticAlgebra.Int.algEquivIntegralClosure` and `isIntegralClosure_iff` postdate the Mathlib lock, so the result is proved directly from the Lemma (T1.L) and a mod-4 argument.",
+    "upstream": [
+      "minpoly.eq_of_irreducible_of_monic",
+      "minpoly.isIntegrallyClosed_eq_field_fractions'",
+      "Rat.isCoprime_num_den",
+      "Algebra.adjoin_induction",
+      "Algebra.adjoin_le"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T1.L",
+    "status": "covered",
+    "decls": [
+      "Marcus.T1.L"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For squarefree m ≠ 1, t with t² = m in a characteristic-0 field L, and r, s ∈ ℚ with s ≠ 0: `IsIntegral ℤ (r + s t) ↔ (∃ a : ℤ, 2 r = a) ∧ ∃ b : ℤ, r² − m s² = b`.",
+    "delta_note": "Stated in any characteristic-0 field and for any square root t of m. The hypothesis m ≠ 1, implicit in Marcus's quadratic-field setting, is explicit: the Lemma fails for m = 1 (r = 1/4, s = 3/4, t = 1 gives the integer 1 with 2r ∉ ℤ).",
+    "upstream": [
+      "minpoly.eq_of_irreducible_of_monic",
+      "Polynomial.irreducible_of_degree_le_three_of_not_isRoot",
+      "minpoly.isIntegrallyClosed_eq_field_fractions'"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T2",
+    "status": "covered",
+    "decls": [
+      "Marcus.T2"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For α in any field L, `List.TFAE` of: (1) `IsIntegral ℤ α`; (2) the additive group of `Algebra.adjoin ℤ {α}` is finitely generated; (3) α lies in a subring of L whose additive group is finitely generated; (4) some nonzero finitely generated additive subgroup A of L satisfies α a ∈ A for all a ∈ A.",
+    "delta_note": "All four of Marcus's conditions are covered; they are stated in an arbitrary field L (ℂ in Marcus).",
+    "upstream": [
+      "IsIntegral.fg_adjoin_singleton",
+      "Submodule.fg_iff_addSubgroup_fg",
+      "isIntegral_of_smul_mem_submodule",
+      "AddSubgroup.toIntSubmodule_toAddSubgroup"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T2.C1",
+    "status": "covered",
+    "decls": [
+      "Marcus.T2.C1"
+    ],
+    "delta": "stronger",
+    "lean_summary": "In any field L there is a subring of L whose carrier is `{α | IsIntegral ℤ α}`.",
+    "delta_note": "Stated in an arbitrary field L (ℂ in Marcus).",
+    "upstream": [
+      "integralClosure",
+      "mem_integralClosure_iff"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T2.C2",
+    "status": "covered",
+    "decls": [
+      "Marcus.T2.C2"
+    ],
+    "delta": "equal",
+    "lean_summary": "For a number field K: the elements of K integral over ℤ form a subring; every α ∈ K has some m ∈ ℤ, m ≠ 0, with `IsIntegral ℤ (m * α)`; and `IsFractionRing (𝓞 K) K`.",
+    "delta_note": "",
+    "upstream": [
+      "integralClosure",
+      "IsFractionRing.isAlgebraic_iff",
+      "IsAlgebraic.exists_integral_multiple"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T2.C3",
+    "status": "covered",
+    "decls": [
+      "Marcus.T2.C3"
+    ],
+    "delta": "stronger",
+    "lean_summary": "(a) In any field L, a root α ∈ L of a monic polynomial with coefficients in `integralClosure ℤ L` is integral over ℤ. (b) For a number field K, a root in K of a monic polynomial over 𝓞 K lies in 𝓞 K.",
+    "delta_note": "Part (a) is stated for an arbitrary field L (ℂ in Marcus).",
+    "upstream": [
+      "isIntegral_trans"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T3",
+    "status": "covered",
+    "decls": [
+      "Marcus.T3"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For a primitive m-th root of unity ζ (m > 0) in a characteristic-0 field L: `minpoly ℚ (ζ ^ k) = minpoly ℚ ζ` for every k coprime to m, `Irreducible (cyclotomic m ℚ)`, and `minpoly ℚ ζ = cyclotomic m ℚ`.",
+    "delta_note": "G3: ω = e^{2πi/m} is represented by any primitive m-th root of unity in any characteristic-0 field (ℂ included). Being conjugate over ℚ is expressed as having the same minimal polynomial; k ranges over ℕ, which covers every residue class mod m.",
+    "upstream": [
+      "IsPrimitiveRoot.minpoly_eq_pow_coprime",
+      "minpoly.isIntegrallyClosed_eq_field_fractions'",
+      "Polynomial.cyclotomic.irreducible_rat",
+      "Polynomial.cyclotomic_eq_minpoly_rat"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T3.C1",
+    "status": "covered",
+    "decls": [
+      "Marcus.T3.C1"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For a primitive m-th root of unity ζ (m > 0) in a characteristic-0 field L: `finrank ℚ ℚ⟮ζ⟯ = Nat.totient m`.",
+    "delta_note": "G3, in any characteristic-0 field; this includes ω = e^{2πi/m} ∈ ℂ (see C2.D4).",
+    "upstream": [
+      "IntermediateField.adjoin.finrank",
+      "Polynomial.cyclotomic_eq_minpoly_rat",
+      "Polynomial.natDegree_cyclotomic"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T3.C2",
+    "status": "covered",
+    "decls": [
+      "Marcus.T3.C2"
+    ],
+    "delta": "equal",
+    "lean_summary": "For K with `IsCyclotomicExtension {m} ℚ K` and a primitive m-th root of unity ζ ∈ K: `IsGalois ℚ K`, `Normal ℚ K`, and there is a group isomorphism e : (K ≃ₐ[ℚ] K) ≃* (ZMod m)ˣ with σ ζ = ζ ^ (e σ).val for every σ.",
+    "delta_note": "G3/G6; Marcus's ℚ[ω] ⊂ ℂ satisfies the hypothesis by C2.D4.",
+    "upstream": [
+      "IsCyclotomicExtension.isGalois",
+      "IsCyclotomicExtension.Rat.galEquivZMod",
+      "IsCyclotomicExtension.Rat.galEquivZMod_apply_of_pow_eq"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T4",
+    "status": "covered",
+    "decls": [
+      "Marcus.T4"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For a number field K and α ∈ K with d = (minpoly ℚ α).natDegree and n = finrank ℚ K: `Algebra.trace ℚ K` is ℚ-linear, `Algebra.norm ℚ` is multiplicative, d ∣ n, `trace α = -(n / d) * coeff (d - 1)` and `norm α = (-1) ^ n * coeff 0 ^ (n / d)` (coefficients of `minpoly ℚ α`).",
+    "delta_note": "Also proves d ∣ n, which Marcus's n/d presupposes. T and N are Mathlib's `Algebra.trace` and `Algebra.norm`, identified with Marcus's embedding sum and product by C2.D5. Obtained from T4p with K = ℚ.",
+    "upstream": [
+      "trace_eq_finrank_mul_minpoly_nextCoeff",
+      "Algebra.norm_eq_norm_adjoin",
+      "Algebra.PowerBasis.norm_gen_eq_coeff_zero_minpoly",
+      "Module.finrank_mul_finrank",
+      "IntermediateField.adjoin.finrank"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T4.C1",
+    "status": "covered",
+    "decls": [
+      "Marcus.T4.C1"
+    ],
+    "delta": "equal",
+    "lean_summary": "For α in a number field K, the complex numbers ∑_{σ : K →+* ℂ} σ α and ∏_{σ : K →+* ℂ} σ α are rational (they lie in the range of ℚ → ℂ).",
+    "delta_note": "",
+    "upstream": [
+      "trace_eq_sum_embeddings",
+      "Algebra.norm_eq_prod_embeddings",
+      "RingHom.equivRatAlgHom"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T4.C2",
+    "status": "covered",
+    "decls": [
+      "Marcus.T4.C2"
+    ],
+    "delta": "equal",
+    "lean_summary": "For x ∈ 𝓞 K: `Algebra.trace ℚ K x` and `Algebra.norm ℚ x` are integers; `IsUnit x ↔ norm x = 1 ∨ norm x = -1`; and every nonzero non-unit of 𝓞 K is the product of a nonempty list of irreducible elements.",
+    "delta_note": "",
+    "upstream": [
+      "Algebra.isIntegral_trace",
+      "Algebra.isIntegral_norm",
+      "IsIntegrallyClosed.isIntegral_iff",
+      "NumberField.isUnit_iff_norm",
+      "RingOfIntegers.coe_norm",
+      "WfDvdMonoid.exists_factors",
+      "irreducible_mul_units"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T5",
+    "status": "covered",
+    "decls": [
+      "Marcus.T5"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For a tower K ⊆ L ⊆ M of finite field extensions and α ∈ M: `Algebra.trace K M α = Algebra.trace K L (Algebra.trace L M α)` and `Algebra.norm K α = Algebra.norm K (Algebra.norm L α)`.",
+    "delta_note": "Stated for any tower of finite field extensions, not only number fields; trace and norm as identified in C2.D5.",
+    "upstream": [
+      "Algebra.trace_trace",
+      "Algebra.norm_norm"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T4p",
+    "status": "covered",
+    "decls": [
+      "Marcus.T4p"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For a finite field extension L/K and α ∈ L with d = (minpoly K α).natDegree and n = finrank K L: `Algebra.trace K L` is K-linear, `Algebra.norm K` is multiplicative, d ∣ n, `trace α = -(n / d) * coeff (d - 1)`, `norm α = (-1) ^ n * coeff 0 ^ (n / d)`, and if α is integral over ℤ then so are `trace α` and `norm α` (elements of K).",
+    "delta_note": "Stated for any finite field extension (number fields in Marcus), with d ∣ n proved. 'Lies in K ∩ 𝔸' is integrality over ℤ of an element of K (G2).",
+    "upstream": [
+      "trace_eq_finrank_mul_minpoly_nextCoeff",
+      "Algebra.norm_eq_norm_adjoin",
+      "Algebra.PowerBasis.norm_gen_eq_coeff_zero_minpoly",
+      "Algebra.isIntegral_trace",
+      "Algebra.isIntegral_norm",
+      "Module.finrank_mul_finrank",
+      "IntermediateField.adjoin.finrank"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T4p.C",
+    "status": "covered",
+    "decls": [
+      "Marcus.T4p.C"
+    ],
+    "delta": "equal",
+    "lean_summary": "For number fields K ⊆ L and x ∈ 𝓞 L: `RingOfIntegers.norm K x ∈ 𝓞 K` has image `Algebra.norm K x` in K, and `IsUnit x ↔ IsUnit (RingOfIntegers.norm K x)`.",
+    "delta_note": "The PIN name `NumberField.RingOfIntegers.norm` is `RingOfIntegers.norm` at the pinned Mathlib.",
+    "upstream": [
+      "RingOfIntegers.norm",
+      "RingOfIntegers.coe_norm",
+      "RingOfIntegers.isUnit_norm"
+    ],
+    "gap": ""
+  }
+]

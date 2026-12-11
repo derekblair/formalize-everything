@@ -1,0 +1,455 @@
+[
+  {
+    "id": "C7.D1",
+    "status": "covered",
+    "decls": [
+      "Marcus.C7.D1"
+    ],
+    "delta": "equal",
+    "lean_summary": "For Re s > 1, Mathlib's `NumberField.dedekindZeta K s` is the sum (HasSum) of `‖I‖^{-s}` over the nonzero ideals `I` of `𝓞 K`, and also the sum over n ≥ 1 of `j_n n^{-s}` with `j_n` the number of ideals of norm `n`.",
+    "delta_note": "",
+    "upstream": [
+      "NumberField.dedekindZeta",
+      "TauCeti.dedekindZeta_eq_LSeries_normCoeff_one",
+      "TauCeti.LSeries_normCoeff",
+      "TauCeti.summable_idealTerm_one_iff",
+      "TauCeti.dedekindZeta_eq_LSeries_dedekindZetaCoeff",
+      "TauCeti.LSeriesSummable_dedekindZetaCoeff_iff"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C7.D2",
+    "status": "covered",
+    "decls": [
+      "Marcus.C7.D2"
+    ],
+    "delta": "equal",
+    "lean_summary": "Characters of a finite abelian group `G` are Mathlib's homomorphisms `G →* ℂˣ`, forming the group `Ĝ`; the theorem records that its product and identity are pointwise, that character values have absolute value 1, and that the inverse character is the complex conjugate.",
+    "delta_note": "",
+    "upstream": [
+      "pow_card_eq_one'",
+      "Complex.norm_eq_one_of_pow_eq_one"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C7.D3",
+    "status": "covered",
+    "decls": [
+      "Marcus.C7.D3"
+    ],
+    "delta": "representation",
+    "lean_summary": "A Dirichlet character mod m (Mathlib `DirichletCharacter ℂ m`, a multiplicative character of `ZMod m`) vanishes on integers not prime to m, agrees on integers prime to m with a character of `(ℤ/m)ˣ`, and these correspond bijectively to the characters of `(ℤ/m)ˣ`. For `d ∣ m`, Mathlib's `FactorsThrough d` holds iff `χ a = χ b` whenever `a ≡ b mod d` with `a, b` prime to m (Marcus's 'defined mod d'); the conductor `χ.conductor` is the least such d and divides m.",
+    "delta_note": "Marcus extends a character of (ℤ/m)ˣ to ℤ by zero; Mathlib stores it as a `MulChar (ZMod m) ℂ`. The theorem proves the two descriptions agree (zero off units, bijection with `(ZMod m)ˣ →* ℂˣ`) and identifies 'defined mod d' with `FactorsThrough d`, and the conductor with the least such d.",
+    "upstream": [
+      "DirichletCharacter",
+      "DirichletCharacter.conductor",
+      "DirichletCharacter.FactorsThrough",
+      "DirichletCharacter.factorsThrough_iff_ker_unitsMap",
+      "DirichletCharacter.changeLevel_eq_cast_of_dvd'",
+      "MulChar.equivToUnitHom",
+      "DirichletCharacter.factorsThrough_conductor",
+      "DirichletCharacter.conductor_dvd_level"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C7.D4",
+    "status": "covered",
+    "decls": [
+      "Marcus.C7.D4"
+    ],
+    "delta": "representation",
+    "lean_summary": "For a subfield K of `CyclotomicField m ℚ`: the isomorphism Gal(ℚ(ζ_m)/ℚ) ≃ (ℤ/m)ˣ sends σ to a with σ(x) = x^a on m-th roots of unity; H is the image of Gal(ℚ(ζ_m)/K); `Marcus.Aux.ch7.charGroupX m K` is the set of Dirichlet characters mod m trivial on H. It corresponds bijectively to the characters of Gal(K/ℚ) (ψ(σ|_K) = χ(a_σ)) and has exactly [K : ℚ] elements.",
+    "delta_note": "K ⊆ ℚ(ζ_m) is an `IntermediateField ℚ (CyclotomicField m ℚ)` (G1, G6). The isomorphism with the dual of Gal(K/ℚ) is an explicit bijection of sets, compatible with restriction, rather than a group isomorphism.",
+    "upstream": [
+      "IsCyclotomicExtension.autEquivPow",
+      "IsCyclotomicExtension.autEquivPow_apply_of_pow_eq_one",
+      "AlgEquiv.restrictNormalHom_surjective",
+      "IntermediateField.restrictNormalHom_ker",
+      "MonoidHom.liftOfSurjective",
+      "CommGroup.card_monoidHom_of_hasEnoughRootsOfUnity",
+      "IsGalois.card_aut_eq_finrank"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C7.D5",
+    "status": "covered",
+    "decls": [
+      "Marcus.C7.D5"
+    ],
+    "delta": "representation",
+    "lean_summary": "For a Dirichlet character χ mod N and Re s > 1, Mathlib's `DirichletCharacter.LFunction χ s` is the sum of `χ(n) n^{-s}` over n ≥ 1 and the convergent product of `(1 - χ(p) p^{-s})⁻¹` over the primes p ∤ N.",
+    "delta_note": "L(s, χ) is Mathlib's entire L-function, shown to equal the series and the Euler product for Re s > 1 (G7). The product is indexed by p ∤ N for χ mod N; for primitive χ (N = f, Marcus's convention) this is the product over p ∤ f, and in general the extra factors at p ∣ N are 1 because χ(p) = 0 there.",
+    "upstream": [
+      "DirichletCharacter.LFunction",
+      "DirichletCharacter.LFunction_eq_LSeries",
+      "DirichletCharacter.LSeriesSummable_of_one_lt_re",
+      "DirichletCharacter.LSeries_eulerProduct_hasProd"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C7.D6",
+    "status": "covered",
+    "decls": [
+      "Marcus.C7.D6"
+    ],
+    "delta": "equal",
+    "lean_summary": "For a Dirichlet character χ mod f, Mathlib's Gauss sum `gaussSum χ ZMod.stdAddChar` equals `∑_{x=1}^{f} χ(x) ω^x` with `ω = exp(2πi/f)`.",
+    "delta_note": "",
+    "upstream": [
+      "gaussSum",
+      "ZMod.stdAddChar",
+      "ZMod.stdAddChar_apply",
+      "ZMod.toCircle_natCast"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C7.D7",
+    "status": "covered",
+    "decls": [
+      "Marcus.C7.D7"
+    ],
+    "delta": "equal",
+    "lean_summary": "Mathlib's `DirichletCharacter.Even` / `Odd` mean χ(-1) = 1 / χ(-1) = -1, and every complex Dirichlet character is even or odd.",
+    "delta_note": "",
+    "upstream": [
+      "DirichletCharacter.Even",
+      "DirichletCharacter.Odd",
+      "DirichletCharacter.even_or_odd"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C7.D8",
+    "status": "covered",
+    "decls": [
+      "Marcus.C7.D8.a",
+      "Marcus.C7.D8.b"
+    ],
+    "delta": "representation",
+    "lean_summary": "For squarefree m with fundamental discriminant d (d = m or 4m): (a) ℚ(ζ_|d|) contains a square root y of m, so K = ℚ(√m) ⊆ ℚ(ζ_|d|); (b) if m ≠ 1, then X_K = {1, χ_d} with χ_d TauCeti's character of d, χ_d ≠ 1, χ_d is primitive, and its conductor is |disc K|.",
+    "delta_note": "X_K is taken at the level m = |d| (where K embeds, part a); uniqueness of the nontrivial primitive character is expressed as X_K = {1, χ_d}. χ_d is TauCeti's `fundamentalDiscriminantCharCast`, the character of the fundamental discriminant d = disc K, and K is the subfield ℚ(y) of ℚ(ζ_|d|).",
+    "upstream": [
+      "TauCeti.Multiquadratic.fundamentalDiscriminantCharCast",
+      "TauCeti.Multiquadratic.fundamentalDiscriminantGaussSum_sq",
+      "TauCeti.Multiquadratic.exists_sq_mul_eq_fundamentalDiscriminant",
+      "TauCeti.Multiquadratic.isPrimitive_fundamentalDiscriminantCharCast",
+      "TauCeti.Multiquadratic.conductor_fundamentalDiscriminantCharCast",
+      "TauCeti.Multiquadratic.fundamentalDiscriminantCharCast_eq_one_iff",
+      "TauCeti.Multiquadratic.discr_adjoin_singleton_eq_fundamentalDiscriminant",
+      "TauCeti.Multiquadratic.fixedField_fundamentalDiscriminantCharacterSubgroup_eq_adjoin_of_sq_eq",
+      "TauCeti.Multiquadratic.mem_fundamentalDiscriminantCharacterSubgroup_iff",
+      "IntermediateField.fixingSubgroup_fixedField"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C7.D9",
+    "status": "partial",
+    "decls": [
+      "Marcus.C7.D9"
+    ],
+    "delta": "weaker",
+    "lean_summary": "The dossier entry is title-only (like 14 other definition entries); the notion formalized is the cyclotomic units of the full cyclotomic field. `Marcus.Aux.ch7.cyclotomicUnits n` is the subgroup of the unit group of `𝓞 ℚ(ζ_n)` generated by -1, ζ_n and the units `1 + ζ_n + ⋯ + ζ_n^{a-1} = (ζ_n^a - 1)/(ζ_n - 1)` for a prime to n; for n ≥ 2 the theorem shows -1, ζ_n and, for each such a, a unit u with u(ζ_n - 1) = ζ_n^a - 1 all lie in it.",
+    "delta_note": "",
+    "upstream": [
+      "IsPrimitiveRoot.geom_sum_isUnit",
+      "IsPrimitiveRoot.toInteger_isPrimitiveRoot",
+      "geom_sum_mul"
+    ],
+    "gap": "Only the cyclotomic units of the full cyclotomic field ℚ(ζ_n) are defined, by the generators -1, ζ_n and (ζ_n^a - 1)/(ζ_n - 1) for a prime to n (the usual generators when n is a prime power). The cyclotomic units of a general abelian number field are not defined, in particular those of the real subfield ℚ(ζ_p)⁺ (the group C_p of exercise #50). When n is not a prime power, 1 - ζ_n^a is itself a unit and the usual definition also includes these units; they are not generators here. Nothing is proved about the index of the cyclotomic units in the full unit group."
+  },
+  {
+    "id": "T42",
+    "status": "covered",
+    "decls": [
+      "Marcus.T42.a",
+      "Marcus.T42.b",
+      "Marcus.T42.c"
+    ],
+    "delta": "stronger",
+    "lean_summary": "(a) For Re s > 1 the series `∑_{I ≠ 0} ‖I‖^{-s}` converges absolutely with sum ζ_K(s). (b) With r real embeddings, 2t non-real ones, n = [K : ℚ] and κ = 2^r (2π)^t reg/(w √|disc|), some function holomorphic on Re s > 1 - 1/n equals ζ_K(s) - hκ/(s-1) on Re s > 1. (c) (s - 1) ζ_K(s) → hκ as real s → 1⁺.",
+    "delta_note": "Convergence is proved on the complex half-plane Re s > 1 (G7). The extension in (b) is complex-differentiable (holomorphic) on the complex half-plane, which is stronger than continuity for real s > 1 - 1/n. κ is written out explicitly and identified with Mathlib's `dedekindZeta_residue`.",
+    "upstream": [
+      "TauCeti.exists_differentiableOn_eq_dedekindZeta_sub",
+      "NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT",
+      "NumberField.dedekindZeta_residue_def",
+      "TauCeti.summable_idealTerm_one_iff",
+      "TauCeti.LSeries_normCoeff",
+      "NumberField.InfinitePlace.card_real_embeddings",
+      "NumberField.InfinitePlace.card_complex_embeddings"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C7.L1",
+    "status": "covered",
+    "decls": [
+      "Marcus.C7.L1"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For real a_n ∈ [0, 1), the partial products of `∏ (1 - a_n)⁻¹` converge if and only if the partial sums of `∑ a_n` converge.",
+    "delta_note": "The hypothesis a_n → 0 is dropped: it is not needed (each direction forces a_n → 0 anyway), so the Lean statement implies Marcus's.",
+    "upstream": [
+      "Real.add_one_le_exp",
+      "summable_of_sum_range_le",
+      "tendsto_atTop_ciSup",
+      "Summable.tendsto_atTop_zero"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C7.L2",
+    "status": "covered",
+    "decls": [
+      "Marcus.C7.L2"
+    ],
+    "delta": "equal",
+    "lean_summary": "For Re s > 1, ζ_K(s) is the unconditionally convergent product (HasProd) of `(1 - ‖P‖^{-s})⁻¹` over the nonzero prime ideals P of `𝓞 K`.",
+    "delta_note": "",
+    "upstream": [
+      "TauCeti.dedekindZeta_eulerProduct_hasProd"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T43",
+    "status": "covered",
+    "decls": [
+      "Marcus.T43.a",
+      "Marcus.T43.b",
+      "Marcus.T43.c"
+    ],
+    "delta": "equal",
+    "lean_summary": "As real s → 1⁺: (a) the sum of ‖P‖^{-s} over all nonzero primes P of `𝓞 K` minus the sum of p^{-s} over the primes P with f(P|p) = 1 is O(1); (b) the sum over all P minus log(1/(s-1)) is O(1); (c) the sum over the primes of degree one minus log(1/(s-1)) is O(1).",
+    "delta_note": "",
+    "upstream": [
+      "TauCeti.primeIdealZetaSum_higherDegreePrimes_le",
+      "TauCeti.primeIdealZetaSum_univ_sub_log_one_div_sub_one_isBigO",
+      "NumberField.Set.primeIdealZetaSum_def"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T43.C1",
+    "status": "covered",
+    "decls": [
+      "Marcus.T43.C1"
+    ],
+    "delta": "equal",
+    "lean_summary": "For K/ℚ normal of degree n, `(∑_p p^{-s}) / log(1/(s-1)) → 1/n` as s → 1⁺, the sum running over the rational primes splitting completely in K (e = f = 1 at every prime of `𝓞 K` above p).",
+    "delta_note": "",
+    "upstream": [
+      "NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet_one",
+      "NumberField.Chebotarev.frobeniusPrimeSet_one_eq_setOf_ncard_primesOver_eq_finrank",
+      "Ideal.ncard_primesOver_eq_finrank_iff_forall_ramificationIdx_eq_one_and_inertiaDeg_eq_one",
+      "NumberField.Set.hasDirichletDensity_iff_tendsto_div_log_one_div_sub_one",
+      "Rat.HeightOneSpectrum.primesEquiv"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T43.C2",
+    "status": "covered",
+    "decls": [
+      "Marcus.T43.C2.a",
+      "Marcus.T43.C2.b"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For subfields K, L of a field Ω (for example ℂ), finite and normal over ℚ: (a) if only finitely many primes split completely in K but not in L, then L ⊆ K; (b) the same holds when those primes merely have Dirichlet density 0.",
+    "delta_note": "Part (a) is Marcus's statement ('almost all' = all but finitely many). Part (b) weakens the hypothesis to density zero. Ω is any field containing ℚ, which includes subfields of ℂ.",
+    "upstream": [
+      "NumberField.Chebotarev.hasDirichletDensity_setOf_ncard_primesOver_eq_finrank",
+      "Ideal.ncard_primesOver_sup_eq_finrank_iff",
+      "IntermediateField.normalClosure_of_normal",
+      "IntermediateField.le_normalClosure",
+      "NumberField.Set.hasDirichletDensity_of_finite",
+      "NumberField.Set.HasDirichletDensity.of_symmDiff",
+      "IntermediateField.restrictAlgEquiv"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C7.L3",
+    "status": "covered",
+    "decls": [
+      "Marcus.C7.L3"
+    ],
+    "delta": "equal",
+    "lean_summary": "For a finite abelian group G with dual `Ĝ = G →* ℂˣ`: |Ĝ| = |G|; `∑_χ χ(g)` is |G| for g = 1 and 0 for g ≠ 1; for a subgroup H, the number of characters trivial on H is the index [G : H].",
+    "delta_note": "",
+    "upstream": [
+      "CommGroup.card_monoidHom_of_hasEnoughRootsOfUnity",
+      "CommGroup.exists_apply_ne_one_of_hasEnoughRootsOfUnity",
+      "CommGroup.card_domRestrictHom_ker"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C7.L4",
+    "status": "covered",
+    "decls": [
+      "Marcus.C7.L4"
+    ],
+    "delta": "representation",
+    "lean_summary": "If a Dirichlet character mod m is defined mod m₁ and mod m₂ (Mathlib `FactorsThrough`), it is defined mod gcd(m₁, m₂); its conductor is a modulus of definition, divides every modulus of definition, and divides m.",
+    "delta_note": "'Defined mod d' is Mathlib's `FactorsThrough d`; `Marcus.C7.D3` proves it is Marcus's notion. Uniqueness of the minimal conductor is expressed by divisibility into every modulus of definition.",
+    "upstream": [
+      "DirichletCharacter.conductor_dvd_of_mem_conductorSet",
+      "DirichletCharacter.FactorsThrough.mono",
+      "DirichletCharacter.factorsThrough_conductor",
+      "DirichletCharacter.conductor_dvd_level"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T44.C1",
+    "status": "covered",
+    "decls": [
+      "Marcus.T44.C1"
+    ],
+    "delta": "equal",
+    "lean_summary": "For a nontrivial Dirichlet character χ, the partial sums of `∑_{n ≥ 1} χ(n)/n` converge to `L(1, χ)` (Mathlib's L-function at 1), and `L(1, χ) ≠ 0`.",
+    "delta_note": "Proved directly from Mathlib's nonvanishing theorem, without Theorem 44. The first conjunct identifies Mathlib's value at 1 with the sum of the series.",
+    "upstream": [
+      "DirichletCharacter.LFunction_apply_one_ne_zero",
+      "DirichletCharacter.tendsto_sum_Icc_div_LFunction_one"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T44.C3",
+    "status": "covered",
+    "decls": [
+      "Marcus.T44.C3"
+    ],
+    "delta": "representation",
+    "lean_summary": "For every m ≥ 1 and every subfield K of `CyclotomicField m ℚ` (an `IntermediateField`): the product, over the characters χ in X_K = `Marcus.Aux.ch7.charGroupX m K` (C7.D4), of the conductors `χ.conductor` equals `(NumberField.discr K).natAbs` = |disc K|.",
+    "delta_note": "K ⊆ ℚ(ζ_m) is an `IntermediateField ℚ (CyclotomicField m ℚ)`; every such K is abelian, so this is Marcus's hypothesis. X_K is represented by the Dirichlet characters mod m trivial on H (as in C7.D4), not by their primitive versions; f_χ is Mathlib's `DirichletCharacter.conductor`, the least d such that χ factors through (ℤ/d)ˣ, which is the modulus of the primitive character inducing χ. The product is a `finprod` over the finite type X_K, so it is the ordinary finite product. disc(R) for the ring of integers R of K is `NumberField.discr K`.",
+    "upstream": [
+      "TauCeti.ClassFieldTheory.relDiscr_eq_finprod_finitePart_abelianConductor",
+      "TauCeti.ClassFieldTheory.nonempty_algHom_cyclotomicField_iff",
+      "TauCeti.relDiscr_def",
+      "Ideal.absNorm_relNorm",
+      "TauCeti.differentIdeal_ringOfIntegers_rat_eq_int",
+      "NumberField.absNorm_differentIdeal",
+      "DirichletCharacter.factorsThrough_iff_ker_unitsMap",
+      "DirichletCharacter.mem_conductorSet_iff_conductor_dvd",
+      "IntermediateField.fixingSubgroup_adjoin_simple",
+      "AlgHom.fieldRange_of_normal",
+      "IsCyclotomicExtension.algEquiv",
+      "IsPrimitiveRoot.intermediateField_adjoin_isCyclotomicExtension",
+      "IsGalois.fixedField_eq_iff_fixingSubgroup_eq",
+      "IntermediateField.liftAlgEquiv"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "X45",
+    "status": "covered",
+    "decls": [
+      "Marcus.X45.a",
+      "Marcus.X45.b"
+    ],
+    "delta": "stronger",
+    "lean_summary": "(a) ζ_K(s) - hκ/(s-1) agrees on Re s > 1 with a function holomorphic on Re s > 1 - 1/n (κ written out as in T42). (b) For χ ≠ 1, L(s, χ) is entire, and for Re s > 0 the partial sums `∑_{n ≤ N} χ(n) n^{-s}` converge to L(s, χ).",
+    "delta_note": "Part (b) proves holomorphy on all of ℂ, which is more than on Re s > 0, and also shows that the Dirichlet series converges to L(s, χ) on Re s > 0.",
+    "upstream": [
+      "TauCeti.exists_differentiableOn_eq_dedekindZeta_sub",
+      "DirichletCharacter.differentiable_LFunction",
+      "DirichletCharacter.LFunction_eq_mul_integral",
+      "DirichletCharacter.norm_sum_Icc_le_level",
+      "tendsto_sum_mul_atTop_nhds_one_sub_integral₀"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "X46",
+    "status": "covered",
+    "decls": [
+      "Marcus.X46"
+    ],
+    "delta": "representation",
+    "lean_summary": "For number fields K ⊆ L inside a finite Galois extension M/K, `(∑_P ‖P‖^{-s}) / log(1/(s-1)) → 1/[N : K]` as s → 1⁺. Here N is the normal closure of L/K in M, and the sum runs over the primes P of K splitting completely in L (e = f = 1 at every prime of `𝓞 L` above P).",
+    "delta_note": "L is given as an intermediate field of a finite Galois extension M/K, and the normal closure is taken inside M. Every finite extension L/K embeds in such an M (for example its Galois closure), so the statement covers Marcus's.",
+    "upstream": [
+      "NumberField.Chebotarev.hasDirichletDensity_setOf_ncard_primesOver_eq_finrank",
+      "Ideal.ncard_primesOver_eq_finrank_iff_forall_ramificationIdx_eq_one_and_inertiaDeg_eq_one",
+      "NumberField.Set.hasDirichletDensity_iff_tendsto_div_log_one_div_sub_one"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "X47",
+    "status": "covered",
+    "decls": [
+      "Marcus.X47"
+    ],
+    "delta": "equal",
+    "lean_summary": "For monic irreducible f ∈ ℤ[x] with Galois group G over ℚ acting on the complex roots of f, and any multiset μ of degrees: `(∑_p p^{-s}) / log(1/(s-1))` tends to #{σ ∈ G : the cycle lengths of σ, fixed points counted as 1-cycles, are μ} / #G as s → 1⁺. The sum runs over the primes p modulo which f factors into irreducibles of degrees μ.",
+    "delta_note": "The factorization type of f mod p is TauCeti's `Polynomial.factorDegrees` (degrees of the normalized irreducible factors, with multiplicity), and the cycle type is `Equiv.Perm.fullCycleType`. Primes dividing disc f contribute finitely many exceptions and do not affect the density.",
+    "upstream": [
+      "NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet",
+      "TauCeti.NumberField.fullCycleType_galActionHom_restrict_eq_factorDegrees",
+      "Polynomial.Gal.galActionHom_eq_permCongr",
+      "NumberField.Chebotarev.existsUnique_mem_frobeniusPrimeSet",
+      "NumberField.Chebotarev.exists_isArithFrobAt_of_mem_frobeniusPrimeSet_mk",
+      "Ideal.isArithFrobAt_ringOfIntegers_rat_iff",
+      "NumberField.Set.hasDirichletDensity_biUnion_finset",
+      "NumberField.Set.HasDirichletDensity.of_finite_symmDiff",
+      "Polynomial.Monic.separable_map_zmod_iff_not_dvd_discr",
+      "Polynomial.IsPrimitive.Int.irreducible_iff_irreducible_map_cast"
+    ],
+    "gap": "",
+    "transcription_issue": "The dossier names the quantity (the density of primes p modulo which f factors with degrees f_1, ..., f_r) but states no value, so as written it is not a statement. Formalized reading: this density exists and equals the proportion of elements of the Galois group of f whose permutation of the roots of f has cycle lengths f_1, ..., f_r (fixed points counted as 1-cycles). This is the Frobenius cycle-type density theorem named in the dossier's title."
+  },
+  {
+    "id": "X48",
+    "status": "covered",
+    "decls": [
+      "Marcus.X48"
+    ],
+    "delta": "equal",
+    "lean_summary": "For a primitive Dirichlet character χ of conductor f, with τ the Gauss sum of `Marcus.C7.D6` and χ̄ = χ⁻¹ (χ⁻¹(a) = conj χ(a)): τ(χ) τ(χ̄) = χ(-1) f and |τ(χ)| = √f.",
+    "delta_note": "The conjugate character χ̄ is Mathlib's χ⁻¹, and the first conjunct proves this identification.",
+    "upstream": [
+      "DirichletCharacter.gaussSum_mul_gaussSum_inv_eq_neg_one_mul_card_of_isPrimitive",
+      "DirichletCharacter.IsPrimitive.norm_gaussSum",
+      "ZMod.isPrimitive_stdAddChar",
+      "MulChar.star_apply'"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "X49",
+    "status": "covered",
+    "decls": [
+      "Marcus.X49"
+    ],
+    "delta": "representation",
+    "lean_summary": "For every m ≥ 1 and every subfield K of `CyclotomicField m ℚ` (an `IntermediateField`): the product, over the characters χ in X_K = `Marcus.Aux.ch7.charGroupX m K` (C7.D4), of the conductors `χ.conductor` equals `(NumberField.discr K).natAbs` = |disc K|. The proof is the same as for `Marcus.T44.C3` (X49 is stated identically and proved by it).",
+    "delta_note": "K ⊆ ℚ(ζ_m) is an `IntermediateField ℚ (CyclotomicField m ℚ)`; every such K is abelian, so this is Marcus's hypothesis. X_K is represented by the Dirichlet characters mod m trivial on H (as in C7.D4), not by their primitive versions; f_χ is Mathlib's `DirichletCharacter.conductor`, the least d such that χ factors through (ℤ/d)ˣ, which is the modulus of the primitive character inducing χ. The product is a `finprod` over the finite type X_K, so it is the ordinary finite product. disc(R) for the ring of integers R of K is `NumberField.discr K`. The exercise's suggested route through higher ramification groups is not followed; the formula is derived from TauCeti's class-field-theoretic conductor–discriminant formula, with the class-field conductor of each character's field identified with the Dirichlet conductor f_χ via the cyclotomic subfields ℚ(ζ_d) ⊆ ℚ(ζ_m). The statement proved is the theorem the exercises establish.",
+    "upstream": [
+      "TauCeti.ClassFieldTheory.relDiscr_eq_finprod_finitePart_abelianConductor",
+      "TauCeti.ClassFieldTheory.nonempty_algHom_cyclotomicField_iff",
+      "TauCeti.relDiscr_def",
+      "Ideal.absNorm_relNorm",
+      "TauCeti.differentIdeal_ringOfIntegers_rat_eq_int",
+      "NumberField.absNorm_differentIdeal",
+      "DirichletCharacter.factorsThrough_iff_ker_unitsMap",
+      "DirichletCharacter.mem_conductorSet_iff_conductor_dvd",
+      "IntermediateField.fixingSubgroup_adjoin_simple",
+      "AlgHom.fieldRange_of_normal",
+      "IsCyclotomicExtension.algEquiv",
+      "IsPrimitiveRoot.intermediateField_adjoin_isCyclotomicExtension",
+      "IsGalois.fixedField_eq_iff_fixingSubgroup_eq",
+      "IntermediateField.liftAlgEquiv"
+    ],
+    "gap": ""
+  }
+]

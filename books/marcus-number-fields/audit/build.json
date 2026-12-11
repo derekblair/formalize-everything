@@ -1,0 +1,74 @@
+{
+ "commit": "4e4b72f96c93349733ee995e20c511e5e297ca3f",
+ "on_origin": true,
+ "fresh_checkout": true,
+ "seeded_from_local_sources": true,
+ "date": "2026-12-11 05:15 UTC",
+ "steps": {
+  "mathlib_cache_get": {
+   "exit_code": 0,
+   "seconds": 26.2
+  },
+  "tauceti_cache_mapping": {
+   "exit_code": 0,
+   "seconds": 5.2
+  },
+  "batch_00": {
+   "exit_code": 0,
+   "seconds": 15.3
+  },
+  "batch_01": {
+   "exit_code": 0,
+   "seconds": 7.7
+  },
+  "batch_02": {
+   "exit_code": 0,
+   "seconds": 9.8
+  },
+  "batch_03": {
+   "exit_code": 0,
+   "seconds": 29.0
+  },
+  "batch_04": {
+   "exit_code": 0,
+   "seconds": 15.0
+  },
+  "batch_05": {
+   "exit_code": 0,
+   "seconds": 44.0
+  },
+  "batch_06": {
+   "exit_code": 0,
+   "seconds": 11.8
+  },
+  "batch_07": {
+   "exit_code": 0,
+   "seconds": 17.7
+  },
+  "batch_08": {
+   "exit_code": 0,
+   "seconds": 13.2
+  },
+  "batch_09": {
+   "exit_code": 0,
+   "seconds": 7.0
+  },
+  "build": {
+   "exit_code": 0,
+   "seconds": 5.4
+  }
+ },
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "pins": {
+  "TauCeti": "23caf7311c77a86c3a20d58a0b596b6da705bd94",
+  "mathlib": "1b1ccf4b088b32fa3f23f2de1127433254a81e1e"
+ },
+ "exit_code": 0,
+ "jobs": 21847,
+ "compiled_marcus_modules": 60,
+ "build_errors": 0,
+ "forbidden_token_hits": [],
+ "lean_files": 60,
+ "logs": "/tmp/claude-1000/s/821403745974/scratchpad/cleanbuild-logs",
+ "checkout_removed": true
+}

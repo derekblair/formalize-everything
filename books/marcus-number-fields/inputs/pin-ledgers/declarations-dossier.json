@@ -1,0 +1,4088 @@
+[
+  {
+    "name": "Chebotarev.chebotarev_density",
+    "line": 26,
+    "declaration": "theorem chebotarev_density",
+    "private": false,
+    "repo": "CBirkbeck/chebotarev-density",
+    "sha": "c64095e6",
+    "path": "CebotarevDensity/Main.lean",
+    "dossier_names": [],
+    "dossier_lines": [
+      56,
+      567
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Diagnostic declaration only; proof contains sorry at L33; excluded from coverage"
+  },
+  {
+    "name": "TauCeti.dedekindZeta_ofReal_eq_exp_tsum_neg_log_one_sub",
+    "line": 91,
+    "declaration": "theorem dedekindZeta_ofReal_eq_exp_tsum_neg_log_one_sub {s : ℝ} (hs : 1 < s) :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/ArithmeticDirichletSeries/EulerProduct/Logarithm/DedekindZeta/Basic.lean",
+    "dossier_names": [
+      "dedekindZeta_ofReal_eq_exp_tsum_neg_log_one_sub"
+    ],
+    "dossier_lines": [
+      550,
+      661
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.primeIdealTheorem",
+    "line": 39,
+    "declaration": "theorem primeIdealTheorem :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/ArithmeticDirichletSeries/Prime/PrimeIdealTheorem.lean",
+    "dossier_names": [
+      "primeIdealTheorem"
+    ],
+    "dossier_lines": [
+      551
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet",
+    "line": 51,
+    "declaration": "theorem hasDirichletDensity_frobeniusPrimeSet (C : ConjClasses (L ≃ₐ[K] L)) :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/Chebotarev/Density/Chebotarev.lean",
+    "dossier_names": [
+      "NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet",
+      "hasDirichletDensity_frobeniusPrimeSet"
+    ],
+    "dossier_lines": [
+      557,
+      662,
+      666,
+      786,
+      788,
+      812
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.Chebotarev.infinite_frobeniusPrimeSet",
+    "line": 74,
+    "declaration": "theorem infinite_frobeniusPrimeSet (C : ConjClasses (L ≃ₐ[K] L)) :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/Chebotarev/Density/Chebotarev.lean",
+    "dossier_names": [
+      "NumberField.Chebotarev.infinite_frobeniusPrimeSet",
+      "infinite_frobeniusPrimeSet"
+    ],
+    "dossier_lines": [
+      557,
+      666,
+      786
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.Chebotarev.primeCount_primesCongruent_sub_mul_logIntegral_isLittleO",
+    "line": 104,
+    "declaration": "theorem primeCount_primesCongruent_sub_mul_logIntegral_isLittleO [NeZero m]",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/Chebotarev/Density/PrimesCongruent.lean",
+    "dossier_names": [
+      "primeCount_primesCongruent_sub_mul_logIntegral_isLittleO"
+    ],
+    "dossier_lines": [
+      558
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.Chebotarev.hasDirichletDensity_primesCongruent",
+    "line": 119,
+    "declaration": "theorem hasDirichletDensity_primesCongruent (m a : ℕ) [NeZero m]",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/Chebotarev/Density/PrimesCongruent.lean",
+    "dossier_names": [
+      "NumberField.Chebotarev.hasDirichletDensity_primesCongruent"
+    ],
+    "dossier_lines": [
+      558,
+      666,
+      785
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet_one",
+    "line": 77,
+    "declaration": "theorem hasDirichletDensity_frobeniusPrimeSet_one :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/Chebotarev/Density/SplitsCompletely.lean",
+    "dossier_names": [
+      "NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet_one"
+    ],
+    "dossier_lines": [
+      556,
+      662,
+      784
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.Chebotarev.hasDirichletDensity_setOf_ncard_primesOver_eq_finrank",
+    "line": 93,
+    "declaration": "theorem hasDirichletDensity_setOf_ncard_primesOver_eq_finrank (E : IntermediateField K M) :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/Chebotarev/Density/SplitsCompletely.lean",
+    "dossier_names": [
+      "NumberField.Chebotarev.hasDirichletDensity_setOf_ncard_primesOver_eq_finrank",
+      "hasDirichletDensity_setOf_ncard_primesOver_eq_finrank"
+    ],
+    "dossier_lines": [
+      556,
+      662,
+      784
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.ClassFieldTheory.nonempty_algEquiv_hilbertClassField_sqrt_neg_five",
+    "line": 82,
+    "declaration": "theorem nonempty_algEquiv_hilbertClassField_sqrt_neg_five :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/ClassFieldTheory/ClassFields/Examples/SqrtNegFive.lean",
+    "dossier_names": [
+      "nonempty_algEquiv_hilbertClassField_sqrt_neg_five"
+    ],
+    "dossier_lines": [
+      559,
+      666
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.ClassFieldTheory.kroneckerWeber",
+    "line": 178,
+    "declaration": "theorem kroneckerWeber (E : Type) [Field E] [NumberField E] [IsAbelianGalois ℚ E] :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/ClassFieldTheory/ClassFields/KroneckerWeber.lean",
+    "dossier_names": [
+      "TauCeti.ClassFieldTheory.kroneckerWeber"
+    ],
+    "dossier_lines": [
+      18,
+      54,
+      544,
+      656,
+      787
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.ClassFieldTheory.rayClassField",
+    "line": 126,
+    "declaration": "def rayClassField (𝔪 : Modulus K) : IntermediateField K (SeparableClosure K) :=",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/ClassFieldTheory/ClassFields/RayClassField.lean",
+    "dossier_names": [
+      "rayClassField"
+    ],
+    "dossier_lines": [
+      54,
+      559,
+      666
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.ClassFieldTheory.isAdmissibleModulus_iff_le_rayClassField",
+    "line": 170,
+    "declaration": "theorem isAdmissibleModulus_iff_le_rayClassField (ι : L →ₐ[K] SeparableClosure K) :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/ClassFieldTheory/ClassFields/RayClassField.lean",
+    "dossier_names": [
+      "isAdmissibleModulus_iff_le_rayClassField"
+    ],
+    "dossier_lines": [
+      559,
+      666
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.ClassFieldTheory.rayClassArtinEquiv",
+    "line": 212,
+    "declaration": "def rayClassArtinEquiv : RayClassGroup 𝔪 ≃* Gal(rayClassField 𝔪/K) :=",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/ClassFieldTheory/ClassFields/RayClassField.lean",
+    "dossier_names": [
+      "rayClassArtinEquiv"
+    ],
+    "dossier_lines": [
+      54,
+      559,
+      666,
+      812
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.ClassFieldTheory.hilbertClassField",
+    "line": 244,
+    "declaration": "abbrev hilbertClassField : IntermediateField K (SeparableClosure K) :=",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/ClassFieldTheory/ClassFields/RayClassField.lean",
+    "dossier_names": [
+      "hilbertClassField"
+    ],
+    "dossier_lines": [
+      54,
+      559,
+      615,
+      657,
+      666
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.ClassFieldTheory.narrowHilbertClassField",
+    "line": 249,
+    "declaration": "abbrev narrowHilbertClassField : IntermediateField K (SeparableClosure K) :=",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/ClassFieldTheory/ClassFields/RayClassField.lean",
+    "dossier_names": [
+      "narrowHilbertClassField"
+    ],
+    "dossier_lines": [
+      54,
+      559,
+      666
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.ClassFieldTheory.hilbertClassArtinEquiv",
+    "line": 272,
+    "declaration": "def hilbertClassArtinEquiv : ClassGroup (𝓞 K) ≃* Gal(hilbertClassField K/K) :=",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/ClassFieldTheory/ClassFields/RayClassField.lean",
+    "dossier_names": [
+      "hilbertClassArtinEquiv"
+    ],
+    "dossier_lines": [
+      559,
+      666,
+      812
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.ClassFieldTheory.narrowHilbertClassArtinEquiv",
+    "line": 316,
+    "declaration": "def narrowHilbertClassArtinEquiv : NarrowClassGroup K ≃* Gal(narrowHilbertClassField K/K) :=",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/ClassFieldTheory/ClassFields/RayClassField.lean",
+    "dossier_names": [
+      "narrowHilbertClassArtinEquiv"
+    ],
+    "dossier_lines": [
+      559,
+      666
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.ClassFieldTheory.orderOf_idealClass_eq_inertiaDeg",
+    "line": 54,
+    "declaration": "theorem orderOf_idealClass_eq_inertiaDeg (𝔪 : Modulus K) (J : integralIdealsPrimeTo 𝔪)",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/ClassFieldTheory/ClassFields/Splitting.lean",
+    "dossier_names": [
+      "orderOf_idealClass_eq_inertiaDeg"
+    ],
+    "dossier_lines": [
+      559,
+      666
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.ClassFieldTheory.ncard_primesOver_hilbertClassField_eq_finrank_iff",
+    "line": 88,
+    "declaration": "theorem ncard_primesOver_hilbertClassField_eq_finrank_iff (K : Type) [Field K] [NumberField K]",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/ClassFieldTheory/ClassFields/Splitting.lean",
+    "dossier_names": [
+      "ncard_primesOver_hilbertClassField_eq_finrank_iff"
+    ],
+    "dossier_lines": [
+      559,
+      666
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.ClassFieldTheory.multiplicity_relDiscr_eq_finsum_exponent_abelianConductor",
+    "line": 78,
+    "declaration": "theorem multiplicity_relDiscr_eq_finsum_exponent_abelianConductor (M : Type*) [CommMonoid M]",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/ClassFieldTheory/Global/AdmissibleModulus/ConductorDiscriminant.lean",
+    "dossier_names": [
+      "TauCeti.ClassFieldTheory.multiplicity_relDiscr_eq_finsum_exponent_abelianConductor"
+    ],
+    "dossier_lines": [
+      552,
+      763
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.ClassFieldTheory.relDiscr_eq_finprod_finitePart_abelianConductor",
+    "line": 104,
+    "declaration": "theorem relDiscr_eq_finprod_finitePart_abelianConductor (M : Type*) [CommMonoid M]",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/ClassFieldTheory/Global/AdmissibleModulus/ConductorDiscriminant.lean",
+    "dossier_names": [
+      "TauCeti.ClassFieldTheory.relDiscr_eq_finprod_finitePart_abelianConductor",
+      "relDiscr_eq_finprod_finitePart_abelianConductor"
+    ],
+    "dossier_lines": [
+      16,
+      54,
+      552,
+      663,
+      763
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.DirichletCharacter.evenSubgroup",
+    "line": 42,
+    "declaration": "def evenSubgroup : Subgroup (DirichletCharacter R n) where",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/DirichletCharacter/Even.lean",
+    "dossier_names": [
+      "evenSubgroup"
+    ],
+    "dossier_lines": [
+      543
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "DirichletCharacter.gaussSum_mul_gaussSum_inv_eq_card_of_isPrimitive",
+    "line": 55,
+    "declaration": "theorem gaussSum_mul_gaussSum_inv_eq_card_of_isPrimitive",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/DirichletCharacter/GaussSum.lean",
+    "dossier_names": [
+      "gaussSum_mul_gaussSum_inv_eq_card_of_isPrimitive"
+    ],
+    "dossier_lines": [
+      554,
+      663,
+      765
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "DirichletCharacter.IsPrimitive.norm_gaussSum",
+    "line": 94,
+    "declaration": "theorem IsPrimitive.norm_gaussSum {n : ℕ} [NeZero n]",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/DirichletCharacter/GaussSum.lean",
+    "dossier_names": [
+      "IsPrimitive.norm_gaussSum"
+    ],
+    "dossier_lines": [
+      554,
+      663,
+      765
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "DirichletCharacter.two_mul_LFunction_one_eq_sum_mul_cot",
+    "line": 64,
+    "declaration": "theorem two_mul_LFunction_one_eq_sum_mul_cot (hχ : χ.Odd) :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/DirichletCharacter/LFunction/Cotangent.lean",
+    "dossier_names": [
+      "two_mul_LFunction_one_eq_sum_mul_cot"
+    ],
+    "dossier_lines": [
+      554,
+      664,
+      766,
+      823
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "DirichletCharacter.gaussSum_mul_tsum_inv_pow_eq_generalizedBernoulli",
+    "line": 59,
+    "declaration": "theorem gaussSum_mul_tsum_inv_pow_eq_generalizedBernoulli (hχ : χ.IsPrimitive)",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/DirichletCharacter/LValues.lean",
+    "dossier_names": [
+      "gaussSum_mul_tsum_inv_pow_eq_generalizedBernoulli"
+    ],
+    "dossier_lines": [
+      554,
+      664,
+      766
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "DirichletCharacter.IsPrimitive.sum_inv_mul_pi_mul_cot",
+    "line": 134,
+    "declaration": "theorem IsPrimitive.sum_inv_mul_pi_mul_cot {v N : ℕ} [NeZero v] [NeZero N]",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/DirichletCharacter/LValues.lean",
+    "dossier_names": [
+      "IsPrimitive.sum_inv_mul_pi_mul_cot"
+    ],
+    "dossier_lines": [
+      554,
+      766
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.NumberField.Units.regulatorLowerBound_le_regulator",
+    "line": 58,
+    "declaration": "theorem regulatorLowerBound_le_regulator (K : Type*) [Field K] [NumberField K] :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/EffectiveBounds/Regulator.lean",
+    "dossier_names": [
+      "regulatorLowerBound_le_regulator"
+    ],
+    "dossier_lines": [
+      546
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.LFunctions.dedekindZetaC_eq_riemannZeta_mul_LFunction",
+    "line": 100,
+    "declaration": "theorem dedekindZetaC_eq_riemannZeta_mul_LFunction {s : ℂ} (hs : s ≠ 1) :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/LFunctions/DedekindZeta/Quadratic.lean",
+    "dossier_names": [
+      "dedekindZetaC_eq_riemannZeta_mul_LFunction"
+    ],
+    "dossier_lines": [
+      553
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.LSeries.wienerIkehara",
+    "line": 300,
+    "declaration": "theorem wienerIkehara (ha : 0 ≤ a)",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/LSeries/WienerIkehara/SharpCutoff.lean",
+    "dossier_names": [
+      "wienerIkehara"
+    ],
+    "dossier_lines": [
+      551
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.IsCyclotomicExtension.Rat.mem_maximalRealSubfield_iff_star_eq",
+    "line": 96,
+    "declaration": "theorem mem_maximalRealSubfield_iff_star_eq (φ : K →+* ℂ) (x : K) :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/Cyclotomic/MaximalRealSubfield.lean",
+    "dossier_names": [
+      "mem_maximalRealSubfield_iff_star_eq"
+    ],
+    "dossier_lines": [
+      543
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.isBigO_card_idealsLE_sub",
+    "line": 109,
+    "declaration": "theorem isBigO_card_idealsLE_sub :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/DedekindZeta.lean",
+    "dossier_names": [
+      "TauCeti.isBigO_card_idealsLE_sub",
+      "isBigO_card_idealsLE_sub"
+    ],
+    "dossier_lines": [
+      54,
+      548,
+      660,
+      746
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.exists_differentiableOn_eq_dedekindZeta_sub",
+    "line": 154,
+    "declaration": "theorem exists_differentiableOn_eq_dedekindZeta_sub : ∃ G : ℂ → ℂ,",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/DedekindZeta.lean",
+    "dossier_names": [
+      "TauCeti.exists_differentiableOn_eq_dedekindZeta_sub",
+      "exists_differentiableOn_eq_dedekindZeta_sub"
+    ],
+    "dossier_lines": [
+      54,
+      550,
+      661,
+      746,
+      810
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.exists_differentiableOn_eq_LSeries_ofBadPrimes_sub",
+    "line": 168,
+    "declaration": "theorem exists_differentiableOn_eq_LSeries_ofBadPrimes_sub (S : Finset (HeightOneSpectrum (𝓞 K))) :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/DedekindZeta.lean",
+    "dossier_names": [
+      "exists_differentiableOn_eq_LSeries_ofBadPrimes_sub"
+    ],
+    "dossier_lines": [
+      550,
+      661
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.ne_zero_of_eqOn_dedekindZeta",
+    "line": 194,
+    "declaration": "theorem ne_zero_of_eqOn_dedekindZeta {f : ℂ → ℂ} {s : ℂ} (hs : s.re = 1) (hs1 : s ≠ 1)",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/DedekindZeta.lean",
+    "dossier_names": [
+      "ne_zero_of_eqOn_dedekindZeta"
+    ],
+    "dossier_lines": [
+      550
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Submodule.discr_eq_cardQuot_sq_mul_discr",
+    "line": 130,
+    "declaration": "theorem Submodule.discr_eq_cardQuot_sq_mul_discr (L : Submodule ℤ (𝓞 K)) (b : Basis ι ℤ L)",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/Discriminant/OfIntegralBasis.lean",
+    "dossier_names": [
+      "Submodule.discr_eq_cardQuot_sq_mul_discr"
+    ],
+    "dossier_lines": [
+      536,
+      645
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.NumberField.dvd_relDiscr_iff_exists_one_lt_ramificationIdx",
+    "line": 36,
+    "declaration": "theorem dvd_relDiscr_iff_exists_one_lt_ramificationIdx {p : Ideal (𝓞 K)} [p.IsPrime] :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/Discriminant/Ramification.lean",
+    "dossier_names": [
+      "TauCeti.NumberField.dvd_relDiscr_iff_exists_one_lt_ramificationIdx"
+    ],
+    "dossier_lines": [
+      539,
+      651,
+      694
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.NumberField.relDiscr_int_ringOfIntegers",
+    "line": 37,
+    "declaration": "theorem relDiscr_int_ringOfIntegers :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/Discriminant/Relative.lean",
+    "dossier_names": [
+      "relDiscr_int_ringOfIntegers"
+    ],
+    "dossier_lines": [
+      536
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.NumberField.relDiscr_tower",
+    "line": 43,
+    "declaration": "theorem relDiscr_tower {L M : Type*} [Field L] [NumberField L] [Field M] [NumberField M]",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/Discriminant/Relative.lean",
+    "dossier_names": [
+      "TauCeti.NumberField.relDiscr_tower"
+    ],
+    "dossier_lines": [
+      536,
+      646,
+      647,
+      651
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.NumberField.exists_discr_eq_sq_sub_four_mul",
+    "line": 97,
+    "declaration": "theorem exists_discr_eq_sq_sub_four_mul (K : Type*) [Field K] [NumberField K] :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/Discriminant/Stickelberger.lean",
+    "dossier_names": [
+      "exists_discr_eq_sq_sub_four_mul"
+    ],
+    "dossier_lines": [
+      535,
+      647
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.NumberField.discr_emod_four_eq_zero_or_one",
+    "line": 107,
+    "declaration": "theorem discr_emod_four_eq_zero_or_one (K : Type*) [Field K] [NumberField K] :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/Discriminant/Stickelberger.lean",
+    "dossier_names": [
+      "TauCeti.NumberField.discr_emod_four_eq_zero_or_one"
+    ],
+    "dossier_lines": [
+      535,
+      647
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.NumberField.factorizationType_eq_cycleType_isArithFrobAt",
+    "line": 192,
+    "declaration": "theorem factorizationType_eq_cycleType_isArithFrobAt",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/Frobenius/CycleType.lean",
+    "dossier_names": [
+      "factorizationType_eq_cycleType_isArithFrobAt"
+    ],
+    "dossier_lines": [
+      541,
+      655
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.GlobalNumberFields.isBigO_rayClassIdealCountingFunction_sub",
+    "line": 96,
+    "declaration": "theorem isBigO_rayClassIdealCountingFunction_sub (𝔪 : Modulus K) (c : RayClassGroup 𝔪) :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/Global/RayClass/Count/Asymptotic.lean",
+    "dossier_names": [
+      "TauCeti.GlobalNumberFields.isBigO_rayClassIdealCountingFunction_sub",
+      "isBigO_rayClassIdealCountingFunction_sub"
+    ],
+    "dossier_lines": [
+      54,
+      548,
+      660,
+      745,
+      810
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.GlobalNumberFields.rayClassIdealCount",
+    "line": 112,
+    "declaration": "theorem rayClassIdealCount (𝔪 : Modulus K) :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/Global/RayClass/Count/Asymptotic.lean",
+    "dossier_names": [
+      "rayClassIdealCount"
+    ],
+    "dossier_lines": [
+      548,
+      660,
+      745
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "IsDedekindDomain.HeightOneSpectrum.multiplicity_differentIdeal_eq_finsum_card_ramificationGroup_sub_one",
+    "line": 239,
+    "declaration": "theorem multiplicity_differentIdeal_eq_finsum_card_ramificationGroup_sub_one :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/LocalGlobal/Different/Exponent.lean",
+    "dossier_names": [
+      "multiplicity_differentIdeal_eq_finsum_card_ramificationGroup_sub_one"
+    ],
+    "dossier_lines": [
+      540,
+      656,
+      695
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "IsDedekindDomain.HeightOneSpectrum.multiplicity_differentIdeal_eq_ramificationIdx_sub_one_iff_isTamelyRamified",
+    "line": 42,
+    "declaration": "theorem multiplicity_differentIdeal_eq_ramificationIdx_sub_one_iff_isTamelyRamified :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/LocalGlobal/Different/Tame.lean",
+    "dossier_names": [
+      "multiplicity_differentIdeal_eq_ramificationIdx_sub_one_iff_isTamelyRamified"
+    ],
+    "dossier_lines": [
+      540,
+      656,
+      695
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "IsDedekindDomain.HeightOneSpectrum.multiplicity_differentIdeal_le_ramificationIdx_sub_one_add_multiplicity_span",
+    "line": 47,
+    "declaration": "theorem multiplicity_differentIdeal_le_ramificationIdx_sub_one_add_multiplicity_span :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/LocalGlobal/Different/Wild.lean",
+    "dossier_names": [
+      "multiplicity_differentIdeal_le_ramificationIdx_sub_one_add_multiplicity_span"
+    ],
+    "dossier_lines": [
+      540,
+      656,
+      695
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.NumberField.dedekindZeta_eq_riemannZeta_mul_LFunction",
+    "line": 215,
+    "declaration": "theorem dedekindZeta_eq_riemannZeta_mul_LFunction {s : ℂ} (hs : 1 < s.re) :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/Quadratic/DedekindZeta.lean",
+    "dossier_names": [
+      "TauCeti.NumberField.dedekindZeta_eq_riemannZeta_mul_LFunction",
+      "dedekindZeta_eq_riemannZeta_mul_LFunction"
+    ],
+    "dossier_lines": [
+      54,
+      553,
+      664,
+      764
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.NumberField.dedekindZeta_residue_eq_LFunction_one",
+    "line": 225,
+    "declaration": "theorem dedekindZeta_residue_eq_LFunction_one :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/Quadratic/DedekindZeta.lean",
+    "dossier_names": [
+      "dedekindZeta_residue_eq_LFunction_one"
+    ],
+    "dossier_lines": [
+      553
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.NumberField.classNumber_eq_card_units_mul_LFunction_one",
+    "line": 257,
+    "declaration": "theorem classNumber_eq_card_units_mul_LFunction_one :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/Quadratic/DedekindZeta.lean",
+    "dossier_names": [
+      "TauCeti.NumberField.classNumber_eq_card_units_mul_LFunction_one",
+      "classNumber_eq_card_units_mul_LFunction_one"
+    ],
+    "dossier_lines": [
+      553,
+      664,
+      764
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Ideal.ncard_primesOver_sup_eq_finrank_iff",
+    "line": 115,
+    "declaration": "theorem ncard_primesOver_sup_eq_finrank_iff (p : Ideal (𝓞 K)) [p.IsPrime]",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/SplitsCompletely/GaloisClosure.lean",
+    "dossier_names": [
+      "ncard_primesOver_sup_eq_finrank_iff"
+    ],
+    "dossier_lines": [
+      542,
+      655
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Ideal.ncard_primesOver_normalClosure_eq_finrank_iff",
+    "line": 162,
+    "declaration": "theorem ncard_primesOver_normalClosure_eq_finrank_iff (p : Ideal (𝓞 K)) [p.IsPrime]",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/SplitsCompletely/GaloisClosure.lean",
+    "dossier_names": [
+      "ncard_primesOver_normalClosure_eq_finrank_iff"
+    ],
+    "dossier_lines": [
+      542,
+      655
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Ideal.isUnramifiedIn_sup_iff",
+    "line": 210,
+    "declaration": "theorem isUnramifiedIn_sup_iff (p : Ideal (𝓞 K)) (E₁ E₂ : IntermediateField K M) :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/SplitsCompletely/GaloisClosure.lean",
+    "dossier_names": [
+      "isUnramifiedIn_sup_iff"
+    ],
+    "dossier_lines": [
+      542,
+      655
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Ideal.isUnramifiedIn_normalClosure_iff",
+    "line": 248,
+    "declaration": "theorem isUnramifiedIn_normalClosure_iff (p : Ideal (𝓞 K)) (E : IntermediateField K M) :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/SplitsCompletely/GaloisClosure.lean",
+    "dossier_names": [
+      "isUnramifiedIn_normalClosure_iff"
+    ],
+    "dossier_lines": [
+      542,
+      655
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.NumberField.Cubic23.discr_polynomial",
+    "line": 46,
+    "declaration": "theorem discr_polynomial : (X ^ 3 - X ^ 2 + 1 : ℤ[X]).discr = -23 := by",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/WorkedExamples/Cubic23/Invariants.lean",
+    "dossier_names": [
+      "discr_polynomial"
+    ],
+    "dossier_lines": [
+      538
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.NumberField.Cubic23.discr_eq_neg_twenty_three",
+    "line": 87,
+    "declaration": "theorem discr_eq_neg_twenty_three : discr K = -23 := by",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/WorkedExamples/Cubic23/Invariants.lean",
+    "dossier_names": [
+      "discr_eq_neg_twenty_three"
+    ],
+    "dossier_lines": [
+      538
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.NumberField.Cubic23.classNumber_eq_one",
+    "line": 120,
+    "declaration": "theorem classNumber_eq_one : classNumber K = 1 :=",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/WorkedExamples/Cubic23/Invariants.lean",
+    "dossier_names": [
+      "classNumber_eq_one"
+    ],
+    "dossier_lines": [
+      538
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.NumberField.Cubic23.regulator_eq_log",
+    "line": 434,
+    "declaration": "theorem regulator_eq_log (hmin : minpoly ℤ θ = X ^ 3 - X ^ 2 + 1)",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/WorkedExamples/Cubic23/Units.lean",
+    "dossier_names": [
+      "regulator_eq_log"
+    ],
+    "dossier_lines": [
+      546
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.NumberField.dedekindCubic_discr_eq_neg_five_hundred_three",
+    "line": 61,
+    "declaration": "theorem dedekindCubic_discr_eq_neg_five_hundred_three : discr K = -503 := by",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/WorkedExamples/DedekindCubic/Invariants.lean",
+    "dossier_names": [
+      "dedekindCubic_discr_eq_neg_five_hundred_three"
+    ],
+    "dossier_lines": [
+      537
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.NumberField.dedekindCubic_isCommonIndexDivisor_two",
+    "line": 533,
+    "declaration": "theorem dedekindCubic_isCommonIndexDivisor_two : IsCommonIndexDivisor 2 K := by",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/WorkedExamples/DedekindCubic/PrimesOverTwo.lean",
+    "dossier_names": [
+      "dedekindCubic_isCommonIndexDivisor_two"
+    ],
+    "dossier_lines": [
+      537,
+      652
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.NumberField.dedekindCubic_not_isMonogenic",
+    "line": 547,
+    "declaration": "theorem dedekindCubic_not_isMonogenic : ¬ IsMonogenic K :=",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/WorkedExamples/DedekindCubic/PrimesOverTwo.lean",
+    "dossier_names": [
+      "dedekindCubic_not_isMonogenic"
+    ],
+    "dossier_lines": [
+      537,
+      652
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.NumberField.Sqrt5.regulator_eq_log_goldenRatio",
+    "line": 69,
+    "declaration": "theorem regulator_eq_log_goldenRatio (hmin : minpoly ℤ θ = X ^ 2 - X - 1)",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/NumberField/WorkedExamples/Sqrt5/Units.lean",
+    "dossier_names": [
+      "regulator_eq_log_goldenRatio"
+    ],
+    "dossier_lines": [
+      546
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Ideal.ramificationIdx_under_fixedField_smul_eq_relIndex",
+    "line": 62,
+    "declaration": "theorem ramificationIdx_under_fixedField_smul_eq_relIndex (Q : Ideal (𝓞 M)) [Q.IsPrime]",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/RamificationInertia/DoubleCoset/Invariants.lean",
+    "dossier_names": [
+      "Ideal.ramificationIdx_under_fixedField_smul_eq_relIndex"
+    ],
+    "dossier_lines": [
+      541,
+      655
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Ideal.sum_ramificationIdx_mul_inertiaDeg_doubleCoset_eq_finrank",
+    "line": 71,
+    "declaration": "theorem sum_ramificationIdx_mul_inertiaDeg_doubleCoset_eq_finrank",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "23caf731",
+    "path": "TauCeti/NumberTheory/RamificationInertia/DoubleCoset/Invariants.lean",
+    "dossier_names": [
+      "Ideal.sum_ramificationIdx_mul_inertiaDeg_doubleCoset_eq_finrank"
+    ],
+    "dossier_lines": [
+      541,
+      655
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "TauCeti.ClassFieldTheory.multiplicity_relDiscr_eq_finsum_exponent_abelianConductor",
+    "line": 78,
+    "declaration": "theorem multiplicity_relDiscr_eq_finsum_exponent_abelianConductor (M : Type*) [CommMonoid M]",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "8794ab32",
+    "path": "TauCeti/NumberTheory/ClassFieldTheory/Global/AdmissibleModulus/ConductorDiscriminant.lean",
+    "dossier_names": [
+      "TauCeti.ClassFieldTheory.multiplicity_relDiscr_eq_finsum_exponent_abelianConductor"
+    ],
+    "dossier_lines": [
+      552,
+      763
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Historical drift only; not a coverage repin"
+  },
+  {
+    "name": "TauCeti.ClassFieldTheory.relDiscr_eq_finprod_finitePart_abelianConductor",
+    "line": 104,
+    "declaration": "theorem relDiscr_eq_finprod_finitePart_abelianConductor (M : Type*) [CommMonoid M]",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "8794ab32",
+    "path": "TauCeti/NumberTheory/ClassFieldTheory/Global/AdmissibleModulus/ConductorDiscriminant.lean",
+    "dossier_names": [
+      "TauCeti.ClassFieldTheory.relDiscr_eq_finprod_finitePart_abelianConductor",
+      "relDiscr_eq_finprod_finitePart_abelianConductor"
+    ],
+    "dossier_lines": [
+      16,
+      54,
+      552,
+      663,
+      763
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Historical drift only; not a coverage repin"
+  },
+  {
+    "name": "TauCeti.ClassFieldTheory.multiplicity_relDiscr_eq_finsum_exponent_abelianConductor",
+    "line": 78,
+    "declaration": "theorem multiplicity_relDiscr_eq_finsum_exponent_abelianConductor (M : Type*) [CommMonoid M]",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "911e17d6",
+    "path": "TauCeti/NumberTheory/ClassFieldTheory/Global/AdmissibleModulus/ConductorDiscriminant.lean",
+    "dossier_names": [
+      "TauCeti.ClassFieldTheory.multiplicity_relDiscr_eq_finsum_exponent_abelianConductor"
+    ],
+    "dossier_lines": [
+      552,
+      763
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Historical drift only; not a coverage repin"
+  },
+  {
+    "name": "TauCeti.ClassFieldTheory.relDiscr_eq_finprod_finitePart_abelianConductor",
+    "line": 104,
+    "declaration": "theorem relDiscr_eq_finprod_finitePart_abelianConductor (M : Type*) [CommMonoid M]",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "911e17d6",
+    "path": "TauCeti/NumberTheory/ClassFieldTheory/Global/AdmissibleModulus/ConductorDiscriminant.lean",
+    "dossier_names": [
+      "TauCeti.ClassFieldTheory.relDiscr_eq_finprod_finitePart_abelianConductor",
+      "relDiscr_eq_finprod_finitePart_abelianConductor"
+    ],
+    "dossier_lines": [
+      16,
+      54,
+      552,
+      663,
+      763
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Historical drift only; not a coverage repin"
+  },
+  {
+    "name": "TauCeti.LFunctions.dedekindZetaC_eq_prod_LFunction_primitiveCharacter",
+    "line": 105,
+    "declaration": "theorem dedekindZetaC_eq_prod_LFunction_primitiveCharacter {s : ℂ} (hs : s ≠ 1) :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "911e17d6",
+    "path": "TauCeti/NumberTheory/LFunctions/DedekindZeta/Cyclotomic.lean",
+    "dossier_names": [
+      "dedekindZetaC_eq_prod_LFunction_primitiveCharacter"
+    ],
+    "dossier_lines": [
+      531
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Historical drift only; not a coverage repin"
+  },
+  {
+    "name": "TauCeti.NumberField.dedekindZeta_eq_prod_LFunction_primitiveCharacter",
+    "line": 210,
+    "declaration": "theorem dedekindZeta_eq_prod_LFunction_primitiveCharacter {s : ℂ} (hs : 1 < s.re) :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "911e17d6",
+    "path": "TauCeti/NumberTheory/NumberField/Cyclotomic/DedekindZeta.lean",
+    "dossier_names": [
+      "dedekindZeta_eq_prod_LFunction_primitiveCharacter"
+    ],
+    "dossier_lines": [
+      531,
+      767
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Historical drift only; not a coverage repin"
+  },
+  {
+    "name": "TauCeti.NumberField.dedekindZeta_residue_eq_prod_LFunction_one",
+    "line": 244,
+    "declaration": "theorem dedekindZeta_residue_eq_prod_LFunction_one :",
+    "private": false,
+    "repo": "TauCetiProject/TauCeti",
+    "sha": "911e17d6",
+    "path": "TauCeti/NumberTheory/NumberField/Cyclotomic/DedekindZeta.lean",
+    "dossier_names": [
+      "dedekindZeta_residue_eq_prod_LFunction_one"
+    ],
+    "dossier_lines": [
+      531,
+      767
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Historical drift only; not a coverage repin"
+  },
+  {
+    "name": "QuadraticNumberFields.BinaryQuadraticForm.formClassEquivClassGroup",
+    "line": 205,
+    "declaration": "noncomputable def formClassEquivClassGroup (hdneg : d < 0) :",
+    "private": false,
+    "repo": "WangFrankie/QuadraticNumberFields",
+    "sha": "a458ae67",
+    "path": "FormClassGroup/Cox/Equivalence.lean",
+    "dossier_names": [
+      "formClassEquivClassGroup"
+    ],
+    "dossier_lines": [
+      523,
+      659
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "QuadraticNumberFields.ClassGroup.GenusTheory.card_narrowClassGroupTwoTorsion_eq_two_pow_sub_one",
+    "line": 39,
+    "declaration": "theorem card_narrowClassGroupTwoTorsion_eq_two_pow_sub_one :",
+    "private": false,
+    "repo": "WangFrankie/QuadraticNumberFields",
+    "sha": "a458ae67",
+    "path": "QuadraticNumberFields/ClassGroup/GenusTheory/GenusTheorem.lean",
+    "dossier_names": [
+      "card_narrowClassGroupTwoTorsion_eq_two_pow_sub_one"
+    ],
+    "dossier_lines": [
+      524
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "QuadraticNumberFields.ClassGroup.GenusTheory.twoRank_narrowClassGroup_eq_ramifiedPrimeCount_sub_one",
+    "line": 59,
+    "declaration": "theorem twoRank_narrowClassGroup_eq_ramifiedPrimeCount_sub_one :",
+    "private": false,
+    "repo": "WangFrankie/QuadraticNumberFields",
+    "sha": "a458ae67",
+    "path": "QuadraticNumberFields/ClassGroup/GenusTheory/GenusTheorem.lean",
+    "dossier_names": [
+      "twoRank_narrowClassGroup_eq_ramifiedPrimeCount_sub_one"
+    ],
+    "dossier_lines": [
+      524,
+      666
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "QuadraticNumberFields.ClassGroup.GenusTheory.genusCharacterMap_ker_eq_square",
+    "line": 93,
+    "declaration": "theorem genusCharacterMap_ker_eq_square :",
+    "private": false,
+    "repo": "WangFrankie/QuadraticNumberFields",
+    "sha": "a458ae67",
+    "path": "QuadraticNumberFields/ClassGroup/GenusTheory/GenusTheorem.lean",
+    "dossier_names": [
+      "genusCharacterMap_ker_eq_square"
+    ],
+    "dossier_lines": [
+      524
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "CommGroup.twoRank",
+    "line": 70,
+    "declaration": "noncomputable def twoRank : ℕ :=",
+    "private": false,
+    "repo": "WangFrankie/QuadraticNumberFields",
+    "sha": "a458ae67",
+    "path": "QuadraticNumberFields/ClassGroup/TwoRank.lean",
+    "dossier_names": [
+      "twoRank"
+    ],
+    "dossier_lines": [
+      524,
+      666
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "CommGroup.card_squareQuotient_eq_two_pow_twoRank",
+    "line": 75,
+    "declaration": "theorem card_squareQuotient_eq_two_pow_twoRank [Finite (squareQuotient G)] :",
+    "private": false,
+    "repo": "WangFrankie/QuadraticNumberFields",
+    "sha": "a458ae67",
+    "path": "QuadraticNumberFields/ClassGroup/TwoRank.lean",
+    "dossier_names": [
+      "card_squareQuotient_eq_two_pow_twoRank"
+    ],
+    "dossier_lines": [
+      524
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NarrowClassGroup.twoRank",
+    "line": 107,
+    "declaration": "noncomputable abbrev twoRank : ℕ :=",
+    "private": false,
+    "repo": "WangFrankie/QuadraticNumberFields",
+    "sha": "a458ae67",
+    "path": "QuadraticNumberFields/ClassGroup/TwoRank.lean",
+    "dossier_names": [
+      "twoRank"
+    ],
+    "dossier_lines": [
+      524,
+      666
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "QuadraticNumberFields.RingOfIntegers.ringOfIntegers_classification",
+    "line": 190,
+    "declaration": "theorem ringOfIntegers_classification :",
+    "private": false,
+    "repo": "WangFrankie/QuadraticNumberFields",
+    "sha": "a458ae67",
+    "path": "QuadraticNumberFields/RingOfIntegers/Classification.lean",
+    "dossier_names": [
+      "ringOfIntegers_classification"
+    ],
+    "dossier_lines": [
+      521,
+      641
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "QuadraticNumberFields.Splitting.isSplit_iff_legendreSym_eq_one",
+    "line": 113,
+    "declaration": "theorem isSplit_iff_legendreSym_eq_one",
+    "private": false,
+    "repo": "WangFrankie/QuadraticNumberFields",
+    "sha": "a458ae67",
+    "path": "QuadraticNumberFields/Splitting/Qsqrtd/OddPrime.lean",
+    "dossier_names": [
+      "isSplit_iff_legendreSym_eq_one"
+    ],
+    "dossier_lines": [
+      522,
+      652
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "QuadraticNumberFields.Splitting.isInert_iff_legendreSym_eq_neg_one",
+    "line": 174,
+    "declaration": "theorem isInert_iff_legendreSym_eq_neg_one",
+    "private": false,
+    "repo": "WangFrankie/QuadraticNumberFields",
+    "sha": "a458ae67",
+    "path": "QuadraticNumberFields/Splitting/Qsqrtd/OddPrime.lean",
+    "dossier_names": [
+      "isInert_iff_legendreSym_eq_neg_one"
+    ],
+    "dossier_lines": [
+      522,
+      652
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "QuadraticNumberFields.Splitting.isRamified_of_odd_dvd",
+    "line": 270,
+    "declaration": "theorem isRamified_of_odd_dvd",
+    "private": false,
+    "repo": "WangFrankie/QuadraticNumberFields",
+    "sha": "a458ae67",
+    "path": "QuadraticNumberFields/Splitting/Qsqrtd/OddPrime.lean",
+    "dossier_names": [
+      "isRamified_of_odd_dvd"
+    ],
+    "dossier_lines": [
+      522,
+      652
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "QuadraticNumberFields.Splitting.isRamified_two_of_mod_four_ne_one",
+    "line": 185,
+    "declaration": "theorem isRamified_two_of_mod_four_ne_one (hd4 : d % 4 ≠ 1) :",
+    "private": false,
+    "repo": "WangFrankie/QuadraticNumberFields",
+    "sha": "a458ae67",
+    "path": "QuadraticNumberFields/Splitting/Qsqrtd/Two.lean",
+    "dossier_names": [
+      "isRamified_two_of_mod_four_ne_one"
+    ],
+    "dossier_lines": [
+      652
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "QuadraticNumberFields.Splitting.isInert_two_of_mod_eight_eq_five",
+    "line": 207,
+    "declaration": "theorem isInert_two_of_mod_eight_eq_five (hd8 : d % 8 = 5) :",
+    "private": false,
+    "repo": "WangFrankie/QuadraticNumberFields",
+    "sha": "a458ae67",
+    "path": "QuadraticNumberFields/Splitting/Qsqrtd/Two.lean",
+    "dossier_names": [
+      "isInert_two_of_mod_eight_eq_five"
+    ],
+    "dossier_lines": [
+      652
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "QuadraticNumberFields.Splitting.isSplit_two_of_mod_eight_eq_one",
+    "line": 226,
+    "declaration": "theorem isSplit_two_of_mod_eight_eq_one (hd8 : d % 8 = 1) :",
+    "private": false,
+    "repo": "WangFrankie/QuadraticNumberFields",
+    "sha": "a458ae67",
+    "path": "QuadraticNumberFields/Splitting/Qsqrtd/Two.lean",
+    "dossier_names": [
+      "isSplit_two_of_mod_eight_eq_one"
+    ],
+    "dossier_lines": [
+      652
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.IsHilbertClassField",
+    "line": 48,
+    "declaration": "structure IsHilbertClassField (K L : Type u) [Field K] [Field L] [NumberField K]",
+    "private": false,
+    "repo": "facebookresearch/atlas-lean",
+    "sha": "18d1aa39",
+    "path": "MathlibExt/NumberTheory/NumberField/HilbertClassField.lean",
+    "dossier_names": [
+      "IsHilbertClassField"
+    ],
+    "dossier_lines": [
+      568
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.Set.HasPolarDensity",
+    "line": 42,
+    "declaration": "def HasPolarDensity (S : Set (HeightOneSpectrum (𝓞 K))) (ρ : ℚ) : Prop :=",
+    "private": false,
+    "repo": "facebookresearch/atlas-lean",
+    "sha": "18d1aa39",
+    "path": "MathlibExt/NumberTheory/NumberField/PolarDensity.lean",
+    "dossier_names": [
+      "HasPolarDensity"
+    ],
+    "dossier_lines": [
+      568,
+      662
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "IsDedekindDomain.isPrincipalIdealRing_quotient",
+    "line": 16,
+    "declaration": "theorem IsDedekindDomain.isPrincipalIdealRing_quotient {A : Type*} [CommRing A]",
+    "private": false,
+    "repo": "facebookresearch/atlas-lean",
+    "sha": "18d1aa39",
+    "path": "MathlibExt/RingTheory/DedekindDomain/PrincipalIdealQuotient.lean",
+    "dossier_names": [
+      "IsDedekindDomain.isPrincipalIdealRing_quotient"
+    ],
+    "dossier_lines": [
+      568,
+      649
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NUMBER_FIELD_CLASS_GROUP_FINITE",
+    "line": 533,
+    "declaration": "let NUMBER_FIELD_CLASS_GROUP_FINITE = prove",
+    "private": false,
+    "repo": "jrh13/hol-light",
+    "sha": "2828953e",
+    "path": "ANT/classgroup.ml",
+    "dossier_names": [
+      "NUMBER_FIELD_CLASS_GROUP_FINITE"
+    ],
+    "dossier_lines": [
+      58,
+      595
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "HOL Light comparison only; not a Lean declaration"
+  },
+  {
+    "name": "CYCLOTOMIC_FIELD_RING_OF_INTEGERS",
+    "line": 1029,
+    "declaration": "let CYCLOTOMIC_FIELD_RING_OF_INTEGERS = prove",
+    "private": false,
+    "repo": "jrh13/hol-light",
+    "sha": "2828953e",
+    "path": "ANT/cyclotomic_integers.ml",
+    "dossier_names": [
+      "CYCLOTOMIC_FIELD_RING_OF_INTEGERS"
+    ],
+    "dossier_lines": [
+      15,
+      58,
+      595
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "HOL Light comparison only; not a Lean declaration"
+  },
+  {
+    "name": "NUMBER_FIELD_IDEAL_COUNT_BOUNDS",
+    "line": 1139,
+    "declaration": "let NUMBER_FIELD_IDEAL_COUNT_BOUNDS = prove",
+    "private": false,
+    "repo": "jrh13/hol-light",
+    "sha": "2828953e",
+    "path": "ANT/dedekind_zeta.ml",
+    "dossier_names": [
+      "NUMBER_FIELD_IDEAL_COUNT_BOUNDS"
+    ],
+    "dossier_lines": [
+      596
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "HOL Light comparison only; not a Lean declaration"
+  },
+  {
+    "name": "NUMBER_FIELD_COMPOSITUM_DISCRIMINANT",
+    "line": 1895,
+    "declaration": "let NUMBER_FIELD_COMPOSITUM_DISCRIMINANT = prove",
+    "private": false,
+    "repo": "jrh13/hol-light",
+    "sha": "2828953e",
+    "path": "ANT/discriminant_compositum.ml",
+    "dossier_names": [
+      "NUMBER_FIELD_COMPOSITUM_DISCRIMINANT"
+    ],
+    "dossier_lines": [
+      594
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "HOL Light comparison only; not a Lean declaration"
+  },
+  {
+    "name": "NUMBER_FIELD_FROBENIUS_DENSITY",
+    "line": 1533,
+    "declaration": "let NUMBER_FIELD_FROBENIUS_DENSITY = prove",
+    "private": false,
+    "repo": "jrh13/hol-light",
+    "sha": "2828953e",
+    "path": "ANT/frobenius_density.ml",
+    "dossier_names": [
+      "NUMBER_FIELD_FROBENIUS_DENSITY"
+    ],
+    "dossier_lines": [
+      58,
+      595
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "HOL Light comparison only; not a Lean declaration"
+  },
+  {
+    "name": "NUMBER_FIELD_DIFFERENT_HILBERT_FORMULA",
+    "line": 699,
+    "declaration": "let NUMBER_FIELD_DIFFERENT_HILBERT_FORMULA = prove",
+    "private": false,
+    "repo": "jrh13/hol-light",
+    "sha": "2828953e",
+    "path": "ANT/hilbert_formula.ml",
+    "dossier_names": [
+      "NUMBER_FIELD_DIFFERENT_HILBERT_FORMULA"
+    ],
+    "dossier_lines": [
+      58,
+      595
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "HOL Light comparison only; not a Lean declaration"
+  },
+  {
+    "name": "NUMBER_FIELD_IDEAL_MINKOWSKI_NORM",
+    "line": 568,
+    "declaration": "let NUMBER_FIELD_IDEAL_MINKOWSKI_NORM = prove",
+    "private": false,
+    "repo": "jrh13/hol-light",
+    "sha": "2828953e",
+    "path": "ANT/minkowski_theory.ml",
+    "dossier_names": [],
+    "dossier_lines": [
+      596
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "HOL Light comparison only; not a Lean declaration"
+  },
+  {
+    "name": "NUMBER_FIELD_REGULATOR",
+    "line": 946,
+    "declaration": "let NUMBER_FIELD_REGULATOR = prove",
+    "private": false,
+    "repo": "jrh13/hol-light",
+    "sha": "2828953e",
+    "path": "ANT/regulator.ml",
+    "dossier_names": [
+      "NUMBER_FIELD_REGULATOR"
+    ],
+    "dossier_lines": [
+      595
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "HOL Light comparison only; not a Lean declaration"
+  },
+  {
+    "name": "NUMBER_FIELD_DISCRIMINANT_MOD_4",
+    "line": 264,
+    "declaration": "let NUMBER_FIELD_DISCRIMINANT_MOD_4 = prove",
+    "private": false,
+    "repo": "jrh13/hol-light",
+    "sha": "2828953e",
+    "path": "ANT/stickelberger.ml",
+    "dossier_names": [
+      "NUMBER_FIELD_DISCRIMINANT_MOD_4"
+    ],
+    "dossier_lines": [
+      595
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "HOL Light comparison only; not a Lean declaration"
+  },
+  {
+    "name": "NUMBER_FIELD_FUNDAMENTAL_UNITS",
+    "line": 741,
+    "declaration": "let NUMBER_FIELD_FUNDAMENTAL_UNITS = prove",
+    "private": false,
+    "repo": "jrh13/hol-light",
+    "sha": "2828953e",
+    "path": "ANT/unit_theorem.ml",
+    "dossier_names": [
+      "NUMBER_FIELD_FUNDAMENTAL_UNITS"
+    ],
+    "dossier_lines": [
+      58,
+      595
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "HOL Light comparison only; not a Lean declaration"
+  },
+  {
+    "name": "QuadraticAlgebra.Int.isIntegralClosure_iff",
+    "line": 254,
+    "declaration": "protected theorem isIntegralClosure_iff :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/Algebra/QuadraticAlgebra/Int.lean",
+    "dossier_names": [
+      "QuadraticAlgebra.Int.isIntegralClosure_iff"
+    ],
+    "dossier_lines": [
+      498,
+      641
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "QuadraticAlgebra.Int.isIntegrallyClosed_iff",
+    "line": 269,
+    "declaration": "protected theorem isIntegrallyClosed_iff :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/Algebra/QuadraticAlgebra/Int.lean",
+    "dossier_names": [
+      "isIntegrallyClosed_iff"
+    ],
+    "dossier_lines": [
+      498
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "QuadraticAlgebra.Int.algEquivIntegralClosure",
+    "line": 281,
+    "declaration": "noncomputable def algEquivIntegralClosure (h : Int.IsFundamentalDiscr (discr a b)) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/Algebra/QuadraticAlgebra/Int.lean",
+    "dossier_names": [
+      "algEquivIntegralClosure"
+    ],
+    "dossier_lines": [
+      498,
+      641
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Complex.hasSum_taylorSeries_neg_log",
+    "line": 280,
+    "declaration": "lemma hasSum_taylorSeries_neg_log {z : ℂ} (hz : ‖z‖ < 1) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/Analysis/SpecialFunctions/Complex/LogBounds.lean",
+    "dossier_names": [
+      "Complex.hasSum_taylorSeries_neg_log"
+    ],
+    "dossier_lines": [
+      496,
+      824
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "IsGalois.intermediateFieldEquivSubgroup",
+    "line": 371,
+    "declaration": "def intermediateFieldEquivSubgroup [FiniteDimensional F E] [IsGalois F E] :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/FieldTheory/Galois/Basic.lean",
+    "dossier_names": [
+      "IsGalois.intermediateFieldEquivSubgroup"
+    ],
+    "dossier_lines": [
+      665
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Field.exists_primitive_element",
+    "line": 209,
+    "declaration": "theorem exists_primitive_element : ∃ α : E, F⟮α⟯ = ⊤ := by",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/FieldTheory/PrimitiveElement.lean",
+    "dossier_names": [
+      "Field.exists_primitive_element"
+    ],
+    "dossier_lines": [
+      665
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure",
+    "line": 66,
+    "declaration": "theorem exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure [NormedAddCommGroup E]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/MeasureTheory/Group/GeometryOfNumbers.lean",
+    "dossier_names": [
+      "MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure",
+      "exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure"
+    ],
+    "dossier_lines": [
+      496,
+      657,
+      708
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "IsCyclotomicExtension.discr_prime_pow_ne_two",
+    "line": 63,
+    "declaration": "theorem discr_prime_pow_ne_two [IsCyclotomicExtension {p ^ (k + 1)} K L] [hp : Fact p.Prime]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/Cyclotomic/Discriminant.lean",
+    "dossier_names": [
+      "IsCyclotomicExtension.discr_prime_pow_ne_two"
+    ],
+    "dossier_lines": [
+      646
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "IsCyclotomicExtension.discr_odd_prime",
+    "line": 195,
+    "declaration": "theorem discr_odd_prime [IsCyclotomicExtension {p} K L] [hp : Fact p.Prime]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/Cyclotomic/Discriminant.lean",
+    "dossier_names": [
+      "IsCyclotomicExtension.discr_odd_prime"
+    ],
+    "dossier_lines": [
+      646
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "IsCyclotomicExtension.autEquivPow",
+    "line": 76,
+    "declaration": "noncomputable def autEquivPow (h : Irreducible (cyclotomic n K)) : Gal(L/K) ≃* (ZMod n)ˣ :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/Cyclotomic/Gal.lean",
+    "dossier_names": [
+      "IsCyclotomicExtension.autEquivPow"
+    ],
+    "dossier_lines": [
+      643,
+      654
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "DirichletCharacter.conductor",
+    "line": 245,
+    "declaration": "noncomputable def conductor : ℕ := sInf (conductorSet χ)",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/DirichletCharacter/Basic.lean",
+    "dossier_names": [
+      "conductor"
+    ],
+    "dossier_lines": [
+      495,
+      663
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "DirichletCharacter.IsPrimitive",
+    "line": 291,
+    "declaration": "def IsPrimitive : Prop := conductor χ = n",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/DirichletCharacter/Basic.lean",
+    "dossier_names": [
+      "IsPrimitive"
+    ],
+    "dossier_lines": [
+      495,
+      663
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "EulerProduct.eulerProduct",
+    "line": 210,
+    "declaration": "theorem eulerProduct (hsum : Summable (‖f ·‖)) (hf₀ : f 0 = 0) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/EulerProduct/Basic.lean",
+    "dossier_names": [
+      "eulerProduct"
+    ],
+    "dossier_lines": [
+      495,
+      661
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "fermatLastTheoremFour",
+    "line": 266,
+    "declaration": "theorem fermatLastTheoremFour : FermatLastTheoremFor 4 := by",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/FLT/Four.lean",
+    "dossier_names": [
+      "fermatLastTheoremFour"
+    ],
+    "dossier_lines": [
+      639
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "fermatLastTheoremThree_case_1",
+    "line": 69,
+    "declaration": "theorem fermatLastTheoremThree_case_1 {a b c : ℤ} (hdvd : ¬ 3 ∣ a * b * c) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/FLT/Three.lean",
+    "dossier_names": [
+      "fermatLastTheoremThree_case_1"
+    ],
+    "dossier_lines": [
+      639
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "fermatLastTheoremThree",
+    "line": 752,
+    "declaration": "public theorem fermatLastTheoremThree : FermatLastTheoremFor 3 := by",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/FLT/Three.lean",
+    "dossier_names": [
+      "fermatLastTheoremThree"
+    ],
+    "dossier_lines": [
+      639
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Int.IsFundamentalDiscr",
+    "line": 41,
+    "declaration": "def IsFundamentalDiscr (D : ℤ) : Prop :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/FundamentalDiscriminant.lean",
+    "dossier_names": [
+      "Int.IsFundamentalDiscr"
+    ],
+    "dossier_lines": [
+      498
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Int.IsFundamentalDiscr.emod_four_eq_zero_or_one",
+    "line": 55,
+    "declaration": "theorem IsFundamentalDiscr.emod_four_eq_zero_or_one (h : IsFundamentalDiscr D) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/FundamentalDiscriminant.lean",
+    "dossier_names": [
+      "Int.IsFundamentalDiscr.emod_four_eq_zero_or_one"
+    ],
+    "dossier_lines": [
+      498
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Int.isFundamentalDiscr_iff_squarefree",
+    "line": 60,
+    "declaration": "theorem isFundamentalDiscr_iff_squarefree :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/FundamentalDiscriminant.lean",
+    "dossier_names": [
+      "Int.isFundamentalDiscr_iff_squarefree"
+    ],
+    "dossier_lines": [
+      498
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "KummerDedekind.normalizedFactors_ideal_map_eq_normalizedFactors_min_poly_mk_map",
+    "line": 134,
+    "declaration": "theorem normalizedFactors_ideal_map_eq_normalizedFactors_min_poly_mk_map (hI : IsMaximal I)",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/KummerDedekind.lean",
+    "dossier_names": [
+      "KummerDedekind.normalizedFactors_ideal_map_eq_normalizedFactors_min_poly_mk_map"
+    ],
+    "dossier_lines": [
+      652,
+      691
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "KummerDedekind.normalizedFactorsMapEquivNormalizedFactorsMinPolyMk_symm_apply_eq_span",
+    "line": 212,
+    "declaration": "theorem normalizedFactorsMapEquivNormalizedFactorsMinPolyMk_symm_apply_eq_span",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/KummerDedekind.lean",
+    "dossier_names": [
+      "normalizedFactorsMapEquivNormalizedFactorsMinPolyMk_symm_apply_eq_span"
+    ],
+    "dossier_lines": [
+      691
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "DirichletCharacter.LFunction",
+    "line": 60,
+    "declaration": "noncomputable def LFunction (χ : DirichletCharacter ℂ N) (s : ℂ) : ℂ := ZMod.LFunction χ s",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/LSeries/DirichletContinuation.lean",
+    "dossier_names": [
+      "DirichletCharacter.LFunction",
+      "LFunction"
+    ],
+    "dossier_lines": [
+      495,
+      663
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "DirichletCharacter.LFunction_ne_zero_of_one_le_re",
+    "line": 404,
+    "declaration": "theorem LFunction_ne_zero_of_one_le_re ⦃s : ℂ⦄ (hχs : χ ≠ 1 ∨ s ≠ 1) (hs : 1 ≤ s.re) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/LSeries/Nonvanishing.lean",
+    "dossier_names": [
+      "DirichletCharacter.LFunction_ne_zero_of_one_le_re"
+    ],
+    "dossier_lines": [
+      495,
+      663,
+      761
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "jacobiSym.quadratic_reciprocity",
+    "line": 423,
+    "declaration": "theorem quadratic_reciprocity {a b : ℕ} (ha : Odd a) (hb : Odd b) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/LegendreSymbol/JacobiSymbol.lean",
+    "dossier_names": [
+      "jacobiSym.quadratic_reciprocity"
+    ],
+    "dossier_lines": [
+      654
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "legendreSym.quadratic_reciprocity",
+    "line": 107,
+    "declaration": "theorem quadratic_reciprocity (hp : p ≠ 2) (hq : q ≠ 2) (hpq : p ≠ q) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/LegendreSymbol/QuadraticReciprocity.lean",
+    "dossier_names": [
+      "legendreSym.quadratic_reciprocity"
+    ],
+    "dossier_lines": [
+      654
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.RingOfIntegers.minpoly_coe",
+    "line": 264,
+    "declaration": "theorem minpoly_coe (x : 𝓞 K) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Basic.lean",
+    "dossier_names": [
+      "NumberField.RingOfIntegers.minpoly_coe"
+    ],
+    "dossier_lines": [
+      641
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.RingOfIntegers.isIntegral_coe",
+    "line": 268,
+    "declaration": "theorem isIntegral_coe (x : 𝓞 K) : IsIntegral ℤ (algebraMap _ K x) :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Basic.lean",
+    "dossier_names": [
+      "NumberField.RingOfIntegers.isIntegral_coe"
+    ],
+    "dossier_lines": [
+      641
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.RingOfIntegers.basis",
+    "line": 327,
+    "declaration": "noncomputable def basis : Basis (Free.ChooseBasisIndex ℤ (𝓞 K)) ℤ (𝓞 K) :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Basic.lean",
+    "dossier_names": [
+      "NumberField.RingOfIntegers.basis"
+    ],
+    "dossier_lines": [
+      645
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.RingOfIntegers.algebraMap.injective",
+    "line": 383,
+    "declaration": "theorem algebraMap.injective : Function.Injective (algebraMap (𝓞 K) (𝓞 L)) :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Basic.lean",
+    "dossier_names": [
+      "NumberField.RingOfIntegers.algebraMap.injective"
+    ],
+    "dossier_lines": [
+      642
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.RingOfIntegers.rank",
+    "line": 416,
+    "declaration": "theorem RingOfIntegers.rank : Module.finrank ℤ (𝓞 K) = Module.finrank ℚ K :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Basic.lean",
+    "dossier_names": [
+      "NumberField.RingOfIntegers.rank"
+    ],
+    "dossier_lines": [
+      645
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.mixedEmbedding.minkowskiBound",
+    "line": 444,
+    "declaration": "noncomputable def minkowskiBound : ℝ≥0∞ :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/CanonicalEmbedding/ConvexBody.lean",
+    "dossier_names": [
+      "NumberField.mixedEmbedding.minkowskiBound"
+    ],
+    "dossier_lines": [
+      659,
+      709
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.mixedEmbedding.exists_ne_zero_mem_ideal_of_norm_le",
+    "line": 583,
+    "declaration": "theorem exists_ne_zero_mem_ideal_of_norm_le {B : ℝ}",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/CanonicalEmbedding/ConvexBody.lean",
+    "dossier_names": [
+      "exists_ne_zero_mem_ideal_of_norm_le"
+    ],
+    "dossier_lines": [
+      709
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.mixedEmbedding.fundamentalCone.volume_normLeOne",
+    "line": 839,
+    "declaration": "theorem volume_normLeOne : volume (normLeOne K) =",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/CanonicalEmbedding/NormLeOne.lean",
+    "dossier_names": [
+      "volume_normLeOne"
+    ],
+    "dossier_lines": [
+      52,
+      660
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.RingOfIntegers.instFintypeClassGroup",
+    "line": 59,
+    "declaration": "noncomputable instance instFintypeClassGroup : Fintype (ClassGroup (𝓞 K)) :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/ClassNumber.lean",
+    "dossier_names": [
+      "NumberField.RingOfIntegers.instFintypeClassGroup"
+    ],
+    "dossier_lines": [
+      657,
+      711
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.exists_ideal_in_class_of_norm_le",
+    "line": 78,
+    "declaration": "theorem exists_ideal_in_class_of_norm_le (C : ClassGroup (𝓞 K)) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/ClassNumber.lean",
+    "dossier_names": [
+      "NumberField.exists_ideal_in_class_of_norm_le"
+    ],
+    "dossier_lines": [
+      657,
+      711,
+      713
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "IsCyclotomicExtension.Rat.isIntegralClosure_adjoin_singleton_of_prime_pow",
+    "line": 82,
+    "declaration": "theorem isIntegralClosure_adjoin_singleton_of_prime_pow [hcycl : IsCyclotomicExtension {p ^ k} ℚ K]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Cyclotomic/Basic.lean",
+    "dossier_names": [
+      "isIntegralClosure_adjoin_singleton_of_prime_pow"
+    ],
+    "dossier_lines": [
+      646
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "IsCyclotomicExtension.Rat.isIntegralClosure_adjoin_singleton_of_prime",
+    "line": 127,
+    "declaration": "theorem isIntegralClosure_adjoin_singleton_of_prime [hcycl : IsCyclotomicExtension {p} ℚ K]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Cyclotomic/Basic.lean",
+    "dossier_names": [
+      "isIntegralClosure_adjoin_singleton_of_prime"
+    ],
+    "dossier_lines": [
+      646
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "IsCyclotomicExtension.Rat.isIntegralClosure_adjoin_singleton",
+    "line": 802,
+    "declaration": "theorem isIntegralClosure_adjoin_singleton {ζ : K} [hcycl : IsCyclotomicExtension {n} ℚ K]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Cyclotomic/Basic.lean",
+    "dossier_names": [
+      "isIntegralClosure_adjoin_singleton"
+    ],
+    "dossier_lines": [
+      646
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "IsCyclotomicExtension.Rat.galEquivZMod",
+    "line": 60,
+    "declaration": "noncomputable abbrev galEquivZMod : Gal(K/ℚ) ≃* (ZMod n)ˣ :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Cyclotomic/Galois.lean",
+    "dossier_names": [
+      "IsCyclotomicExtension.Rat.galEquivZMod"
+    ],
+    "dossier_lines": [
+      643
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "IsCyclotomicExtension.Rat.ncard_primesOver_of_prime_pow",
+    "line": 136,
+    "declaration": "theorem ncard_primesOver_of_prime_pow :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Cyclotomic/Ideal.lean",
+    "dossier_names": [
+      "ncard_primesOver_of_prime_pow"
+    ],
+    "dossier_lines": [
+      652
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "IsCyclotomicExtension.Rat.inertiaDeg_eq_of_prime_pow",
+    "line": 158,
+    "declaration": "theorem inertiaDeg_eq_of_prime_pow (P : Ideal (𝓞 K)) [hP₁ : P.IsPrime] [hP₂ : P.LiesOver 𝒑] :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Cyclotomic/Ideal.lean",
+    "dossier_names": [
+      "inertiaDeg_eq_of_prime_pow"
+    ],
+    "dossier_lines": [
+      652
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "IsCyclotomicExtension.Rat.ramificationIdx_eq_of_prime_pow",
+    "line": 163,
+    "declaration": "theorem ramificationIdx_eq_of_prime_pow (P : Ideal (𝓞 K)) [hP₁ : P.IsPrime] [hP₂ : P.LiesOver 𝒑] :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Cyclotomic/Ideal.lean",
+    "dossier_names": [
+      "ramificationIdx_eq_of_prime_pow"
+    ],
+    "dossier_lines": [
+      652
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.dedekindZeta",
+    "line": 50,
+    "declaration": "def dedekindZeta (s : ℂ) :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/DedekindZeta.lean",
+    "dossier_names": [
+      "NumberField.dedekindZeta"
+    ],
+    "dossier_lines": [
+      661
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT",
+    "line": 78,
+    "declaration": "theorem tendsto_sub_one_mul_dedekindZeta_nhdsGT :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/DedekindZeta.lean",
+    "dossier_names": [
+      "NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT",
+      "tendsto_sub_one_mul_dedekindZeta_nhdsGT"
+    ],
+    "dossier_lines": [
+      52,
+      504,
+      661,
+      743
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.Set.HasDirichletDensity",
+    "line": 81,
+    "declaration": "def HasDirichletDensity (δ : ℝ) : Prop :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/DirichletDensity.lean",
+    "dossier_names": [
+      "HasDirichletDensity"
+    ],
+    "dossier_lines": [
+      662,
+      788
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.sign_discr",
+    "line": 58,
+    "declaration": "theorem sign_discr :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Discriminant/Basic.lean",
+    "dossier_names": [
+      "NumberField.sign_discr"
+    ],
+    "dossier_lines": [
+      647
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.mixedEmbedding.covolume_idealLattice",
+    "line": 136,
+    "declaration": "theorem _root_.NumberField.mixedEmbedding.covolume_idealLattice (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Discriminant/Basic.lean",
+    "dossier_names": [
+      "NumberField.mixedEmbedding.covolume_idealLattice"
+    ],
+    "dossier_lines": [
+      657,
+      710
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.exists_ne_zero_mem_ideal_of_norm_le_mul_sqrt_discr",
+    "line": 147,
+    "declaration": "theorem exists_ne_zero_mem_ideal_of_norm_le_mul_sqrt_discr (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Discriminant/Basic.lean",
+    "dossier_names": [
+      "NumberField.exists_ne_zero_mem_ideal_of_norm_le_mul_sqrt_discr"
+    ],
+    "dossier_lines": [
+      657,
+      710,
+      713
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.abs_discr_ge",
+    "line": 244,
+    "declaration": "theorem abs_discr_ge (h : 1 < finrank ℚ K) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Discriminant/Basic.lean",
+    "dossier_names": [
+      "NumberField.abs_discr_ge"
+    ],
+    "dossier_lines": [
+      710
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.abs_discr_gt_two",
+    "line": 275,
+    "declaration": "theorem abs_discr_gt_two (h : 1 < finrank ℚ K) : 2 < |discr K| := by",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Discriminant/Basic.lean",
+    "dossier_names": [
+      "NumberField.abs_discr_gt_two"
+    ],
+    "dossier_lines": [
+      657,
+      710
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.finite_of_discr_bdd",
+    "line": 496,
+    "declaration": "theorem _root_.NumberField.finite_of_discr_bdd :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Discriminant/Basic.lean",
+    "dossier_names": [
+      "NumberField.finite_of_discr_bdd"
+    ],
+    "dossier_lines": [
+      657,
+      659,
+      710
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.discr_ne_zero",
+    "line": 41,
+    "declaration": "theorem discr_ne_zero : discr K ≠ 0 := by",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Discriminant/Defs.lean",
+    "dossier_names": [
+      "NumberField.discr_ne_zero"
+    ],
+    "dossier_lines": [
+      645
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.discr_eq_discr",
+    "line": 45,
+    "declaration": "theorem discr_eq_discr {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Basis ι ℤ (𝓞 K)) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Discriminant/Defs.lean",
+    "dossier_names": [
+      "NumberField.discr_eq_discr"
+    ],
+    "dossier_lines": [
+      645
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Algebra.discr_eq_discr_of_toMatrix_coeff_isIntegral",
+    "line": 98,
+    "declaration": "theorem Algebra.discr_eq_discr_of_toMatrix_coeff_isIntegral [NumberField K]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Discriminant/Defs.lean",
+    "dossier_names": [
+      "Algebra.discr_eq_discr_of_toMatrix_coeff_isIntegral"
+    ],
+    "dossier_lines": [
+      645
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.absNorm_differentIdeal",
+    "line": 42,
+    "declaration": "lemma absNorm_differentIdeal : (differentIdeal ℤ 𝒪).absNorm = (discr K).natAbs := by",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Discriminant/Different.lean",
+    "dossier_names": [
+      "NumberField.absNorm_differentIdeal"
+    ],
+    "dossier_lines": [
+      651,
+      690
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.natAbs_discr_eq_natAbs_discr_pow_mul_natAbs_discr_pow",
+    "line": 149,
+    "declaration": "theorem natAbs_discr_eq_natAbs_discr_pow_mul_natAbs_discr_pow (K₁ K₂ : IntermediateField ℚ L)",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Discriminant/Different.lean",
+    "dossier_names": [
+      "NumberField.natAbs_discr_eq_natAbs_discr_pow_mul_natAbs_discr_pow",
+      "natAbs_discr_eq_natAbs_discr_pow_mul_natAbs_discr_pow"
+    ],
+    "dossier_lines": [
+      52,
+      646
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.not_dvd_discr_iff_forall_liesOver",
+    "line": 165,
+    "declaration": "lemma not_dvd_discr_iff_forall_liesOver [IsIntegralClosure 𝒪 ℤ K] {p : ℤ} (hp : Prime p) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Discriminant/Different.lean",
+    "dossier_names": [
+      "NumberField.not_dvd_discr_iff_forall_liesOver",
+      "not_dvd_discr_iff_forall_liesOver"
+    ],
+    "dossier_lines": [
+      52,
+      651,
+      690
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.not_dvd_discr_iff_isUnramifiedIn",
+    "line": 191,
+    "declaration": "lemma not_dvd_discr_iff_isUnramifiedIn [IsIntegralClosure 𝒪 ℤ K] {p : ℤ} (hp : Prime p) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Discriminant/Different.lean",
+    "dossier_names": [
+      "NumberField.not_dvd_discr_iff_isUnramifiedIn",
+      "not_dvd_discr_iff_isUnramifiedIn"
+    ],
+    "dossier_lines": [
+      52,
+      651,
+      690
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.equivReindex",
+    "line": 33,
+    "declaration": "abbrev equivReindex : (K →+* ℂ) ≃ ChooseBasisIndex ℤ (𝓞 K) :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/EquivReindex.lean",
+    "dossier_names": [
+      "NumberField.equivReindex"
+    ],
+    "dossier_lines": [
+      827
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.exists_not_isUnramifiedIn",
+    "line": 31,
+    "declaration": "lemma NumberField.exists_not_isUnramifiedIn (H : Module.finrank ℚ K ≠ 1) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/ExistsRamified.lean",
+    "dossier_names": [
+      "NumberField.exists_not_isUnramifiedIn"
+    ],
+    "dossier_lines": [
+      657,
+      712
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.Ideal.tendsto_norm_le_and_mk_eq_div_atTop",
+    "line": 80,
+    "declaration": "theorem tendsto_norm_le_and_mk_eq_div_atTop :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Ideal/Asymptotics.lean",
+    "dossier_names": [
+      "NumberField.Ideal.tendsto_norm_le_and_mk_eq_div_atTop",
+      "tendsto_norm_le_and_mk_eq_div_atTop"
+    ],
+    "dossier_lines": [
+      52,
+      504,
+      660,
+      742
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.Ideal.tendsto_norm_le_div_atTop₀",
+    "line": 128,
+    "declaration": "theorem tendsto_norm_le_div_atTop₀ :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Ideal/Asymptotics.lean",
+    "dossier_names": [
+      "NumberField.Ideal.tendsto_norm_le_div_atTop₀",
+      "tendsto_norm_le_div_atTop₀"
+    ],
+    "dossier_lines": [
+      504,
+      660,
+      742
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.Ideal.tendsto_norm_le_div_atTop",
+    "line": 152,
+    "declaration": "theorem tendsto_norm_le_div_atTop :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Ideal/Asymptotics.lean",
+    "dossier_names": [
+      "NumberField.Ideal.tendsto_norm_le_div_atTop",
+      "tendsto_norm_le_div_atTop"
+    ],
+    "dossier_lines": [
+      52,
+      504,
+      660,
+      742
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.Ideal.primesOverSpanEquivMonicFactorsMod",
+    "line": 195,
+    "declaration": "def primesOverSpanEquivMonicFactorsMod (hp : ¬ p ∣ exponent θ) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Ideal/KummerDedekind.lean",
+    "dossier_names": [
+      "NumberField.Ideal.primesOverSpanEquivMonicFactorsMod"
+    ],
+    "dossier_lines": [
+      652,
+      692
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.Ideal.primesOverSpanEquivMonicFactorsMod_symm_apply_eq_span",
+    "line": 217,
+    "declaration": "theorem primesOverSpanEquivMonicFactorsMod_symm_apply_eq_span (hp : ¬ p ∣ exponent θ) {Q : ℤ[X]}",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Ideal/KummerDedekind.lean",
+    "dossier_names": [
+      "primesOverSpanEquivMonicFactorsMod_symm_apply_eq_span"
+    ],
+    "dossier_lines": [
+      692
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.Embeddings.pow_eq_one_of_norm_le_one",
+    "line": 124,
+    "declaration": "theorem pow_eq_one_of_norm_le_one {x : K} (hx₀ : x ≠ 0) (hxi : IsIntegral ℤ x)",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/InfinitePlace/Embeddings.lean",
+    "dossier_names": [
+      "NumberField.Embeddings.pow_eq_one_of_norm_le_one"
+    ],
+    "dossier_lines": [
+      647
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.RingOfIntegers.norm",
+    "line": 51,
+    "declaration": "noncomputable def norm : 𝓞 L →* 𝓞 K :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Norm.lean",
+    "dossier_names": [
+      "NumberField.RingOfIntegers.norm"
+    ],
+    "dossier_lines": [
+      644
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.isUnit_iff_norm",
+    "line": 58,
+    "declaration": "theorem NumberField.isUnit_iff_norm [NumberField K] {x : 𝓞 K} :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Units/Basic.lean",
+    "dossier_names": [
+      "NumberField.isUnit_iff_norm"
+    ],
+    "dossier_lines": [
+      644
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.Units.torsion",
+    "line": 145,
+    "declaration": "def torsion : Subgroup (𝓞 K)ˣ := CommGroup.torsion (𝓞 K)ˣ",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Units/Basic.lean",
+    "dossier_names": [
+      "NumberField.Units.torsion"
+    ],
+    "dossier_lines": [
+      658,
+      725
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.Units.mem_torsion",
+    "line": 151,
+    "declaration": "theorem mem_torsion {x : (𝓞 K)ˣ} :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Units/Basic.lean",
+    "dossier_names": [
+      "NumberField.Units.mem_torsion",
+      "mem_torsion"
+    ],
+    "dossier_lines": [
+      658,
+      725
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.Units.torsionOrder",
+    "line": 174,
+    "declaration": "def torsionOrder : ℕ := Nat.card (torsion K)",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Units/Basic.lean",
+    "dossier_names": [
+      "NumberField.Units.torsionOrder"
+    ],
+    "dossier_lines": [
+      725
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.Units.logEmbedding",
+    "line": 84,
+    "declaration": "def _root_.NumberField.Units.logEmbedding :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Units/DirichletTheorem.lean",
+    "dossier_names": [
+      "NumberField.Units.logEmbedding"
+    ],
+    "dossier_lines": [
+      726
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.Units.dirichletUnitTheorem.logEmbedding_ker",
+    "line": 127,
+    "declaration": "theorem logEmbedding_ker : (logEmbedding K).ker = (torsion K).toAddSubgroup := by",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Units/DirichletTheorem.lean",
+    "dossier_names": [
+      "NumberField.Units.dirichletUnitTheorem.logEmbedding_ker"
+    ],
+    "dossier_lines": [
+      726
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.Units.unitLattice",
+    "line": 174,
+    "declaration": "noncomputable def _root_.NumberField.Units.unitLattice :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Units/DirichletTheorem.lean",
+    "dossier_names": [
+      "NumberField.Units.unitLattice"
+    ],
+    "dossier_lines": [
+      726
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.Units.rank",
+    "line": 359,
+    "declaration": "def rank : ℕ := Fintype.card (InfinitePlace K) - 1",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Units/DirichletTheorem.lean",
+    "dossier_names": [
+      "NumberField.Units.rank"
+    ],
+    "dossier_lines": [
+      658,
+      726
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.Units.instZLattice_unitLattice",
+    "line": 374,
+    "declaration": "instance instZLattice_unitLattice : IsZLattice ℝ (unitLattice K) where",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Units/DirichletTheorem.lean",
+    "dossier_names": [
+      "NumberField.Units.instZLattice_unitLattice"
+    ],
+    "dossier_lines": [
+      658,
+      726
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.Units.logEmbeddingEquiv",
+    "line": 416,
+    "declaration": "def logEmbeddingEquiv :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Units/DirichletTheorem.lean",
+    "dossier_names": [
+      "NumberField.Units.logEmbeddingEquiv"
+    ],
+    "dossier_lines": [
+      658,
+      726
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.Units.basisModTorsion",
+    "line": 466,
+    "declaration": "def basisModTorsion : Basis (Fin (rank K)) ℤ (Additive ((𝓞 K)ˣ ⧸ (torsion K))) :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Units/DirichletTheorem.lean",
+    "dossier_names": [
+      "NumberField.Units.basisModTorsion"
+    ],
+    "dossier_lines": [
+      658,
+      726
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.Units.fundSystem",
+    "line": 476,
+    "declaration": "def fundSystem : Fin (rank K) → (𝓞 K)ˣ :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Units/DirichletTheorem.lean",
+    "dossier_names": [
+      "NumberField.Units.fundSystem"
+    ],
+    "dossier_lines": [
+      658,
+      726
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.Units.exist_unique_eq_mul_prod",
+    "line": 506,
+    "declaration": "theorem exist_unique_eq_mul_prod (x : (𝓞 K)ˣ) : ∃! ζe : torsion K × (Fin (rank K) → ℤ),",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Units/DirichletTheorem.lean",
+    "dossier_names": [
+      "NumberField.Units.exist_unique_eq_mul_prod"
+    ],
+    "dossier_lines": [
+      658,
+      726
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "NumberField.Units.regulator",
+    "line": 267,
+    "declaration": "def regulator : ℝ := ZLattice.covolume (unitLattice K)",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/NumberField/Units/Regulator.lean",
+    "dossier_names": [
+      "regulator"
+    ],
+    "dossier_lines": [
+      660
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "PythagoreanTriple.classified",
+    "line": 516,
+    "declaration": "theorem classified : h.IsClassified := by",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/PythagoreanTriples.lean",
+    "dossier_names": [
+      "PythagoreanTriple.classified"
+    ],
+    "dossier_lines": [
+      639
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Ideal.sum_ramification_inertia",
+    "line": 608,
+    "declaration": "theorem sum_ramification_inertia {p : Ideal R} [p.IsMaximal] (hp0 : p ≠ ⊥) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/RamificationInertia/Basic.lean",
+    "dossier_names": [
+      "Ideal.sum_ramification_inertia"
+    ],
+    "dossier_lines": [
+      650
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Ideal.isPretransitive_of_isGaloisGroup",
+    "line": 132,
+    "declaration": "instance isPretransitive_of_isGaloisGroup : MulAction.IsPretransitive G (primesOver p B) where",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/RamificationInertia/Galois.lean",
+    "dossier_names": [
+      "Ideal.isPretransitive_of_isGaloisGroup"
+    ],
+    "dossier_lines": [
+      650
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Ideal.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn",
+    "line": 222,
+    "declaration": "theorem ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/RamificationInertia/Galois.lean",
+    "dossier_names": [
+      "Ideal.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn"
+    ],
+    "dossier_lines": [
+      650
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Ideal.card_stabilizer_eq_card_inertia_mul_finrank",
+    "line": 285,
+    "declaration": "theorem card_stabilizer_eq_card_inertia_mul_finrank (p : Ideal R) [p.IsPrime]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/RamificationInertia/Galois.lean",
+    "dossier_names": [
+      "Ideal.card_stabilizer_eq_card_inertia_mul_finrank"
+    ],
+    "dossier_lines": [
+      653
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Ideal.card_inertia_eq_ramificationIdxIn",
+    "line": 315,
+    "declaration": "lemma card_inertia_eq_ramificationIdxIn [IsDomain R] [IsDomain S] [Module.Finite R S] [Flat R S]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/RamificationInertia/Galois.lean",
+    "dossier_names": [
+      "Ideal.card_inertia_eq_ramificationIdxIn"
+    ],
+    "dossier_lines": [
+      653
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Ideal.card_stabilizer_eq",
+    "line": 328,
+    "declaration": "lemma card_stabilizer_eq [IsDomain R] [IsDomain S] [Module.Finite R S] [Flat R S]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/RamificationInertia/Galois.lean",
+    "dossier_names": [
+      "Ideal.card_stabilizer_eq"
+    ],
+    "dossier_lines": [
+      653
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "IsDecompositionField",
+    "line": 201,
+    "declaration": "class IsDecompositionField [MulSemiringAction Gal(L/K) B] extends",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/RamificationInertia/HilbertTheory.lean",
+    "dossier_names": [
+      "IsDecompositionField"
+    ],
+    "dossier_lines": [
+      653
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "IsInertiaField",
+    "line": 215,
+    "declaration": "class IsInertiaField [MulSemiringAction Gal(L/K) B] extends",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/RamificationInertia/HilbertTheory.lean",
+    "dossier_names": [
+      "IsInertiaField"
+    ],
+    "dossier_lines": [
+      653
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "IsInertiaField.rank_decompositionField",
+    "line": 366,
+    "declaration": "theorem IsInertiaField.rank_decompositionField [IsGalois K L] [Algebra K D] [Algebra K E]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/RamificationInertia/HilbertTheory.lean",
+    "dossier_names": [
+      "IsInertiaField.rank_decompositionField"
+    ],
+    "dossier_lines": [
+      653
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "IsDecompositionField.ramificationIdx_eq",
+    "line": 465,
+    "declaration": "theorem ramificationIdx_eq :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/RamificationInertia/HilbertTheory.lean",
+    "dossier_names": [
+      "IsDecompositionField.ramificationIdx_eq"
+    ],
+    "dossier_lines": [
+      653
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "IsDecompositionField.inertiaDeg_eq",
+    "line": 478,
+    "declaration": "theorem inertiaDeg_eq :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/RamificationInertia/HilbertTheory.lean",
+    "dossier_names": [
+      "IsDecompositionField.inertiaDeg_eq"
+    ],
+    "dossier_lines": [
+      653
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Ideal.inertiaDeg'_algebra_tower",
+    "line": 227,
+    "declaration": "theorem inertiaDeg'_algebra_tower (p : Ideal R) (P : Ideal S) (I : Ideal T) [p.IsMaximal]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/RamificationInertia/Inertia.lean",
+    "dossier_names": [
+      "Ideal.inertiaDeg'_algebra_tower"
+    ],
+    "dossier_lines": [
+      650
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Ideal.ramificationIdx'_algebra_tower",
+    "line": 398,
+    "declaration": "theorem ramificationIdx'_algebra_tower [IsDedekindDomain S] [IsDedekindDomain T]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/RamificationInertia/Ramification.lean",
+    "dossier_names": [
+      "Ideal.ramificationIdx'_algebra_tower"
+    ],
+    "dossier_lines": [
+      650
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Nat.Prime.sq_add_sq",
+    "line": 36,
+    "declaration": "theorem Nat.Prime.sq_add_sq {p : ℕ} [Fact p.Prime] (hp : p % 4 ≠ 3) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/NumberTheory/SumTwoSquares.lean",
+    "dossier_names": [
+      "Nat.Prime.sq_add_sq"
+    ],
+    "dossier_lines": [
+      639
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "IsDedekindDomain",
+    "line": 149,
+    "declaration": "class IsDedekindDomain : Prop",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/Basic.lean",
+    "dossier_names": [
+      "IsDedekindDomain"
+    ],
+    "dossier_lines": [
+      649
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "differentIdeal",
+    "line": 481,
+    "declaration": "noncomputable def differentIdeal : Ideal B :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/Different.lean",
+    "dossier_names": [
+      "differentIdeal"
+    ],
+    "dossier_lines": [
+      651,
+      689,
+      808
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "differentIdeal_eq_differentIdeal_mul_differentIdeal",
+    "line": 572,
+    "declaration": "theorem differentIdeal_eq_differentIdeal_mul_differentIdeal (C : Type*) [IsDomain B] [CommRing C]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/Different.lean",
+    "dossier_names": [
+      "differentIdeal_eq_differentIdeal_mul_differentIdeal"
+    ],
+    "dossier_lines": [
+      651
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "aeval_derivative_mem_differentIdeal",
+    "line": 677,
+    "declaration": "lemma aeval_derivative_mem_differentIdeal",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/Different.lean",
+    "dossier_names": [
+      "aeval_derivative_mem_differentIdeal"
+    ],
+    "dossier_lines": [
+      651,
+      689
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "not_dvd_differentIdeal_iff",
+    "line": 916,
+    "declaration": "theorem not_dvd_differentIdeal_iff",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/Different.lean",
+    "dossier_names": [
+      "not_dvd_differentIdeal_iff"
+    ],
+    "dossier_lines": [
+      651,
+      689
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "FractionalIdeal.mul_inv_cancel_of_le_one",
+    "line": 158,
+    "declaration": "theorem mul_inv_cancel_of_le_one (hI0 : I ≠ ⊥) (hI : (I * (I : FractionalIdeal A⁰ K)⁻¹)⁻¹ ≤ 1) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/Ideal/Basic.lean",
+    "dossier_names": [
+      "FractionalIdeal.mul_inv_cancel_of_le_one"
+    ],
+    "dossier_lines": [
+      649
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Ideal.dvd_iff_le",
+    "line": 387,
+    "declaration": "theorem Ideal.dvd_iff_le {I J : Ideal A} : I ∣ J ↔ J ≤ I :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/Ideal/Basic.lean",
+    "dossier_names": [
+      "Ideal.dvd_iff_le"
+    ],
+    "dossier_lines": [
+      649
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Ideal.uniqueFactorizationMonoid",
+    "line": 428,
+    "declaration": "instance Ideal.uniqueFactorizationMonoid : UniqueFactorizationMonoid (Ideal A) :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/Ideal/Basic.lean",
+    "dossier_names": [
+      "Ideal.uniqueFactorizationMonoid"
+    ],
+    "dossier_lines": [
+      649
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Ideal.gcd_eq_sup",
+    "line": 340,
+    "declaration": "theorem gcd_eq_sup (I J : Ideal A) : gcd I J = I ⊔ J := rfl",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/Ideal/Lemmas.lean",
+    "dossier_names": [
+      "Ideal.gcd_eq_sup"
+    ],
+    "dossier_lines": [
+      649
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Ideal.isCoprime_iff_gcd",
+    "line": 345,
+    "declaration": "theorem isCoprime_iff_gcd {I J : Ideal A} : IsCoprime I J ↔ gcd I J = 1 := by",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/Ideal/Lemmas.lean",
+    "dossier_names": [
+      "Ideal.isCoprime_iff_gcd"
+    ],
+    "dossier_lines": [
+      649
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "IsDedekindDomain.adjoin_union_eq_top_of_isCoprime_differentialIdeal",
+    "line": 274,
+    "declaration": "theorem adjoin_union_eq_top_of_isCoprime_differentialIdeal [Module.Free A R₂]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/LinearDisjoint.lean",
+    "dossier_names": [
+      "IsDedekindDomain.adjoin_union_eq_top_of_isCoprime_differentialIdeal"
+    ],
+    "dossier_lines": [
+      646
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "IsPrincipalIdealRing.of_finite_primes",
+    "line": 167,
+    "declaration": "theorem IsPrincipalIdealRing.of_finite_primes [IsDedekindDomain R]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/PID.lean",
+    "dossier_names": [
+      "IsPrincipalIdealRing.of_finite_primes"
+    ],
+    "dossier_lines": [
+      649
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "IsPrincipalIdealRing.of_isDedekindDomain_of_uniqueFactorizationMonoid",
+    "line": 244,
+    "declaration": "theorem IsPrincipalIdealRing.of_isDedekindDomain_of_uniqueFactorizationMonoid",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/DedekindDomain/PID.lean",
+    "dossier_names": [
+      "IsPrincipalIdealRing.of_isDedekindDomain_of_uniqueFactorizationMonoid"
+    ],
+    "dossier_lines": [
+      649,
+      659
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Algebra.discr_def",
+    "line": 71,
+    "declaration": "theorem discr_def [Fintype ι] (b : ι → B) : discr A b = (traceMatrix A b).det := rfl",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Discriminant.lean",
+    "dossier_names": [
+      "Algebra.discr_def"
+    ],
+    "dossier_lines": [
+      494,
+      645
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two",
+    "line": 144,
+    "declaration": "theorem discr_eq_det_embeddingsMatrixReindex_pow_two",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Discriminant.lean",
+    "dossier_names": [
+      "Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two"
+    ],
+    "dossier_lines": [
+      494,
+      645
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Algebra.discr_powerBasis_eq_prod",
+    "line": 151,
+    "declaration": "theorem discr_powerBasis_eq_prod (e : Fin pb.dim ≃ (L →ₐ[K] E)) [Algebra.IsSeparable K L] :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Discriminant.lean",
+    "dossier_names": [
+      "Algebra.discr_powerBasis_eq_prod"
+    ],
+    "dossier_lines": [
+      494,
+      645
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Algebra.discr_powerBasis_eq_norm",
+    "line": 198,
+    "declaration": "theorem discr_powerBasis_eq_norm [Algebra.IsSeparable K L] :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Discriminant.lean",
+    "dossier_names": [
+      "Algebra.discr_powerBasis_eq_norm"
+    ],
+    "dossier_lines": [
+      494,
+      645
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "AlgHom.IsArithFrobAt",
+    "line": 55,
+    "declaration": "def AlgHom.IsArithFrobAt (φ : S →ₐ[R] S) (Q : Ideal S) : Prop :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Frobenius.lean",
+    "dossier_names": [
+      "AlgHom.IsArithFrobAt"
+    ],
+    "dossier_lines": [
+      493,
+      655
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "IsArithFrobAt",
+    "line": 184,
+    "declaration": "abbrev IsArithFrobAt {M : Type*} [Monoid M] [MulSemiringAction M S] [SMulCommClass M R S]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Frobenius.lean",
+    "dossier_names": [
+      "IsArithFrobAt"
+    ],
+    "dossier_lines": [
+      493,
+      655
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "arithFrobAt",
+    "line": 261,
+    "declaration": "def _root_.arithFrobAt [Q.IsPrime] [Finite (S ⧸ Q)] : G :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Frobenius.lean",
+    "dossier_names": [
+      "_root_.arithFrobAt",
+      "arithFrobAt"
+    ],
+    "dossier_lines": [
+      493,
+      655
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "isConj_arithFrobAt",
+    "line": 273,
+    "declaration": "lemma _root_.isConj_arithFrobAt",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Frobenius.lean",
+    "dossier_names": [
+      "isConj_arithFrobAt"
+    ],
+    "dossier_lines": [
+      655
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Ideal.absNorm",
+    "line": 261,
+    "declaration": "noncomputable def Ideal.absNorm [IsDedekindDomain S] :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Ideal/Norm/AbsNorm.lean",
+    "dossier_names": [
+      "Ideal.absNorm"
+    ],
+    "dossier_lines": [
+      650,
+      808
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Ideal.absNorm_apply",
+    "line": 288,
+    "declaration": "theorem Ideal.absNorm_apply [IsDedekindDomain S] [Infinite S] (I : Ideal S) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Ideal/Norm/AbsNorm.lean",
+    "dossier_names": [
+      "Ideal.absNorm_apply"
+    ],
+    "dossier_lines": [
+      650
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Ideal.quotientInfRingEquivPiQuotient",
+    "line": 248,
+    "declaration": "noncomputable def quotientInfRingEquivPiQuotient (f : ι → Ideal R)",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Ideal/Quotient/Operations.lean",
+    "dossier_names": [
+      "Ideal.quotientInfRingEquivPiQuotient"
+    ],
+    "dossier_lines": [
+      649
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "IsIntegral.of_finite",
+    "line": 71,
+    "declaration": "theorem IsIntegral.of_finite [Module.Finite R B] (x : B) : IsIntegral R x :=",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/IntegralClosure/Algebra/Basic.lean",
+    "dossier_names": [
+      "IsIntegral.of_finite"
+    ],
+    "dossier_lines": [
+      642
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "IsIntegral.of_mem_of_fg",
+    "line": 88,
+    "declaration": "theorem IsIntegral.of_mem_of_fg (S : Subalgebra R B)",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/IntegralClosure/Algebra/Basic.lean",
+    "dossier_names": [
+      "IsIntegral.of_mem_of_fg"
+    ],
+    "dossier_lines": [
+      642
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "IsIntegralClosure.tower_top",
+    "line": 567,
+    "declaration": "lemma IsIntegralClosure.tower_top {B C : Type*} [CommSemiring C] [CommRing B]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/IntegralClosure/IsIntegralClosure/Basic.lean",
+    "dossier_names": [
+      "IsIntegralClosure.tower_top"
+    ],
+    "dossier_lines": [
+      642
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Algebra.norm_eq_matrix_det",
+    "line": 82,
+    "declaration": "theorem norm_eq_matrix_det [Fintype ι] [DecidableEq ι] (b : Basis ι R S) (s : S) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Norm/Defs.lean",
+    "dossier_names": [
+      "Algebra.norm_eq_matrix_det"
+    ],
+    "dossier_lines": [
+      494,
+      644
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Algebra.norm_norm",
+    "line": 200,
+    "declaration": "theorem Algebra.norm_norm {A} [Ring A] [Algebra R A] [Algebra S A]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Norm/Transitivity.lean",
+    "dossier_names": [
+      "Algebra.norm_norm"
+    ],
+    "dossier_lines": [
+      494,
+      644
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Algebra.norm_eq_prod_embeddings",
+    "line": 261,
+    "declaration": "theorem norm_eq_prod_embeddings [Algebra.IsSeparable K L] [IsAlgClosed E]",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Norm/Transitivity.lean",
+    "dossier_names": [
+      "Algebra.norm_eq_prod_embeddings"
+    ],
+    "dossier_lines": [
+      494,
+      644
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "trace_eq_sum_embeddings",
+    "line": 250,
+    "declaration": "theorem trace_eq_sum_embeddings [FiniteDimensional K L] [Algebra.IsSeparable K L] {x : L} :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Trace/Basic.lean",
+    "dossier_names": [
+      "trace_eq_sum_embeddings"
+    ],
+    "dossier_lines": [
+      494,
+      644
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "Algebra.trace_eq_matrix_trace",
+    "line": 86,
+    "declaration": "theorem trace_eq_matrix_trace [DecidableEq ι] (b : Basis ι R S) (s : S) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/Trace/Defs.lean",
+    "dossier_names": [
+      "Algebra.trace_eq_matrix_trace"
+    ],
+    "dossier_lines": [
+      494,
+      644
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  },
+  {
+    "name": "ZMod.isCyclic_units_of_prime_pow",
+    "line": 206,
+    "declaration": "theorem isCyclic_units_of_prime_pow (p : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) (n : ℕ) :",
+    "private": false,
+    "repo": "leanprover-community/mathlib4",
+    "sha": "7e4e7fce",
+    "path": "Mathlib/RingTheory/ZMod/UnitsCyclic.lean",
+    "dossier_names": [
+      "ZMod.isCyclic_units_of_prime_pow"
+    ],
+    "dossier_lines": [
+      665
+    ],
+    "status": "VERIFIED (source only)",
+    "note": "Source-verified dossier citation; coverage scope governed by mapping"
+  }
+]

@@ -1,0 +1,421 @@
+[
+  {
+    "id": "T6",
+    "status": "covered",
+    "decls": [
+      "Marcus.T6"
+    ],
+    "delta": "equal",
+    "lean_summary": "For α : Fin n → K (n = finrank ℚ K) and any enumeration σ : Fin n ≃ (K →+* ℂ) of the embeddings, `(det [σ i (α j)]) ^ 2 = det [Tr_{K/ℚ}(α i * α j)]` in ℂ.",
+    "delta_note": "Marcus's `disc(α₁, …, αₙ)` is written out as the square of the embedding determinant; the statement holds for every enumeration of the embeddings.",
+    "upstream": [
+      "Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two",
+      "Algebra.discr_def",
+      "Algebra.embeddingsMatrixReindex",
+      "Matrix.det_transpose",
+      "RingHom.equivRatAlgHom"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T6.C",
+    "status": "covered",
+    "decls": [
+      "Marcus.T6.C"
+    ],
+    "delta": "equal",
+    "lean_summary": "For α : Fin n → K and an enumeration σ of the embeddings K →+* ℂ, `(det [σ i (α j)]) ^ 2` is the image of a rational number, and the image of a rational integer when every `α i` is integral over ℤ.",
+    "delta_note": "As in T6, `disc` is written out as the squared embedding determinant.",
+    "upstream": [
+      "Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two",
+      "Algebra.discr_def",
+      "Algebra.discr_isIntegral",
+      "IsIntegrallyClosed.isIntegral_iff"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T7",
+    "status": "covered",
+    "decls": [
+      "Marcus.T7"
+    ],
+    "delta": "representation",
+    "lean_summary": "For α : Fin n → K: `Algebra.discr ℚ α = 0 ↔ ¬ LinearIndependent ℚ α`, and (α is linearly independent and spans K over ℚ) ↔ `Algebra.discr ℚ α ≠ 0`.",
+    "delta_note": "`disc(α₁, …, αₙ)` is Mathlib's `Algebra.discr ℚ α` (determinant of the trace matrix), which Theorem 6 (`Marcus.T6`) identifies with Marcus's squared embedding determinant. 'Form a ℚ-basis' is stated as linear independence together with spanning.",
+    "upstream": [
+      "Algebra.discr_not_zero_of_basis",
+      "Algebra.discr_zero_of_not_linearIndependent",
+      "basisOfLinearIndependentOfCardEqFinrank",
+      "coe_basisOfLinearIndependentOfCardEqFinrank"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T8",
+    "status": "covered",
+    "decls": [
+      "Marcus.T8"
+    ],
+    "delta": "representation",
+    "lean_summary": "If `Algebra.adjoin ℚ {α} = ⊤` and c : Fin n ≃ (minpoly ℚ α).rootSet ℂ enumerates the conjugates of α, then the image in ℂ of `Algebra.discr ℚ (fun i => α ^ i)` is `∏_{r < s} (c r - c s) ^ 2`, and `Algebra.discr ℚ (fun i => α ^ i) = (-1) ^ (n choose 2) * N_{K/ℚ}(f'(α))` with f = minpoly ℚ α.",
+    "delta_note": "`disc(α₁, …, αₙ)` is Mathlib's `Algebra.discr ℚ α` (determinant of the trace matrix), which Theorem 6 (`Marcus.T6`) identifies with Marcus's squared embedding determinant. `K = ℚ[α]` of degree n is `Algebra.adjoin ℚ {α} = ⊤`; the conjugates α₁, …, αₙ are an enumeration of the complex roots of the minimal polynomial.",
+    "upstream": [
+      "Algebra.discr_powerBasis_eq_prod",
+      "Algebra.discr_powerBasis_eq_norm",
+      "PowerBasis.ofAdjoinEqTop",
+      "PowerBasis.liftEquiv'",
+      "Nat.choose_two_right"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T9",
+    "status": "covered",
+    "decls": [
+      "Marcus.T9"
+    ],
+    "delta": "representation",
+    "lean_summary": "For a ℚ-basis α : Basis (Fin n) ℚ K made of algebraic integers there is d : ℤ with `(d : ℚ) = Algebra.discr ℚ α` such that every ℤ-combination `∑ mᵢ αᵢ` is integral, every integral x ∈ K equals `∑ (mᵢ / d) αᵢ` with mᵢ ∈ ℤ and `d ∣ mᵢ ^ 2`, and 𝓞 K has a ℤ-basis indexed by Fin n.",
+    "delta_note": "`disc(α₁, …, αₙ)` is Mathlib's `Algebra.discr ℚ α` (determinant of the trace matrix), which Theorem 6 (`Marcus.T6`) identifies with Marcus's squared embedding determinant. The inclusions ℤα₁ ⊕ ⋯ ⊕ ℤαₙ ⊆ R ⊆ (1/d)(ℤα₁ ⊕ ⋯ ⊕ ℤαₙ) are stated elementwise, and 'free abelian group of rank n' as the existence of a ℤ-basis of 𝓞 K indexed by Fin n.",
+    "upstream": [
+      "Algebra.discr_isIntegral",
+      "Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two",
+      "Algebra.discr_not_zero_of_basis",
+      "IsIntegrallyClosed.isIntegral_iff",
+      "Matrix.adjugate_mul",
+      "IsIntegral.det",
+      "Module.finBasisOfFinrankEq",
+      "NumberField.RingOfIntegers.rank"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T9.C",
+    "status": "covered",
+    "decls": [
+      "Marcus.T9.C"
+    ],
+    "delta": "representation",
+    "lean_summary": "Every nonzero ideal I of 𝓞 K has a ℤ-basis indexed by Fin (finrank ℚ K).",
+    "delta_note": "'Free abelian group of rank n' is stated as the existence of a ℤ-basis of I indexed by Fin n.",
+    "upstream": [
+      "Ideal.selfBasis",
+      "Module.finBasisOfFinrankEq",
+      "NumberField.RingOfIntegers.rank"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T10",
+    "status": "covered",
+    "decls": [
+      "Marcus.T10"
+    ],
+    "delta": "representation",
+    "lean_summary": "For p prime, r ≥ 1 and ζ a primitive p^r-th root of unity in K with `IsCyclotomicExtension {p ^ r} ℚ K`: x ∈ K is integral over ℤ iff x ∈ ℤ[ζ] (`Algebra.adjoin ℤ {ζ}`), and `discr K = ± p ^ (p ^ (r - 1) * (p * r - r - 1))`.",
+    "delta_note": "ℚ[ω] is an abstract cyclotomic field with a primitive root ζ (G3). Since ℤ[ζ] = 𝓞 K, Marcus's disc(ℤ[ω]) is `NumberField.discr K`. The natural-number subtraction in the exponent is exact because r ≥ 1.",
+    "upstream": [
+      "IsCyclotomicExtension.Rat.isIntegralClosure_adjoin_singleton_of_prime_pow",
+      "IsCyclotomicExtension.Rat.discr_prime_pow",
+      "IsIntegralClosure.isIntegral_iff"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T10.L1",
+    "status": "covered",
+    "decls": [
+      "Marcus.T10.L1"
+    ],
+    "delta": "representation",
+    "lean_summary": "Under the hypotheses of T10: `Algebra.norm ℚ (1 - ζ) = p`, and `(1 - ζ) ^ φ(p ^ r) = u * p` for a unit u of the subring ℤ[ζ] = `Algebra.adjoin ℤ {ζ}`.",
+    "delta_note": "'Associates in ℤ[ω]' is stated as equality up to a unit of the subalgebra `Algebra.adjoin ℤ {ζ}` of K.",
+    "upstream": [
+      "IsPrimitiveRoot.sub_one_norm_eq_eval_cyclotomic",
+      "IsCyclotomicExtension.Rat.map_eq_span_zeta_sub_one_pow",
+      "IsCyclotomicExtension.Rat.isIntegralClosure_adjoin_singleton_of_prime_pow",
+      "Ideal.span_singleton_eq_span_singleton",
+      "Nat.totient_even"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T10.L2",
+    "status": "covered",
+    "decls": [
+      "Marcus.T10.L2"
+    ],
+    "delta": "equal",
+    "lean_summary": "Under the hypotheses of T10, for α ∈ K integral over ℤ, `Algebra.trace ℚ K (α * (1 - ζ)) = t` for some t ∈ ℤ with `(p : ℤ) ∣ t`.",
+    "delta_note": "The trace T is `Algebra.trace ℚ K`; R = 𝔸 ∩ ℚ[ω] is the set of elements integral over ℤ.",
+    "upstream": [
+      "Algebra.isIntegral_trace",
+      "IsIntegrallyClosed.isIntegral_iff",
+      "IsCyclotomicExtension.Rat.zeta_sub_one_dvd_intCast_iff",
+      "IsCyclotomicExtension.isGalois",
+      "trace_eq_sum_automorphisms"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T11",
+    "status": "covered",
+    "decls": [
+      "Marcus.T11"
+    ],
+    "delta": "representation",
+    "lean_summary": "For ℤ-bases β, γ of 𝓞 K indexed by ι: there is M : Matrix ι ι ℤ with det M = ±1, `β i = ∑ j, M i j • γ j` and `disc β = (det M)² · disc γ`; moreover `disc β = disc γ` and `disc β = NumberField.discr K`, where disc is `Algebra.discr ℚ` of the images in K.",
+    "delta_note": "`disc(α₁, …, αₙ)` is Mathlib's `Algebra.discr ℚ α` (determinant of the trace matrix), which Theorem 6 (`Marcus.T6`) identifies with Marcus's squared embedding determinant. Marcus's disc(R) is Mathlib's `NumberField.discr K`, which the theorem identifies with the common value.",
+    "upstream": [
+      "Module.Basis.toMatrix",
+      "Module.Basis.invertibleToMatrix",
+      "Matrix.isUnit_iff_isUnit_det",
+      "Int.isUnit_iff",
+      "NumberField.discr_eq_discr",
+      "Algebra.discr_localizationLocalization"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T12",
+    "status": "covered",
+    "decls": [
+      "Marcus.T12"
+    ],
+    "delta": "representation",
+    "lean_summary": "For intermediate fields K, L of a number field E with K ⊔ L = ⊤ and finrank ℚ E = finrank ℚ K * finrank ℚ L, every x ∈ E integral over ℤ satisfies `gcd(discr K, discr L) * x ∈ span ℤ {a * b | a ∈ K, b ∈ L integral}`.",
+    "delta_note": "K, L are intermediate fields of a number field E with K ⊔ L = ⊤ (so E = KL) and [E:ℚ] = [K:ℚ][L:ℚ]; RS is the ℤ-span of products a·b of algebraic integers a ∈ K, b ∈ L; disc(R), disc(S) are `NumberField.discr` of K and L. T ⊆ (1/d)RS is stated as d·x ∈ RS for every algebraic integer x of E.",
+    "upstream": [
+      "IntermediateField.LinearDisjoint.of_finrank_sup",
+      "IntermediateField.LinearDisjoint.basisOfBasisLeft",
+      "IntermediateField.LinearDisjoint.trace_algebraMap",
+      "Algebra.traceMatrix_of_basis_mulVec",
+      "Matrix.adjugate_mul",
+      "Algebra.isIntegral_trace",
+      "Algebra.discr_def",
+      "NumberField.discr_eq_discr",
+      "Int.gcd_eq_gcd_ab"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T12.L1",
+    "status": "covered",
+    "decls": [
+      "Marcus.T12.L1"
+    ],
+    "delta": "representation",
+    "lean_summary": "Under the hypotheses of T12, for ℤ-bases α of 𝓞 K and β of 𝓞 L, the products αᵢβⱼ are ℤ-linearly independent and span RS, and every x ∈ E integral over ℤ has r·x ∈ RS for some integer r > 0.",
+    "delta_note": "K, L are intermediate fields of a number field E with K ⊔ L = ⊤ (so E = KL) and [E:ℚ] = [K:ℚ][L:ℚ]; RS is the ℤ-span of products a·b of algebraic integers a ∈ K, b ∈ L; disc(R), disc(S) are `NumberField.discr` of K and L. 'ℤ-basis of RS' is linear independence plus spanning RS.",
+    "upstream": [
+      "IntermediateField.LinearDisjoint.of_finrank_sup",
+      "IntermediateField.LinearDisjoint.linearIndependent_mul",
+      "LinearIndependent.restrict_scalars'",
+      "Module.Basis.localizationLocalization",
+      "NumberField.discr_ne_zero",
+      "Int.gcd_pos_of_ne_zero_left"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T12.C1",
+    "status": "covered",
+    "decls": [
+      "Marcus.T12.C1"
+    ],
+    "delta": "representation",
+    "lean_summary": "Under the hypotheses of T12 with gcd(discr K, discr L) = 1: x ∈ E is integral over ℤ iff x ∈ RS; for ℤ-bases α, β of 𝓞 K, 𝓞 L there is a ℤ-basis γ of 𝓞 E with γ (i, j) = αᵢβⱼ; and `discr E = discr K ^ finrank ℚ L * discr L ^ finrank ℚ K`.",
+    "delta_note": "K, L are intermediate fields of a number field E with K ⊔ L = ⊤ (so E = KL) and [E:ℚ] = [K:ℚ][L:ℚ]; RS is the ℤ-span of products a·b of algebraic integers a ∈ K, b ∈ L; disc(R), disc(S) are `NumberField.discr` of K and L. m = [K:ℚ] and n = [L:ℚ] appear as `finrank ℚ K`, `finrank ℚ L`.",
+    "upstream": [
+      "IntermediateField.LinearDisjoint.linearIndependent_mul",
+      "IntermediateField.LinearDisjoint.trace_algebraMap",
+      "Matrix.det_kronecker",
+      "Module.Basis.mk",
+      "LinearIndependent.of_comp",
+      "NumberField.discr_eq_discr",
+      "NumberField.RingOfIntegers.rank"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T12.C2",
+    "status": "covered",
+    "decls": [
+      "Marcus.T12.C2"
+    ],
+    "delta": "representation",
+    "lean_summary": "For m > 0 and a primitive m-th root of unity ζ in K with `IsCyclotomicExtension {m} ℚ K`: x is integral over ℤ iff x ∈ ℤ[ζ]; `∏_{p ∣ m} p ^ (φ(m)/(p-1))` divides `m ^ φ(m)`; and `discr K = ± m ^ φ(m) / ∏_{p ∣ m} p ^ (φ(m)/(p-1))`.",
+    "delta_note": "ℚ[ω] is an abstract cyclotomic field with a primitive root ζ (G3); since ℤ[ζ] = 𝓞 K, disc(ℤ[ω]) is `NumberField.discr K`. The exactness of the integer division is proved as a separate conjunct. The proof uses Mathlib's cyclotomic results directly rather than Corollary 1.",
+    "upstream": [
+      "IsCyclotomicExtension.Rat.isIntegralClosure_adjoin_singleton",
+      "IsCyclotomicExtension.Rat.discr",
+      "Nat.prod_primeFactors_pow_totient_ediv_dvd"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T13",
+    "status": "covered",
+    "decls": [
+      "Marcus.T13"
+    ],
+    "delta": "representation",
+    "lean_summary": "For α : 𝓞 K with `Algebra.adjoin ℚ {α} = ⊤` and n = finrank ℚ K, there is d : Fin n → ℕ with every d i > 0, d 0 = 1 and d i ∣ d j for i ≤ j, and a ℤ-basis b of 𝓞 K with b i = f i (α) / d i for polynomials f i ∈ ℤ[X] monic of natDegree i, and b 0 = 1. Every ℤ-basis b' of 𝓞 K with b' i = f' i (α) / d' i (f' i monic of degree i, d' i > 0) has d' = d. Finally `Nat.card (𝓞 K ⧸ ℤ[α]) = ∏ i, d i`.",
+    "delta_note": "Marcus's basis 1, f₁(α)/d₁, …, f_{n-1}(α)/d_{n-1} is indexed by Fin n, with index 0 carrying f₀ = 1, d₀ = 1 and b₀ = 1, so ∏ dᵢ = d₁⋯d_{n-1}. 'α has degree n' is ℚ[α] = K. The chain d₁ ∣ d₂ ∣ ⋯ is stated as dᵢ ∣ dⱼ for i ≤ j. 'Uniquely determined by α' is the statement that every integral basis of this shape has the same dᵢ; the competing basis is not required to start with 1. The index (R : ℤ[α]) is the cardinality of the quotient of 𝓞 K by the ℤ-submodule ℤ[α]. The proof uses Theorem 9 (`Marcus.T9`) for the denominator bound.",
+    "upstream": [
+      "Submodule.natAbs_det_basis_change",
+      "Matrix.det_of_isUpperTriangular",
+      "Algebra.adjoin.powerBasis'",
+      "minpoly.isIntegrallyClosed_eq_field_fractions'",
+      "Polynomial.aeval_modByMonic_eq_self_of_root",
+      "Polynomial.natDegree_modByMonic_lt",
+      "Algebra.adjoin_singleton_eq_range_aeval",
+      "Fintype.linearIndependent_iff",
+      "Module.Basis.mk",
+      "Submodule.IsPrincipal.principal",
+      "IsIntegrallyClosed.isIntegral_iff",
+      "Polynomial.eq_one_of_monic_natDegree_zero",
+      "PowerBasis.ofAdjoinEqTop"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "X7",
+    "status": "covered",
+    "decls": [
+      "Marcus.X7"
+    ],
+    "delta": "equal",
+    "lean_summary": "For α ∈ ℂ nonzero and integral over ℤ, if every complex root β of minpoly ℚ α has ‖β‖ ≤ 1, then α ^ n = 1 for some n > 0.",
+    "delta_note": "The conjugates of α are the complex roots of its minimal polynomial over ℚ. The '= 1' variant is a special case of '≤ 1'.",
+    "upstream": [
+      "NumberField.Embeddings.pow_eq_one_of_norm_le_one",
+      "IntermediateField.adjoin.finiteDimensional",
+      "Polynomial.mem_rootSet_of_ne",
+      "Polynomial.aeval_algHom_apply"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "X9",
+    "status": "covered",
+    "decls": [
+      "Marcus.X9"
+    ],
+    "delta": "equal",
+    "lean_summary": "If the number of ring homomorphisms K →+* ℂ that are not real is 2s, then `(discr K).sign = (-1) ^ s`.",
+    "delta_note": "s is fixed by the hypothesis that there are 2s non-real embeddings (so r + 2s = n).",
+    "upstream": [
+      "NumberField.sign_discr",
+      "NumberField.InfinitePlace.card_complex_embeddings",
+      "NumberField.InfinitePlace.nrComplexPlaces"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "X10",
+    "status": "covered",
+    "decls": [
+      "Marcus.X10"
+    ],
+    "delta": "equal",
+    "lean_summary": "`discr K = s ^ 2 - 4 * p` for some s, p ∈ ℤ, and `discr K % 4 = 0 ∨ discr K % 4 = 1`.",
+    "delta_note": "Marcus's disc(R) is `NumberField.discr K`; the s² − 4p form corresponds to the hint (P + N)² − 4PN.",
+    "upstream": [
+      "TauCeti.NumberField.exists_discr_eq_sq_sub_four_mul",
+      "TauCeti.NumberField.discr_emod_four_eq_zero_or_one"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "X11",
+    "status": "covered",
+    "decls": [
+      "Marcus.X11"
+    ],
+    "delta": "representation",
+    "lean_summary": "For number fields K, L with `Algebra K L` and a basis β of 𝓞 L over 𝓞 K: `(discr L : ℚ) = (discr K : ℚ) ^ finrank K L * Algebra.norm ℚ (Algebra.discr K (fun i => (β i : L)))`.",
+    "delta_note": "disc^L_K(β₁, …, βₘ) is Mathlib's `Algebra.discr K` of the images of the βᵢ in L, and N^K_ℚ is `Algebra.norm ℚ`; m = [L:K] is `finrank K L`. The identity is stated in ℚ (both sides are rational integers).",
+    "upstream": [
+      "Module.Basis.discr_smulTower",
+      "Algebra.discr_localizationLocalization",
+      "NumberField.discr_eq_discr",
+      "Algebra.coe_norm_int",
+      "IsIntegralClosure.isLocalization"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "X12",
+    "status": "covered",
+    "decls": [
+      "Marcus.X12.a",
+      "Marcus.X12.b"
+    ],
+    "delta": "stronger",
+    "lean_summary": "X12.a: if ℚ[α] = K and α is a root of an irreducible X³ + aX + b ∈ ℚ[X], then `Algebra.discr ℚ (fun i : Fin 3 => α ^ i) = -4a³ - 27b²`. X12.b: if ℚ[α] = K and α is a root of an irreducible Xⁿ + aX + b ∈ ℚ[X] with n ≥ 2, then `Algebra.discr ℚ (fun i : Fin n => α ^ i) = (-1) ^ (n choose 2) * ((1 - n) ^ (n - 1) * a ^ n + n ^ n * b ^ (n - 1))`.",
+    "delta_note": "a and b may be arbitrary rationals; integer coefficients are a special case. n ≥ 2 is explicit: the formula concerns trinomials of degree n ≥ 2, and for n = 1 it would give a + 1 instead of 1. disc(α) is `Algebra.discr ℚ` of 1, α, …, α^(n-1) (identified with Marcus's disc by T6).",
+    "upstream": [
+      "Algebra.discr_powerBasis_eq_norm",
+      "Algebra.norm_eq_matrix_det",
+      "charpoly_leftMulMatrix",
+      "Matrix.eval_charpoly",
+      "PowerBasis.ofAdjoinEqTop",
+      "minpoly.eq_of_irreducible_of_monic",
+      "Algebra.norm_algebraMap"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "X13",
+    "status": "open",
+    "decls": [],
+    "delta": "none",
+    "lean_summary": "",
+    "delta_note": "",
+    "upstream": [],
+    "gap": "Not formalized. Ex. 2.29 needs the integral bases of the quadratic subfields ℚ[√m], ℚ[√n] of an abstract biquadratic field: TauCeti's quadratic library computes 𝓞 only for its fixed model `QuadraticAlgebra ℚ d 0`, and the transfer to intermediate fields of ℚ[√m, √n], plus the degree-4 and coprime-discriminant hypotheses of `Marcus.T12.C1`, would have to be built. The dossier gives only '(m, n) = 1'; the residue conditions mod 4 under which disc ℚ[√m] and disc ℚ[√n] are coprime would also have to be fixed. Ex. 2.30 needs the explicit ring of integers R of ℚ[√7, √10] (quadratic discriminants 28 and 40 are not coprime, so T12.C1 does not apply) and R/3R ≅ 𝔽₃⁴ (3 splits completely), or equivalently α³ ≡ α (mod 3R) for all α ∈ R. Neither is upstream."
+  },
+  {
+    "id": "X14",
+    "status": "covered",
+    "decls": [
+      "Marcus.X14"
+    ],
+    "delta": "equal",
+    "lean_summary": "For a primitive m-th root of unity ζ in K with `IsCyclotomicExtension {m} ℚ K` and x ∈ K: `(x ∈ ℚ[ζ + ζ⁻¹] ∧ IsIntegral ℤ x) ↔ x ∈ ℤ[ζ + ζ⁻¹]`, with both rings as `Algebra.adjoin`.",
+    "delta_note": "ℚ[ω + ω⁻¹] and ℤ[ω + ω⁻¹] are the `Algebra.adjoin` subalgebras generated by ζ + ζ⁻¹ in the abstract cyclotomic field (G3).",
+    "upstream": [
+      "IsCyclotomicExtension.Rat.isIntegralClosure_adjoin_singleton",
+      "IsPrimitiveRoot.powerBasis",
+      "PowerBasis.lift",
+      "Polynomial.cyclotomic_eq_minpoly_rat",
+      "IsPrimitiveRoot.isRoot_cyclotomic",
+      "AlgHom.equalizer",
+      "Algebra.adjoin_induction",
+      "adjoin_le_integralClosure"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "X15",
+    "status": "open",
+    "decls": [],
+    "delta": "none",
+    "lean_summary": "",
+    "delta_note": "",
+    "upstream": [],
+    "gap": "Not formalized. For K = ℚ[∛m] with m = hk² cubefree, it needs the integrality of the explicit elements of Dedekind's bases (∛(m²)/k, and (1 ± ∛m + ∛(m²))/3-type elements when m ≡ ±1 mod 9). It also needs the index of the explicit lattice in 𝓞 K at 3 and at the primes dividing hk, which gives disc = −27h²k² or −3h²k². Mathlib and TauCeti have no pure-cubic ring of integers. Mathlib's Eisenstein criterion (`mem_adjoin_of_smul_prime_pow_smul_of_minpoly_isEisensteinAt`) gives p-maximality of ℤ[∛m] only at primes where the minimal polynomial is Eisenstein, and nothing covers the prime 3 when m ≡ ±1 (mod 9)."
+  },
+  {
+    "id": "X16",
+    "status": "open",
+    "decls": [],
+    "delta": "none",
+    "lean_summary": "",
+    "delta_note": "",
+    "upstream": [],
+    "gap": "Not formalized. It needs the rings of integers and discriminants of all biquadratic fields ℚ[√m, √n], split by (m mod 4, n mod 4) as in Yang's classification, with k = mn/gcd(m, n)². Only the case of coprime quadratic discriminants follows from `Marcus.T12.C1`, and even that case needs the quadratic integral bases transferred from TauCeti's `QuadraticAlgebra` model to intermediate fields. The cases where both m, n ≢ 1 (mod 4) or gcd(m, n) > 1 need an explicit 2-adic maximality computation, which is not upstream."
+  }
+]

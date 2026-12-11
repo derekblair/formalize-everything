@@ -1,0 +1,4 @@
+preprint/*.log
+preprint/*.aux
+preprint/*.out
+tools/__pycache__/

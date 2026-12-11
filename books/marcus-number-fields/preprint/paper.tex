@@ -1,0 +1,181 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlength{\emergencystretch}{3em}
+% Only cached fonts are available to the offline build: no Fraktur, so \mathfrak renders bold.
+\renewcommand{\mathfrak}[1]{\mathbf{#1}}
+\input{generated/macros.tex}
+\input{generated/build.tex}
+
+\title{Marcus's Number Fields in Lean~4 on TauCeti:\\
+a statement-faithful formalization with an audited coverage map}
+\author{formalize-everything project (ticket \#154)}
+\date{Build pin: TauCeti \texttt{23caf731}, Mathlib \texttt{1b1ccf4b}, Lean \texttt{v4.36.0-rc2}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We formalize the statements of Daniel A.\ Marcus, \emph{Number Fields} (2nd ed., Springer
+Universitext, 2018) in Lean~4, building on the TauCeti library and Mathlib. The book is
+inventoried as a canonical list of \NTotal{} nodes: \NMainTotal{} main-text definitions,
+theorems, lemmas, corollaries and survey facts, plus \NExTotal{} exercise clusters that are
+theorems in disguise. Of these, \textbf{\NCovered{} nodes are covered}: \NMainCovered{} of
+\NMainTotal{} main-text nodes and \NExCovered{} of \NExTotal{} exercise clusters. Covered means
+that a Lean declaration named after the node proves the book's statement, up to stated
+representation conventions. \NPartial{} nodes are proved only partially and \NOpen{} remain
+open; each has its exact gap named. Every node statement is mapped against the book's wording
+in a separate fidelity artifact, which names every case where the Lean statement is stronger
+than, or formulated differently from, Marcus's. An audit program checks every node declaration
+inside Lean: it exists, and its axioms, including all upstream dependencies, lie within
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The landed modules contain
+no \texttt{sorry}, \texttt{admit} or \texttt{native\_decide}. For \NTranscription{} nodes the
+dossier's transcription of the statement turned out to be false or ill-formed as written. They
+are listed separately, each with a counterexample or the defect and the reading that was
+formalized.
+\end{abstract}
+
+\section{Scope and provenance}
+
+\textbf{The book.} Marcus's text covers number fields and rings (Ch.~2), prime decomposition
+(Ch.~3--4), the class group and units (Ch.~5), the distribution of ideals (Ch.~6), the Dedekind
+zeta function and the class number formula (Ch.~7), and the distribution of primes with an
+introduction to class field theory (Ch.~8), with four appendices.
+
+\textbf{The node list.} The canonical list comes from the frozen dossier (version~3) and pin
+manifest (version~3) that preceded this build. Both passed a crossed review, with non-blocking
+issues. The list is re-derived node by node from the dossier's inventory and agrees with its
+census in every chapter.
+
+\textbf{Count reconciliation.} The figures 169/243 and 176/238 that circulated with the ticket
+belong to the failed first dossier. They are superseded by the 191/253 census used here: 191
+main-text nodes (190 mathematical, plus the Appendix~D prime table) and 62 flagged exercise
+clusters.
+
+\textbf{Limitation.} No licensed copy of the book was available to this build. Marcus's
+wording is therefore taken from the dossier's transcription, with line references, and statement
+fidelity is measured against that transcription. Two worker sessions (Chapters~3 and~6)
+consulted online copies of the second edition whose licensing could not be confirmed, before a
+rule against this was issued. What came from those copies was then removed or re-described:
+section and exercise renumbering and remarks about the printed text were deleted; three
+Chapter~3 declarations included only because of a copy were deleted; and extra results kept in
+Chapter~6 are described as extra results, not as statements of the book. The local copies were
+deleted. The fidelity records argue only from the dossier wording and from mathematics.
+
+\section{Pins and the live re-check}
+
+The formalization is a self-contained Lake project with its own toolchain:
+\begin{itemize}
+\item Lean \texttt{v4.36.0-rc2};
+\item TauCeti \texttt{23caf731} (the approved pin);
+\item TauCeti's own Mathlib lock \texttt{1b1ccf4b}.
+\end{itemize}
+It neither imposes its pin on the repository's other books nor inherits theirs.
+
+Before any proof work, every pinned upstream declaration was re-checked live at this build
+pin. Of the 241 distinct pinned Mathlib and TauCeti names, 233 resolve, and all 233 use only
+the standard axioms. The eight that do not resolve are explained individually:
+\begin{itemize}
+\item one Mathlib namespace rename;
+\item three Mathlib declarations that postdate TauCeti's lock;
+\item one declaration that is module-private and so cannot be imported;
+\item three TauCeti references to a later commit that were never counted as coverage.
+\end{itemize}
+Two pinned sources, QuadraticNumberFields and atlas-lean, cannot be dependencies at all, since
+they pin a different Mathlib. Nodes that relied on them were re-proved here or are reported
+open.
+
+TauCeti's live head requires a Lean toolchain that is not installed on the build machine.
+Material that appeared upstream after the pin is therefore recorded and not used.
+
+\section{Method}
+
+\textbf{Statements first.} Each node is a Lean declaration named after its node identifier,
+for example \texttt{Marcus.T21}, \texttt{Marcus.C3.D4} or \texttt{Marcus.X33}. Usually a node's
+proof adapts TauCeti or Mathlib results to Marcus's formulation. A definition node is covered by
+a correspondence theorem that identifies the library object with Marcus's definition.
+
+\textbf{Representation conventions.} A few global conventions are fixed once and are not
+counted as deltas:
+\begin{itemize}
+\item Marcus's subfields $K\subset\mathbb{C}$ become abstract number fields, with embeddings
+into $\mathbb{C}$ made explicit.
+\item $\mathbb{A}\cap K$ becomes the ring of integers $\mathcal{O}_K$.
+\item $\omega_m=e^{2\pi i/m}$ becomes a primitive $m$-th root of unity in a cyclotomic
+extension.
+\item Ideal norms, ramification indices and inertia degrees are Mathlib's.
+\item Real-variable zeta and $L$-functions are the restrictions of Mathlib's complex ones.
+\end{itemize}
+
+\textbf{Fidelity records.} Every node has a record. It gives the node's status (covered,
+partial, open); its delta against Marcus (equal, stronger, representation; weaker for partial
+nodes); a plain-language reading of the Lean statement; the upstream declarations used; and,
+for every node not covered, the exact gap.
+
+\textbf{Audit.} A Lean meta program imports the library and, for every declaration named in
+any record, checks that it exists. It then collects its axioms transitively, with the function
+behind \texttt{\#print axioms}, and prints its signature. A node counts as covered only if its
+record says so and every declaration passes this audit. The audit spans \NModules{} modules
+and \NDecls{} node declarations, and reports \NAuditProblems{} problems and \NForbiddenHits{}
+forbidden-token hits.
+
+\section{Results}
+
+\begin{center}
+\input{generated/parts.tex}
+\end{center}
+
+Of the \NCovered{} covered nodes:
+\begin{itemize}
+\item \NCoveredEqual{} state Marcus's result exactly, up to the conventions above;
+\item \NCoveredStronger{} are stronger;
+\item \NCoveredRepresentation{} are equivalent reformulations.
+\end{itemize}
+Of the \NMathMainTotal{} mathematical main-text nodes, \NMathMainCovered{} are covered.
+
+\subsection{Brief-designated hard nodes}
+{\sloppy\input{generated/hard.tex}\par}
+
+\subsection{Deltas: covered nodes whose Lean statement is not literally Marcus's}
+{\sloppy\input{generated/deltas.tex}\par}
+
+\subsection{Transcription issues}
+For the nodes below the dossier's transcription of Marcus's statement is false or ill-formed
+as written. Each entry states the defect and the reading that was formalized instead. The
+status of each node is judged against that reading, so these nodes should be re-checked
+against the printed book.
+{\sloppy\input{generated/transcription.tex}\par}
+
+\section{Open and partial nodes}
+{\sloppy\input{generated/open.tex}\par}
+
+\section{Reproducibility}
+
+From \texttt{books/marcus-number-fields/} in the repository:
+\begin{enumerate}
+\item fetch Mathlib's oleans with \texttt{scripts/lake.sh exe cache get};
+\item fetch TauCeti's with the \texttt{cache get} command in the book's README;
+\item build with \texttt{scripts/lake.sh build}, then run \texttt{python3 -I tools/audit.py}
+and \texttt{python3 -I tools/report.py}.
+\end{enumerate}
+The clean-slate build (\texttt{python3 -I tools/clean\_build.py}) checks out commit
+\NBuildCommit{} afresh. The checkout contains only committed files, and the dependency sources
+are at the manifest revisions. Mathlib's oleans come from Mathlib's cache and TauCeti's from
+TauCeti's public cache, downloaded into the checkout's own empty artifact cache. Neither cache
+holds any Marcus artifact, so all \NBuildModules{} Marcus modules were compiled from source.
+The build exited with code \NBuildExit{} (\NBuildJobs{} jobs; \NBuildDate), and the
+forbidden-token scan of the checkout found \NBuildForbidden{} hits. The node-by-node fidelity map, with Marcus's
+wording beside each Lean signature, is \texttt{FIDELITY.md}. The open queue is
+\texttt{QUEUE.md}.
+
+\appendix
+\section{Status of every canonical node}
+{\sloppy\input{generated/status.tex}\par}
+
+\end{document}

@@ -1,0 +1,500 @@
+[
+  {
+    "id": "C4.D1",
+    "status": "covered",
+    "decls": [
+      "Marcus.C4.D1"
+    ],
+    "delta": "equal",
+    "lean_summary": "For Q an ideal of 𝓞 L and σ ∈ Gal(L/K): σ ∈ MulAction.stabilizer Gal(L/K) Q ↔ the image {x | ∃ y ∈ Q, x = σ(y)} of Q under σ equals Q.",
+    "delta_note": "",
+    "upstream": [
+      "MulAction.stabilizer",
+      "Ideal.mem_pointwise_smul_iff_inv_smul_mem",
+      "NumberField.algebraMap_smul_eq_apply"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C4.D2",
+    "status": "covered",
+    "decls": [
+      "Marcus.C4.D2"
+    ],
+    "delta": "equal",
+    "lean_summary": "σ ∈ Ideal.inertia Gal(L/K) Q ↔ σ(α) ≡ α mod Q for all α ∈ 𝓞 L; E ≤ D; and the kernel of the reduction map Ideal.Quotient.stabilizerHom : D → Gal((𝓞 L/Q)/(𝓞 K/P)) is E read inside D.",
+    "delta_note": "",
+    "upstream": [
+      "Ideal.inertia",
+      "Ideal.mem_inertia",
+      "Ideal.inertia_le_stabilizer",
+      "Ideal.Quotient.stabilizerHom",
+      "Ideal.Quotient.ker_stabilizerHom",
+      "AddSubgroup.subgroupOf_inertia"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C4.D3",
+    "status": "covered",
+    "decls": [
+      "Marcus.C4.D3",
+      "Marcus.Aux.ch4.isGaloisGroup_extendScalars"
+    ],
+    "delta": "representation",
+    "lean_summary": "For L/K Galois and Q | P maximal: L^D = fixedField D ≤ fixedField E = L^E; L^D satisfies Mathlib's IsDecompositionField and L^E (over L^D) IsInertiaField for Q; Q_D = Q ∩ 𝓞 L^D and Q_E = Q ∩ 𝓞 L^E are prime with Q_D over P, Q_E over Q_D and Q over Q_E.",
+    "delta_note": "L^E is represented as IntermediateField.extendScalars over L^D so that 'Q_E lies over Q_D' typechecks; K ⊂ L^D ⊂ L^E ⊂ L is inclusion of intermediate fields.",
+    "upstream": [
+      "IntermediateField.fixedField",
+      "IntermediateField.fixedField_antitone",
+      "IsDecompositionField",
+      "IsInertiaField",
+      "IntermediateField.extendScalars",
+      "Ideal.LiesOver.tower_bot"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C4.D4",
+    "status": "covered",
+    "decls": [
+      "Marcus.C4.D4.a",
+      "Marcus.C4.D4.b",
+      "Marcus.Aux.ch4.isArithFrobAt_iff"
+    ],
+    "delta": "representation",
+    "lean_summary": "(a) L/K Galois, Q | P prime with E(Q|P) = ⊥: ∃! φ ∈ D(Q|P) with φ(α) − α^N(P) ∈ Q for all α ∈ 𝓞 L. (b) L/K abelian, all E(Q|P) = ⊥ for Q | P: ∃! φ satisfying this congruence at every Q | P (the Artin symbol depends only on P).",
+    "delta_note": "Frobenius and Artin symbol are characterised by ∃! statements instead of named functions; ‖P‖ is Ideal.absNorm P.",
+    "upstream": [
+      "IsArithFrobAt",
+      "NumberField.exists_isArithFrobAt",
+      "NumberField.isArithFrobAt_eq_of_isUnramifiedAt",
+      "Ideal.isUnramifiedAt_iff_inertia_eq_bot",
+      "Ideal.exists_smul_eq_of_isGaloisGroup"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C4.D5",
+    "status": "covered",
+    "decls": [
+      "Marcus.C4.D5"
+    ],
+    "delta": "equal",
+    "lean_summary": "σ ∈ Ideal.ramificationGroup Gal(L/K) Q m ↔ σ(α) ≡ α mod Q^(m+1) for all α ∈ 𝓞 L; and V_0 = Ideal.inertia Gal(L/K) Q.",
+    "delta_note": "",
+    "upstream": [
+      "Ideal.ramificationGroup",
+      "Ideal.mem_ramificationGroup_iff",
+      "Ideal.ramificationGroup_zero"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C4.D6",
+    "status": "open",
+    "decls": [],
+    "delta": "none",
+    "lean_summary": "",
+    "delta_note": "",
+    "upstream": [
+      "TauCeti.tameCharacterGraded_injective",
+      "TauCeti.ramificationGroupGradedToResidueField_injective",
+      "IsDedekindDomain.HeightOneSpectrum.decompositionHom"
+    ],
+    "gap": "No global embeddings V_0/V_1 ↪ (𝓞 L/Q)^× or V_m/V_{m+1} ↪ (𝓞 L/Q, +) upstream. TauCeti has them only for the completion L_w/K_v; transferring needs the quotient isomorphisms along decompositionHom plus a residue-field identification 𝓀[L_w] ≃ 𝓞 L/Q, neither available."
+  },
+  {
+    "id": "C4.D7",
+    "status": "covered",
+    "decls": [
+      "Marcus.C4.D7"
+    ],
+    "delta": "equal",
+    "lean_summary": "For number fields: IsAbelianGalois K L ↔ Normal K L ∧ IsMulCommutative Gal(L/K).",
+    "delta_note": "",
+    "upstream": [
+      "IsAbelianGalois",
+      "isGalois_iff"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T28",
+    "status": "covered",
+    "decls": [
+      "Marcus.T28.a",
+      "Marcus.T28.b",
+      "Marcus.T28.c",
+      "Marcus.T28.d",
+      "Marcus.Aux.ch4.ne_bot_and_isMaximal",
+      "Marcus.Aux.ch4.isSeparable_residue",
+      "Marcus.Aux.ch4.isGaloisGroup_extendScalars"
+    ],
+    "delta": "representation",
+    "lean_summary": "L/K Galois, Q | P maximal. (a) stabilizerHom D → Gal((𝓞L/Q)/(𝓞K/P)) is surjective with kernel the inertia of Q in D; D/E is cyclic of order f. (b) [L^D:K] = r (number of primes over P), [L^E:L^D] = f, [L:L^E] = e. (c) (e,f) is (1,1) for Q_D|P, (1,f) for Q_E|Q_D, (e,1) for Q|Q_E. (d) |E| = e, |D| = ef, [G:D] = r.",
+    "delta_note": "r is (P.primesOver (𝓞 L)).ncard; E inside D is Ideal.inertia for the subgroup D (equal to E.subgroupOf D); L^E is IntermediateField.extendScalars over L^D.",
+    "upstream": [
+      "Ideal.Quotient.stabilizerHom_surjective",
+      "Ideal.Quotient.ker_stabilizerHom",
+      "Ideal.card_stabilizer_eq_card_inertia_mul_finrank",
+      "IsDecompositionField.rank_right",
+      "IsInertiaField.rank_decompositionField",
+      "IsInertiaField.rank_left",
+      "TauCeti.IsDecompositionField.ramificationIdx_under_eq_one",
+      "TauCeti.IsDecompositionField.inertiaDeg_under_eq_one",
+      "TauCeti.IsInertiaField.ramificationIdx_under_eq_one_of_isDecompositionField",
+      "TauCeti.IsInertiaField.inertiaDeg_under_eq_of_isDecompositionField",
+      "TauCeti.IsInertiaField.ramificationIdx_eq",
+      "TauCeti.IsInertiaField.inertiaDeg_eq_one",
+      "Ideal.card_inertia_eq_ramificationIdx",
+      "Ideal.card_stabilizer_eq_ramificationIdx_mul_inertiaDeg",
+      "Algebra.IsInvariant.orbit_eq_primesOver"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T28.C1",
+    "status": "covered",
+    "decls": [
+      "Marcus.T28.C1"
+    ],
+    "delta": "equal",
+    "lean_summary": "Any prime of 𝓞 L^D under Q is Q_D; Q is the only prime of 𝓞 L over Q_D, and the only one over Q_E.",
+    "delta_note": "",
+    "upstream": [
+      "Ideal.primesOver_under_eq_singleton_of_le_stabilizer",
+      "Ideal.inertia_le_stabilizer"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T28.C2",
+    "status": "covered",
+    "decls": [
+      "Marcus.T28.C2"
+    ],
+    "delta": "stronger",
+    "lean_summary": "D(σQ) = σ D(Q) σ⁻¹ and E(σQ) = σ E(Q) σ⁻¹ (Subgroup.map (MulAut.conj σ)); fixedField D(σQ) = σ(L^D) and fixedField E(σQ) = σ(L^E).",
+    "delta_note": "Holds for every ideal Q of 𝓞 L and every extension L/K; no primality or Galois hypothesis.",
+    "upstream": [
+      "MulAction.stabilizer_smul_eq_stabilizer_map_conj",
+      "Ideal.inertia_smul",
+      "Subgroup.fixedField_map_conj"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T29",
+    "status": "covered",
+    "decls": [
+      "Marcus.T29.a",
+      "Marcus.T29.b"
+    ],
+    "delta": "representation",
+    "lean_summary": "L/K Galois, Q | P maximal, F intermediate, Q_F = Q ∩ 𝓞 F. (a) F ≤ L^D ↔ e(Q_F|P) = f(Q_F|P) = 1; L^D ≤ F ↔ Q is the only prime of 𝓞 L over Q_F. (b) F ≤ L^E ↔ e(Q_F|P) = 1; L^E ≤ F ↔ e(Q|Q_F) = [L:F] (Q totally ramified over Q_F); L^E ≤ F → f(Q|Q_F) = 1.",
+    "delta_note": "The dossier's last clause 'F ⊃ L^E ⟺ f(Q|Q_F) = 1' is false as transcribed: splitting field of x^3 − 2, P = 5, D of order 2, E = 1, F = fixed field of another transposition gives f(Q|Q_F) = 1 but F ⊉ L^E = L. Formalised the intended 'Q totally ramified over Q_F' and the true direction L^E ⊆ F → f(Q|Q_F) = 1.",
+    "upstream": [
+      "Ideal.ramificationIdx_mul_inertiaDeg_under_fixedField_eq_relIndex",
+      "Ideal.ramificationIdx_under_fixedField_eq_one_iff",
+      "Ideal.card_inertia_fixedField_eq_card_inf",
+      "Ideal.card_stabilizer_fixedField_eq_card_inf",
+      "Ideal.primesOver_under_eq_singleton_of_le_stabilizer",
+      "Ideal.under_smul",
+      "IntermediateField.finrank_fixedField_eq_card",
+      "IsGalois.fixedField_le_iff_fixingSubgroup_le"
+    ],
+    "gap": "",
+    "transcription_issue": "The transcribed last clause 'F ⊃ L^E ⟺ f(Q|Q_F) = 1' is false: in the splitting field L of x³ − 2 over ℚ at P = 5 (e = 1, f = 2, g = 3, so D has order 2 and E = 1), the fixed field F of a transposition outside D has D(Q|Q_F) = 1, hence f(Q|Q_F) = 1, while F ⊉ L^E = L. Formalized reading: F ⊃ L^E ⟺ Q is totally ramified over Q_F (e(Q|Q_F) = [L:F]), together with the true direction F ⊃ L^E ⟹ f(Q|Q_F) = 1."
+  },
+  {
+    "id": "T29.C",
+    "status": "covered",
+    "decls": [
+      "Marcus.T29.C.a",
+      "Marcus.T29.C.b",
+      "Marcus.Aux.ch4.stabilizer_eq_of_normal",
+      "Marcus.Aux.ch4.inertia_eq_of_normal",
+      "Marcus.Aux.ch4.isUnramifiedIn_iff"
+    ],
+    "delta": "stronger",
+    "lean_summary": "(a) If D(Q|P) ⊴ Gal(L/K): L^D is the greatest intermediate F with #(primes of 𝓞 F over P) = [F:K]. (b) If E(Q|P) ⊴ Gal(L/K): L^E is the greatest F in which every prime over P has e = 1 (IsGreatest).",
+    "delta_note": "(b) assumes only E ⊴ G (Marcus also assumes D ⊴ G); 'largest intermediate field' is IsGreatest in IntermediateField K L.",
+    "upstream": [
+      "Ideal.ncard_primesOver_eq_finrank_iff_forall_stabilizer_le",
+      "Ideal.isUnramifiedIn_iff_forall_inertia_le",
+      "Algebra.isUnramifiedIn_iff_forall_ramificationIdx_eq_one",
+      "Algebra.IsInvariant.exists_smul_of_under_eq",
+      "Subgroup.normal_iff_map_conj_eq"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T30",
+    "status": "covered",
+    "decls": [
+      "Marcus.T30",
+      "Marcus.Aux.ch4.existsUnique_finrank_eq_of_dvd"
+    ],
+    "delta": "stronger",
+    "lean_summary": "K a p-th cyclotomic field (IsCyclotomicExtension {p} ℚ K), d ∣ p − 1, F ≤ K with [F:ℚ] = d (unique by the Aux lemma), q a prime ≠ p: #(primes of 𝓞 F over q) = [F:ℚ] ↔ ∃ x : ZMod p, x^d = q.",
+    "delta_note": "p need not be odd; F_d is identified by its degree (existence and uniqueness proved separately); ℚ[ω] is an abstract cyclotomic extension (G3).",
+    "upstream": [
+      "IsCyclotomicExtension.Rat.galEquivZMod",
+      "IsCyclotomicExtension.Rat.galEquivZMod_stabilizer",
+      "Ideal.ncard_primesOver_eq_finrank_iff_forall_stabilizer_le_of_isIntegralClosure",
+      "TauCeti.FiniteField.exists_pow_eq_iff_pow_card_sub_one_div_eq_one",
+      "IsCyclic.subgroup_le_iff_card_dvd"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T30.C",
+    "status": "covered",
+    "decls": [
+      "Marcus.T30.C.a",
+      "Marcus.T30.C.b",
+      "Marcus.T30.C.c",
+      "Marcus.T30.C.d",
+      "Marcus.Aux.ch4.χ₈_nat_eq_neg_one_pow"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For odd primes p, q: (a) (p*/q) = (q/p) with p* = (−1)^((p−1)/2) p; (b) (p/q)(q/p) = (−1)^((p−1)/2·(q−1)/2) for p ≠ q; (c) (−1/p) = (−1)^((p−1)/2); (d) (2/p) = (−1)^((p²−1)/8) (legendreSym).",
+    "delta_note": "(a) does not need p ≠ q.",
+    "upstream": [
+      "legendreSym.quadratic_reciprocity",
+      "legendreSym.at_neg_one",
+      "legendreSym.at_two",
+      "legendreSym.mul",
+      "ZMod.χ₈_nat_eq_if_mod_eight"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T31",
+    "status": "covered",
+    "decls": [
+      "Marcus.T31.a",
+      "Marcus.T31.b",
+      "Marcus.Aux.ch4.isUnramifiedIn_iff"
+    ],
+    "delta": "representation",
+    "lean_summary": "K₁, K₂ intermediate fields of a finite Galois M/K. (a) every prime of 𝓞(K₁ ⊔ K₂) over P has e = 1 ↔ the same holds for K₁ and for K₂; (b) #(primes of 𝓞(K₁ ⊔ K₂) over P) = [K₁ ⊔ K₂ : K] ↔ the same holds for K₁ and for K₂.",
+    "delta_note": "K₁, K₂ live in a finite Galois number field M/K (two finite extensions in a common field embed in such an M); (a) holds for any ideal P, (b) for any prime P.",
+    "upstream": [
+      "Ideal.isUnramifiedIn_sup_iff",
+      "Ideal.ncard_primesOver_sup_eq_finrank_iff",
+      "Algebra.isUnramifiedIn_iff_forall_ramificationIdx_eq_one"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T31.C",
+    "status": "covered",
+    "decls": [
+      "Marcus.T31.C.a",
+      "Marcus.T31.C.b"
+    ],
+    "delta": "representation",
+    "lean_summary": "L' intermediate in a finite Galois M/K, N = IntermediateField.normalClosure K L' M: P is unramified in N ↔ in L'; P splits completely in N ↔ in L'.",
+    "delta_note": "The normal closure is taken inside an ambient finite Galois extension M.",
+    "upstream": [
+      "Ideal.isUnramifiedIn_normalClosure_iff",
+      "Ideal.ncard_primesOver_normalClosure_eq_finrank_iff"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T32",
+    "status": "covered",
+    "decls": [
+      "Marcus.T32.a",
+      "Marcus.T32.b",
+      "Marcus.T32.c",
+      "Marcus.Aux.ch4.isArithFrobAt_iff"
+    ],
+    "delta": "equal",
+    "lean_summary": "L/K Galois, Q | P prime, Q ≠ 0, e(Q|P) = 1: (a) ∃! φ ∈ Gal(L/K) with φ(α) − α^N(P) ∈ Q for all α; (b) zpowers φ = D(Q|P) and orderOf φ = f(Q|P); (c) ψ satisfies the congruence for σQ ↔ ψ = σφσ⁻¹.",
+    "delta_note": "",
+    "upstream": [
+      "NumberField.exists_isArithFrobAt",
+      "NumberField.isArithFrobAt_eq_of_isUnramifiedAt",
+      "Ideal.zpowers_eq_stabilizer_of_isArithFrobAt",
+      "Ideal.orderOf_eq_inertiaDeg_of_isArithFrobAt",
+      "Ideal.isArithFrobAt_pointwise_smul_iff_eq_conj"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T33",
+    "status": "covered",
+    "decls": [
+      "Marcus.T33.a",
+      "Marcus.T33.b",
+      "Marcus.T33.c",
+      "Marcus.Aux.ch4.isSeparable_residue"
+    ],
+    "delta": "representation",
+    "lean_summary": "M/K Galois, H ≤ G, L = M^H, U | P maximal. (a) An equivalence from D(U|P)-orbits on G/H to primes of 𝓞 L over P, the orbit of σ⁻¹H going to σU ∩ L. (b) That orbit has e·f(σU∩L|P) elements and every E(U|P)-orbit in it has e(σU∩L|P) elements. (c) If e(U|P) = 1 and φ is the Frobenius at U, the full cycle type of φ on G/H is the multiset of f(Q|P), Q over P in L.",
+    "delta_note": "The dossier's 'splits into e′ orbits under E, then e(Q|P) = e′' is read as 'into E-orbits of size e′' (the literal count reading is false: E = 1 gives m orbits while e = 1); the number of E-orbits is then m/e = f. Cycle type includes fixed points (fullCycleType).",
+    "upstream": [
+      "Ideal.orbitQuotientEquivPrimesOver",
+      "Ideal.coe_primesOverOfCoset_mk",
+      "Ideal.card_orbit_stabilizer_coset",
+      "Ideal.primesOverOfCoset_eq_iff",
+      "Subgroup.card_orbit_quotientGroup_mk",
+      "Ideal.ramificationIdx_under_smul_eq_relIndex_inertia",
+      "Ideal.fullCycleType_toPerm_quotient_eq_map_inertiaDeg"
+    ],
+    "gap": "",
+    "transcription_issue": "The transcribed clause 'if an orbit of size m splits into e′ orbits under E, then e(Q|P) = e′' is false as a count: when P is unramified (E = 1) an orbit of size m splits into m orbits under E while e(Q|P) = 1. Formalized reading: the orbit splits into E-orbits of size e′, with e(Q|P) = e′ and f(Q|P) = m/e′ (so the number of E-orbits is f)."
+  },
+  {
+    "id": "T34",
+    "status": "covered",
+    "decls": [
+      "Marcus.T34"
+    ],
+    "delta": "equal",
+    "lean_summary": "(p : ℤ) ∣ NumberField.discr K ↔ some prime P of 𝓞 K over p has e(P|p) > 1.",
+    "delta_note": "",
+    "upstream": [
+      "NumberField.not_dvd_discr_iff_forall_liesOver",
+      "Ideal.ramificationIdx_eq_one_iff"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "X26",
+    "status": "covered",
+    "decls": [
+      "Marcus.X26"
+    ],
+    "delta": "equal",
+    "lean_summary": "For odd coprime m, n ∈ ℕ: jacobiSym m n · jacobiSym n m = (−1)^((m−1)/2·(n−1)/2).",
+    "delta_note": "",
+    "upstream": [
+      "jacobiSym.quadratic_reciprocity",
+      "jacobiSym.sq_one"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "X27",
+    "status": "covered",
+    "decls": [
+      "Marcus.X27",
+      "Marcus.Aux.ch4.isArithFrobAt_int_iff"
+    ],
+    "delta": "representation",
+    "lean_summary": "f ∈ ℤ[X] monic, p prime, p ∤ disc f, M/ℚ Galois number field in which f splits, U prime of 𝓞 M over p: a φ with φ(α) ≡ α^p mod U exists, and for every such φ the full cycle type of its action on the roots of f equals the multiset of degrees of the irreducible factors of f mod p.",
+    "delta_note": "G ⊂ S_n is the action Gal.galActionHom of φ restricted to the splitting field on the roots of f; the cycle type includes 1-cycles; M may be any Galois number field splitting f.",
+    "upstream": [
+      "NumberField.exists_isArithFrobAt_int_of_liesOver",
+      "TauCeti.NumberField.fullCycleType_galActionHom_restrict_eq_factorDegrees"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "X28",
+    "status": "covered",
+    "decls": [
+      "Marcus.X28"
+    ],
+    "delta": "equal",
+    "lean_summary": "Any injective family of embeddings K →+* ℂ, viewed as functions K → ℂ, is linearly independent over ℂ.",
+    "delta_note": "",
+    "upstream": [
+      "linearIndependent_monoidHom"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "X29",
+    "status": "partial",
+    "decls": [
+      "Marcus.X29.a",
+      "Marcus.X29.b"
+    ],
+    "delta": "weaker",
+    "lean_summary": "(a) For a prime Q of 𝓞 L: Q ∣ differentIdeal (𝓞 K) (𝓞 L) ↔ e(Q) > 1. (b) For a prime P of 𝓞 K: (∃ Q | P with e(Q|P) > 1) ↔ P ∣ TauCeti.relDiscr (𝓞 K) (𝓞 L), where TauCeti.relDiscr is defined as N^L_K(diff(S|R)), the relative norm of the different.",
+    "delta_note": "Part (a) is the different clause as stated. Part (b) is the discriminant clause with N^L_K(diff(S|R)) (TauCeti.relDiscr, defined as the relative norm of the different) in place of disc(S|R), the ideal generated by the discriminants of the K-bases of L contained in S. The dossier itself treats N^L_K(diff(S|R)) = disc(S|R) as a theorem (X25), and its general case is not formalized, so part (b) does not state the clause for disc(S|R).",
+    "upstream": [
+      "dvd_differentIdeal_iff",
+      "TauCeti.NumberField.dvd_relDiscr_iff_exists_one_lt_ramificationIdx",
+      "TauCeti.relDiscr"
+    ],
+    "gap": "The discriminant clause 'P ramifies in S ⟺ P ∣ disc(S|R)' is proved only for N^L_K(diff(S|R)) (TauCeti.relDiscr) in place of disc(S|R). Closing it needs the general case of X25, N^L_K(diff(S|R)) = disc(S|R), or a direct proof for the discriminant ideal; neither Mathlib nor TauCeti defines a relative discriminant ideal from discriminants of bases at the pin."
+  },
+  {
+    "id": "X30",
+    "status": "partial",
+    "decls": [
+      "Marcus.X30.a",
+      "Marcus.X30.b",
+      "Marcus.Aux.ch4.natCast_quot_eq_zero_iff"
+    ],
+    "delta": "weaker",
+    "lean_summary": "(a) L/K Galois, Q ≠ 0 prime: Q^k ∣ 𝔇 and ¬ Q^(k+1) ∣ 𝔇 for k = ∑ᶠ m, (|V_m| − 1). (b) For Q | P | p: p ∤ e ↔ V_1 = ⊥; V_1 = ⊥ ↔ multiplicity Q 𝔇 = e − 1; p ∣ e → e ≤ multiplicity Q 𝔇.",
+    "delta_note": "Omits the embedding V_0/V_1 ↪ (𝓞 L/Q)^×.",
+    "upstream": [
+      "IsDedekindDomain.HeightOneSpectrum.multiplicity_differentIdeal_eq_finsum_card_ramificationGroup_sub_one",
+      "IsDedekindDomain.HeightOneSpectrum.ramificationGroup_one_eq_bot_iff_natCast_ramificationIdx_ne_zero",
+      "IsDedekindDomain.HeightOneSpectrum.ramificationGroup_one_eq_bot_iff_multiplicity_differentIdeal_eq",
+      "TauCeti.ramificationIdx_le_multiplicity_differentIdeal_iff"
+    ],
+    "gap": "V_0/V_1 ↪ (𝓞 L/Q)^× is not formalised: TauCeti has it only on the completion (tameCharacterGraded_injective); the global transfer needs the quotient isomorphism along decompositionHom and a residue-field identification 𝓀[L_w] ≃ 𝓞 L/Q, not upstream."
+  },
+  {
+    "id": "X31",
+    "status": "partial",
+    "decls": [
+      "Marcus.X31"
+    ],
+    "delta": "weaker",
+    "lean_summary": "L/K Galois, Q maximal: the inertia group E = V_0 is solvable (it embeds via TauCeti's injective decompositionHom into the solvable local Galois group).",
+    "delta_note": "Only the solvability of E is proved.",
+    "upstream": [
+      "IsDedekindDomain.HeightOneSpectrum.decompositionHom",
+      "IsDedekindDomain.HeightOneSpectrum.decompositionHom_injective",
+      "TauCeti.LocalFieldsRamification.isSolvable_algEquiv"
+    ],
+    "gap": "Missing: V_m/V_{m+1} ↪ (𝓞 L/Q, +) elementary abelian p-group (m ≥ 1); V_1 the unique Sylow p-subgroup of E; E/V_1 cyclic of order prime to p. TauCeti proves these only for the local filtration (ramificationGroupGradedToResidueField_injective, isPGroup_ramificationGroup, ramificationGroupOneSylow, isCyclic_ramificationGroupGraded_zero); the global transfer (quotients along decompositionHom, CharP of 𝓀[L_w]) is not upstream."
+  },
+  {
+    "id": "X32",
+    "status": "covered",
+    "decls": [
+      "Marcus.X32.a",
+      "Marcus.X32.b",
+      "Marcus.Aux.ch4.multiplicity_span_algebraMap"
+    ],
+    "delta": "stronger",
+    "lean_summary": "(a) Q | P ≠ 0, e = e(Q|P): e − 1 ≤ multiplicity Q 𝔇 ≤ e − 1 + e · multiplicity P (e·𝓞 K). (b) If moreover P | p with e(P|p) = 1 (e.g. K = ℚ): multiplicity Q 𝔇 ≤ e − 1 + e · multiplicity p e.",
+    "delta_note": "Proves the formalized reading (a) and, as an extra conclusion, the transcribed bound with the rational v_p whenever e(P|p) = 1 (b).",
+    "upstream": [
+      "TauCeti.ramificationIdx_sub_one_le_multiplicity_differentIdeal",
+      "IsDedekindDomain.HeightOneSpectrum.multiplicity_differentIdeal_le_ramificationIdx_sub_one_add_multiplicity_span",
+      "Ideal.IsDedekindDomain.emultiplicity_map_eq_ramificationIdx'_mul"
+    ],
+    "gap": "",
+    "transcription_issue": "The transcribed upper bound k ≤ e − 1 + e·v_p(e), with v_p the rational p-adic valuation, is false when P | p is ramified: for K = ℚ(√2), L = ℚ(2^{1/4}) and Q | P = (√2) one has e = 2 and v_Q(diff(S|R)) = v_Q(4α³) − 2·v_P(2√2) = 11 − 6 = 5 > 3. Formalized reading: e − 1 ≤ k ≤ e − 1 + e·v_P(e) with the P-adic valuation (the standard bound k ≤ e − 1 + v_Q(e)), which reduces to the transcribed bound when e(P|p) = 1, for example when K = ℚ."
+  },
+  {
+    "id": "X33",
+    "status": "covered",
+    "decls": [
+      "Marcus.X33",
+      "Marcus.Aux.ch4.exists_algEquiv_type"
+    ],
+    "delta": "representation",
+    "lean_summary": "Every abelian Galois number field K/ℚ (IsGalois ℚ K, IsMulCommutative Gal(K/ℚ)) admits a ℚ-algebra embedding K →ₐ[ℚ] CyclotomicField m ℚ for some m ≠ 0.",
+    "delta_note": "Containment in ℚ[ω_m] ⊂ ℂ is an embedding into the abstract cyclotomic field (G1/G3); K : Type* (TauCeti's kroneckerWeber needs K : Type, transported through a primitive-element model).",
+    "upstream": [
+      "TauCeti.ClassFieldTheory.kroneckerWeber",
+      "Field.exists_primitive_element",
+      "AlgEquiv.transfer_galois"
+    ],
+    "gap": ""
+  }
+]
