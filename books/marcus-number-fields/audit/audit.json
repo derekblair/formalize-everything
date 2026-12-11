@@ -5,6 +5,7 @@
   "Marcus.AppC.FiniteFields",
   "Marcus.Ch1.Basic",
   "Marcus.Ch1.CyclotomicEleven",
+  "Marcus.Ch1.CyclotomicThirteen",
   "Marcus.Ch1.Exercises",
   "Marcus.Ch2.AlgebraicIntegers",
   "Marcus.Ch2.Biquadratic",
@@ -6305,7 +6306,7 @@
    ],
    "exists": true,
    "name": "Marcus.X6",
-   "signature": "Marcus.X6.{u} :\n  (∀ (K : Type u) [inst : Field K] [inst_1 : NumberField K] [IsCyclotomicExtension {23} ℚ K]\n      (ζ : K), IsPrimitiveRoot ζ 23 → WfDvdMonoid ↥ℤ[ζ] ∧ ¬UniqueFactorizationMonoid ↥ℤ[ζ]) ∧\n    ∀ p ∈ {2, 3, 5, 7, 11},\n      ∀ (K : Type u) [inst : Field K] [inst_1 : NumberField K] [IsCyclotomicExtension {p} ℚ K]\n        (ζ : K), IsPrimitiveRoot ζ p → UniqueFactorizationMonoid ↥ℤ[ζ]",
+   "signature": "Marcus.X6.{u} :\n  (∀ (K : Type u) [inst : Field K] [inst_1 : NumberField K] [IsCyclotomicExtension {23} ℚ K]\n      (ζ : K), IsPrimitiveRoot ζ 23 → WfDvdMonoid ↥ℤ[ζ] ∧ ¬UniqueFactorizationMonoid ↥ℤ[ζ]) ∧\n    ∀ p ∈ {2, 3, 5, 7, 11, 13},\n      ∀ (K : Type u) [inst : Field K] [inst_1 : NumberField K] [IsCyclotomicExtension {p} ℚ K]\n        (ζ : K), IsPrimitiveRoot ζ p → UniqueFactorizationMonoid ↥ℤ[ζ]",
    "nodes": [
     "X6"
    ]
@@ -6331,7 +6332,7 @@
    ],
    "exists": true,
    "name": "Marcus.X6.b",
-   "signature": "Marcus.X6.b.{u_1} {p : ℕ} (hp : p ∈ {2, 3, 5, 7, 11}) {K : Type u_1} [Field K] [NumberField K]\n  [IsCyclotomicExtension {p} ℚ K] {ζ : K} (hζ : IsPrimitiveRoot ζ p) :\n  UniqueFactorizationMonoid ↥ℤ[ζ]",
+   "signature": "Marcus.X6.b.{u_1} {p : ℕ} (hp : p ∈ {2, 3, 5, 7, 11, 13}) {K : Type u_1} [Field K] [NumberField K]\n  [IsCyclotomicExtension {p} ℚ K] {ζ : K} (hζ : IsPrimitiveRoot ζ p) :\n  UniqueFactorizationMonoid ↥ℤ[ζ]",
    "nodes": [
     "X6"
    ]
