@@ -74,7 +74,7 @@
     ],
     "delta": "stronger",
     "lean_summary": "In K = ℚ(√m), modelled as QuadraticAlgebra ℚ m 0 with m squarefree and not a square, and √m any s ∈ 𝓞 K with s = ω: (a) every prime p ∣ m has p𝓞K = (p, √m)² with (p, √m) maximal; (b) if m ≡ 3 (mod 4), 2𝓞K = (2, 1+√m)², maximal; (c) if m ≡ 1 (mod 8), 2𝓞K = (2, (1+√m)/2)(2, (1−√m)/2), distinct maximal ideals; (d) if m ≡ 5 (mod 8), 2𝓞K is prime; (e) for odd p ∤ m with p ∣ c² − m, p𝓞K = (p, c+√m)(p, c−√m), distinct maximal ideals; (f) for odd p with m not a square mod p, p𝓞K is prime.",
-    "delta_note": "Stronger: every factor is also proved maximal. Representation: ℚ[√d] is TauCeti's QuadraticAlgebra ℚ m 0; 'd ≠ 1 squarefree' is Squarefree m plus ¬IsSquare m (equivalent for squarefree m); (d/p) = 1 is p ∤ m with p ∣ c² − m, and (d/p) = −1 is 'm is not a square mod p'. Case (a)(1) and the d ≡ 2 (mod 4) half of (b)(1) are both T25.a (any prime p ∣ m).",
+    "delta_note": "Stronger: every factor is also proved maximal. Representation: ℚ[√d] is TauCeti's QuadraticAlgebra ℚ m 0; 'd ≠ 1 squarefree' is Squarefree m plus ¬IsSquare m (equivalent for squarefree m); (d/p) = 1 is p ∤ m with p ∣ c² − m, and (d/p) = −1 is 'm is not a square mod p'. Case (a)(1) and the d ≡ 2 (mod 4) half of (b)(1) are both T25.a (any prime p ∣ m). Source check resolved: the authorized printed page 52 separates 'if p ∣ m' from 'if m is odd', with the m ≡ 3 (mod 4) ideal in the latter; the dossier incorrectly nests that odd case under 2 ∣ d. The Lean cases match the printed theorem.",
     "upstream": [
       "QuadraticAlgebra.span_natCast_integralSqrt_sq_eq_span_natCast",
       "QuadraticAlgebra.isMaximal_span_natCast_integralSqrt_sub",
@@ -84,8 +84,7 @@
       "QuadraticAlgebra.isMaximal_span_natCast_iff_of_mod_four_eq_one",
       "QuadraticAlgebra.isMaximal_span_natCast_iff_of_mod_four_ne_one"
     ],
-    "gap": "",
-    "transcription_issue": "Clause (b)(1) reads 'if 2 ∣ d, 2R = (2, √d)² (d ≡ 2 mod 4) or (2, 1+√d)² (d ≡ 3 mod 4)'. The hypothesis 2 ∣ d contradicts its own second sub-case: d ≡ 3 (mod 4) is odd. For example d = 3: 2 ∤ 3, yet (2, 1+√3)² = (4, 2+2√3, 4+2√3) = (2), so 2 ramifies. The clause describes the ramified case d ≢ 1 (mod 4). Formalized reading: d ≡ 2 (mod 4) ⇒ 2R = (2, √d)² (T25.a with p = 2) and d ≡ 3 (mod 4) ⇒ 2R = (2, 1+√d)² (T25.b)."
+    "gap": ""
   },
   {
     "id": "T26",
@@ -116,7 +115,7 @@
     ],
     "delta": "representation",
     "lean_summary": "For an m-th cyclotomic field K (m ≠ 0) and a prime p: (a) the number of primes of 𝓞 K over p equals [K : ℚ] iff p ≡ 1 (mod m) or p = m = 2; (b) some prime of 𝓞 K over p has e > 1 iff p ∣ m and not (p = 2 and m ≡ 2 mod 4).",
-    "delta_note": "'p splits completely' is represented as 'there are [K : ℚ] primes of 𝓞 K over p' (equivalent to e = f = 1 for all of them by Σ e f = [K : ℚ]); 'p ramifies' as 'some prime over p has e > 1'. The splitting clause carries the exception p = m = 2 (see transcription_issue).",
+    "delta_note": "'p splits completely' is represented as 'there are [K : ℚ] primes of 𝓞 K over p' (equivalent to e = f = 1 for all of them by Σ e f = [K : ℚ]); 'p ramifies' as 'some prime over p has e > 1'. Source check resolved: the authorized printed corollary on page 54 assumes p ∤ m and counts φ(m)/f primes, where f is the order of p mod m. The Lean theorem is stronger: it also handles ramified p and the all-p splitting law, whose only exception to p ≡ 1 (mod m) is p = m = 2.",
     "upstream": [
       "TauCeti.NumberField.ncard_primesOver_eq_totient_iff",
       "TauCeti.NumberField.ncard_primesOver_eq_totient_iff_of_mod_four_eq_two",
@@ -124,8 +123,7 @@
       "TauCeti.NumberField.ramificationIdxIn_eq_totient",
       "IsCyclotomicExtension.Rat.finrank"
     ],
-    "gap": "",
-    "transcription_issue": "The clause 'p splits completely in ℤ[ω_m] iff p ≡ 1 (mod m)' is false for p = m = 2: ω₂ = −1, so ℤ[ω₂] = ℤ and 2 splits completely (degree 1), but 2 ≢ 1 (mod 2). This is the only exception: for m ≡ 2 (mod 4), ℚ(ω_m) = ℚ(ω_{m/2}), and for odd p, p ≡ 1 (mod m/2) iff p ≡ 1 (mod m), while p = 2 splits completely iff m/2 = 1. Formalized reading: p splits completely iff p ≡ 1 (mod m) or p = m = 2 (T26.C.a). The ramification clause is correct as stated (T26.C.b)."
+    "gap": ""
   },
   {
     "id": "T27",

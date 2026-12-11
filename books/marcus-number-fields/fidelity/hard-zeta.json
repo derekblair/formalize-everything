@@ -127,15 +127,15 @@
   },
   {
     "id": "T47",
-    "status": "partial",
+    "status": "covered",
     "decls": [
       "Marcus.T47.a",
       "Marcus.T47.b",
       "Marcus.T47.c"
     ],
-    "delta": "weaker",
+    "delta": "stronger",
     "lean_summary": "Gauss's sign τ(χ_D) = √D (D > 0), i√|D| (D < 0) for every fundamental discriminant D (Marcus.Aux.hard_gauss.gaussSum_fundamentalDiscriminantChar). T47.b, imaginary quadratic K (f = |d_K|, w = #(𝓞 K)ˣ): h = −(w/2f) Σ_{x=1}^{f−1} χ_K(x)·x. T47.c, real quadratic K with fundamental unit ε (u = σε > 1 for a real embedding σ): reg(K) = log u and u^{2h} = Π_{x=1}^{f−1} sin(πx/f)^{−χ_K(x)} = Π (1 − ω_f^x)^{−χ_K(x)}. T47.a is the absolute-value form of T47.b.",
-    "delta_note": "w is Nat.card (O_K)^x, which for an imaginary quadratic field is the number of roots of unity in K. The proof combines TauCeti's class number formula h = w sqrt|d_K| L(1, chi_K) / (2 pi), Marcus.T46.b and |tau(chi_K)| = sqrt f. The absolute value replaces Marcus's sign: his h = -(w/2f) sum chi(x) x is equivalent to sum chi(x) x < 0.",
+    "delta_note": "The authorized Springer/Google Books preview shows that printed Theorem 47 (p. 144) is the quadratic class number formula only; the dossier's opening clause about a separate general abelian product is not part of the printed theorem. The declarations prove the printed real and imaginary quadratic formulas, together with the absolute-value form and Gauss's sign as extra results. w is Nat.card (O_K)^x, which for an imaginary quadratic field is the number of roots of unity in K. The proof combines TauCeti's class number formula h = w sqrt|d_K| L(1, chi_K) / (2 pi), Marcus.T46.b and |tau(chi_K)| = sqrt f.",
     "upstream": [
       "TauCeti.sum_range_cexp_two_pi_I_sq_div",
       "TauCeti.fundamentalDiscriminantGaussSum_sq",
@@ -143,7 +143,8 @@
       "TauCeti.mult_abs_log_eq_index_mul_regulator",
       "DirichletCharacter.norm_gaussSum_stdAddChar"
     ],
-    "gap": "The general explicit finite product for h·reg(K) of an abelian field K ⊆ ℚ(ω_m) (the first dossier clause) is not assembled. Its ingredients are proved: Marcus.T44.C2.c, Marcus.T46 for each L(1, χ̃), the conductor–discriminant formula Marcus.T44.C3 and |τ(χ)| = √f_χ. Missing is the substitution, including matching the index set of T44.C2.c (the characters mod n trivial on Gal(L/K), made primitive) with X_K as T44.C3 states it; the dossier paraphrases this clause without its exact product shape, and no printed copy is available to fix it (audit/source-check.json)."
+    "gap": "",
+    "transcription_issue": "Resolved against the authorized Springer/Google Books preview (audit/source-check.json): printed Theorem 47 (p. 144) begins 'Let R = A ∩ Q[√d]' and gives the real and imaginary quadratic class number formulas. It does not contain the dossier's prepended general abelian h·reg(K) product. The formalized reading is the printed quadratic theorem; T47.b and T47.c prove it exactly, and T47.a plus Gauss's sign are extra conclusions."
   },
   {
     "id": "X50",

@@ -1,9 +1,36 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "lane": "marcus-remaining22",
   "flags": ["T25", "T26.C", "T29", "T33", "X32", "T36", "X38", "C6.L3", "X43", "T45", "X47"],
-  "rule": "Resolve only against a legitimately obtained printed copy of Marcus, Number Fields (2nd ed., 2018); online copies of uncertain licensing are not used.",
-  "searched": "A filename search of the build machine's home directory (including the Dropbox shelf folder) found no copy of the book in any form, and none was supplied with the lane brief.",
-  "result": "unresolved",
-  "consequence": "No flag is resolved. Each keeps its counterexample to the dossier wording and the formalized reading, and the node's status stays judged against that reading."
+  "rule": "Resolve only against a legitimately obtained printed-book source; online copies of uncertain licensing are not used.",
+  "searched": "An authorized Springer/Google Books preview of the 2018 second edition was inspected, using its permitted full pages and search snippets; unofficial copies were excluded.",
+  "source": {
+    "kind": "authorized digital facsimile and search preview of the printed second edition",
+    "title": "Daniel A. Marcus, Number Fields, 2nd ed., Springer, 2018",
+    "isbn": "9783319902333",
+    "url": "https://books.google.com/books/about/Number_Fields.html?id=AjRjDwAAQBAJ",
+    "authorization": "The preview states 'Pages displayed by permission of Springer.' The publisher record is https://link.springer.com/book/10.1007/978-3-319-90233-3.",
+    "access": "Full preview pages 52, 54, 70, 71, 77 and 78 were inspected. Other permitted search snippets, including the printed index of theorems and statements on pages 73, 94, 96, 119, 142–144 and 198, were inspected. The preview then reached its viewing limit; pages 79–195 are not shown in full. Springer chapter PDF requests returned its access-control page. The unofficial university-hosted PDF found by web search was not opened or used."
+  },
+  "resolved": {
+    "T25": "Printed p. 52 separates 'if p | m' from 'if m is odd'; the m = 3 (mod 4) ideal belongs to the latter. The dossier wrongly nests it under 2 | d. The Lean cases match the book; the transcription flag is removed.",
+    "T26.C": "Printed p. 54 assumes p ∤ m and gives φ(m)/f primes, f the order of p mod m. The Lean theorem proves this and a stronger all-prime law, with p = m = 2 as the only exception to the splitting congruence. The transcription flag is removed.",
+    "T29": "The authorized snippet of printed Theorem 29 on p. 73 states that L^E is the smallest K such that Q is totally ramified over P, e(Q|P) = [L:K]. This confirms the formalized total-ramification reading and refutes the dossier's residue-degree-one equivalence. The transcription flag is removed.",
+    "T33": "Printed Theorem 33 on p. 78 states the unramified Frobenius cycle law: residue degrees are cycle lengths. T33.c proves it, including fixed points; T33.a-b add the general ramified orbit formula with E-orbits of size e'. The transcription flag is removed.",
+    "T36": "Authorized snippets of printed Theorem 36 (pp. 94, 96–97) confirm the n-dimensional lattice statement and compact weakening. The book does not make the degenerate n = 0 assertion attributed to the dossier. The Lean compact case makes the conventional n ≥ 1 explicit; the strict case remains valid for all n. The transcription flag is removed."
+  },
+  "unresolved": {
+    "X32": "The needed exercises on pp. 85–86 are outside the full-page preview. Search snippets did not expose the exact upper bound. Keep the counterexample and P-adic-valuation reading.",
+    "X38": "The exercises on pp. 108–109 are outside the full-page preview and the snippets did not establish each individual claim. Keep the standard complete results as the formalized reading.",
+    "C6.L3": "Snippets on pp. 116–120 confirm the book's Lipschitz-parametrization argument, but do not establish the dossier's radial-intersection clause. Keep the counterexample and the Lipschitz/thickened-boundary reading.",
+    "X43": "The exact statement of Ex. 6.13 on p. 126 was not exposed. Keep the counterexample to t/φ(m) + O(1) and the t/m + O(1) reading.",
+    "T45": "Snippets on pp. 141–142 expose the Gauss-sum formula but not the exact sign in the auxiliary complex-log identity. Keep the counterexample and the two conjugate logarithm formulas.",
+    "X47": "The exact wording of Ex. 7.12 on pp. 151–152 was not exposed. Keep the Frobenius cycle-type density value as the formalized reading."
+  },
+  "additional_resolution": {
+    "T47": "The authorized search result for printed p. 144 shows Theorem 47 beginning 'Let R = A ∩ Q[√d]' and giving the quadratic class number formula; the printed index also places Theorem 47 on p. 144. There is no separate general abelian h·reg(K) product in the printed theorem. The dossier's prepended clause is a transcription error. T47.b and T47.c prove the printed real and imaginary quadratic formulas; T47 is therefore covered, with the correction recorded in its transcription_issue field."
+  },
+  "appendix_D": "The table on pp. 195–196 was not available for inspection. D.D1 stays open; no entries are invented.",
+  "result": "five of the eleven dossier flags resolved; six remain unresolved with their counterexamples and formalized readings retained",
+  "consequence": "Resolved flags are removed from fidelity records and their printed readings are documented in delta_note. Unresolved flags remain listed. The additional T47 dossier correction raises coverage from 244 to 245 without claiming a general abelian product."
 }

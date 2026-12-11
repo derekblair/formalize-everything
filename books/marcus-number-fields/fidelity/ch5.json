@@ -272,15 +272,14 @@
     ],
     "delta": "stronger",
     "lean_summary": "For an n-dimensional lattice L ⊆ ℝⁿ (C5.D3.IsLattice L n) and a centrally symmetric convex X ⊆ ℝⁿ: if 2ⁿ · covol(L) < vol(X), then X contains a nonzero point of L; and if n ≥ 1, X is compact and 2ⁿ · covol(L) ≤ vol(X), the same holds.",
-    "delta_note": "X need not be bounded or measurable (vol is Lebesgue outer measure), so the strict case is more general than Marcus's. The compact case is stated for n ≥ 1 (see transcription_issue). V is ZLattice.covolume, which equals |det| by C5.D3.covolume.",
+    "delta_note": "X need not be bounded or measurable (vol is Lebesgue outer measure), so the strict case is more general than Marcus's. Source check resolved: the authorized printed Theorem 36 (p. 94) concerns an n-dimensional lattice in ℝⁿ and gives the compact weakening; the book's setting is the conventional positive-dimensional one, not an assertion about the degenerate n = 0 lattice. The Lean compact case makes n ≥ 1 explicit, while the strict case is also correct at n = 0. V is ZLattice.covolume, which equals |det| by C5.D3.covolume.",
     "upstream": [
       "MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure",
       "MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_le_measure",
       "ZSpan.isAddFundamentalDomain'",
       "ZSpan.volume_fundamentalDomain"
     ],
-    "gap": "",
-    "transcription_issue": "Read literally for all n ≥ 0, the compact case is false at n = 0: in ℝ⁰ = {0} the lattice L = {0} has covolume 1, and X = {0} is bounded, compact, centrally symmetric and convex with vol(X) = 1 = 2⁰ · 1, yet X contains no nonzero point of L. Formalized reading: the compact case for n ≥ 1; the strict case for all n."
+    "gap": ""
   },
   {
     "id": "T36.C1",

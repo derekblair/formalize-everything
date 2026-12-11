@@ -198,7 +198,7 @@
     ],
     "delta": "representation",
     "lean_summary": "L/K Galois, Q | P maximal, F intermediate, Q_F = Q ∩ 𝓞 F. (a) F ≤ L^D ↔ e(Q_F|P) = f(Q_F|P) = 1; L^D ≤ F ↔ Q is the only prime of 𝓞 L over Q_F. (b) F ≤ L^E ↔ e(Q_F|P) = 1; L^E ≤ F ↔ e(Q|Q_F) = [L:F] (Q totally ramified over Q_F); L^E ≤ F → f(Q|Q_F) = 1.",
-    "delta_note": "The dossier's last clause 'F ⊃ L^E ⟺ f(Q|Q_F) = 1' is false as transcribed: splitting field of x^3 − 2, P = 5, D of order 2, E = 1, F = fixed field of another transposition gives f(Q|Q_F) = 1 but F ⊉ L^E = L. Formalised the intended 'Q totally ramified over Q_F' and the true direction L^E ⊆ F → f(Q|Q_F) = 1.",
+    "delta_note": "Source check resolved: the authorized printed Theorem 29 on page 73 states clause (4) as 'L^E is the smallest K such that Q is totally ramified over P (i.e., e(Q|P) = [L:K])', not the dossier's residue-degree-one equivalence. The Lean statement matches the printed total-ramification reading and adds the true residue-degree-one implication.",
     "upstream": [
       "Ideal.ramificationIdx_mul_inertiaDeg_under_fixedField_eq_relIndex",
       "Ideal.ramificationIdx_under_fixedField_eq_one_iff",
@@ -209,8 +209,7 @@
       "IntermediateField.finrank_fixedField_eq_card",
       "IsGalois.fixedField_le_iff_fixingSubgroup_le"
     ],
-    "gap": "",
-    "transcription_issue": "The transcribed last clause 'F ⊃ L^E ⟺ f(Q|Q_F) = 1' is false: in the splitting field L of x³ − 2 over ℚ at P = 5 (e = 1, f = 2, g = 3, so D has order 2 and E = 1), the fixed field F of a transposition outside D has D(Q|Q_F) = 1, hence f(Q|Q_F) = 1, while F ⊉ L^E = L. Formalized reading: F ⊃ L^E ⟺ Q is totally ramified over Q_F (e(Q|Q_F) = [L:F]), together with the true direction F ⊃ L^E ⟹ f(Q|Q_F) = 1."
+    "gap": ""
   },
   {
     "id": "T29.C",
@@ -341,7 +340,7 @@
     ],
     "delta": "representation",
     "lean_summary": "M/K Galois, H ≤ G, L = M^H, U | P maximal. (a) An equivalence from D(U|P)-orbits on G/H to primes of 𝓞 L over P, the orbit of σ⁻¹H going to σU ∩ L. (b) That orbit has e·f(σU∩L|P) elements and every E(U|P)-orbit in it has e(σU∩L|P) elements. (c) If e(U|P) = 1 and φ is the Frobenius at U, the full cycle type of φ on G/H is the multiset of f(Q|P), Q over P in L.",
-    "delta_note": "The dossier's 'splits into e′ orbits under E, then e(Q|P) = e′' is read as 'into E-orbits of size e′' (the literal count reading is false: E = 1 gives m orbits while e = 1); the number of E-orbits is then m/e = f. Cycle type includes fixed points (fullCycleType).",
+    "delta_note": "Source check resolved: the authorized printed Theorem 33 on page 78 states the unramified Frobenius cycle law, with the residue degrees as the cycle lengths. T33.c proves that statement, including fixed points (fullCycleType); T33.a-b add a general ramified orbit formula. The dossier's phrase 'splits into e′ orbits under E' is corrected to 'into E-orbits of size e′'; its literal count reading is false when E = 1.",
     "upstream": [
       "Ideal.orbitQuotientEquivPrimesOver",
       "Ideal.coe_primesOverOfCoset_mk",
@@ -351,8 +350,7 @@
       "Ideal.ramificationIdx_under_smul_eq_relIndex_inertia",
       "Ideal.fullCycleType_toPerm_quotient_eq_map_inertiaDeg"
     ],
-    "gap": "",
-    "transcription_issue": "The transcribed clause 'if an orbit of size m splits into e′ orbits under E, then e(Q|P) = e′' is false as a count: when P is unramified (E = 1) an orbit of size m splits into m orbits under E while e(Q|P) = 1. Formalized reading: the orbit splits into E-orbits of size e′, with e(Q|P) = e′ and f(Q|P) = m/e′ (so the number of E-orbits is f)."
+    "gap": ""
   },
   {
     "id": "T34",

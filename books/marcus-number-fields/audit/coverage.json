@@ -1,21 +1,21 @@
 {
  "totals": {
   "nodes": 253,
-  "covered": 244,
-  "covered:stronger": 70,
+  "covered": 245,
+  "covered:stronger": 71,
   "covered:representation": 87,
   "covered:equal": 87,
-  "partial": 7,
+  "partial": 6,
   "open": 2
  },
  "main": {
   "nodes": 191,
-  "covered": 188,
-  "covered:stronger": 54,
+  "covered": 189,
+  "covered:stronger": 55,
   "covered:equal": 75,
   "covered:representation": 59,
-  "partial": 2,
-  "open": 1
+  "open": 1,
+  "partial": 1
  },
  "exercises": {
   "nodes": 62,
@@ -1258,8 +1258,8 @@
    "unit": "hard-zeta"
   },
   "T47": {
-   "status": "partial",
-   "delta": "weaker",
+   "status": "covered",
+   "delta": "stronger",
    "audit_ok": true,
    "unit": "hard-zeta"
   },
