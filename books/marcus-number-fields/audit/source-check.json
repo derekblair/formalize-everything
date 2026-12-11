@@ -30,7 +30,7 @@
   "additional_resolution": {
     "T47": "The authorized search result for printed p. 144 shows Theorem 47 beginning 'Let R = A ∩ Q[√d]' and giving the quadratic class number formula; the printed index also places Theorem 47 on p. 144. There is no separate general abelian h·reg(K) product in the printed theorem. The dossier's prepended clause is a transcription error. T47.b and T47.c prove the printed real and imaginary quadratic formulas; T47 is therefore covered, with the correction recorded in its transcription_issue field."
   },
-  "appendix_D": "The table on pp. 195–196 was not available for inspection. D.D1 stays open; no entries are invented.",
+  "appendix_D": "The table on pp. 195–196 was not available for inspection. A direct request to the authorized Google Books page-image route for p. 196 returned its 'Image not available' placeholder, and p. 195 was not retrievable. D.D1 stays open; no entries are invented.",
   "result": "five of the eleven dossier flags resolved; six remain unresolved with their counterexamples and formalized readings retained",
   "consequence": "Resolved flags are removed from fidelity records and their printed readings are documented in delta_note. Unresolved flags remain listed. The additional T47 dossier correction raises coverage from 244 to 245 without claiming a general abelian product."
 }
