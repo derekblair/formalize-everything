@@ -4,6 +4,8 @@
   "Marcus.AppB.Galois",
   "Marcus.AppC.FiniteFields",
   "Marcus.Ch1.Basic",
+  "Marcus.Ch1.CyclotomicEleven",
+  "Marcus.Ch1.CyclotomicThirteen",
   "Marcus.Ch1.Exercises",
   "Marcus.Ch2.AlgebraicIntegers",
   "Marcus.Ch2.Biquadratic",
@@ -59,6 +61,8 @@
   "Marcus.Ch8.Density",
   "Marcus.Ch8.Genus",
   "Marcus.Ch8.PrimesXsqNYsq",
+  "Marcus.Ch8.PrincipalIdeal",
+  "Marcus.Ch8.RelativeRay",
   "Marcus.Hard.AbelianZeta.Abelian",
   "Marcus.Hard.AbelianZeta.ClassNumberFormulas",
   "Marcus.Hard.AbelianZeta.GaussSign",
@@ -2363,6 +2367,19 @@
    "exists": true,
    "name": "Marcus.C8.F1",
    "signature": "Marcus.C8.F1 (K : Type) [Field K] [NumberField K] :\n  IsGreatest\n      {E |\n        FiniteDimensional K ↥E ∧\n          IsAbelianGalois K ↥E ∧\n            (∀ (w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers ↥E)),\n                Algebra.IsUnramifiedAt (NumberField.RingOfIntegers K) w.asIdeal) ∧\n              IsUnramifiedAtInfinitePlaces K ↥E}\n      (TauCeti.ClassFieldTheory.hilbertClassField K) ∧\n    (∀ (P : Ideal (NumberField.RingOfIntegers K)) [P.IsMaximal] (hP : P ≠ ⊥)\n        (Q : Ideal (NumberField.RingOfIntegers ↥(TauCeti.ClassFieldTheory.hilbertClassField K)))\n        [Q.IsPrime] [Q.LiesOver P]\n        (x : NumberField.RingOfIntegers ↥(TauCeti.ClassFieldTheory.hilbertClassField K)),\n        (TauCeti.ClassFieldTheory.hilbertClassArtinEquiv K) (ClassGroup.mk0 ⟨P, ⋯⟩) • x -\n            x ^ Ideal.absNorm P ∈\n          Q) ∧\n      Module.finrank K ↥(TauCeti.ClassFieldTheory.hilbertClassField K) = NumberField.classNumber K ∧\n        ∀ (P : Ideal (NumberField.RingOfIntegers K)) [P.IsPrime],\n          P ≠ ⊥ →\n            ((P.primesOver\n                    (NumberField.RingOfIntegers\n                      ↥(TauCeti.ClassFieldTheory.hilbertClassField K))).ncard =\n                Module.finrank K ↥(TauCeti.ClassFieldTheory.hilbertClassField K) ↔\n              ∃ α, P = Ideal.span {α})",
+   "nodes": [
+    "C8.F1"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.C8.F1.capitulation",
+   "signature": "Marcus.C8.F1.capitulation (K : Type) [Field K] [NumberField K]\n  (I : Ideal (NumberField.RingOfIntegers K)) :\n  Submodule.IsPrincipal\n    (Ideal.map\n      (algebraMap (NumberField.RingOfIntegers K)\n        (NumberField.RingOfIntegers ↥(TauCeti.ClassFieldTheory.hilbertClassField K)))\n      I)",
    "nodes": [
     "C8.F1"
    ]
@@ -6289,7 +6306,7 @@
    ],
    "exists": true,
    "name": "Marcus.X6",
-   "signature": "Marcus.X6.{u} :\n  (∀ (K : Type u) [inst : Field K] [inst_1 : NumberField K] [IsCyclotomicExtension {23} ℚ K]\n      (ζ : K), IsPrimitiveRoot ζ 23 → WfDvdMonoid ↥ℤ[ζ] ∧ ¬UniqueFactorizationMonoid ↥ℤ[ζ]) ∧\n    ∀ p ∈ {2, 3, 5, 7},\n      ∀ (K : Type u) [inst : Field K] [inst_1 : NumberField K] [IsCyclotomicExtension {p} ℚ K]\n        (ζ : K), IsPrimitiveRoot ζ p → UniqueFactorizationMonoid ↥ℤ[ζ]",
+   "signature": "Marcus.X6.{u} :\n  (∀ (K : Type u) [inst : Field K] [inst_1 : NumberField K] [IsCyclotomicExtension {23} ℚ K]\n      (ζ : K), IsPrimitiveRoot ζ 23 → WfDvdMonoid ↥ℤ[ζ] ∧ ¬UniqueFactorizationMonoid ↥ℤ[ζ]) ∧\n    ∀ p ∈ {2, 3, 5, 7, 11, 13},\n      ∀ (K : Type u) [inst : Field K] [inst_1 : NumberField K] [IsCyclotomicExtension {p} ℚ K]\n        (ζ : K), IsPrimitiveRoot ζ p → UniqueFactorizationMonoid ↥ℤ[ζ]",
    "nodes": [
     "X6"
    ]
@@ -6315,7 +6332,7 @@
    ],
    "exists": true,
    "name": "Marcus.X6.b",
-   "signature": "Marcus.X6.b.{u_1} {p : ℕ} (hp : p ∈ {2, 3, 5, 7}) {K : Type u_1} [Field K] [NumberField K]\n  [IsCyclotomicExtension {p} ℚ K] {ζ : K} (hζ : IsPrimitiveRoot ζ p) :\n  UniqueFactorizationMonoid ↥ℤ[ζ]",
+   "signature": "Marcus.X6.b.{u_1} {p : ℕ} (hp : p ∈ {2, 3, 5, 7, 11, 13}) {K : Type u_1} [Field K] [NumberField K]\n  [IsCyclotomicExtension {p} ℚ K] {ζ : K} (hζ : IsPrimitiveRoot ζ p) :\n  UniqueFactorizationMonoid ↥ℤ[ζ]",
    "nodes": [
     "X6"
    ]

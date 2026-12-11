@@ -2,6 +2,8 @@ import Marcus.AppA.Basic
 import Marcus.AppB.Galois
 import Marcus.AppC.FiniteFields
 import Marcus.Ch1.Basic
+import Marcus.Ch1.CyclotomicEleven
+import Marcus.Ch1.CyclotomicThirteen
 import Marcus.Ch1.Exercises
 import Marcus.Ch2.AlgebraicIntegers
 import Marcus.Ch2.Biquadratic
@@ -57,6 +59,8 @@ import Marcus.Ch8.Defs
 import Marcus.Ch8.Density
 import Marcus.Ch8.Genus
 import Marcus.Ch8.PrimesXsqNYsq
+import Marcus.Ch8.PrincipalIdeal
+import Marcus.Ch8.RelativeRay
 import Marcus.Hard.AbelianZeta.Abelian
 import Marcus.Hard.AbelianZeta.ClassNumberFormulas
 import Marcus.Hard.AbelianZeta.GaussSign

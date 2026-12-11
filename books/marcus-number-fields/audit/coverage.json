@@ -1,21 +1,20 @@
 {
  "totals": {
   "nodes": 253,
-  "covered": 245,
-  "covered:stronger": 71,
+  "covered": 246,
+  "covered:stronger": 72,
   "covered:representation": 87,
   "covered:equal": 87,
-  "partial": 6,
+  "partial": 5,
   "open": 2
  },
  "main": {
   "nodes": 191,
-  "covered": 189,
-  "covered:stronger": 55,
+  "covered": 190,
+  "covered:stronger": 56,
   "covered:equal": 75,
   "covered:representation": 59,
-  "open": 1,
-  "partial": 1
+  "open": 1
  },
  "exercises": {
   "nodes": 62,
@@ -1456,8 +1455,8 @@
    "unit": "ch8"
   },
   "C8.F1": {
-   "status": "partial",
-   "delta": "weaker",
+   "status": "covered",
+   "delta": "stronger",
    "audit_ok": true,
    "unit": "ch8"
   },

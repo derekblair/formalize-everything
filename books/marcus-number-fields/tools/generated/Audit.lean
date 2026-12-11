@@ -181,6 +181,7 @@ def auditNames : List String := [
   "Marcus.C8.D6",
   "Marcus.C8.D6.ordinary",
   "Marcus.C8.F1",
+  "Marcus.C8.F1.capitulation",
   "Marcus.C8.F2",
   "Marcus.C8.F3",
   "Marcus.C8.F3.abelian",
