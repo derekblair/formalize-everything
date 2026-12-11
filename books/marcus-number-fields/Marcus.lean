@@ -57,6 +57,8 @@ import Marcus.Ch8.Defs
 import Marcus.Ch8.Density
 import Marcus.Ch8.Genus
 import Marcus.Ch8.PrimesXsqNYsq
+import Marcus.Ch8.PrincipalIdeal
+import Marcus.Ch8.RelativeRay
 import Marcus.Hard.AbelianZeta.Abelian
 import Marcus.Hard.AbelianZeta.ClassNumberFormulas
 import Marcus.Hard.AbelianZeta.GaussSign

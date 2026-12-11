@@ -169,13 +169,14 @@
   },
   {
     "id": "C8.F1",
-    "status": "partial",
+    "status": "covered",
     "decls": [
-      "Marcus.C8.F1"
+      "Marcus.C8.F1",
+      "Marcus.C8.F1.capitulation"
     ],
-    "delta": "weaker",
-    "lean_summary": "Four facts about H(K). (1) It is the greatest finite abelian extension of K inside Kˢ unramified at all primes and all infinite places. (2) TauCeti's Artin isomorphism Cl(𝓞 K) ≃ Gal(H(K)/K) sends the class of each nonzero prime P to the Frobenius automorphism of P. (3) [H(K):K] = h_K. (4) A nonzero prime of K splits completely in H(K) iff it is principal.",
-    "delta_note": "Existence and uniqueness are expressed as IsGreatest inside a separable closure (see C8.D3). The Artin isomorphism is TauCeti's hilbertClassArtinEquiv, and Lean shows it agrees with the Frobenius map on prime classes.",
+    "delta": "stronger",
+    "lean_summary": "Five facts about H(K). (1) It is the greatest finite abelian extension of K inside Kˢ unramified at all primes and all infinite places. (2) TauCeti's Artin isomorphism Cl(𝓞 K) ≃ Gal(H(K)/K) sends the class of each nonzero prime P to the Frobenius automorphism of P. (3) [H(K):K] = h_K. (4) A nonzero prime of K splits completely in H(K) iff it is principal. (5) Every ideal of 𝓞 K becomes principal in the ring of integers of H(K) (C8.F1.capitulation).",
+    "delta_note": "Existence and uniqueness are expressed as IsGreatest inside a separable closure (see C8.D3). The Artin isomorphism is TauCeti's hilbertClassArtinEquiv, and Lean shows it agrees with the Frobenius map on prime classes. Capitulation is proved by the idelic transfer into the second Hilbert class field, identification of its norm group with the trivial ray subgroup, and evaluation of the trivial extended class-group map at a nonzero ideal. The relative ray-class-field layer and the final principal-ideal argument are backported from TauCeti's current main branch into Marcus.Ch8, without changing the frozen pins.",
     "upstream": [
       "TauCeti.ClassFieldTheory.hilbertClassField",
       "TauCeti.ClassFieldTheory.hilbertClassArtinEquiv",
@@ -183,9 +184,14 @@
       "TauCeti.ClassFieldTheory.isArithFrobAt_rayClassArtinMap_idealClass",
       "TauCeti.ClassFieldTheory.fieldRange_le_hilbertClassField_iff",
       "TauCeti.ClassFieldTheory.finrank_hilbertClassField",
-      "TauCeti.ClassFieldTheory.ncard_primesOver_hilbertClassField_eq_finrank_iff"
+      "TauCeti.ClassFieldTheory.ncard_primesOver_hilbertClassField_eq_finrank_iff",
+      "TauCeti.ClassFieldTheory.ideleClassExtension_mem_range_ideleClassNormMap_of_unramified",
+      "TauCeti.ClassFieldTheory.range_ideleClassNormMap_rayClassField",
+      "TauCeti.GlobalNumberFields.extendedHom_eq_one_iff_forall_ideleClassExtension_mem_raySubgroup",
+      "ClassGroup.extendedHom_mk0",
+      "ClassGroup.mk0_eq_one_iff"
     ],
-    "gap": "The principal ideal theorem is missing: every ideal of 𝓞 K should become principal in the ring of integers of H(K). Ideal capitulation is not available at the pin (TauCeti 23caf731; PIN NB1-v3). TauCeti has only the abstract class-formation statement TauCeti.ClassFieldTheory.ClassFormation.groundInclusion_mem_normSubgroup_of_range_eq_commutator (Formation/PrincipalIdeal.lean) and the idelic transfer/norm step (Global/PrincipalIdeal.lean). Nothing in RayClassField.lean or Splitting.lean extends ideals of K to H(K) and proves them principal."
+    "gap": ""
   },
   {
     "id": "C8.F2",
