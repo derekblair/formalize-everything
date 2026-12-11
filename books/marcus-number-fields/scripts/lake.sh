@@ -27,4 +27,9 @@ export LAKE_CONFIG="$cfg"
 export LAKE_CACHE_DIR="$here/.lake/cache"
 export PATH="$HOME/.elan/bin:$PATH"
 cd "$here"
-exec lake "$@"
+# Commands that write build outputs are serialized with a lock, so several sessions can share
+# one checkout. `lake env lean <file>` (checking a single file) only reads, so it is not locked.
+case "${1:-}" in
+  build|exe|cache|update|clean|resolve-deps) exec flock "$here/.lake/lake-build.lock" lake "$@" ;;
+  *) exec lake "$@" ;;
+esac
