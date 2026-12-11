@@ -2,7 +2,8 @@
 """Clean-slate build of the Marcus library from a fresh checkout of one commit.
 
 Usage (from books/marcus-number-fields/ in any checkout of the repository):
-    python3 -I tools/clean_build.py --workdir DIR --logs LOGDIR [--rev REV] [--seed-from BOOKDIR] [--keep]
+    python3 -I tools/clean_build.py --workdir DIR --logs LOGDIR [--rev REV] [--seed-from BOOKDIR]
+                                    [--batch N] [--keep]
 
 Steps, each logged to LOGDIR:
   1. `git worktree add --detach DIR REV`: a fresh checkout containing only committed files
@@ -15,7 +16,9 @@ Steps, each logged to LOGDIR:
      pinned revision (TauCeti oleans are then downloaded from TauCeti's public cache into the
      fresh checkout's own empty cache), then `scripts/lake.sh build`. Neither cache holds
      Marcus artifacts, so every Marcus module is compiled from source; the record counts the
-     Marcus .olean files the build produced.
+     Marcus .olean files the build produced. With --batch N the Marcus modules are first built
+     N at a time (with LEAN_NUM_THREADS=N), to bound memory on a shared machine; the final
+     `scripts/lake.sh build` of the default target is the recorded build step either way.
   4. Forbidden-token scan of the checkout's Marcus/ sources.
 The result goes to audit/build.json in the checkout this script was run from; the paper and
 PROGRESS.md read it from there. The fresh checkout is removed afterwards unless --keep.
@@ -40,6 +43,7 @@ BOOK_REL = ROOT.relative_to(Path(subprocess.run(
 
 
 def run(cmd, cwd, log, env=None):
+    """Run cmd with output to log; return (exit code, seconds)."""
     t0 = time.time()
     with open(log, "w", encoding="utf-8") as fh:
         fh.write("$ " + " ".join(cmd) + "\n")
@@ -55,6 +59,7 @@ def main():
     ap.add_argument("--rev", default="HEAD")
     ap.add_argument("--seed-from", type=Path)
     ap.add_argument("--keep", action="store_true")
+    ap.add_argument("--batch", type=int, default=0)
     a = ap.parse_args()
     work = a.workdir.resolve()
     if work.exists():
@@ -95,12 +100,22 @@ def main():
                                             "--repo=TauCetiProject/TauCeti",
                                             f"--rev={pins['TauCeti']}", "--mappings-only"]),
                  ("build", [lake, "build"])]
-        for name, cmd in steps:
-            code, secs = run(cmd, book, logs / f"{name}.log")
+        if a.batch > 0:
+            mods = sorted(".".join(f.relative_to(book).with_suffix("").parts)
+                          for f in (book / "Marcus").rglob("*.lean"))
+            env = dict(os.environ, LEAN_NUM_THREADS=str(a.batch))
+            batches = [mods[i:i + a.batch] for i in range(0, len(mods), a.batch)]
+            steps = steps[:2] + [(f"batch_{k:02d}", [lake, "build", *b], env)
+                                 for k, b in enumerate(batches)] + steps[2:]
+        for step in steps:
+            name, cmd = step[0], step[1]
+            code, secs = run(cmd, book, logs / f"{name}.log", env=step[2] if len(step) > 2 else None)
             rec["steps"][name] = {"exit_code": code, "seconds": secs}
             if code:
                 break
-        rec["exit_code"] = rec["steps"].get("build", {"exit_code": "not reached"})["exit_code"]
+        failed = [k for k, v in rec["steps"].items() if v["exit_code"] != 0]
+        rec["exit_code"] = (rec["steps"]["build"]["exit_code"] if "build" in rec["steps"]
+                            else f"not reached ({failed[0]} failed)" if failed else "not reached")
         text = (logs / "build.log").read_text(encoding="utf-8") if (logs / "build.log").exists() else ""
         m = re.search(r"Build completed successfully \((\d+) jobs\)", text)
         rec["jobs"] = int(m.group(1)) if m else None
