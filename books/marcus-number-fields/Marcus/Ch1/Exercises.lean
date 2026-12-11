@@ -1,5 +1,6 @@
 import Mathlib
 import Marcus.Ch1.Basic
+import Marcus.Ch1.CyclotomicEleven
 
 /-!
 # Marcus, Chapter 1 — flagged exercises `X1`–`X4`, `X6`
@@ -12,7 +13,7 @@ import Marcus.Ch1.Basic
 * `X4` (Ex. 1.15): `x⁴ + y⁴ = z²` has no solution in positive integers; Fermat's Last Theorem
   for `n = 4`.
 * `X6` (Ex. 1.29): `ℤ[ω₂₃]` is not a UFD (factorizations into irreducibles exist but are not
-  unique); `ℤ[ω_p]` is a UFD for `p = 2, 3, 5, 7` (the primes `11, …, 19` are not covered).
+  unique); `ℤ[ω_p]` is a UFD for `p = 2, 3, 5, 7, 11` (the primes `13, 17, 19` are not covered).
 
 `ℤ[i]` is Mathlib's `GaussianInt` (`ℤ√-1`), which `GaussianInt.toComplex` embeds in `ℂ` as the
 subring `ℤ[i]`. Cyclotomic rings follow convention G3: a primitive root `ζ` in a cyclotomic
@@ -724,14 +725,14 @@ theorem X6.a {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {23} �
       hζ.adjoinEquivRingOfIntegers.toRingEquiv.toMulEquiv]
     exact not_ufd_ringOfIntegers K
 
-/-- **`X6` (b)** — Marcus, Ex. 1.29 (p. 8), the primes `p = 2, 3, 5, 7` of the minimality
+/-- **`X6` (b)** — Marcus, Ex. 1.29 (p. 8), the primes `p = 2, 3, 5, 7, 11` of the minimality
 claim: for a primitive `p`-th root of unity `ζ` in a `p`-th cyclotomic field, `ℤ[ζ]` is a UFD.
-The primes `11, 13, 17, 19` are not covered. -/
-theorem X6.b {p : ℕ} (hp : p ∈ ({2, 3, 5, 7} : Finset ℕ)) {K : Type*} [Field K] [NumberField K]
+The primes `13, 17, 19` are not covered. -/
+theorem X6.b {p : ℕ} (hp : p ∈ ({2, 3, 5, 7, 11} : Finset ℕ)) {K : Type*} [Field K] [NumberField K]
     [IsCyclotomicExtension {p} ℚ K] {ζ : K} (hζ : IsPrimitiveRoot ζ p) :
     UniqueFactorizationMonoid (Algebra.adjoin ℤ ({ζ} : Set K)) := by
   simp only [Finset.mem_insert, Finset.mem_singleton] at hp
-  rcases hp with rfl | rfl | rfl | rfl
+  rcases hp with rfl | rfl | rfl | rfl | rfl
   · -- `ζ = -1`, so `ℤ[ζ] = ℤ`
     have hbot : Algebra.adjoin ℤ ({ζ} : Set K) = ⊥ := by
       refine le_bot_iff.mp (Algebra.adjoin_le ?_)
@@ -749,14 +750,17 @@ theorem X6.b {p : ℕ} (hp : p ∈ ({2, 3, 5, 7} : Finset ℕ)) {K : Type*} [Fie
   · have := seven_pid K
     exact (MulEquiv.uniqueFactorizationMonoid_iff
       hζ.adjoinEquivRingOfIntegers.toRingEquiv.toMulEquiv).mpr inferInstance
+  · have := Aux.ch1.eleven_pid K
+    exact (MulEquiv.uniqueFactorizationMonoid_iff
+      hζ.adjoinEquivRingOfIntegers.toRingEquiv.toMulEquiv).mpr inferInstance
 
 /-- **`X6`** — Marcus, Ex. 1.29 (p. 8), bundled (partial): `ℤ[ω₂₃]` has factorizations into
-irreducibles that are not unique, while `ℤ[ω_p]` is a UFD for `p = 2, 3, 5, 7`. -/
+irreducibles that are not unique, while `ℤ[ω_p]` is a UFD for `p = 2, 3, 5, 7, 11`. -/
 theorem X6 :
     (∀ (K : Type u) [Field K] [NumberField K] [IsCyclotomicExtension {23} ℚ K] (ζ : K),
       IsPrimitiveRoot ζ 23 → WfDvdMonoid (Algebra.adjoin ℤ ({ζ} : Set K)) ∧
         ¬ UniqueFactorizationMonoid (Algebra.adjoin ℤ ({ζ} : Set K))) ∧
-    (∀ p ∈ ({2, 3, 5, 7} : Finset ℕ), ∀ (K : Type u) [Field K] [NumberField K]
+    (∀ p ∈ ({2, 3, 5, 7, 11} : Finset ℕ), ∀ (K : Type u) [Field K] [NumberField K]
       [IsCyclotomicExtension {p} ℚ K] (ζ : K), IsPrimitiveRoot ζ p →
         UniqueFactorizationMonoid (Algebra.adjoin ℤ ({ζ} : Set K))) :=
   ⟨fun _ _ _ _ _ hζ => X6.a hζ, fun _ hp _ _ _ _ _ hζ => X6.b hp hζ⟩

@@ -2,6 +2,7 @@ import Marcus.AppA.Basic
 import Marcus.AppB.Galois
 import Marcus.AppC.FiniteFields
 import Marcus.Ch1.Basic
+import Marcus.Ch1.CyclotomicEleven
 import Marcus.Ch1.Exercises
 import Marcus.Ch2.AlgebraicIntegers
 import Marcus.Ch2.Biquadratic
