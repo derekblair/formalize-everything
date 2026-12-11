@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-10",
+  "lane": "marcus-remaining22",
+  "flags": ["T25", "T26.C", "T29", "T33", "X32", "T36", "X38", "C6.L3", "X43", "T45", "X47"],
+  "rule": "Resolve only against a legitimately obtained printed copy of Marcus, Number Fields (2nd ed., 2018); online copies of uncertain licensing are not used.",
+  "searched": "A filename search of the build machine's home directory (including the Dropbox shelf folder) found no copy of the book in any form, and none was supplied with the lane brief.",
+  "result": "unresolved",
+  "consequence": "No flag is resolved. Each keeps its counterexample to the dossier wording and the formalized reading, and the node's status stays judged against that reading."
+}
