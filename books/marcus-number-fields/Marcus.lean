@@ -27,6 +27,7 @@ import Marcus.Ch4.Defs
 import Marcus.Ch4.Different
 import Marcus.Ch4.Exercises
 import Marcus.Ch4.Frobenius
+import Marcus.Ch4.RamificationQuotients
 import Marcus.Ch4.HigherRamification
 import Marcus.Ch4.KroneckerWeber
 import Marcus.Ch5.ClassGroup
