@@ -37,7 +37,6 @@ import Marcus.Ch5.Exercises
 import Marcus.Ch5.Lattices
 import Marcus.Ch5.Minkowski
 import Marcus.Ch5.Principalization
-import Marcus.Ch5.PureCubic
 import Marcus.Ch5.Units
 import Marcus.Ch6.Counting
 import Marcus.Ch6.Defs
@@ -65,6 +64,8 @@ import Marcus.Hard.CaseIFermat.CaseI
 import Marcus.Hard.CaseIFermat.KummerLemma
 import Marcus.Hard.CaseIFermat.Regular
 import Marcus.Hard.CaseIFermat.UnitIndex
+import Marcus.Hard.PureCubic.ClassNumber
+import Marcus.Hard.PureCubic.Integers
 
 /-!
 # Daniel A. Marcus, *Number Fields* (2nd ed., Springer Universitext, 2018)

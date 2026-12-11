@@ -227,7 +227,7 @@
     "lean_summary": "",
     "delta_note": "",
     "upstream": [],
-    "gap": "Not formalized. The splitting law for ℚ(∛m) is a statement about its ring of integers, whose integral basis depends on m = hk² and on whether m ≡ ±1 (mod 9); neither Mathlib nor TauCeti (at the pinned commits) describes this ring, and the dossier forbids substituting the discriminant −23 cubic. With the index of ℤ[∛m] known, T27.b would give the law for primes p ∤ 3hk; the primes dividing 3hk need the explicit basis."
+    "gap": "Not formalized. X15 now gives 𝓞 K and the indices of ℤ[α] (index k or 3k) and ℤ[α²/k] (index h or 3h), so TauCeti's Kummer–Dedekind (RingOfIntegers.map_inertiaDeg_primesOver_eq_factorDegrees, ncard_primesOver_eq_card_monicFactorsMod) applies at every p except p = 3 with m ≡ ±1 (mod 9). Still missing: (a) the factorization of X³ − m over F_p for general p ∤ 3m: for p ≡ 2 (mod 3), one linear factor and an irreducible quadratic (needs (−3/p) = −1); for p ≡ 1 (mod 3), three linear factors or irreducible, according as m is a cube mod p; (b) the bridge from ¬ p ∣ index to ¬ p ∣ exponent θ, and from e = 3 to total ramification, for p | 3m and for p = 3 with m ≢ ±1 (mod 9) (P³); (c) for p = 3 with m ≡ ±1 (mod 9), the splitting 3 = P₁²P₂ needs either a generator such as β with 3 ∤ [𝓞 K : ℤ[β]] or the valuation of the different."
   },
   {
     "id": "X22",
