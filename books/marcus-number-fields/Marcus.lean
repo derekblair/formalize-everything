@@ -49,6 +49,7 @@ import Marcus.Ch7.Defs
 import Marcus.Ch7.Density
 import Marcus.Ch7.Exercises
 import Marcus.Ch8.Chebotarev
+import Marcus.Ch8.ClassNumberDivisible
 import Marcus.Ch8.ClassFields
 import Marcus.Ch8.Defs
 import Marcus.Ch8.Density

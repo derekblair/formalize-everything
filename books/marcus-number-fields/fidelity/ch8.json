@@ -417,13 +417,25 @@
   },
   {
     "id": "X60",
-    "status": "open",
-    "decls": [],
-    "delta": "none",
-    "lean_summary": "",
+    "status": "partial",
+    "decls": [
+      "Marcus.X60.two_pow",
+      "Marcus.Aux.ch8_x60.two_pow_dvd_classNumber"
+    ],
+    "delta": "weaker",
+    "lean_summary": "For squarefree d < 0 with r distinct prime factors, 2^(r-1) divides the class number of ℚ(√d) (TauCeti's model QuadraticAlgebra ℚ d 0), by Gauss's genus theory (the 2-rank of Cl is r - 1). Hence, for every a, infinitely many imaginary quadratic fields ℚ(√d) (d = -p# for large primes p) have class number divisible by 2^a. This is Marcus's statement for n a power of 2.",
     "delta_note": "",
-    "upstream": [],
-    "gap": "Not formalized; the PIN lists it as OPEN. Missing: the infinitude of imaginary quadratic fields with class number divisible by n. Nothing upstream constructs such families or bounds class numbers from below by n."
+    "upstream": [
+      "TauCeti.Multiquadratic.twoRank_eq_ncard_ramifiedPrimes_sub_one",
+      "TauCeti.card_elementaryTwoQuotient_eq_two_pow_twoRank",
+      "TauCeti.card_elementaryTwoQuotient_eq_index_square",
+      "QuadraticAlgebra.discr_eq_of_mod_four_eq_one",
+      "QuadraticAlgebra.discr_eq_four_mul_of_mod_four_ne_one",
+      "NumberField.mem_ramifiedPrimes_iff_dvd_discr",
+      "squarefree_primorial",
+      "primeFactors_primorial"
+    ],
+    "gap": "Only n a power of 2 is proved. For n with an odd prime factor, Marcus's claim (infinitely many imaginary quadratic fields with n | h) needs an ideal class of exact order n (Nagell / Ankeny–Chowla: the ideal over (y, x + √−t) in ℚ(√−t), t = y^n − x²), together with control of the squarefree part of y^n − x² and an argument that infinitely many distinct fields arise (a representation count or a sieve). Neither Mathlib nor TauCeti at the pin has these, nor a lower bound on the order of an ideal class."
   },
   {
     "id": "X61",
