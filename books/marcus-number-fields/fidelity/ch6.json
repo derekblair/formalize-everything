@@ -1,0 +1,387 @@
+[
+  {
+    "id": "C6.D1",
+    "status": "covered",
+    "decls": [
+      "Marcus.C6.D1"
+    ],
+    "delta": "representation",
+    "lean_summary": "For every real t the nonzero integral ideals of 𝓞 K of absolute norm ≤ t form a finite set, and the total count i(t) (Marcus.Aux.ch6.idealCount) equals the sum over the ideal classes C of i_C(t) (Marcus.Aux.ch6.classIdealCount: nonzero I with ‖I‖ ≤ t and ClassGroup.mk0 I = C).",
+    "delta_note": "i_C and i are defined in Marcus.Aux.ch6 as Nat.card of subtypes of (Ideal (𝓞 K))⁰ (Marcus's ideals in a class are nonzero), with Mathlib's ClassGroup.mk0 as the class map; the correspondence theorem proves the finiteness that makes the counts meaningful and Marcus's identity i(t) = Σ_C i_C(t). i is also identified with TauCeti's idealsLE count (Marcus.Aux.ch6.idealCount_eq_card_idealsLE).",
+    "upstream": [
+      "ClassGroup.mk0",
+      "Ideal.absNorm",
+      "TauCeti.idealsLE",
+      "TauCeti.Nat.card_coe_normLE",
+      "Finset.card_eq_sum_card_fiberwise"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C6.D2",
+    "status": "covered",
+    "decls": [
+      "Marcus.C6.D2",
+      "Marcus.C6.D2.a",
+      "Marcus.C6.D2.b"
+    ],
+    "delta": "representation",
+    "lean_summary": "For every fundamental system of units u (Marcus.Aux.ch6.IsFundamentalSystem: each unit is uniquely a root of unity times ∏ u_i^{k_i}), every omitted infinite place w' and every indexing of the other places, Mathlib's regulator K equals |det| of the (r+s−1)-minor with entries mult(w)·log w(u_i) (C6.D2); it equals 1 when r+s−1 = 0 (C6.D2.a); and it equals |det M|/n for the n-size matrix with the log vectors in all rows but one and (1,…,1,2,…,2) in the remaining row (C6.D2.b, Marcus's normalisation on p. 123).",
+    "delta_note": "Marcus defines reg(R) as this |det|; Lean takes Mathlib's NumberField.Units.regulator (a covolume of the unit lattice) and proves it equals Marcus's determinant for every fundamental system and every omitted column, which also shows Marcus's definition is independent of these choices. Infinite places replace embeddings (G1); mult w = 2 at complex places is Marcus's factor 2 in 2·log|τ_j|.",
+    "upstream": [
+      "NumberField.Units.regulator",
+      "NumberField.Units.regOfFamily",
+      "NumberField.Units.regOfFamily_eq_det",
+      "NumberField.Units.finrank_mul_regOfFamily_eq_det",
+      "NumberField.Units.regOfFamily_div_regulator",
+      "NumberField.Units.regulator_eq_det'",
+      "NumberField.Units.exist_unique_eq_mul_prod",
+      "NumberField.Units.fundSystem"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C6.D3",
+    "status": "covered",
+    "decls": [
+      "Marcus.C6.D3"
+    ],
+    "delta": "representation",
+    "lean_summary": "Marcus's κ (Marcus.Aux.ch6.kappa = 2^r (2π)^s reg/(w √|disc|), with r = number of real embeddings K → ℂ, s = half the number of non-real ones, w = number of roots of unity in K) equals Mathlib's expression in nrRealPlaces, nrComplexPlaces and torsionOrder; w is the order of the torsion of (𝓞 K)ˣ; and h·κ = dedekindZeta_residue K.",
+    "delta_note": "r, s, w are defined by counting embeddings and roots of unity as Marcus does, and identified with Mathlib's place counts and torsionOrder; reg is Mathlib's regulator (= Marcus's by C6.D2) and disc is Mathlib's NumberField.discr. The third conjunct ties κ to Mathlib's Dedekind-zeta residue constant, used in T39–T41.",
+    "upstream": [
+      "NumberField.dedekindZeta_residue_def",
+      "NumberField.InfinitePlace.nrRealPlaces",
+      "NumberField.InfinitePlace.nrComplexPlaces",
+      "NumberField.Units.torsionOrder",
+      "NumberField.discr",
+      "NumberField.Units.regulator"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C6.D4",
+    "status": "covered",
+    "decls": [
+      "Marcus.C6.D4"
+    ],
+    "delta": "representation",
+    "lean_summary": "With Marcus's norm N(x) = ∏ x_i · ∏ |x_{r+j}|² on ℝ^r × ℂ^s (Marcus.Aux.ch6.specialNorm) and the extended logarithm x ↦ (mult w · log ‖x_w‖)_w (Marcus.Aux.ch6.extLog): |N(x)| is Mathlib's mixedEmbedding.norm; |N(σ(a))| = ‖(a)‖ for a ∈ 𝓞 K; Log is multiplicative on points with all coordinates nonzero; its coordinates sum to log |N(x)|; and Log of a unit u has coordinates mult w · log w(u).",
+    "delta_note": "ℝ^r × ℂ^s is Mathlib's mixedSpace K, indexed by infinite places instead of an ordering of the embeddings (G1); Log has the r+s coordinates of Marcus's map, indexed the same way.",
+    "upstream": [
+      "NumberField.mixedEmbedding.norm",
+      "NumberField.mixedEmbedding.norm_apply",
+      "NumberField.mixedEmbedding.normAtPlace",
+      "NumberField.mixedEmbedding.norm_ne_zero_iff",
+      "Ideal.absNorm_span_singleton",
+      "Algebra.coe_norm_int"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C6.D5",
+    "status": "covered",
+    "decls": [
+      "Marcus.C6.D5",
+      "Marcus.C6.D5.a"
+    ],
+    "delta": "representation",
+    "lean_summary": "Marcus's D = {x ∈ (ℝ*)^r × (ℂ*)^s : Log x ∈ F ⊕ ℝ(1,…,1,2,…,2)}, F the half-open parallelotope on the log vectors of a fundamental system (Marcus.Aux.ch6.marcusDomain), built from Mathlib's fundSystem K, equals Mathlib's fundamentalCone K, and D₁ = {x ∈ D : |N(x)| ≤ 1} equals Mathlib's normLeOne K (C6.D5). Fundamental-domain properties (C6.D5.a): each x with N(x) ≠ 0 has a unit multiple in D; for x ∈ D, u·x ∈ D iff u is a root of unity; D is stable under nonzero real scalars.",
+    "delta_note": "D is built from the fundamental system fundSystem K chosen by Mathlib (Marcus fixes an arbitrary one); for that choice it is literally Mathlib's fundamentalCone. Marcus's homogeneity aD = D (a ∈ ℝ*) is stated as c•D ⊆ D for every c ≠ 0, which is equivalent.",
+    "upstream": [
+      "NumberField.mixedEmbedding.fundamentalCone",
+      "NumberField.mixedEmbedding.fundamentalCone.normLeOne",
+      "NumberField.mixedEmbedding.fundamentalCone.mem_normLeOne",
+      "NumberField.mixedEmbedding.fundamentalCone.exists_unit_smul_mem",
+      "NumberField.mixedEmbedding.fundamentalCone.unit_smul_mem_iff_mem_torsion",
+      "NumberField.mixedEmbedding.fundamentalCone.smul_mem_of_mem",
+      "NumberField.Units.fundSystem",
+      "NumberField.Units.dirichletUnitTheorem.logEmbedding_component",
+      "ZSpan.mem_fundamentalDomain"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C6.D6",
+    "status": "covered",
+    "decls": [
+      "Marcus.C6.D6",
+      "Marcus.C6.D6.a"
+    ],
+    "delta": "representation",
+    "lean_summary": "D₁ (Mathlib's normLeOne K) is bounded and there is m with ‖x_w‖ ≤ e^{m/n} for every x ∈ D₁ and every place w (C6.D6). Marcus's 'sufficiently nice boundary' notion — covered by finitely many Lipschitz images of the cube [0,1]^d with its Euclidean metric (Marcus.Aux.ch6.MarcusLipschitzParametrizable) — is equivalent to TauCeti's IsLipschitzParametrizable, which uses the sup metric (C6.D6.a).",
+    "delta_note": "The dossier's title ('Minkowski-reduced / m-bounded domain') does not match its own wording; the wording (coordinate bound e^{m/n}, hence boundedness) is what is formalized. The bound is obtained from Mathlib's isBounded_normLeOne rather than from Marcus's explicit choice of m. C6.D6.a records the boundary notion used for Lemma 2 (p. 117); the Euclidean and sup metrics on the cube give the same notion.",
+    "upstream": [
+      "NumberField.mixedEmbedding.fundamentalCone.isBounded_normLeOne",
+      "NumberField.mixedEmbedding.norm_eq_sup'_normAtPlace",
+      "TauCeti.IsLipschitzParametrizable",
+      "PiLp.lipschitzWith_ofLp",
+      "PiLp.antilipschitzWith_ofLp"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C6.D7",
+    "status": "covered",
+    "decls": [
+      "Marcus.C6.D7"
+    ],
+    "delta": "representation",
+    "lean_summary": "For a set L of translations, a cell F and a set X in a normed group with a left-invariant measure μ: the cells ℓ + F (ℓ ∈ L) meeting ∂X are indexed by (∂X − F) ∩ L, and when there are finitely many, their union (Marcus.Aux.ch6.thickenedBoundary L F X) has measure at most their number times μ(F).",
+    "delta_note": "Marcus's thickened boundary (the union of the translated fundamental parallelotopes of a lattice that meet ∂(t^{1/n}D₁)) is defined here for arbitrary translations L, cell F and set X; the book's case is L a lattice, F its fundamental parallelotope, X = t^{1/n}D₁.",
+    "upstream": [
+      "MeasureTheory.measure_vadd",
+      "MeasureTheory.measure_biUnion_finset_le"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T39",
+    "status": "covered",
+    "decls": [
+      "Marcus.T39",
+      "Marcus.T39.a"
+    ],
+    "delta": "representation",
+    "lean_summary": "For every ideal class C, i_C(t)/t → 2^r (2π)^s reg(K)/(w √|disc|) as t → ∞ (T39). Also the book's printed Theorem 39: there is one κ, the same for every class, with i_C(t) − κt = O(t^{1−1/n}) (T39.a).",
+    "delta_note": "r, s, w are Marcus's counts (Marcus.Aux.ch6.numRealEmbeddings, numComplexPairs, numRootsOfUnity), reg is Mathlib's regulator (= Marcus's by C6.D2), i_C as in C6.D1. The limit is Mathlib's NumberField.Ideal.tendsto_norm_le_and_mk_eq_div_atTop, whose constant is written with nrRealPlaces, nrComplexPlaces and torsionOrder (identified by C6.D3). In the 2nd edition Theorem 39 is the O-form (T39.a); the limit form follows from it.",
+    "upstream": [
+      "NumberField.Ideal.tendsto_norm_le_and_mk_eq_div_atTop",
+      "TauCeti.GlobalNumberFields.isBigO_rayClassIdealCountingFunction_sub",
+      "TauCeti.GlobalNumberFields.rayClassIdealMainTerm_one"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T39.C",
+    "status": "covered",
+    "decls": [
+      "Marcus.T39.C"
+    ],
+    "delta": "representation",
+    "lean_summary": "i(t)/t → 2^r (2π)^s h reg(K)/(w √|disc|) as t → ∞, with h the class number.",
+    "delta_note": "Same representation of r, s, w, reg and i as in T39 and C6.D1. Proof: Mathlib's NumberField.Ideal.tendsto_norm_le_div_atTop₀, whose constant is identified with Marcus's by C6.D3.",
+    "upstream": [
+      "NumberField.Ideal.tendsto_norm_le_div_atTop₀",
+      "NumberField.classNumber"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C6.L1",
+    "status": "covered",
+    "decls": [
+      "Marcus.C6.L1",
+      "Marcus.C6.L1.a"
+    ],
+    "delta": "representation",
+    "lean_summary": "D₁ (Mathlib's normLeOne K, which is Marcus's D₁ by C6.D5) equals {x ∈ D : 0 < |N(x)| ≤ 1}, is bounded, is measurable with boundary of volume 0 (Jordan measurable), and has volume 2^r π^s reg(K) (C6.L1). Also the book's printed Lemma 1 (p. 115): if a homomorphism f : G → G' of abelian groups maps the subgroup S injectively onto S' and D' is a set of coset representatives for S' in G', then f⁻¹(D') is a set of coset representatives for S in G (C6.L1.a).",
+    "delta_note": "Jordan measurability is stated as measurability plus volume(∂D₁) = 0, equivalent for bounded sets. Volume is Lebesgue measure on ℝ^r × ℂ^s ≅ ℝ^n (Mathlib's volume on mixedSpace). D₁ is formed from Mathlib's fundamental system fundSystem K (Marcus fixes an arbitrary one). The dossier's Lemma 1 is the volume statement used on p. 116; the book's printed Lemma 1 is the group lemma, formalized as C6.L1.a.",
+    "upstream": [
+      "NumberField.mixedEmbedding.fundamentalCone.volume_normLeOne",
+      "NumberField.mixedEmbedding.fundamentalCone.isBounded_normLeOne",
+      "NumberField.mixedEmbedding.fundamentalCone.measurableSet_normLeOne",
+      "NumberField.mixedEmbedding.fundamentalCone.volume_frontier_normLeOne",
+      "NumberField.mixedEmbedding.fundamentalCone.mem_normLeOne"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C6.L2",
+    "status": "covered",
+    "decls": [
+      "Marcus.C6.L2",
+      "Marcus.C6.L2.a"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For every full ℤ-lattice L in ℝ^r × ℂ^s, |L ∩ t^{1/n}D₁| = (vol(D₁)/covol(L))·t + O(t^{1−1/n}) (C6.L2). The book's general Lemma 2: in a real normed space of dimension n with an additive Haar measure μ, for a full lattice L and a bounded B whose boundary is (n−1)-Lipschitz parametrizable in Marcus's sense, |L ∩ aB| = (μ(B)/covol(L))·aⁿ + O(a^{n−1}) (C6.L2.a).",
+    "delta_note": "Lattices are ℤ-submodules with DiscreteTopology and IsZLattice ℝ (full rank), covolume is ZLattice.covolume. C6.L2.a is the book's Lemma 2 in general form (any normed space, any Haar measure), with Marcus's boundary hypothesis (C6.D6.a); the error exponent 1 − 1/n is Marcus's. Proof: TauCeti's isBigO_ncard_smul_inter_sub and the Lipschitz parametrization of ∂D₁ in TauCeti.",
+    "upstream": [
+      "TauCeti.isBigO_ncard_smul_inter_sub",
+      "NumberField.mixedEmbedding.fundamentalCone.isLipschitzParametrizable_frontier_normLeOne",
+      "NumberField.mixedEmbedding.finrank",
+      "ZLattice.covolume"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C6.L3",
+    "status": "covered",
+    "decls": [
+      "Marcus.C6.L3",
+      "Marcus.C6.L3.a"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For every discrete subgroup L of ℝ^r × ℂ^s and every bounded cell F, the union of the translates ℓ + F (ℓ ∈ L) that meet ∂(t^{1/n}D₁) has volume O(t^{1−1/n}) (C6.L3); and ∂D₁ is (n−1)-Lipschitz parametrizable in Marcus's sense (C6.L3.a).",
+    "delta_note": "Stated for every discrete subgroup and every bounded cell, which contains the book's W (a fundamental parallelotope of a lattice). The proof bounds the number of cells by TauCeti's IsLipschitzParametrizable.exists_ncard_smul_add_inter_le and their union by C6.D7.",
+    "upstream": [
+      "TauCeti.IsLipschitzParametrizable.exists_ncard_smul_add_inter_le",
+      "NumberField.mixedEmbedding.fundamentalCone.isLipschitzParametrizable_frontier_normLeOne",
+      "NumberField.mixedEmbedding.fundamentalCone.isBounded_normLeOne",
+      "Metric.finite_isBounded_inter_isClosed",
+      "closure_smul₀'",
+      "interior_smul₀"
+    ],
+    "gap": "",
+    "transcription_issue": "The first clause ('every ray from the origin meets ∂D₁ in at most 2(r+s−1)+1 points') is false. For K = ℚ(√2) (r = 2, s = 0) the cone D contains one of its lateral boundary rays, say {(x, x) : x > 0} (log-coordinate a = 0); every (x, x) with 0 < x ≤ 1 lies in D₁, and the points (x, x(1+δ)) lie outside D, so this ray meets ∂D₁ in a whole segment. The 2nd edition contains no such ray count: it shows instead that ∂D₁ is Lipschitz parametrizable. Formalized reading: the 'so' conclusion (the thickened boundary of t^{1/n}D₁ has volume O(t^{1−1/n})) together with the Lipschitz parametrizability of ∂D₁."
+  },
+  {
+    "id": "T40",
+    "status": "covered",
+    "decls": [
+      "Marcus.T40",
+      "Marcus.T40.a"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For every ideal class C, i_C(t) − κt = O(t^{1−1/n}) with κ = 2^r (2π)^s reg/(w √|disc|) and n = [K:ℚ] (T40). The book's Theorem 40: any κ' with i_C(t) = κ't + O(t^{1−1/n}) for some class C equals 2^{r+s} π^s reg(R)/(w √|disc R|) (T40.a).",
+    "delta_note": "The error exponent of TauCeti's isBigO_rayClassIdealCountingFunction_sub is exactly 1 − 1/n, as in Marcus. The class count is transported from TauCeti's ray-class counting function at the trivial modulus (integralIdealsPrimeToOneEquiv, oneEquivClassGroup). The dossier's Theorem 40 is the book's Theorem 39 with the constant made explicit; the book's Theorem 40 (the value of κ) is T40.a, proved by uniqueness of limits with T39.",
+    "upstream": [
+      "TauCeti.GlobalNumberFields.isBigO_rayClassIdealCountingFunction_sub",
+      "TauCeti.GlobalNumberFields.rayClassIdealMainTerm_one",
+      "TauCeti.GlobalNumberFields.integralIdealsPrimeToOneEquiv",
+      "TauCeti.GlobalNumberFields.oneEquivClassGroup",
+      "TauCeti.GlobalNumberFields.oneEquivClassGroup_rayClassMk",
+      "TauCeti.GlobalNumberFields.idealClass_apply",
+      "NumberField.Ideal.tendsto_norm_le_and_mk_eq_div_atTop",
+      "tendsto_rpow_neg_atTop"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T41",
+    "status": "covered",
+    "decls": [
+      "Marcus.T41",
+      "Marcus.T41.a"
+    ],
+    "delta": "stronger",
+    "lean_summary": "i(t) − hκt = O(t^{1−1/n}) with h the class number and κ as in T40 (T41). The determinant part of the book's Theorem 41: if v₁, …, v_{r+s−1} are log vectors of units that span the log lattice Λ_U over ℤ, then for every omitted place, reg(K) = |det| of the matrix of the v_i with that column deleted (T41.a).",
+    "delta_note": "T41 follows from TauCeti's isBigO_card_idealsLE_sub (exponent 1 − 1/n, as in Marcus) and C6.D3 (hκ is the residue). The dossier's Theorem 41 is the book's Corollary to Theorem 39 in O-form. The book's Theorem 41 also states reg(R) = vol(H/Λ_U)/√(r+s) for the trace-zero hyperplane H; that volume identity is not formalized (Mathlib defines the regulator as a covolume with one coordinate dropped).",
+    "upstream": [
+      "TauCeti.isBigO_card_idealsLE_sub",
+      "NumberField.dedekindZeta_residue_def",
+      "NumberField.Units.regOfFamily_eq_det",
+      "NumberField.Units.dirichletUnitTheorem.logEmbedding_eq_zero_iff"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "X40",
+    "status": "covered",
+    "decls": [
+      "Marcus.X40",
+      "Marcus.X40.a"
+    ],
+    "delta": "stronger",
+    "lean_summary": "Narrow classes (TauCeti's NarrowClassGroup K): mk0 I = mk0 J iff αI = βJ for nonzero α, β ∈ 𝓞 K positive under every real embedding K → ℝ; U⁺ (totallyPositiveIntegerUnits) is the group of units positive under every real embedding; [U : U⁺] is finite and |Cl⁺| = h·2^r/[U : U⁺]; and there is κ⁺ > 0 with h⁺κ⁺ = hκ and i_C(t) = κ⁺t + O(t^{1−1/n}) for every narrow class C (X40). Cl⁺ is finite and the forgetful map Cl⁺ → Cl is a surjective homomorphism sending the narrow class of I to its class, with kernel of order ≤ 2^r (X40.a).",
+    "delta_note": "TauCeti's NarrowClassGroup is the quotient of invertible fractional ideals by principal ideals with a totally positive generator; the first conjunct proves it realizes Marcus's relation ∼⁺ on nonzero integral ideals. Marcus's R⁺ contains 0 when r = 0, which would make ∼⁺ trivial; nonzero α, β are required, as intended. h⁺·[U:U⁺] = h·2^r is TauCeti's card_rayClassGroup_narrowModulus_mul_index; the narrow counts are transported from TauCeti's ray-class asymptotic at the narrow modulus (exponent 1 − 1/n, as in Ex. 6). Beyond the transcription: Ex. 4(c)(d) and Ex. 8 (h⁺κ⁺ = hκ). Not formalized: Ex. 5 (U = {±1} × V, U⁺ free of rank r+s−1), Ex. 7, Ex. 9. Labels differ: the 2nd edition has these as Ex. 4–8 on pp. 125–126.",
+    "upstream": [
+      "NumberField.NarrowClassGroup",
+      "NumberField.NarrowClassGroup.mk0_eq_mk0_iff",
+      "NumberField.NarrowClassGroup.card_eq_card_classGroup_mul_card_ker",
+      "NumberField.NarrowClassGroup.toClassGroup_surjective",
+      "NumberField.NarrowClassGroup.toClassGroup_mk0",
+      "NumberField.totallyPositiveIntegerUnits",
+      "NumberField.mem_totallyPositiveIntegerUnits",
+      "NumberField.isTotallyPositive_sq",
+      "NumberField.IsTotallyPositive.mul",
+      "TauCeti.GlobalNumberFields.card_rayClassGroup_narrowModulus_mul_index",
+      "TauCeti.GlobalNumberFields.narrowEquivNarrowClassGroup",
+      "TauCeti.GlobalNumberFields.narrowEquivNarrowClassGroup_rayClassMk",
+      "TauCeti.GlobalNumberFields.narrowModulus_support",
+      "TauCeti.GlobalNumberFields.isBigO_rayClassIdealCountingFunction_sub",
+      "TauCeti.GlobalNumberFields.rayClassIdealMainTerm_eq",
+      "TauCeti.GlobalNumberFields.rayClassIdealMainTerm_pos",
+      "NumberField.InfinitePlace.embedding_mk_eq_of_isReal"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "X41",
+    "status": "covered",
+    "decls": [
+      "Marcus.X41",
+      "Marcus.X41.a"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For a nonzero ideal M, Marcus's ray class group G⁺_M — TauCeti's RayClassGroup for the modulus M times all real places (Marcus.Aux.ch6.marcusModulus) — is finite; its identity class consists of the integral ideals (α) with α ≡ 1 (mod M) and α positive under every real embedding; and there is one κ > 0 with i_C(t) = κt + O(t^{1−1/n}) for every ray class C (X41). For every TauCeti modulus (any nonzero finite part, any set of real places) the ray class group is finite and every class has i_C(t) = κ_𝔪 t + O(t^{1−1/n}) with the same κ_𝔪 = rayClassIdealMainTerm 𝔪 > 0 (X41.a).",
+    "delta_note": "TauCeti's ray class group is the quotient of the fractional ideals prime to M by the principal ideals with a generator ≡ 1 mod× M and positive at the chosen real places; its integral ideals prime to the modulus are the nonzero ideals with no prime factor dividing M (Marcus's 'relatively prime to M'). The identity-class criterion is stated in Marcus's terms; finiteness is TauCeti's finite_rayClassGroup instead of the kernel bound of Ex. 10(c)(d), which is not formalized. Error exponent 1 − 1/n as in Ex. 13. Labels differ: the 2nd edition has these as Ex. 10 and 13 (pp. 126).",
+    "upstream": [
+      "TauCeti.GlobalNumberFields.finite_rayClassGroup",
+      "TauCeti.GlobalNumberFields.idealClass_eq_one_iff_exists_generator",
+      "TauCeti.GlobalNumberFields.isBigO_rayClassIdealCountingFunction_sub",
+      "TauCeti.GlobalNumberFields.rayClassIdealMainTerm_pos",
+      "TauCeti.GlobalNumberFields.narrowModulus",
+      "TauCeti.GlobalNumberFields.mem_narrowModulus_infinitePart",
+      "NumberField.isTotallyPositive_iff"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "X42",
+    "status": "covered",
+    "decls": [
+      "Marcus.X42",
+      "Marcus.X42.a"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For any two fundamental systems u, v, any omitted places w₁, w₂ and any indexings, the two (r+s−1)-minors of the log matrices have the same |det|, equal to reg(K) (X42). For an arbitrary family u of r+s−1 units: reg(u) = [U : ⟨u⟩W]·reg(K), reg(u) ≠ 0 iff ⟨u⟩ has finite index in U, and reg(u) is |det| of every (r+s−1)-minor of the log matrix of u (X42.a, the book's Ex. 14(b)–(d)).",
+    "delta_note": "reg(u) is Mathlib's regOfFamily u; the index is Subgroup.index of closure(range u) ⊔ torsion, which is 0 when infinite, matching reg(u) = 0. Not formalized: Ex. 14(a) (U/G ≅ Λ_U/Λ_G) and the book's 'any vector with coordinate sum 1' form of reg(u), which equals the minor form used here by the lemma on p. 123. The dossier's label Ex. 6.11 does not match the 2nd edition (its Ex. 11 is G⁺_(m) ≅ ℤ*_m, formalized as X43.b).",
+    "upstream": [
+      "NumberField.Units.regOfFamily_eq_det",
+      "NumberField.Units.regOfFamily_div_regulator",
+      "NumberField.Units.regOfFamily_ne_zero_iff",
+      "NumberField.Units.isMaxRank_iff_closure_finiteIndex",
+      "NumberField.Units.regulator_ne_zero"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "X43",
+    "status": "covered",
+    "decls": [
+      "Marcus.X43",
+      "Marcus.X43.a",
+      "Marcus.X43.b",
+      "Marcus.X43.c"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For m ≥ 1 and every residue a, #{k : 1 ≤ k ≤ t, k ≡ a (mod m)} = t/m + O(1) (X43); for m ≥ 2 and every a this count is not t/φ(m) + O(1) (X43.a); for R = ℤ the ray class group modulo (m)·∞ is isomorphic to (ℤ/m)ˣ, the class of I going to ‖I‖ mod m (X43.b, the book's Ex. 11); and for a prime to m there are infinitely many primes p ≡ a (mod m) (X43.c).",
+    "delta_note": "The count holds for all residues a, not only invertible ones, and is proved by direct counting (Mathlib's Nat.Ioc_filter_modEq_card) rather than through the ray-class asymptotic. X43.c re-exports Mathlib's Dirichlet theorem (proved with L-functions, not in Marcus Ch. 6) only because the node's title names it. The 2nd edition's Ex. 13 is the ray-class asymptotic, covered by X41.",
+    "upstream": [
+      "Nat.Ioc_filter_modEq_card",
+      "Nat.totient_lt",
+      "Nat.totient_pos",
+      "TauCeti.GlobalNumberFields.ratModulus",
+      "TauCeti.GlobalNumberFields.ratModulusEquivZMod",
+      "TauCeti.GlobalNumberFields.coe_ratModulusEquivZMod_idealClass",
+      "Nat.infinite_setOfPred_prime_and_modEq"
+    ],
+    "gap": "",
+    "transcription_issue": "The transcribed count 't/φ(m) + O(1)' is false for every m ≥ 2: for m = 2, a = 1 there are about t/2 odd k ≤ t, not t + O(1). X43.a proves the negation for all m ≥ 2 and all a. Formalized reading: t/m + O(1), the case K = ℚ of the book's Ex. 13 through Ex. 11 (where κ⁺_(m) = 1/m)."
+  },
+  {
+    "id": "X44",
+    "status": "covered",
+    "decls": [
+      "Marcus.X44",
+      "Marcus.X44.a"
+    ],
+    "delta": "stronger",
+    "lean_summary": "With Φ(I) = |(𝓞 K/I)ˣ| (Marcus.Aux.ch6.idealTotient): Φ(IJ) = Φ(I)Φ(J) whenever I + J = R; Φ(P^k) = ‖P‖^{k−1}(‖P‖ − 1) for every nonzero prime P and k ≥ 1; and for I ≠ 0 the divisors of I form a finite set with Σ_{D ∣ I} Φ(D) = ‖I‖ (X44). Also the product formula Φ(I) = ‖I‖ ∏_{P ∣ I}(1 − 1/‖P‖) over the nonzero primes dividing I ≠ 0 (X44.a).",
+    "delta_note": "Divisor sums and products range over Finsets characterized by membership ↔ divisibility (their existence is proved). Coprimality is I ⊔ J = ⊤ (Marcus's I + J = R). Multiplicativity is Mathlib's Chinese remainder theorem (Ideal.quotientMulEquivQuotientProd); the prime-power count rests on TauCeti's Ideal.card_units_quotient_pow_mul_card_quotient; the product formula is TauCeti's Ideal.card_units_quotient_eq_absNorm_mul_prod; the divisor sum is proved here by induction on coprime factorizations. The statement is not among the 2nd edition's Ch. 6 Exercises 14–15 (regulators of unit families, cyclotomic units); it is formalized as transcribed.",
+    "upstream": [
+      "Ideal.quotientMulEquivQuotientProd",
+      "MulEquiv.prodUnits",
+      "Ideal.card_units_quotient_pow_mul_card_quotient",
+      "Ideal.card_units_quotient_eq_absNorm_mul_prod",
+      "Ideal.absNorm_eq_natCard",
+      "Ideal.finite_factors",
+      "UniqueFactorizationMonoid.induction_on_coprime",
+      "UniqueFactorizationMonoid.fintypeSubtypeDvd",
+      "Ideal.dvd_iff_le",
+      "dvd_prime_pow"
+    ],
+    "gap": ""
+  }
+]
