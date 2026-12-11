@@ -63,7 +63,33 @@ MATH = {
     "∠": r"\angle", "∝": r"\propto", "⊔": r"\sqcup", "⨆": r"\bigsqcup", "∐": r"\coprod",
     "−": "-", "⊓": r"\sqcap", "±": r"\pm", "∓": r"\mp", "•": r"\bullet", "ι": r"\iota",
     "↑": r"\uparrow", "⟮": "(", "⟯": ")", "∛": r"{}^{3}\!\surd",
+    "↥": r"\uparrow", "⇑": r"\Uparrow", "ᶠ": "^{f}", "ˢ": "^{s}", "ᶜ": "^{c}", "ᵥ": "_{v}",
+    "⊴": r"\triangleleft", "𝓀": r"\Bbbk", "≢": r"\not\equiv", "𝔓": r"\mathfrak{P}",
+    "⟺": r"\iff", "⊉": r"\not\supseteq", "⟦": r"[\![", "⟧": r"]\!]", "Ĝ": r"\hat{G}",
+    "ḡ": r"\bar{g}", "Ḡ": r"\bar{G}",
 }
+# Combining marks attach to the preceding character: x + U+0304 -> \bar{x}, etc.
+COMBINING = {"\u0304": r"\bar", "\u0302": r"\hat", "\u0303": r"\tilde", "\u0307": r"\dot"}
+
+
+def push(run, t):
+    """Append math TeX t to run, merging consecutive subscripts (_{2}_{3} -> _{23}) or superscripts."""
+    for mark in ("_{", "^{"):
+        if t.startswith(mark) and run and run[-1].startswith(mark) and run[-1].endswith("}"):
+            run[-1] = run[-1][:-1] + t[2:]
+            return
+    run.append(t)
+
+
+def combined(s, i):
+    """If s[i] carries a combining mark, return (math TeX, chars consumed); else None."""
+    if i + 1 < len(s) and s[i + 1] in COMBINING:
+        ch = s[i]
+        base = MATH.get(ch) or (ch if ch.isascii() and ch.isalnum() else None)
+        if base is None:
+            raise UnmappedChar(s[i:i + 2])
+        return f"{COMBINING[s[i + 1]]}{{{base}}}", 2
+    return None
 TEXT = {"—": "---", "–": "--", "…": r"\ldots{}", "“": "``", "”": "''", "‘": "`", "’": "'",
         "\u00a0": "~", "é": r"\'e", "è": r"\`e", "ü": r'\"u', "ö": r'\"o', "ä": r'\"a',
         "É": r"\'E", "ñ": r"\~n", "ç": r"\c{c}", "à": r"\`a", "â": r"\^a", "ê": r"\^e",
@@ -89,21 +115,29 @@ def tex_plain(s, code=False):
     while i < len(s):
         two = s[i:i + 2]
         if two == "⁻¹":
-            math_run.append(MATH[two])
+            push(math_run, MATH[two])
             i += 2
+            continue
+        c = combined(s, i)
+        if c:
+            push(math_run, c[0])
+            i += c[1]
             continue
         ch = s[i]
         if ch in MATH:
-            math_run.append(MATH[ch])
+            push(math_run, MATH[ch])
         elif ch in TEXT:
             flush()
             out.append(TEXT[ch])
         elif ch in SPECIAL:
             flush()
-            out.append(SPECIAL[ch])
+            out.append(SPECIAL[ch] + (r"\allowbreak{}" if ch == "_" else ""))
         elif ord(ch) < 128:
             flush()
-            out.append(ch + (r"\allowbreak{}" if code and ch in ".,()[]" else ""))
+            # Break points inside identifiers: after . , ( ) [ ] in code; after an
+            # identifier dot (one followed by a letter) in prose.
+            ident_dot = ch == "." and i + 1 < len(s) and s[i + 1].isalnum()
+            out.append(ch + (r"\allowbreak{}" if (code and ch in ".,()[]") or ident_dot else ""))
         else:
             raise UnmappedChar(ch)
         i += 1
@@ -117,12 +151,17 @@ def tex_math(s):
     i = 0
     while i < len(s):
         if s[i:i + 2] == "⁻¹":
-            out.append(MATH["⁻¹"] + " ")
+            push(out, MATH["⁻¹"])
             i += 2
+            continue
+        c = combined(s, i)
+        if c:
+            push(out, c[0])
+            i += c[1]
             continue
         ch = s[i]
         if ch in MATH:
-            out.append(MATH[ch] + " ")
+            push(out, MATH[ch] + ("" if MATH[ch][:1] in "_^" else " "))
         elif ord(ch) < 128:
             out.append(ch)
         else:
