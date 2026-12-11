@@ -1,11 +1,11 @@
 {
  "totals": {
   "nodes": 253,
-  "covered": 232,
+  "covered": 231,
   "covered:stronger": 68,
-  "covered:representation": 77,
+  "covered:representation": 76,
   "covered:equal": 87,
-  "partial": 10,
+  "partial": 11,
   "open": 11
  },
  "main": {
@@ -19,11 +19,11 @@
  },
  "exercises": {
   "nodes": 62,
-  "covered": 46,
+  "covered": 45,
   "covered:stronger": 14,
-  "covered:representation": 20,
+  "covered:representation": 19,
   "covered:equal": 12,
-  "partial": 7,
+  "partial": 8,
   "open": 9
  },
  "nodes": {
@@ -802,8 +802,8 @@
    "unit": "ch4"
   },
   "X29": {
-   "status": "covered",
-   "delta": "representation",
+   "status": "partial",
+   "delta": "weaker",
    "audit_ok": true,
    "unit": "ch4"
   },
