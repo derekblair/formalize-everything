@@ -129,21 +129,21 @@
     "id": "T47",
     "status": "partial",
     "decls": [
-      "Marcus.T47.a"
+      "Marcus.T47.a",
+      "Marcus.T47.b",
+      "Marcus.T47.c"
     ],
     "delta": "weaker",
-    "lean_summary": "For an imaginary quadratic field K (IsTotallyComplex K, [K:Q] = 2) with f = |d_K|, w = #(O_K)^x and chi_K = (d_K / .) mod f: h = (w / (2 f)) * |sum_{x=1}^{f-1} chi_K(x) x|.",
+    "lean_summary": "Gauss's sign τ(χ_D) = √D (D > 0), i√|D| (D < 0) for every fundamental discriminant D (Marcus.Aux.hard_gauss.gaussSum_fundamentalDiscriminantChar). T47.b, imaginary quadratic K (f = |d_K|, w = #(𝓞 K)ˣ): h = −(w/2f) Σ_{x=1}^{f−1} χ_K(x)·x. T47.c, real quadratic K with fundamental unit ε (u = σε > 1 for a real embedding σ): reg(K) = log u and u^{2h} = Π_{x=1}^{f−1} sin(πx/f)^{−χ_K(x)} = Π (1 − ω_f^x)^{−χ_K(x)}. T47.a is the absolute-value form of T47.b.",
     "delta_note": "w is Nat.card (O_K)^x, which for an imaginary quadratic field is the number of roots of unity in K. The proof combines TauCeti's class number formula h = w sqrt|d_K| L(1, chi_K) / (2 pi), Marcus.T46.b and |tau(chi_K)| = sqrt f. The absolute value replaces Marcus's sign: his h = -(w/2f) sum chi(x) x is equivalent to sum chi(x) x < 0.",
     "upstream": [
-      "TauCeti.NumberField.classNumber_eq_card_units_mul_LFunction_one",
-      "DirichletCharacter.norm_gaussSum_stdAddChar",
-      "TauCeti.kroneckerChar_neg_one",
-      "NumberField.sign_discr",
-      "NumberField.abs_discr_gt_two",
-      "Marcus.T46.b",
-      "Marcus.T44.d"
+      "TauCeti.sum_range_cexp_two_pi_I_sq_div",
+      "TauCeti.fundamentalDiscriminantGaussSum_sq",
+      "legendreSym.card_sqrts",
+      "TauCeti.mult_abs_log_eq_index_mul_regulator",
+      "DirichletCharacter.norm_gaussSum_stdAddChar"
     ],
-    "gap": "(1) The sign requires Gauss's theorem τ(χ_K) = i√f. τ(χ_K)² = d_K is available (TauCeti.fundamentalDiscriminantGaussSum_sq), and positivity of h and L(1,χ) determines only the product of the two unknown signs, so the sign cannot be obtained analytically from what is proved. Upstream has the quadratic exponential sum (sum_range_cexp_two_pi_I_sq_div) but neither the identification of τ(χ_D) with it for composite D (square-root counting mod squarefree N, Jacobi–Kronecker reciprocity) nor multiplicativity of Gauss sums for coprime conductors. (2) The real quadratic formula u^{2h} = prod (1 - omega_f^x)^{-chi(x)} = prod (sin(pi x/f))^{-chi(x)} needs the real-quadratic class number formula (regulator log u), absent at the pin, and the sign tau(chi_K) = sqrt f. The identification reg(K) = log u for the fundamental unit u is also not upstream. (3) The general explicit finite product for h reg(K) of an abelian K in Q(omega_m) is not assembled. Its ingredients are proved: Marcus.T44.C2.c (2^{r1} (2 pi)^{r2} h reg(K) / (w sqrt|d_K|) = prod_{chi != 1} L(1, chi~) for every subfield of Q(omega_n)), Marcus.T46 for each L(1, chi~), the conductor-discriminant formula Marcus.T44.C3 (|d_K| = prod f_chi), and |tau(chi)| = sqrt f_chi (see (1)). Missing is the substitution itself, including matching the index set of T44.C2.c (the characters mod n trivial on Gal(L/K), made primitive) with X_K as T44.C3 states it."
+    "gap": "The general explicit finite product for h·reg(K) of an abelian field K ⊆ ℚ(ω_m) (the first dossier clause) is not assembled. Its ingredients are proved: Marcus.T44.C2.c, Marcus.T46 for each L(1, χ̃), the conductor–discriminant formula Marcus.T44.C3 and |τ(χ)| = √f_χ. Missing is the substitution, including matching the index set of T44.C2.c (the characters mod n trivial on Gal(L/K), made primitive) with X_K as T44.C3 states it; the dossier paraphrases this clause without its exact product shape, and no printed copy is available to fix it (audit/source-check.json)."
   },
   {
     "id": "X50",
@@ -160,6 +160,6 @@
       "IsCyclotomicExtension.Rat.isCMField",
       "IsCyclotomicExtension.Rat.nrComplexPlaces_eq_totient_div_two"
     ],
-    "gap": "Only the unit index Q = 1 (with the regulator ratio) is proved. Missing: (i) h⁺ | h for ℚ(ζ_p) (surjectivity of the norm Cl(K) → Cl(K⁺), or H(K⁺)·K ⊆ H(K) with [H(K⁺)K : K] = h⁺); (ii) the relative class number formula h⁻ = Q w ∏_{χ odd} (−½ B_{1,χ}) (Ex. 7.35): T44.C2.c for K and K⁺, the regulator ratio above, the discriminant ratio from T44.C3 and T46.b give it up to the product of the odd Gauss sums, whose sign needs Gauss's sign τ(χ) = i√p for the odd quadratic character (p ≡ 3 mod 4), absent at the pin (as for T47); (iii) [U(K⁺) : C_p] = h⁺ (Ex. 7.36–7.49): this needs the regulator of the cyclotomic units ξ_a as a group determinant ∏_{χ even ≠ 1} |½ Σ χ(a) log|1 − ζ^a||, and that C_p has full rank. Neither exists upstream."
+    "gap": "Only the unit index Q = 1 (with the regulator ratio) is proved. Missing: (i) h⁺ | h for ℚ(ζ_p) (surjectivity of the norm Cl(K) → Cl(K⁺), or H(K⁺)·K ⊆ H(K) with [H(K⁺)K : K] = h⁺); (ii) the relative class number formula h⁻ = Q w ∏_{χ odd} (−½ B_{1,χ}) (Ex. 7.35): T44.C2.c for K and K⁺, the regulator ratio above, the discriminant ratio from T44.C3 and T46.b give it up to the product of the odd Gauss sums, whose sign is now available (Gauss's sign for fundamental discriminants, Marcus.Aux.hard_gauss.gaussSum_fundamentalDiscriminantChar) but whose assembly with the generalized Bernoulli numbers B_{1,χ} and the index of K⁺'s characters is not done; (iii) [U(K⁺) : C_p] = h⁺ (Ex. 7.36–7.49): this needs the regulator of the cyclotomic units ξ_a as a group determinant ∏_{χ even ≠ 1} |½ Σ χ(a) log|1 − ζ^a||, and that C_p has full rank. Neither exists upstream."
   }
 ]
