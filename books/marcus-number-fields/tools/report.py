@@ -199,7 +199,9 @@ def fidelity_md(nodes, recs, final, audit):
             L += [head, ""]
             L.append(f"- **Status:** {st['status']}"
                      + (f" · **delta:** {r.get('delta')}" if r.get("delta") else ""))
-            L.append(f"- **Marcus** (dossier v3 L{n['dossier_line']}): {n['marcus_wording']}")
+            wording = (n["marcus_wording"] or "").strip() or (
+                "*(title-only entry in the dossier: its full text is the heading above)*")
+            L.append(f"- **Marcus** (dossier v3 L{n['dossier_line']}): {wording}")
             if r.get("transcription_issue"):
                 L.append(f"- **Transcription issue:** {r['transcription_issue']}")
             for d in r.get("decls") or []:
