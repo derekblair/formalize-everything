@@ -1,0 +1,447 @@
+[
+  {
+    "id": "C8.D1",
+    "status": "covered",
+    "decls": [
+      "Marcus.C8.D1",
+      "Marcus.C8.D1.natural"
+    ],
+    "delta": "representation",
+    "lean_summary": "For a set S of primes of a number field K: Mathlib's S.HasDirichletDensity δ holds iff (Σ_{P∈S} ‖P‖^(-s)) / log(1/(s-1)) → δ as the real variable s → 1⁺; TauCeti's S.HasNaturalDensity δ holds iff #{P ∈ S : ‖P‖ ≤ x} / #{P : ‖P‖ ≤ x} → δ as x → ∞.",
+    "delta_note": "The dossier names one notion d(S), 'Dirichlet / polar density', and identifies it with Mathlib's HasDirichletDensity (dossier L788). Mathlib's definition divides Σ_{P∈S} ‖P‖^(-s) by the sum over all primes, not by log(1/(s-1)). The correspondence theorem proves the two normalizations agree, using TauCeti's comparison of the full prime sum with log(1/(s-1)). Natural density is stated with Set.ncard of the primes of norm at most x.",
+    "upstream": [
+      "NumberField.Set.HasDirichletDensity",
+      "NumberField.Set.hasDirichletDensity_iff_tendsto_div_log_one_div_sub_one",
+      "NumberField.Set.HasNaturalDensity",
+      "NumberField.Set.hasNaturalDensity_def",
+      "TauCeti.primeCount_eq_card"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C8.D2",
+    "status": "covered",
+    "decls": [
+      "Marcus.C8.D2",
+      "Marcus.C8.D2.isArithFrobAt_iff",
+      "Marcus.C8.D2.existsUnique"
+    ],
+    "delta": "representation",
+    "lean_summary": "For a prime Q of L over a maximal ideal P of 𝓞 K: Mathlib's IsArithFrobAt (𝓞 K) σ Q holds iff σ(x) ≡ x^‖P‖ (mod Q) for all x ∈ 𝓞 L; when Q is unramified exactly one σ ∈ Gal(L/K) satisfies this congruence; and when P is unramified in the Galois extension L/K, the members of TauCeti's conjugacy class artinSymbol P are exactly the σ satisfying the congruence at some prime Q of L over P.",
+    "delta_note": "The dossier's φ(P) ⊂ Gal(L/K) is the Frobenius conjugacy class of P: the set of Frobenius automorphisms φ(Q|P) of the primes Q of L over P. Lean uses TauCeti's artinSymbol P, an element of ConjClasses (L ≃ₐ[K] L), and proves that its carrier is that set. The Galois hypothesis is IsGalois (characteristic 0).",
+    "upstream": [
+      "AlgHom.IsArithFrobAt",
+      "NumberField.artinSymbol",
+      "NumberField.exists_isArithFrobAt",
+      "NumberField.isArithFrobAt_eq_of_isUnramifiedAt"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C8.D3",
+    "status": "covered",
+    "decls": [
+      "Marcus.C8.D3"
+    ],
+    "delta": "representation",
+    "lean_summary": "Inside a separable closure Kˢ of K, TauCeti's hilbertClassField K is the greatest finite abelian intermediate extension unramified at every prime and every infinite place, and narrowHilbertClassField K is the greatest finite abelian intermediate extension unramified at every prime.",
+    "delta_note": "The 'unique maximal' extensions of the dossier (and † Facts 1–2) are expressed as IsGreatest in the lattice of intermediate fields of a separable closure Kˢ, not as subfields of ℂ. TauCeti defines H(K) and H⁺(K) as the ray class fields of the trivial and the narrow modulus. The theorem shows that they have the maximality property defining H(K) and H⁺(K).",
+    "upstream": [
+      "TauCeti.ClassFieldTheory.hilbertClassField",
+      "TauCeti.ClassFieldTheory.narrowHilbertClassField",
+      "TauCeti.ClassFieldTheory.fieldRange_le_hilbertClassField_iff",
+      "TauCeti.ClassFieldTheory.fieldRange_le_narrowHilbertClassField_iff",
+      "IsUnramifiedAtInfinitePlaces"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C8.D4",
+    "status": "covered",
+    "decls": [
+      "Marcus.C8.D4",
+      "Marcus.C8.D4.primeTo",
+      "Marcus.C8.D4.finite"
+    ],
+    "delta": "representation",
+    "lean_summary": "For a TauCeti modulus 𝔪 (a nonzero ideal 𝔪₀ of 𝓞 K and a set 𝔪∞ of real places): a fractional ideal lies in I(𝔪) iff no prime dividing 𝔪₀ occurs in its factorization; an element I of I(𝔪) lies in the ray P_𝔪 iff I = (α/β) with nonzero α, β ∈ 𝓞 K, α ≡ β ≡ 1 (mod 𝔪₀) and α/β positive at each real place in 𝔪∞; and the ray class group I(𝔪)/P_𝔪 is finite.",
+    "delta_note": "The dossier names the modulus 𝔪 = 𝔪₀·𝔪∞ and the ray class group I(𝔪)/P_𝔪 without spelling out P_𝔪. Lean states P_𝔪 as the principal ideals (α/β) with α ≡ β ≡ 1 (mod 𝔪₀) and α/β positive at the real places of 𝔪∞. The variant 'α ≡ β (mod 𝔪₀) with α, β prime to 𝔪₀' gives the same group: multiply α and β by some γ ∈ 𝓞 K with γβ ≡ 1 (mod 𝔪₀). This equivalence is not stated separately in Lean. I(𝔪) is TauCeti's idealsPrimeTo, the fractional ideals with zero valuation at every prime dividing 𝔪₀.",
+    "upstream": [
+      "TauCeti.GlobalNumberFields.Modulus",
+      "TauCeti.GlobalNumberFields.idealsPrimeTo",
+      "TauCeti.GlobalNumberFields.ray",
+      "TauCeti.GlobalNumberFields.RayClassGroup",
+      "TauCeti.GlobalNumberFields.mem_ray_iff",
+      "TauCeti.GlobalNumberFields.isCongrOne_iff_mem_congruenceSubgroup_and_pos",
+      "TauCeti.NumberFieldArithmetic.mem_idealsAway_iff"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C8.D5",
+    "status": "covered",
+    "decls": [
+      "Marcus.C8.D5"
+    ],
+    "delta": "representation",
+    "lean_summary": "Let L/K be abelian and 𝔪 a modulus such that every prime of K not dividing 𝔪₀ is unramified in L. A homomorphism φ : I(𝔪) → Gal(L/K) equals TauCeti's Artin map artinHomAway iff φ sends every prime P ∤ 𝔪₀ to its Frobenius automorphism: φ(P)(x) ≡ x^‖P‖ (mod Q) for every prime Q of L over P and every x ∈ 𝓞 L.",
+    "delta_note": "The Artin map Φ_𝔪 of the dossier is the homomorphism I(𝔪) → Gal(L/K) that sends each prime P ∤ 𝔪₀ to its Frobenius. Since I(𝔪) is free abelian on these primes, this property determines it. Lean proves that TauCeti's artinHomAway is the unique homomorphism with this property. Abelianness is passed as commutativity of Gal(L/K).",
+    "upstream": [
+      "TauCeti.NumberFieldArithmetic.artinHomAway",
+      "TauCeti.NumberFieldArithmetic.artinHomAway_eq_of_apply_prime",
+      "TauCeti.NumberFieldArithmetic.artinHomAway_apply_eq_artinElementAway",
+      "TauCeti.NumberFieldArithmetic.isArithFrobAt_artinElementAway",
+      "NumberField.isArithFrobAt_eq_of_isUnramifiedAt"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C8.D6",
+    "status": "covered",
+    "decls": [
+      "Marcus.C8.D6",
+      "Marcus.C8.D6.ordinary"
+    ],
+    "delta": "representation",
+    "lean_summary": "For squarefree d that is not a square in ℚ, TauCeti's field G = candidateGenusField d ⊂ ℂ (the compositum of the ℚ(√p*) for the prime discriminants p* dividing disc ℚ(√d)) contains y with y² = d and [ℚ(y):ℚ] = 2, is abelian Galois over ℚ, is unramified over ℚ(y) at every nonzero prime, and every abelian number field M/ℚ containing z with z² = d and unramified over ℚ(z) at all finite primes embeds into G over ℚ with z ↦ y. If ramification at infinite places is also forbidden, the genus field satisfies TauCeti's IsGenusField: G itself when d < 0, and its maximal real subfield when d > 0.",
+    "delta_note": "The dossier names the genus field of K = ℚ(√d) without its defining property. Lean uses the standard one: the maximal extension of K that is abelian over ℚ and unramified over K. Maximality is expressed by a universal property (every competing field embeds into G over ℚ, sending its root of d to y) rather than inside ℂ. Sources differ on whether 'unramified' covers the infinite places, so both readings are formalized: finite primes only for every d, and all places via TauCeti's IsGenusField (G itself for d < 0, its maximal real subfield for d > 0).",
+    "upstream": [
+      "TauCeti.Multiquadratic.candidateGenusField",
+      "TauCeti.Multiquadratic.candidateGenusFieldBaseRoot_sq",
+      "TauCeti.Multiquadratic.finrank_candidateGenusFieldBase",
+      "TauCeti.Multiquadratic.isUnramifiedIn_candidateGenusField",
+      "TauCeti.Multiquadratic.nonempty_algHom_candidateGenusField",
+      "TauCeti.exists_algHom_apply_eq_of_sq_eq",
+      "TauCeti.Multiquadratic.IsGenusField",
+      "TauCeti.Multiquadratic.isGenusField_candidateGenusField",
+      "TauCeti.Multiquadratic.isGenusField_candidateGenusFieldReal"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T48",
+    "status": "covered",
+    "decls": [
+      "Marcus.T48",
+      "Marcus.T48.rat"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For m > 0 and k coprime to m, the primes P of ℚ with ‖P‖ ≡ k (mod m) have Dirichlet density 1/φ(m), and infinitely many rational primes p satisfy p ≡ k (mod m). Equivalently, (Σ_{p ≡ k (mod m)} p^(-s)) / log(1/(s-1)) → 1/φ(m) as the real variable s → 1⁺.",
+    "delta_note": "The dossier takes m, k ∈ ℤ_{>0}. Lean allows any natural number k coprime to m. The primes of ℚ are the height-one primes of 𝓞 ℚ, and ‖P‖ is the rational prime below P. T48.rat restates the density over the rational primes with the log(1/(s-1)) normalization (see C8.D1).",
+    "upstream": [
+      "NumberField.Chebotarev.hasDirichletDensity_primesCongruent",
+      "NumberField.Set.hasDirichletDensity_iff_tendsto_div_log_one_div_sub_one",
+      "Rat.HeightOneSpectrum.primesEquiv",
+      "Rat.HeightOneSpectrum.absNorm_asIdeal"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T49",
+    "status": "covered",
+    "decls": [
+      "Marcus.T49"
+    ],
+    "delta": "representation",
+    "lean_summary": "Let L/K be an extension of number fields with Gal(L/K) commutative, and let σ ∈ Gal(L/K). The primes P of K that are unramified in L and satisfy σ(x) ≡ x^‖P‖ (mod Q) for every prime Q of L over P and every x ∈ 𝓞 L have Dirichlet density 1/|Gal(L/K)|.",
+    "delta_note": "The Artin symbol ((L/K)/P) = σ is written as the Frobenius congruence at every prime above P (C8.D2). Unramifiedness of P in L, which the Artin symbol requires, is made explicit. Abelianness is passed as commutativity of the Galois group.",
+    "upstream": [
+      "NumberField.Chebotarev.hasDirichletDensity_abelianFrobenius",
+      "AlgHom.IsArithFrobAt"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T49.C",
+    "status": "covered",
+    "decls": [
+      "Marcus.T49.C"
+    ],
+    "delta": "representation",
+    "lean_summary": "Let L/K be Galois with group G and C ⊆ G a conjugacy class. The primes P of K that are unramified in L and whose Frobenius class equals C (σ ∈ C iff σ satisfies the Frobenius congruence at some prime of L above P) have Dirichlet density |C|/|G|.",
+    "delta_note": "φ(P) = C is spelled out through the Frobenius congruence (C8.D2). The dossier's 'finite normal' is IsGalois (characteristic 0).",
+    "upstream": [
+      "NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet",
+      "NumberField.Chebotarev.mem_frobeniusPrimeSet_iff",
+      "NumberField.exists_isArithFrobAt"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C8.F1",
+    "status": "partial",
+    "decls": [
+      "Marcus.C8.F1"
+    ],
+    "delta": "weaker",
+    "lean_summary": "Four facts about H(K). (1) It is the greatest finite abelian extension of K inside Kˢ unramified at all primes and all infinite places. (2) TauCeti's Artin isomorphism Cl(𝓞 K) ≃ Gal(H(K)/K) sends the class of each nonzero prime P to the Frobenius automorphism of P. (3) [H(K):K] = h_K. (4) A nonzero prime of K splits completely in H(K) iff it is principal.",
+    "delta_note": "Existence and uniqueness are expressed as IsGreatest inside a separable closure (see C8.D3). The Artin isomorphism is TauCeti's hilbertClassArtinEquiv, and Lean shows it agrees with the Frobenius map on prime classes.",
+    "upstream": [
+      "TauCeti.ClassFieldTheory.hilbertClassField",
+      "TauCeti.ClassFieldTheory.hilbertClassArtinEquiv",
+      "TauCeti.ClassFieldTheory.hilbertClassArtinEquiv_mk",
+      "TauCeti.ClassFieldTheory.isArithFrobAt_rayClassArtinMap_idealClass",
+      "TauCeti.ClassFieldTheory.fieldRange_le_hilbertClassField_iff",
+      "TauCeti.ClassFieldTheory.finrank_hilbertClassField",
+      "TauCeti.ClassFieldTheory.ncard_primesOver_hilbertClassField_eq_finrank_iff"
+    ],
+    "gap": "The principal ideal theorem is missing: every ideal of 𝓞 K should become principal in the ring of integers of H(K). Ideal capitulation is not available at the pin (TauCeti 23caf731; PIN NB1-v3). TauCeti has only the abstract class-formation statement TauCeti.ClassFieldTheory.ClassFormation.groundInclusion_mem_normSubgroup_of_range_eq_commutator (Formation/PrincipalIdeal.lean) and the idelic transfer/norm step (Global/PrincipalIdeal.lean). Nothing in RayClassField.lean or Splitting.lean extends ideals of K to H(K) and proves them principal."
+  },
+  {
+    "id": "C8.F2",
+    "status": "covered",
+    "decls": [
+      "Marcus.C8.F2"
+    ],
+    "delta": "stronger",
+    "lean_summary": "Four facts about H⁺(K). (1) It is the greatest finite abelian extension of K inside Kˢ unramified at all primes. (2) TauCeti's Artin isomorphism Cl⁺(𝓞 K) ≃ Gal(H⁺(K)/K) sends the narrow class of each nonzero prime P to the Frobenius automorphism of P. (3) [H⁺(K):K] = |Cl⁺(𝓞 K)|. (4) A nonzero prime splits completely in H⁺(K) iff it has a generator that is positive at every real place.",
+    "delta_note": "Existence and uniqueness are expressed as IsGreatest inside a separable closure. The Artin isomorphism is TauCeti's narrowHilbertClassArtinEquiv, and Lean shows it agrees with the Frobenius map on prime classes. The degree formula and the splitting law are extra conclusions.",
+    "upstream": [
+      "TauCeti.ClassFieldTheory.narrowHilbertClassField",
+      "TauCeti.ClassFieldTheory.narrowHilbertClassArtinEquiv",
+      "TauCeti.ClassFieldTheory.fieldRange_le_narrowHilbertClassField_iff",
+      "TauCeti.ClassFieldTheory.isArithFrobAt_rayClassArtinMap_idealClass",
+      "TauCeti.ClassFieldTheory.finrank_narrowHilbertClassField",
+      "TauCeti.ClassFieldTheory.ncard_primesOver_narrowHilbertClassField_eq_finrank_iff",
+      "TauCeti.GlobalNumberFields.narrowModulus"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C8.F3",
+    "status": "covered",
+    "decls": [
+      "Marcus.C8.F3",
+      "Marcus.C8.F3.abelian"
+    ],
+    "delta": "representation",
+    "lean_summary": "Ray class fields: for every modulus 𝔪, K_𝔪 is unramified at every prime not dividing 𝔪₀. The Artin map I(𝔪) → Gal(K_𝔪/K) (ray class map composed with TauCeti's rayClassArtinEquiv) is surjective, has kernel P_𝔪, and sends each prime P ∤ 𝔪₀ to its Frobenius. Classification: every finite abelian L/K, embedded in Kˢ, lies in some K_𝔪. For each such 𝔪 there is a surjective φ : I(𝔪) → Gal(L/K) sending each prime P ∤ 𝔪₀ to its Frobenius, with P_𝔪 ⊆ ker φ and I(𝔪)/ker φ ≃ Gal(L/K).",
+    "delta_note": "H_L is realized as the kernel of the Artin map of L/K on I(𝔪), which contains P_𝔪. Its description as P_𝔪·N_{L/K}(I_L(𝔪)) is not part of the statement (see X55). Fields are subfields of a separable closure, not of ℂ. The bijection between subgroups P_𝔪 ⊆ H ⊆ I(𝔪) and subfields of K_𝔪 is not stated separately; it is the Galois correspondence transported through the Artin isomorphism.",
+    "upstream": [
+      "TauCeti.ClassFieldTheory.rayClassField",
+      "TauCeti.ClassFieldTheory.rayClassArtinEquiv",
+      "TauCeti.ClassFieldTheory.rayClassArtinMap_comp_rayClassMk",
+      "TauCeti.ClassFieldTheory.isAdmissibleModulus_rayClassField",
+      "TauCeti.ClassFieldTheory.isAdmissibleModulus_iff_le_rayClassField",
+      "TauCeti.ClassFieldTheory.abelianConductor",
+      "TauCeti.ClassFieldTheory.isAdmissibleModulus_abelianConductor",
+      "TauCeti.ClassFieldTheory.rayClassArtinMap_surjective",
+      "TauCeti.GlobalNumberFields.rayClassMk_eq_one_iff",
+      "QuotientGroup.quotientKerEquivOfSurjective"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "X51",
+    "status": "covered",
+    "decls": [
+      "Marcus.X51",
+      "Marcus.X51.bounds",
+      "Marcus.X51.finite",
+      "Marcus.X51.mono",
+      "Marcus.X51.add",
+      "Marcus.X51.finite_symmDiff",
+      "Marcus.X51.degree_one"
+    ],
+    "delta": "representation",
+    "lean_summary": "Properties of Dirichlet density for sets of primes of a number field K. (1) Natural density δ implies Dirichlet density δ (Ex. 8.4). (2) A Dirichlet density is unique and lies in [0,1]. (3) Finite sets have density 0 and the set of all primes has density 1. (4) S ⊆ T implies δ(S) ≤ δ(T). (5) Disjoint unions add, and the complement has density 1 − δ. (6) Finite modifications do not change the density. (7) Primes of residue degree > 1 over ℚ have density 0, so the degree-one primes have density 1.",
+    "delta_note": "The dossier summarizes Exercises 8.1–8.5 as properties of Dirichlet density plus Ex. 8.4 (natural density implies Dirichlet density), without the individual statements. Lean proves Ex. 8.4 and the standard elementary properties: uniqueness and bounds, finite sets, monotonicity, additivity and complements, finite modifications, and density 0 for primes of degree > 1. All are stated in Mathlib's normalization, which C8.D1 shows equal to the log(1/(s-1)) normalization.",
+    "upstream": [
+      "NumberField.Set.hasDirichletDensity_of_hasNaturalDensity",
+      "NumberField.Set.hasDirichletDensity_of_finite",
+      "NumberField.Set.hasDirichletDensity_univ",
+      "NumberField.Set.hasDirichletDensity_iff_of_finite_symmDiff",
+      "TauCeti.hasDirichletDensity_higherDegreePrimes",
+      "TauCeti.hasDirichletDensity_compl_higherDegreePrimes"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "X52",
+    "status": "covered",
+    "decls": [
+      "Marcus.X52",
+      "Marcus.X52.cyclic"
+    ],
+    "delta": "representation",
+    "lean_summary": "Assume that for every cyclic Galois extension M/E of number fields and every τ ∈ Gal(M/E), the primes with Frobenius class [τ] have density 1/|Gal(M/E)|. Then for every Galois L/K and every conjugacy class C, the primes of K with Frobenius class C (TauCeti's frobeniusPrimeSet) have density |C|/|Gal(L/K)|. X52.cyclic proves that the hypothesis holds.",
+    "delta_note": "The dossier names the Deuring–MacCluer reduction to the cyclic case of Theorem 49. Lean states it as an implication whose hypothesis is that cyclic case, quantified over all number fields in the universe of L, and discharges the hypothesis in X52.cyclic. The reduction passes to L over the fixed field of ⟨σ⟩ via TauCeti's hasDirichletDensity_frobeniusPrimeSet_of_fixedField.",
+    "upstream": [
+      "NumberField.Chebotarev.frobeniusPrimeSet",
+      "NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet_of_fixedField",
+      "NumberField.Chebotarev.hasDirichletDensity_abelianFrobenius",
+      "AlgEquiv.zpowers_toFixedFieldAlgEquiv_eq_top",
+      "AlgEquiv.card_algEquiv_fixedField_zpowers"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "X53",
+    "status": "covered",
+    "decls": [
+      "Marcus.X53",
+      "Marcus.X53.all"
+    ],
+    "delta": "stronger",
+    "lean_summary": "Let f ∈ ℤ[X] be monic with nonzero discriminant, M a Galois number field in which f splits, and G = Gal(M/ℚ) acting on the roots of f. For every multiset μ, the rational primes p (as primes of ℚ) for which the degrees of the irreducible factors of f mod p form μ have Dirichlet density #{σ ∈ G : the cycle type of σ on the roots, fixed points included, is μ} / |G|. The same density holds for the subset of those p not dividing disc f.",
+    "delta_note": "The dossier names the theorem without its hypotheses. Lean needs only f monic with nonzero discriminant (distinct roots) and any Galois M in which f splits. This contains the usual setting of a monic irreducible f with its splitting field, since such an f is separable in characteristic 0. Cycle types count fixed points (Equiv.Perm.fullCycleType), matching the degrees of all irreducible factors, linear ones included. X53.all removes the restriction p ∤ disc f.",
+    "upstream": [
+      "TauCeti.NumberField.fullCycleType_galActionHom_restrict_eq_factorDegrees",
+      "Polynomial.factorDegrees",
+      "Equiv.Perm.fullCycleType",
+      "Equiv.Perm.fullCycleType_conj",
+      "NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet",
+      "NumberField.Chebotarev.pairwise_disjoint_frobeniusPrimeSet",
+      "NumberField.Set.hasDirichletDensity_biUnion_finset",
+      "NumberField.Set.hasDirichletDensity_iff_of_finite_symmDiff",
+      "Ideal.isArithFrobAt_ringOfIntegers_rat_iff",
+      "Polynomial.Gal.galActionHom",
+      "Polynomial.Gal.restrict"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "X54",
+    "status": "covered",
+    "decls": [
+      "Marcus.X54"
+    ],
+    "delta": "representation",
+    "lean_summary": "Let L/K be Galois with group G, H ≤ G, and E = L^H. The primes P of K having a prime of E above them with residue degree 1 have Dirichlet density |⋃_{g∈G} gHg⁻¹| / |G|. This density is at least 1/[E:K], with equality iff E/K is normal.",
+    "delta_note": "The dossier's setting (G = Gal(L/K), a subgroup H, n = [G:H]) is presented with E = L^H, the fixed field of H. By Galois theory every intermediate field of L/K arises this way, and n = [E:K]. 'Primes with a degree-1 factor' means the primes of K having a prime of E above them with residue degree 1.",
+    "upstream": [
+      "NumberField.Chebotarev.hasDirichletDensity_setOf_exists_inertiaDeg_eq",
+      "IntermediateField.finrank_fixedField_eq_card",
+      "IntermediateField.fixingSubgroup_fixedField",
+      "IsGalois.fixingSubgroup_normal_of_isGalois",
+      "IsGalois.of_fixedField_normal_subgroup"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "X55",
+    "status": "partial",
+    "decls": [
+      "Marcus.X55"
+    ],
+    "delta": "weaker",
+    "lean_summary": "Let L/K be abelian and 𝔪 a modulus such that every prime not dividing 𝔪₀ is unramified in L. Then the Artin map Φ_𝔪 : I(𝔪) → Gal(L/K) is surjective, because by Chebotarev every automorphism is the Frobenius of infinitely many primes. Hence ker Φ_𝔪 has index [L:K].",
+    "delta_note": "Surjectivity is derived from TauCeti's Chebotarev infinitude (infinite_frobeniusPrimeSet), as the dossier's title for Ex. 8.13–8.14 indicates.",
+    "upstream": [
+      "NumberField.Chebotarev.infinite_frobeniusPrimeSet",
+      "NumberField.Chebotarev.exists_isArithFrobAt_of_mem_frobeniusPrimeSet_mk",
+      "TauCeti.NumberFieldArithmetic.artinHomAway_apply_prime",
+      "Subgroup.index_ker",
+      "IsGalois.card_aut_eq_finrank"
+    ],
+    "gap": "Not formalized: the norm-index equality named in the dossier, [I(𝔪) : P_𝔪·N_{L/K}(I_L(𝔪))] = [L:K] for admissible 𝔪. Norms of ideals of L and P_𝔪 lie in ker Φ_𝔪, so given surjectivity this is equivalent to ker Φ_𝔪 = P_𝔪·N_{L/K}(I_L(𝔪)). At the pin TauCeti has no relative ideal-norm subgroup of I(𝔪). It describes kernels and norm groups only idelically (ker_rayClassArtinMap, the range of ideleClassNormMap)."
+  },
+  {
+    "id": "X56",
+    "status": "covered",
+    "decls": [
+      "Marcus.X56",
+      "Marcus.X56.genusField"
+    ],
+    "delta": "stronger",
+    "lean_summary": "Let K be a quadratic field whose discriminant has r distinct prime factors. The narrow class group Cl⁺(K) has 2-rank r − 1: Cl⁺/(Cl⁺)² has dimension r − 1 over 𝔽₂, and exactly 2^(r−1) narrow classes have order dividing 2. For K = ℚ(√d) inside its genus field G (C8.D6), [G:K] = 2^(r−1) and Gal(G/K) ≅ Cl⁺(K)/Cl⁺(K)².",
+    "delta_note": "The 2-rank is TauCeti's NarrowClassGroup.twoRank, the 𝔽₂-dimension of Cl⁺/(Cl⁺)²; the equivalent count of 2-torsion elements is also proved. r is computed as the number of prime factors of disc K (TauCeti counts ramified primes; p ramifies iff p | disc K). The genus-field degree and the isomorphism Gal(G/K) ≅ Cl⁺/(Cl⁺)² are extra conclusions.",
+    "upstream": [
+      "TauCeti.Multiquadratic.narrowTwoRank_eq_ncard_ramifiedPrimes_sub_one",
+      "NumberField.exists_minpoly_eq_X_sq_sub_C_and_adjoin_eq_top",
+      "NumberField.mem_ramifiedPrimes_iff_dvd_discr",
+      "NumberField.NarrowClassGroup.twoRank",
+      "NumberField.NarrowClassGroup.card_elementaryTwoQuotient_eq_two_pow_twoRank",
+      "TauCeti.card_elementaryTwoQuotient_eq_card_twoTorsion",
+      "TauCeti.Multiquadratic.finrank_candidateGenusField_over_candidateGenusFieldBase_eq_two_pow_ncard_ramifiedPrimes",
+      "TauCeti.Multiquadratic.autCandidateGenusFieldEquivNarrowElementaryTwoQuotient"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "X57",
+    "status": "covered",
+    "decls": [
+      "Marcus.X57",
+      "Marcus.X57.sqrt_neg_five",
+      "Marcus.X57.sqrt_neg_twenty_one"
+    ],
+    "delta": "representation",
+    "lean_summary": "Let K = ℚ(√d) with d < 0 squarefree, and let ι be any K-embedding of the genus field G of K into Kˢ. Then ι(G) = H(K) iff every ideal class of K has order dividing 2. For d = −5, G = ℚ(√−5, i) ⊂ ℂ (with √−5 = i√5), K = ℚ(y) with y² = −5, and ι(G) = H(K) for every ι: H(ℚ(√−5)) = ℚ(√−5, i). For d = −21, G = ℚ(i, √−3, √−7) and ι(G) = H(K).",
+    "delta_note": "H(K) lives in a separable closure of K. So H(ℚ(√−5)) = ℚ(√−5, i) is stated as: every K-embedding maps the explicit field ℚ(√−5, i) ⊂ ℂ onto H(K). The dossier names this one example, which is proved. The general criterion for imaginary quadratic fields and the √−21 case are extra. Real quadratic fields, and any other explicit fields the exercises may list, are not treated: each would need its own class group computation.",
+    "upstream": [
+      "TauCeti.ClassFieldTheory.fieldRange_candidateGenusField_eq_hilbertClassField",
+      "TauCeti.ClassFieldTheory.finrank_hilbertClassField",
+      "TauCeti.Multiquadratic.twoRank_eq_ncard_ramifiedPrimes_sub_one",
+      "TauCeti.Multiquadratic.card_genusPrimeDiscriminants_eq_ncard_ramifiedPrimes",
+      "TauCeti.Multiquadratic.finrank_candidateGenusField_over_candidateGenusFieldBase",
+      "TauCeti.card_elementaryTwoQuotient_eq_card_twoTorsion",
+      "TauCeti.Multiquadratic.candidateGenusField_neg_five_eq",
+      "TauCeti.Multiquadratic.genusPrimeDiscriminants_neg_five",
+      "TauCeti.NumberField.classNumber_eq_two_of_minpoly_eq_X_sq_add_five",
+      "TauCeti.Multiquadratic.candidateGenusField_neg_twenty_one_eq",
+      "TauCeti.Multiquadratic.genusPrimeDiscriminants_neg_twenty_one",
+      "TauCeti.NumberField.classNumber_eq_four_of_minpoly_eq_X_sq_add_twenty_one"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "X58",
+    "status": "open",
+    "decls": [],
+    "delta": "none",
+    "lean_summary": "",
+    "delta_note": "",
+    "upstream": [],
+    "gap": "Not formalized; the PIN lists it as OPEN. Missing: the criterion named in the dossier, that p = x² + ny² iff p splits completely in H(ℚ(√−n)). It holds under the usual hypotheses: n > 0 squarefree, n ≢ 3 (mod 4), p an odd prime not dividing n. Upstream has the splitting law in H(K) for primes of K (C8.F1, part 4) and ring class field APIs (ClassFields/RingClass). It has neither the link between representations p = x² + ny² and principal primes of ℤ[√−n] over p, nor complete splitting of rational primes in H(K) as a field over ℚ."
+  },
+  {
+    "id": "X59",
+    "status": "open",
+    "decls": [],
+    "delta": "none",
+    "lean_summary": "",
+    "delta_note": "",
+    "upstream": [],
+    "gap": "Not formalized; the PIN lists it as OPEN. Missing: the cubic criteria named in the dossier for p = x² + 27y² and p = x² + 31y². They rest on explicit degree-3 ring class or Hilbert class fields over ℚ(√−3) and ℚ(√−31), which TauCeti does not construct at the pin, and on the X58 criterion."
+  },
+  {
+    "id": "X60",
+    "status": "open",
+    "decls": [],
+    "delta": "none",
+    "lean_summary": "",
+    "delta_note": "",
+    "upstream": [],
+    "gap": "Not formalized; the PIN lists it as OPEN. Missing: the infinitude of imaginary quadratic fields with class number divisible by n. Nothing upstream constructs such families or bounds class numbers from below by n."
+  },
+  {
+    "id": "X61",
+    "status": "partial",
+    "decls": [
+      "Marcus.X61"
+    ],
+    "delta": "weaker",
+    "lean_summary": "Cyclotomic case over ℚ: for n ≥ 1 and the modulus (n)·∞ of ℚ, the ray class group is isomorphic to (ℤ/n)ˣ and the ray class field is the n-th cyclotomic field (the image of every embedding of ℚ(ζ_n)). For n > 2 with n ≢ 2 (mod 4), the conductor of ℚ(ζ_n)/ℚ is (n)·∞.",
+    "delta_note": "Ray class fields are subfields of a separable closure of ℚ; the cyclotomic field is any F with IsCyclotomicExtension {n} ℚ F.",
+    "upstream": [
+      "TauCeti.GlobalNumberFields.ratModulus",
+      "TauCeti.GlobalNumberFields.ratModulusEquivZMod",
+      "TauCeti.ClassFieldTheory.fieldRange_eq_rayClassField_iff",
+      "TauCeti.ClassFieldTheory.range_ideleClassNormMap_eq_raySubgroup_ratModulus",
+      "TauCeti.ClassFieldTheory.abelianConductor_cyclotomic_eq_ratModulus",
+      "IsCyclotomicExtension.isAbelianGalois"
+    ],
+    "gap": "Only the cyclotomic ray class fields and conductors over ℚ are proved. The dossier's ray class field examples and conductor computations for non-Galois and dihedral extensions (Ex. 8.28–8.31) are not formalized. The PIN row states that TauCeti's general class-field APIs are not worked conductor calculations for these examples, and that the book-specific wrappers remain implementation work."
+  },
+  {
+    "id": "X62",
+    "status": "open",
+    "decls": [],
+    "delta": "none",
+    "lean_summary": "",
+    "delta_note": "",
+    "upstream": [],
+    "gap": "Not formalized; the PIN lists it as OPEN. Missing: the tower-termination equivalence named in the dossier. In its standard form: the tower K ⊆ H(K) ⊆ H(H(K)) ⊆ … is finite iff K lies in a number field of class number 1. One direction also needs H(K)·L ⊆ H(L) for finite L/K. At the pin TauCeti's HilbertTower.lean only identifies the maximal abelian layer of an unramified Galois extension containing H(K) (classField_maximalAbelianLayer_eq_hilbertClassField). It has no iterated tower, no termination statement and no functoriality of Hilbert class fields."
+  }
+]
