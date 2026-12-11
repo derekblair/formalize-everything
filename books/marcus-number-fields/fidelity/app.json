@@ -388,6 +388,6 @@
     "lean_summary": "",
     "delta_note": "",
     "upstream": [],
-    "gap": "printed lookup table; not verified (no native_decide; kernel `decide` on the full table is impractical)"
+    "gap": "Not formalized. The dossier records only the title (Two Pages of Primes, pp. 195–196, a printed table of primes); it does not transcribe the table's range or entries, and no legitimately obtained printed copy is available to check them (audit/source-check.json). A Lean table could be certified without native_decide (a sieve proved correct once, then evaluated by the kernel), but its statement would have to be the printed table, which cannot be reproduced here."
   }
 ]
