@@ -36,6 +36,7 @@ import Marcus.Ch5.Exercises
 import Marcus.Ch5.Lattices
 import Marcus.Ch5.Minkowski
 import Marcus.Ch5.Principalization
+import Marcus.Ch5.PureCubic
 import Marcus.Ch5.Units
 import Marcus.Ch6.Counting
 import Marcus.Ch6.Defs
