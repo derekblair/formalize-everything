@@ -204,7 +204,8 @@
       "IntermediateField.finrank_fixedField_eq_card",
       "IsGalois.fixedField_le_iff_fixingSubgroup_le"
     ],
-    "gap": ""
+    "gap": "",
+    "transcription_issue": "The transcribed last clause 'F ⊃ L^E ⟺ f(Q|Q_F) = 1' is false: in the splitting field L of x³ − 2 over ℚ at P = 5 (e = 1, f = 2, g = 3, so D has order 2 and E = 1), the fixed field F of a transposition outside D has D(Q|Q_F) = 1, hence f(Q|Q_F) = 1, while F ⊉ L^E = L. Formalized reading: F ⊃ L^E ⟺ Q is totally ramified over Q_F (e(Q|Q_F) = [L:F]), together with the true direction F ⊃ L^E ⟹ f(Q|Q_F) = 1."
   },
   {
     "id": "T29.C",
@@ -345,7 +346,8 @@
       "Ideal.ramificationIdx_under_smul_eq_relIndex_inertia",
       "Ideal.fullCycleType_toPerm_quotient_eq_map_inertiaDeg"
     ],
-    "gap": ""
+    "gap": "",
+    "transcription_issue": "The transcribed clause 'if an orbit of size m splits into e′ orbits under E, then e(Q|P) = e′' is false as a count: when P is unramified (E = 1) an orbit of size m splits into m orbits under E while e(Q|P) = 1. Formalized reading: the orbit splits into E-orbits of size e′, with e(Q|P) = e′ and f(Q|P) = m/e′ (so the number of E-orbits is f)."
   },
   {
     "id": "T34",
@@ -461,21 +463,22 @@
   },
   {
     "id": "X32",
-    "status": "partial",
+    "status": "covered",
     "decls": [
       "Marcus.X32.a",
       "Marcus.X32.b",
       "Marcus.Aux.ch4.multiplicity_span_algebraMap"
     ],
-    "delta": "weaker",
+    "delta": "stronger",
     "lean_summary": "(a) Q | P ≠ 0, e = e(Q|P): e − 1 ≤ multiplicity Q 𝔇 ≤ e − 1 + e · multiplicity P (e·𝓞 K). (b) If moreover P | p with e(P|p) = 1 (e.g. K = ℚ): multiplicity Q 𝔇 ≤ e − 1 + e · multiplicity p e.",
-    "delta_note": "Marcus's bound with the rational valuation v_p(e) is proved only when e(P|p) = 1; in general (a) uses v_P(e).",
+    "delta_note": "Proves the formalized reading (a) and, as an extra conclusion, the transcribed bound with the rational v_p whenever e(P|p) = 1 (b).",
     "upstream": [
       "TauCeti.ramificationIdx_sub_one_le_multiplicity_differentIdeal",
       "IsDedekindDomain.HeightOneSpectrum.multiplicity_differentIdeal_le_ramificationIdx_sub_one_add_multiplicity_span",
       "Ideal.IsDedekindDomain.emultiplicity_map_eq_ramificationIdx'_mul"
     ],
-    "gap": "The upper bound e − 1 + e·v_p(e) with v_p the rational p-adic valuation fails when P | p is ramified: K = ℚ(√2), L = ℚ(2^{1/4}), Q | P = (√2) have e = 2 and v_Q(𝔇) = 5 > 3. The correct general bound e − 1 + e·v_P(e) is (a); the literal bound is (b), under e(P|p) = 1."
+    "gap": "",
+    "transcription_issue": "The transcribed upper bound k ≤ e − 1 + e·v_p(e), with v_p the rational p-adic valuation, is false when P | p is ramified: for K = ℚ(√2), L = ℚ(2^{1/4}) and Q | P = (√2) one has e = 2 and v_Q(diff(S|R)) = v_Q(4α³) − 2·v_P(2√2) = 11 − 6 = 5 > 3. Formalized reading: e − 1 ≤ k ≤ e − 1 + e·v_P(e) with the P-adic valuation (the standard bound k ≤ e − 1 + v_Q(e)), which reduces to the transcribed bound when e(P|p) = 1, for example when K = ℚ."
   },
   {
     "id": "X33",
