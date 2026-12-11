@@ -1,81 +1,81 @@
 {
- "commit": "61215fc00600bc0168b8349e9025481921882f37",
- "on_origin": true,
+ "commit": "0cd60e7e6a23a152da845316cd37183d5129fa0f",
+ "on_origin": false,
  "fresh_checkout": true,
  "seeded_from_local_sources": true,
- "date": "2026-12-11 07:02 UTC",
+ "date": "2026-12-11 07:48 UTC",
  "steps": {
   "mathlib_cache_get": {
    "exit_code": 0,
-   "seconds": 16.3
+   "seconds": 16.2
   },
   "tauceti_cache_mapping": {
    "exit_code": 0,
-   "seconds": 5.0
+   "seconds": 4.8
   },
   "batch_00": {
    "exit_code": 0,
-   "seconds": 15.2
+   "seconds": 14.7
   },
   "batch_01": {
    "exit_code": 0,
-   "seconds": 19.1
+   "seconds": 18.2
   },
   "batch_02": {
    "exit_code": 0,
-   "seconds": 7.3
+   "seconds": 7.2
   },
   "batch_03": {
    "exit_code": 0,
-   "seconds": 10.2
+   "seconds": 9.3
   },
   "batch_04": {
    "exit_code": 0,
-   "seconds": 9.4
+   "seconds": 8.4
   },
   "batch_05": {
    "exit_code": 0,
-   "seconds": 26.1
+   "seconds": 22.1
   },
   "batch_06": {
    "exit_code": 0,
-   "seconds": 16.7
+   "seconds": 15.4
   },
   "batch_07": {
    "exit_code": 0,
-   "seconds": 11.7
+   "seconds": 10.8
   },
   "batch_08": {
    "exit_code": 0,
-   "seconds": 38.3
+   "seconds": 31.3
   },
   "batch_09": {
    "exit_code": 0,
-   "seconds": 15.1
+   "seconds": 13.4
   },
   "batch_10": {
    "exit_code": 0,
-   "seconds": 12.0
+   "seconds": 11.8
   },
   "batch_11": {
    "exit_code": 0,
-   "seconds": 15.8
+   "seconds": 14.2
   },
   "batch_12": {
    "exit_code": 0,
-   "seconds": 11.6
+   "seconds": 11.4
   },
   "batch_13": {
    "exit_code": 0,
-   "seconds": 12.2
+   "seconds": 12.6
   },
   "batch_14": {
    "exit_code": 0,
-   "seconds": 11.9
+   "seconds": 11.3
   },
   "batch_15": {
    "exit_code": 0,
-   "seconds": 13.4
+   "seconds": 13.3
   },
   "batch_16": {
    "exit_code": 0,
@@ -83,11 +83,11 @@
   },
   "batch_17": {
    "exit_code": 0,
-   "seconds": 20.9
+   "seconds": 20.7
   },
   "build": {
    "exit_code": 0,
-   "seconds": 5.8
+   "seconds": 5.5
   }
  },
  "toolchain": "leanprover/lean4:v4.36.0-rc2",
@@ -101,6 +101,6 @@
  "build_errors": 0,
  "forbidden_token_hits": [],
  "lean_files": 73,
- "logs": "/tmp/fh-formalize-everything-run-i3ac0mpx/claude-1000/s/648397429907/scratchpad/cleanlogs",
+ "logs": "/tmp/marcus-cb2-logs",
  "checkout_removed": true
 }
