@@ -1,0 +1,1549 @@
+{
+ "totals": {
+  "nodes": 253,
+  "covered": 232,
+  "covered:stronger": 68,
+  "covered:representation": 77,
+  "covered:equal": 87,
+  "partial": 10,
+  "open": 11
+ },
+ "main": {
+  "nodes": 191,
+  "covered": 186,
+  "covered:stronger": 54,
+  "covered:equal": 75,
+  "covered:representation": 57,
+  "open": 2,
+  "partial": 3
+ },
+ "exercises": {
+  "nodes": 62,
+  "covered": 46,
+  "covered:stronger": 14,
+  "covered:representation": 20,
+  "covered:equal": 12,
+  "partial": 7,
+  "open": 9
+ },
+ "nodes": {
+  "C1.D1": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch1"
+  },
+  "C1.D2": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "hard-fermat"
+  },
+  "C1.L1": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "hard-fermat"
+  },
+  "X1": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch1"
+  },
+  "X2": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch1"
+  },
+  "X3": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch1"
+  },
+  "X4": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch1"
+  },
+  "X5": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "hard-fermat"
+  },
+  "X6": {
+   "status": "partial",
+   "delta": "weaker",
+   "audit_ok": true,
+   "unit": "ch1"
+  },
+  "C2.D1": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch2a"
+  },
+  "C2.D2": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch2a"
+  },
+  "C2.D3": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch2a"
+  },
+  "C2.D4": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch2a"
+  },
+  "C2.D5": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch2a"
+  },
+  "C2.D6": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch2a"
+  },
+  "C2.D7": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch2a"
+  },
+  "C2.D8": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch2a"
+  },
+  "C2.D9": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch2a"
+  },
+  "C2.D10": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch2a"
+  },
+  "C2.D11": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch2a"
+  },
+  "T1": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch2a"
+  },
+  "T1.C1": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch2a"
+  },
+  "T1.C2": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch2a"
+  },
+  "T1.L": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch2a"
+  },
+  "T2": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch2a"
+  },
+  "T2.C1": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch2a"
+  },
+  "T2.C2": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch2a"
+  },
+  "T2.C3": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch2a"
+  },
+  "T3": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch2a"
+  },
+  "T3.C1": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch2a"
+  },
+  "T3.C2": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch2a"
+  },
+  "T4": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch2a"
+  },
+  "T4.C1": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch2a"
+  },
+  "T4.C2": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch2a"
+  },
+  "T5": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch2a"
+  },
+  "T4p": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch2a"
+  },
+  "T4p.C": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch2a"
+  },
+  "T6": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch2b"
+  },
+  "T6.C": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch2b"
+  },
+  "T7": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch2b"
+  },
+  "T8": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch2b"
+  },
+  "T9": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch2b"
+  },
+  "T9.C": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch2b"
+  },
+  "T10": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch2b"
+  },
+  "T10.L1": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch2b"
+  },
+  "T10.L2": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch2b"
+  },
+  "T11": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch2b"
+  },
+  "T12": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch2b"
+  },
+  "T12.L1": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch2b"
+  },
+  "T12.C1": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch2b"
+  },
+  "T12.C2": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch2b"
+  },
+  "T13": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch2b"
+  },
+  "X7": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch2b"
+  },
+  "X8": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "hard-fermat"
+  },
+  "X9": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch2b"
+  },
+  "X10": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch2b"
+  },
+  "X11": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch2b"
+  },
+  "X12": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch2b"
+  },
+  "X13": {
+   "status": "open",
+   "delta": "none",
+   "audit_ok": true,
+   "unit": "ch2b"
+  },
+  "X14": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch2b"
+  },
+  "X15": {
+   "status": "open",
+   "delta": "none",
+   "audit_ok": true,
+   "unit": "ch2b"
+  },
+  "X16": {
+   "status": "open",
+   "delta": "none",
+   "audit_ok": true,
+   "unit": "ch2b"
+  },
+  "C3.D1": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch3a"
+  },
+  "C3.D2": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch3a"
+  },
+  "C3.D3": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch3a"
+  },
+  "C3.D4": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch3a"
+  },
+  "C3.D5": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch3a"
+  },
+  "C3.D6": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch3a"
+  },
+  "C3.D7": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch3a"
+  },
+  "C3.D8": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch3a"
+  },
+  "C3.D9": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch3a"
+  },
+  "C3.D10": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch3a"
+  },
+  "T14": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch3a"
+  },
+  "T15": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch3a"
+  },
+  "T15.L1": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch3a"
+  },
+  "T15.L2": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch3a"
+  },
+  "T15.C1": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch3a"
+  },
+  "T15.C2": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch3a"
+  },
+  "T15.C3": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch3a"
+  },
+  "T16": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch3a"
+  },
+  "T16.C": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch3a"
+  },
+  "T17": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch3a"
+  },
+  "T18": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch3a"
+  },
+  "T19": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch3a"
+  },
+  "T20": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch3a"
+  },
+  "T21": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch3a"
+  },
+  "T22": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch3a"
+  },
+  "T22.L": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch3a"
+  },
+  "T23": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch3a"
+  },
+  "T23.C": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch3a"
+  },
+  "T24": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch3b"
+  },
+  "T24.C1": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch3b"
+  },
+  "T24.C2": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch3b"
+  },
+  "T24.C3": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch3b"
+  },
+  "T25": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch3b"
+  },
+  "T26": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch3b"
+  },
+  "T26.C": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch3b"
+  },
+  "T27": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch3b"
+  },
+  "X17": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch3b"
+  },
+  "X18": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch3b"
+  },
+  "X19": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch3b"
+  },
+  "X20": {
+   "status": "open",
+   "delta": "none",
+   "audit_ok": true,
+   "unit": "ch3b"
+  },
+  "X21": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch3a"
+  },
+  "X22": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch3b"
+  },
+  "X23": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch3b"
+  },
+  "X24": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch3b"
+  },
+  "X25": {
+   "status": "partial",
+   "delta": "weaker",
+   "audit_ok": true,
+   "unit": "ch3b"
+  },
+  "C4.D1": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch4"
+  },
+  "C4.D2": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch4"
+  },
+  "C4.D3": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch4"
+  },
+  "C4.D4": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch4"
+  },
+  "C4.D5": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch4"
+  },
+  "C4.D6": {
+   "status": "open",
+   "delta": "none",
+   "audit_ok": true,
+   "unit": "ch4"
+  },
+  "C4.D7": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch4"
+  },
+  "T28": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch4"
+  },
+  "T28.C1": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch4"
+  },
+  "T28.C2": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch4"
+  },
+  "T29": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch4"
+  },
+  "T29.C": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch4"
+  },
+  "T30": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch4"
+  },
+  "T30.C": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch4"
+  },
+  "T31": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch4"
+  },
+  "T31.C": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch4"
+  },
+  "T32": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch4"
+  },
+  "T33": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch4"
+  },
+  "T34": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch4"
+  },
+  "X26": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch4"
+  },
+  "X27": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch4"
+  },
+  "X28": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch4"
+  },
+  "X29": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch4"
+  },
+  "X30": {
+   "status": "partial",
+   "delta": "weaker",
+   "audit_ok": true,
+   "unit": "ch4"
+  },
+  "X31": {
+   "status": "partial",
+   "delta": "weaker",
+   "audit_ok": true,
+   "unit": "ch4"
+  },
+  "X32": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch4"
+  },
+  "X33": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch4"
+  },
+  "C5.D1": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch5"
+  },
+  "C5.D2": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch5"
+  },
+  "C5.D3": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch5"
+  },
+  "C5.D4": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch5"
+  },
+  "C5.D5": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch5"
+  },
+  "C5.D6": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch5"
+  },
+  "C5.D7": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch5"
+  },
+  "C5.D8": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch5"
+  },
+  "C5.D9": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch5"
+  },
+  "T35": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch5"
+  },
+  "T35.C1": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch5"
+  },
+  "T35.C2": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch5"
+  },
+  "C5.L1": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch5"
+  },
+  "C5.L2": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch5"
+  },
+  "T36": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch5"
+  },
+  "T36.C1": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch5"
+  },
+  "T36.C2": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch5"
+  },
+  "T37": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch5"
+  },
+  "T37.C1": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch5"
+  },
+  "T37.C2": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch5"
+  },
+  "C5.L3": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch5"
+  },
+  "C5.L4": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch5"
+  },
+  "T38": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch5"
+  },
+  "X34": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch5"
+  },
+  "X35": {
+   "status": "partial",
+   "delta": "weaker",
+   "audit_ok": true,
+   "unit": "ch5"
+  },
+  "X36": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch5"
+  },
+  "X37": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch5"
+  },
+  "X38": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch5"
+  },
+  "X39": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch5"
+  },
+  "C6.D1": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch6"
+  },
+  "C6.D2": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch6"
+  },
+  "C6.D3": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch6"
+  },
+  "C6.D4": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch6"
+  },
+  "C6.D5": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch6"
+  },
+  "C6.D6": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch6"
+  },
+  "C6.D7": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch6"
+  },
+  "T39": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch6"
+  },
+  "T39.C": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch6"
+  },
+  "C6.L1": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch6"
+  },
+  "C6.L2": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch6"
+  },
+  "C6.L3": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch6"
+  },
+  "T40": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch6"
+  },
+  "T41": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch6"
+  },
+  "X40": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch6"
+  },
+  "X41": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch6"
+  },
+  "X42": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch6"
+  },
+  "X43": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch6"
+  },
+  "X44": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch6"
+  },
+  "C7.D1": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch7"
+  },
+  "C7.D2": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch7"
+  },
+  "C7.D3": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch7"
+  },
+  "C7.D4": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch7"
+  },
+  "C7.D5": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch7"
+  },
+  "C7.D6": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch7"
+  },
+  "C7.D7": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch7"
+  },
+  "C7.D8": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch7"
+  },
+  "C7.D9": {
+   "status": "partial",
+   "delta": "weaker",
+   "audit_ok": true,
+   "unit": "ch7"
+  },
+  "T42": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch7"
+  },
+  "C7.L1": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch7"
+  },
+  "C7.L2": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch7"
+  },
+  "T43": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch7"
+  },
+  "T43.C1": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch7"
+  },
+  "T43.C2": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch7"
+  },
+  "C7.L3": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch7"
+  },
+  "C7.L4": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch7"
+  },
+  "T44": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "hard-zeta"
+  },
+  "T44.C1": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch7"
+  },
+  "T44.C2": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "hard-zeta"
+  },
+  "T44.C3": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch7"
+  },
+  "T45": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "hard-zeta"
+  },
+  "T46": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "hard-zeta"
+  },
+  "T47": {
+   "status": "partial",
+   "delta": "weaker",
+   "audit_ok": true,
+   "unit": "hard-zeta"
+  },
+  "X45": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch7"
+  },
+  "X46": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch7"
+  },
+  "X47": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch7"
+  },
+  "X48": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "ch7"
+  },
+  "X49": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch7"
+  },
+  "X50": {
+   "status": "open",
+   "delta": "none",
+   "audit_ok": true,
+   "unit": "hard-zeta"
+  },
+  "A.D1": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "app"
+  },
+  "B.D1": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "app"
+  },
+  "B.D2": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "app"
+  },
+  "T50": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "app"
+  },
+  "T51": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "app"
+  },
+  "T51.C": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "app"
+  },
+  "T52": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "app"
+  },
+  "T53": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "app"
+  },
+  "T54": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "app"
+  },
+  "T55": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "app"
+  },
+  "T56": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "app"
+  },
+  "T56.C": {
+   "status": "covered",
+   "delta": "equal",
+   "audit_ok": true,
+   "unit": "app"
+  },
+  "C.D1": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "app"
+  },
+  "C.D2": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "app"
+  },
+  "C.L1": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "app"
+  },
+  "C.L2": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "app"
+  },
+  "D.D1": {
+   "status": "open",
+   "delta": "none",
+   "audit_ok": true,
+   "unit": "app"
+  },
+  "C8.D1": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch8"
+  },
+  "C8.D2": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch8"
+  },
+  "C8.D3": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch8"
+  },
+  "C8.D4": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch8"
+  },
+  "C8.D5": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch8"
+  },
+  "C8.D6": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch8"
+  },
+  "T48": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch8"
+  },
+  "T49": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch8"
+  },
+  "T49.C": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch8"
+  },
+  "C8.F1": {
+   "status": "partial",
+   "delta": "weaker",
+   "audit_ok": true,
+   "unit": "ch8"
+  },
+  "C8.F2": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch8"
+  },
+  "C8.F3": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch8"
+  },
+  "X51": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch8"
+  },
+  "X52": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch8"
+  },
+  "X53": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch8"
+  },
+  "X54": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch8"
+  },
+  "X55": {
+   "status": "partial",
+   "delta": "weaker",
+   "audit_ok": true,
+   "unit": "ch8"
+  },
+  "X56": {
+   "status": "covered",
+   "delta": "stronger",
+   "audit_ok": true,
+   "unit": "ch8"
+  },
+  "X57": {
+   "status": "covered",
+   "delta": "representation",
+   "audit_ok": true,
+   "unit": "ch8"
+  },
+  "X58": {
+   "status": "open",
+   "delta": "none",
+   "audit_ok": true,
+   "unit": "ch8"
+  },
+  "X59": {
+   "status": "open",
+   "delta": "none",
+   "audit_ok": true,
+   "unit": "ch8"
+  },
+  "X60": {
+   "status": "open",
+   "delta": "none",
+   "audit_ok": true,
+   "unit": "ch8"
+  },
+  "X61": {
+   "status": "partial",
+   "delta": "weaker",
+   "audit_ok": true,
+   "unit": "ch8"
+  },
+  "X62": {
+   "status": "open",
+   "delta": "none",
+   "audit_ok": true,
+   "unit": "ch8"
+  }
+ }
+}
