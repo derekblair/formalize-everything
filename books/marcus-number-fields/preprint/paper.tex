@@ -136,6 +136,13 @@ Of the \NMathMainTotal{} mathematical main-text nodes, \NMathMainCovered{} are c
 \subsection{Deltas: covered nodes whose Lean statement is not literally Marcus's}
 \input{generated/deltas.tex}
 
+\subsection{Transcription issues}
+For the nodes below the dossier's transcription of Marcus's statement is false or ill-formed
+as written. Each entry states the defect and the reading that was formalized instead. The
+status of each node is judged against that reading, so these nodes should be re-checked
+against the printed book.
+\input{generated/transcription.tex}
+
 \section{Open and partial nodes}
 \input{generated/open.tex}
 
@@ -148,8 +155,13 @@ From \texttt{books/marcus-number-fields/} in the repository:
 \item build with \texttt{scripts/lake.sh build}, then run \texttt{python3 -I tools/audit.py}
 and \texttt{python3 -I tools/report.py}.
 \end{enumerate}
-A clean-slate build from a fresh clone at commit \NBuildCommit{} exited with code
-\NBuildExit{} (\NBuildJobs{} jobs; \NBuildDate). The node-by-node fidelity map, with Marcus's
+The clean-slate build (\texttt{python3 -I tools/clean\_build.py}) checks out commit
+\NBuildCommit{} afresh. The checkout contains only committed files, and the dependency sources
+are at the manifest revisions. Mathlib's oleans come from Mathlib's cache and TauCeti's from
+TauCeti's public cache, downloaded into the checkout's own empty artifact cache. Neither cache
+holds any Marcus artifact, so all \NBuildModules{} Marcus modules were compiled from source.
+The build exited with code \NBuildExit{} (\NBuildJobs{} jobs; \NBuildDate), and the
+forbidden-token scan of the checkout found \NBuildForbidden{} hits. The node-by-node fidelity map, with Marcus's
 wording beside each Lean signature, is \texttt{FIDELITY.md}. The open queue is
 \texttt{QUEUE.md}.
 

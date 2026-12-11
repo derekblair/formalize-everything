@@ -21,8 +21,9 @@ ROOT = Path(__file__).resolve().parent.parent
 GEN = ROOT / "tools" / "generated" / "Audit.lean"
 OUT = ROOT / "audit" / "audit.json"
 STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
-FORBIDDEN = re.compile(r"\b(sorry|admit|native_decide|ofReduceBool|implemented_by|extern|"
-                       r"debug\.skipKernelTC)\b|^\s*(axiom|unsafe)\b")
+# Searched in comment-stripped source: escape hatches and anything that could add an axiom.
+FORBIDDEN = re.compile(r"\b(sorry|admit|native_decide|ofReduceBool|implemented_by|extern|axiom|"
+                       r"unsafe)\b|debug\.skipKernelTC")
 
 
 def modules():
@@ -49,12 +50,13 @@ def strip_comments(src):
     return re.sub(r"--.*", "", src)
 
 
-def scan_sources():
+def scan_sources(root=ROOT):
+    """Forbidden-token hits in the Lean sources of the book checkout at `root`."""
     hits = []
-    for p in sorted((ROOT / "Marcus").rglob("*.lean")):
+    for p in sorted((root / "Marcus").rglob("*.lean")) + [root / "Marcus.lean"]:
         for i, line in enumerate(strip_comments(p.read_text(encoding="utf-8")).splitlines(), 1):
             if FORBIDDEN.search(line):
-                hits.append(f"{p.relative_to(ROOT)}:{i}: {line.strip()}")
+                hits.append(f"{p.relative_to(root)}:{i}: {line.strip()}")
     return hits
 
 

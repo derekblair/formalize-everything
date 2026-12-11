@@ -176,6 +176,16 @@ def fidelity_md(nodes, recs, final, audit):
         r = recs.get(n["id"])
         if r and final[n["id"]]["status"] == "covered" and r.get("delta") != "equal":
             L.append(f"| `{n['id']}` | {r['delta']} | {md_escape_cell(r.get('delta_note'))} |")
+    issues = [n for n in nodes if recs.get(n["id"], {}).get("transcription_issue")]
+    L += ["", "## Transcription issues (dossier wording false or ill-formed as written)", "",
+          "Statuses of these nodes are judged against the reading named here, which should be "
+          "re-checked against the printed book.", ""]
+    if issues:
+        L += ["| Node | Status | Issue and formalized reading |", "|---|---|---|"]
+        L += [f"| `{n['id']}` | {final[n['id']]['status']} | "
+              f"{md_escape_cell(recs[n['id']]['transcription_issue'])} |" for n in issues]
+    else:
+        L.append("None recorded.")
     L += ["", "## Node-by-node map", ""]
     for p, title in PARTS.items():
         L += [f"### {title}", ""]
@@ -190,6 +200,8 @@ def fidelity_md(nodes, recs, final, audit):
             L.append(f"- **Status:** {st['status']}"
                      + (f" · **delta:** {r.get('delta')}" if r.get("delta") else ""))
             L.append(f"- **Marcus** (dossier v3 L{n['dossier_line']}): {n['marcus_wording']}")
+            if r.get("transcription_issue"):
+                L.append(f"- **Transcription issue:** {r['transcription_issue']}")
             for d in r.get("decls") or []:
                 a = sig.get(d)
                 if a and a.get("exists"):

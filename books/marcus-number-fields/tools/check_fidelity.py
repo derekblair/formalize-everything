@@ -19,7 +19,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 STATUSES = {"covered", "partial", "open"}
 COVERED_DELTAS = {"equal", "stronger", "representation"}
-FIELDS = {"id", "status", "decls", "delta", "lean_summary", "delta_note", "upstream", "gap"}
+FIELDS = {"id", "status", "decls", "delta", "lean_summary", "delta_note", "upstream", "gap",
+          "transcription_issue"}
 DECL_RE = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|nonrec)\s+)*"
                      r"(?:theorem|lemma|def|abbrev|instance|structure|class|inductive)\s+"
                      r"([^\s:({\[]+)", re.M)
@@ -71,6 +72,9 @@ def main(argv):
             if rid in seen:
                 errors.append(f"{where}: duplicate (also in {seen[rid]})")
             seen[rid] = Path(f).name
+            ti = r.get("transcription_issue")
+            if ti is not None and not (isinstance(ti, str) and ti.strip()):
+                errors.append(f"{where}: transcription_issue must be a non-empty string if present")
             st, de = r.get("status"), r.get("delta")
             decls = r.get("decls") or []
             if st not in STATUSES:

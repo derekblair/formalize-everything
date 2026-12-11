@@ -113,6 +113,11 @@ Field rules (checked by `python3 -I tools/check_fidelity.py`):
   upstream counterpart, add a `def`/`abbrev` in `Marcus` and prove its characterizing property.
 * The Appendix D prime table `D.D1` is not mathematical and stays `open` unless it is proved
   without `native_decide`.
+* `transcription_issue` (optional): set when the dossier's transcription of the statement is
+  false or ill-formed as written. It states the defect, with a counterexample when the
+  transcription is false, and which reading was formalized instead. The node's status is then
+  judged against that reading. Such nodes are listed separately in `FIDELITY.md` and in the
+  paper, so that they can be re-checked against the printed book.
 
 The integrator merges these records with `nodes/nodes.json` (Marcus's wording) and the Lean
 signatures from the audit into `FIDELITY.md`.

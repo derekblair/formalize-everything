@@ -215,6 +215,15 @@ def gen(nodes, recs, final, audit):
     deltas.append(r"\end{itemize}")
     write("deltas.tex", "\n".join(deltas) if len(deltas) > 2 else "None.")
 
+    issues = [r"\begin{itemize}"]
+    for n in nodes:
+        ti = recs.get(n["id"], {}).get("transcription_issue")
+        if ti:
+            issues.append(rf"\item \texttt{{{tex_plain(n['id'], code=True)}}} "
+                          rf"({final[n['id']]['status']}): {tex(ti)}")
+    issues.append(r"\end{itemize}")
+    write("transcription.tex", "\n".join(issues) if len(issues) > 2 else "None recorded.")
+
     opens = []
     for p, title in PARTS.items():
         sel = [n for n in nodes if part_of(n) == p and final[n["id"]]["status"] != "covered"]
@@ -261,12 +270,16 @@ def gen(nodes, recs, final, audit):
             rf"\newcommand{{\NBuildExit}}{{{b['exit_code']}}}",
             rf"\newcommand{{\NBuildCommit}}{{\texttt{{{tex_plain(b['commit'][:12], code=True)}}}}}",
             rf"\newcommand{{\NBuildJobs}}{{{b.get('jobs', '?')}}}",
-            rf"\newcommand{{\NBuildDate}}{{{tex_plain(b.get('date', '?'))}}}"]))
+            rf"\newcommand{{\NBuildDate}}{{{tex_plain(b.get('date', '?'))}}}",
+            rf"\newcommand{{\NBuildModules}}{{{b.get('compiled_marcus_modules', '?')}}}",
+            rf"\newcommand{{\NBuildForbidden}}{{{len(b.get('forbidden_token_hits', []))}}}"]))
     else:
         write("build.tex", "\n".join([r"\newcommand{\NBuildExit}{(pending)}",
                                       r"\newcommand{\NBuildCommit}{(pending)}",
                                       r"\newcommand{\NBuildJobs}{(pending)}",
-                                      r"\newcommand{\NBuildDate}{(pending)}"]))
+                                      r"\newcommand{\NBuildDate}{(pending)}",
+                                      r"\newcommand{\NBuildModules}{(pending)}",
+                                      r"\newcommand{\NBuildForbidden}{(pending)}"]))
     return m
 
 
