@@ -1,0 +1,508 @@
+[
+  {
+    "id": "C3.D1",
+    "status": "covered",
+    "decls": [
+      "Marcus.C3.D1"
+    ],
+    "delta": "equal",
+    "lean_summary": "For a commutative ring R with fraction field K: IsDedekindDomain R ↔ R is a domain, every ideal of R is finitely generated, every x ∈ K integral over R lies in R, and every nonzero prime ideal of R is maximal.",
+    "delta_note": "Noetherian is stated as 'every ideal is finitely generated'; 'integrally closed in K' as 'every element of K integral over R is in the image of R'.",
+    "upstream": [
+      "isDedekindDomain_iff",
+      "isNoetherianRing_iff_ideal_fg",
+      "Ring.DimensionLEOne"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C3.D2",
+    "status": "covered",
+    "decls": [
+      "Marcus.C3.D2"
+    ],
+    "delta": "equal",
+    "lean_summary": "For ideals I, J of any commutative ring, Mathlib's divisibility I ∣ J in the monoid of ideals is ∃ A, J = I * A (proved by Iff.rfl).",
+    "delta_note": "Stated for any commutative ring, as in Marcus's wording ('ideals I, J in a ring R').",
+    "upstream": [],
+    "gap": ""
+  },
+  {
+    "id": "C3.D3",
+    "status": "covered",
+    "decls": [
+      "Marcus.C3.D3"
+    ],
+    "delta": "equal",
+    "lean_summary": "For a nonzero ideal I of a Dedekind domain R with fraction field K and α ∈ K: α ∈ (I : FractionalIdeal R⁰ K)⁻¹ ↔ ∀ x ∈ I, α·x ∈ R (the image of R in K).",
+    "delta_note": "Mathlib's I⁻¹ is the inverse in the monoid of fractional ideals; for I ≠ 0 it is identified with Marcus's set {α ∈ K : αI ⊆ R}. (For I = 0 Mathlib's inverse is 0 by convention; Marcus defines I⁻¹ only for I ≠ 0.)",
+    "upstream": [
+      "FractionalIdeal.mem_inv_iff",
+      "FractionalIdeal.coeIdeal_ne_zero",
+      "FractionalIdeal.mem_one_iff",
+      "FractionalIdeal.mem_coeIdeal"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C3.D4",
+    "status": "covered",
+    "decls": [
+      "Marcus.C3.D4"
+    ],
+    "delta": "equal",
+    "lean_summary": "For number fields K ⊆ L, ideals P of 𝓞 K and Q of 𝓞 L: Q.LiesOver P ↔ Q.comap (algebraMap (𝓞 K) (𝓞 L)) = P (i.e. Q ∩ R = P); and when P is a nonzero prime and Q a prime, Q.LiesOver P ↔ the image of P lies in Q ↔ P·𝓞 L ≤ Q ↔ Q ∣ P·𝓞 L.",
+    "delta_note": "Lying over is Mathlib's Ideal.LiesOver (G5); 'P ⊂ Q' is expressed as algebraMap '' P ⊆ Q. The equivalences are derived from Marcus.T19 in the same file.",
+    "upstream": [
+      "Ideal.LiesOver",
+      "Ideal.liesOver_iff",
+      "Ideal.under_def",
+      "Ideal.dvd_iff_le",
+      "Ideal.map_le_iff_le_comap"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C3.D5",
+    "status": "covered",
+    "decls": [
+      "Marcus.C3.D5"
+    ],
+    "delta": "equal",
+    "lean_summary": "For number fields K ⊆ L, a nonzero prime P of 𝓞 K and a prime Q of 𝓞 L lying over P: Q ^ e ∣ P·𝓞 L and ¬ Q ^ (e+1) ∣ P·𝓞 L for e = Q.ramificationIdx (𝓞 K) (the exact exponent), and Q.inertiaDeg (𝓞 K) = finrank (𝓞 K ⧸ P) (𝓞 L ⧸ Q) = [S/Q : R/P].",
+    "delta_note": "At this Mathlib pin Ideal.ramificationIdx / Ideal.inertiaDeg are the new intrinsic definitions (length of a localized quotient, residue-field degree over Q ∩ R); this theorem proves they agree with Marcus's definitions.",
+    "upstream": [
+      "Ideal.ramificationIdx",
+      "Ideal.inertiaDeg",
+      "Ideal.IsDedekindDomain.ramificationIdx_eq_multiplicity",
+      "pow_multiplicity_dvd",
+      "FiniteMultiplicity.not_pow_dvd_of_multiplicity_lt",
+      "FiniteMultiplicity.of_prime_left",
+      "Ideal.inertiaDeg_eq_of_isMaximal",
+      "Ideal.ne_bot_of_liesOver_of_ne_bot",
+      "Ideal.map_ne_bot_of_ne_bot"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C3.D6",
+    "status": "covered",
+    "decls": [
+      "Marcus.C3.D6"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For every ideal I of 𝓞 K: Ideal.absNorm I = Nat.card (𝓞 K ⧸ I) = index of I as an additive subgroup; and if I ≠ 0 then 𝓞 K ⧸ I is finite and absNorm I ≠ 0.",
+    "delta_note": "The identification is proved for all ideals (for I = 0 both sides are 0 by Nat.card's convention); Marcus defines ‖I‖ for I ≠ 0, where finiteness of R/I is also proved.",
+    "upstream": [
+      "Ideal.absNorm",
+      "Ideal.absNorm_eq_natCard",
+      "Ideal.absNorm_eq_index",
+      "Ideal.absNorm_ne_zero_iff",
+      "Ideal.absNorm_eq_zero_iff"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C3.D7",
+    "status": "covered",
+    "decls": [
+      "Marcus.C3.D7",
+      "Marcus.C3.D7.Ramifies",
+      "Marcus.C3.D7.Unramified",
+      "Marcus.C3.D7.SplitsCompletely",
+      "Marcus.C3.D7.Inert",
+      "Marcus.C3.D7.TotallyRamified"
+    ],
+    "delta": "stronger",
+    "lean_summary": "Definitions for an ideal P of 𝓞 K (K ⊆ L number fields): Ramifies := ∃ Q over P with e(Q|P) > 1; Unramified := ¬Ramifies; SplitsCompletely := #(primes over P) = [L:K]; Inert := P·𝓞 L is prime; TotallyRamified := r = 1 ∧ ∀ Q over P, f = 1 ∧ e = [L:K]. For P a nonzero prime, Marcus.C3.D7 proves: Unramified ↔ ∀ Q over P, e = 1; SplitsCompletely ↔ ∀ Q over P, e = f = 1; Inert ↔ (r = 1 ∧ ∀ Q over P, e = 1), and Inert → ∀ Q over P, f = [L:K]; TotallyRamified ↔ ∃ Q over P with e = [L:K].",
+    "delta_note": "No upstream counterparts exist, so the five notions are defined in Marcus.C3.D7.* literally from Marcus's wording ('primes over P' = P.primesOver (𝓞 L), r = its ncard). The parenthetical consequences Marcus records ('so e = f = 1', 'r = e = 1, f = [L:K]') are proved, mostly as equivalences, and 'e = [L:K]' alone is shown to characterize total ramification.",
+    "upstream": [
+      "Ideal.primesOver",
+      "Ideal.sum_ramification_inertia_eq_finrank",
+      "IsFractionRing.finrank_eq",
+      "Ideal.inertiaDeg_pos",
+      "Ideal.IsDedekindDomain.ramificationIdx_eq_normalizedFactors_count",
+      "Ideal.mem_normalizedFactors_iff",
+      "Ideal.map_algebraMap_eq_finsetProd_pow",
+      "UniqueFactorizationMonoid.normalizedFactors_irreducible",
+      "Set.fintypeCard_eq_ncard"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C3.D8",
+    "status": "covered",
+    "decls": [
+      "Marcus.C3.D8"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For every prime p and d ∈ ℤ: legendreSym p d = if (p : ℤ) ∣ d then 0 else if IsSquare (d : ZMod p) then 1 else -1.",
+    "delta_note": "Stated for every prime p, including p = 2 (Mathlib's legendreSym is defined there too); Marcus defines the symbol for odd p only.",
+    "upstream": [
+      "legendreSym",
+      "legendreSym.eq_zero_iff",
+      "legendreSym.eq_one_iff",
+      "legendreSym.eq_neg_one_iff",
+      "ZMod.intCast_zmod_eq_zero_iff_dvd"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C3.D9",
+    "status": "covered",
+    "decls": [
+      "Marcus.C3.D9"
+    ],
+    "delta": "equal",
+    "lean_summary": "For a Galois extension L/K of number fields and any ideal I of 𝓞 L: Ideal.relNorm (𝓞 K) I = (∏ σ : L ≃ₐ[K] L, σ • I).comap (algebraMap (𝓞 K) (𝓞 L)), i.e. N^L_K(I) = R ∩ ∏_{σ ∈ G} σ(I).",
+    "delta_note": "Proved via the principal case (relNorm of (α) is (N(α)) and N(α) = ∏ σ(α)), the finiteness of the class group of L (I^h is principal), uniqueness of h-th roots of ideals, and faithful flatness of 𝓞 L over 𝓞 K (comap ∘ map = id). Mathlib's relNorm is defined for every finite extension; the extension to non-normal L/K is Marcus's Ex. 3.15, not part of this node.",
+    "upstream": [
+      "Ideal.relNorm",
+      "Ideal.relNorm_singleton",
+      "Algebra.algebraMap_intNorm",
+      "Algebra.norm_eq_prod_automorphisms",
+      "Ideal.prod_span_singleton",
+      "Ideal.pointwise_smul_def",
+      "ClassGroup.mk0_eq_one_iff",
+      "UniqueFactorizationMonoid.instHasUniqueRoots",
+      "pow_left_injective",
+      "Ideal.comap_map_eq_self_of_faithfullyFlat"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C3.D10",
+    "status": "covered",
+    "decls": [
+      "Marcus.C3.D10"
+    ],
+    "delta": "equal",
+    "lean_summary": "For number fields K ⊆ L (R = 𝓞 K, S = 𝓞 L): α ∈ FractionalIdeal.dual (𝓞 K) K 1 ↔ ∀ s ∈ S, Tr^L_K(α s) ∈ R; 1 ≤ dual (S ⊆ S*); (differentIdeal (𝓞 K) (𝓞 L) : FractionalIdeal) = (dual)⁻¹; and β ∈ differentIdeal ↔ ∀ α ∈ S*, β α ∈ S. The same four statements for the absolute case ℤ ⊆ 𝓞 L (traces to ℚ).",
+    "delta_note": "S* is Mathlib's FractionalIdeal.dual of 1 and diff(S|R) is differentIdeal, an Ideal of S (hence integral); diff(R) is the case R = ℤ. Proved from a general Dedekind-extension lemma specialised to both cases.",
+    "upstream": [
+      "FractionalIdeal.dual",
+      "FractionalIdeal.mem_dual",
+      "FractionalIdeal.one_le_dual_one",
+      "FractionalIdeal.dual_ne_zero",
+      "differentIdeal",
+      "coeIdeal_differentIdeal",
+      "FractionalIdeal.mem_inv_iff",
+      "Algebra.traceForm_apply"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T14",
+    "status": "covered",
+    "decls": [
+      "Marcus.T14"
+    ],
+    "delta": "equal",
+    "lean_summary": "For every number field K, IsDedekindDomain (𝓞 K).",
+    "delta_note": "",
+    "upstream": [
+      "NumberField.RingOfIntegers.instIsDedekindDomain"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T15",
+    "status": "covered",
+    "decls": [
+      "Marcus.T15"
+    ],
+    "delta": "equal",
+    "lean_summary": "In a Dedekind domain R with fraction field K, for every nonzero ideal I: some nonzero ideal J has I * J principal; (I : FractionalIdeal R⁰ K) * I⁻¹ = 1; and for every ideal J, J ≤ I ↔ I ∣ J.",
+    "delta_note": "",
+    "upstream": [
+      "FractionalIdeal.coe_ideal_mul_inv",
+      "Ideal.dvd_iff_le",
+      "Submodule.exists_mem_ne_zero_of_ne_bot"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T15.L1",
+    "status": "covered",
+    "decls": [
+      "Marcus.T15.L1"
+    ],
+    "delta": "representation",
+    "lean_summary": "In a Noetherian integral domain, for every nonzero ideal A there is a list of nonzero prime ideals whose product is ≤ A.",
+    "delta_note": "The primes P₁, …, P_r are given as a list (repetitions allowed); the empty product (= R) is allowed, which is only possible when A = R and is needed when R is a field (no nonzero primes exist).",
+    "upstream": [
+      "PrimeSpectrum.exists_primeSpectrum_prod_le_and_ne_bot_of_domain"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T15.L2",
+    "status": "covered",
+    "decls": [
+      "Marcus.T15.L2"
+    ],
+    "delta": "stronger",
+    "lean_summary": "In a Dedekind domain R with fraction field K, for every proper nonzero ideal P there is γ ∈ K not in R with γ·x ∈ R for all x ∈ P.",
+    "delta_note": "Proved for every proper nonzero ideal, not only for nonzero primes.",
+    "upstream": [
+      "FractionalIdeal.exists_notMem_one_of_ne_bot",
+      "FractionalIdeal.mem_inv_iff",
+      "FractionalIdeal.mem_one_iff"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T15.C1",
+    "status": "covered",
+    "decls": [
+      "Marcus.T15.C1"
+    ],
+    "delta": "equal",
+    "lean_summary": "In a Dedekind domain, for ideals A ≠ 0, B, C: A * B = A * C → B = C.",
+    "delta_note": "",
+    "upstream": [
+      "mul_left_cancel₀"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T15.C2",
+    "status": "covered",
+    "decls": [
+      "Marcus.T15.C2"
+    ],
+    "delta": "stronger",
+    "lean_summary": "In a Dedekind domain, if I ≠ 0 and I ∣ J then there is a unique ideal A with I * A = J.",
+    "delta_note": "J ≠ 0 is not needed.",
+    "upstream": [
+      "mul_left_cancel₀"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T15.C3",
+    "status": "covered",
+    "decls": [
+      "Marcus.T15.C3"
+    ],
+    "delta": "equal",
+    "lean_summary": "In a Dedekind domain, for ideals I, J: I ⊔ J = ⊤ ↔ no maximal ideal divides both I and J; and I ⊔ J = ⊤ → I ⊓ J = I * J.",
+    "delta_note": "'Prime divisor' is read as a maximal ideal (G4: nonzero primes of a Dedekind domain), which keeps the statement true also when R is a field.",
+    "upstream": [
+      "Ideal.exists_le_maximal",
+      "Ideal.dvd_iff_le",
+      "Ideal.mul_eq_inf_of_isCoprime",
+      "Ideal.isCoprime_iff_sup_eq"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T16",
+    "status": "covered",
+    "decls": [
+      "Marcus.T16"
+    ],
+    "delta": "stronger",
+    "lean_summary": "In a Dedekind domain, every nonzero ideal I is the product of a multiset of nonzero prime ideals, and any two such multisets with product I are equal (uniqueness up to order).",
+    "delta_note": "Also covers I = R (empty multiset); factorizations are compared as multisets, i.e. up to order.",
+    "upstream": [
+      "Ideal.prod_normalizedFactors_eq_self",
+      "UniqueFactorizationMonoid.prime_of_normalized_factor",
+      "UniqueFactorizationMonoid.factors_unique",
+      "Ideal.isPrime_of_prime",
+      "Ideal.prime_of_isPrime",
+      "associated_iff_eq"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T16.C",
+    "status": "covered",
+    "decls": [
+      "Marcus.T16.C"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For an ideal I ≠ 0 of a Dedekind domain R: every ideal J ⊇ I equals I + (β) for some β; R ⧸ I is a principal ideal ring; and R ⧸ I ≃+* ∏_{P ∣ I} R ⧸ P^{v_P(I)} (Chinese remainder theorem).",
+    "delta_note": "Besides the principal-ideal statement, the ideal-approximation form (J = I + (β)) and the CRT decomposition mentioned in the node are proved. The quotient-PID half is derived at this pin from Mathlib's IsDedekindDomain.exists_sup_span_eq; the PIN's atlas-lean name IsDedekindDomain.isPrincipalIdealRing_quotient is not a dependency.",
+    "upstream": [
+      "IsDedekindDomain.exists_sup_span_eq",
+      "IsDedekindDomain.quotientEquivPiFactors",
+      "Ideal.map_comap_of_surjective"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T17",
+    "status": "covered",
+    "decls": [
+      "Marcus.T17"
+    ],
+    "delta": "equal",
+    "lean_summary": "In a Dedekind domain, for an ideal I and a nonzero α ∈ I there is β ∈ I with I = (α, β).",
+    "delta_note": "",
+    "upstream": [
+      "IsDedekindDomain.exists_eq_span_pair"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T18",
+    "status": "covered",
+    "decls": [
+      "Marcus.T18"
+    ],
+    "delta": "equal",
+    "lean_summary": "A Dedekind domain is a unique factorization monoid iff it is a principal ideal ring.",
+    "delta_note": "",
+    "upstream": [
+      "IsPrincipalIdealRing.of_isDedekindDomain_of_uniqueFactorizationMonoid",
+      "PrincipalIdealRing.to_uniqueFactorizationMonoid"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T19",
+    "status": "covered",
+    "decls": [
+      "Marcus.T19"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For number fields K ⊆ L, a nonzero prime P of 𝓞 K and a prime Q of 𝓞 L, TFAE: Q ∣ P·𝓞 L; P·𝓞 L ≤ Q; algebraMap '' P ⊆ Q; Q.comap (algebraMap (𝓞 K) (𝓞 L)) = P; and {x ∈ K : x ∈ Q (inside L)} = P (inside K).",
+    "delta_note": "Q need not be nonzero. Condition (5) Q ∩ K = P is expressed with the embeddings 𝓞 K → K → L and 𝓞 L → L.",
+    "upstream": [
+      "Ideal.dvd_iff_le",
+      "Ideal.map_le_iff_le_comap",
+      "IsIntegralClosure.isIntegral_iff",
+      "isIntegral_algebraMap_iff",
+      "NumberField.RingOfIntegers.isIntegral_coe"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T20",
+    "status": "covered",
+    "decls": [
+      "Marcus.T20"
+    ],
+    "delta": "equal",
+    "lean_summary": "For number fields K ⊆ L: for every nonzero prime Q of 𝓞 L, Q ∩ 𝓞 K is a nonzero prime and is the only nonzero prime P of 𝓞 K with P ⊆ Q; and for every nonzero prime P of 𝓞 K, the set P.primesOver (𝓞 L) is nonempty and finite and all its members are nonzero.",
+    "delta_note": "",
+    "upstream": [
+      "Ideal.eq_bot_of_under_eq_bot",
+      "Ideal.exists_maximal_ideal_liesOver_of_isIntegral",
+      "IsDedekindDomain.primesOver_finite",
+      "Ideal.ne_bot_of_mem_primesOver"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T21",
+    "status": "covered",
+    "decls": [
+      "Marcus.T21"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For number fields K ⊆ L, a nonzero prime P of 𝓞 K, a finite family of distinct nonzero primes Q_i of 𝓞 L and exponents e_i with P·𝓞 L = ∏ Q_i^{e_i}: ∑ e_i · f(Q_i|P) = [L:K], with f = Ideal.inertiaDeg.",
+    "delta_note": "Stated for an arbitrary factorization (exponents e_i = 0 allowed); f_i is Mathlib's inertia degree, identified with [S/Q_i : R/P] in Marcus.C3.D5. Rests on Ideal.sum_ramification_inertia_eq_finrank: the PIN's Ideal.sum_ramification_inertia lives at this pin in the deprecated module Mathlib/NumberTheory/RamificationInertia/Basic.lean (primed e/f API).",
+    "upstream": [
+      "Ideal.sum_ramification_inertia_eq_finrank",
+      "Ideal.IsDedekindDomain.ramificationIdx_eq_normalizedFactors_count",
+      "UniqueFactorizationMonoid.normalizedFactors_prod_of_prime",
+      "Ideal.mem_normalizedFactors_iff",
+      "Ideal.inertiaDeg_pos",
+      "IsFractionRing.finrank_eq"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T22",
+    "status": "covered",
+    "decls": [
+      "Marcus.T22.a",
+      "Marcus.T22.b",
+      "Marcus.T22.c",
+      "Marcus.T22.d"
+    ],
+    "delta": "stronger",
+    "lean_summary": "(a) absNorm (I * J) = absNorm I * absNorm J for ideals of 𝓞 K; (b) (absNorm (span {α}) : ℚ) = |N^K_ℚ(α)| for α ∈ 𝓞 K; (c) absNorm Q = absNorm P ^ f(Q|P) for a prime Q of 𝓞 L lying over P; (d) absNorm (I·𝓞 L) = absNorm I ^ [L:K].",
+    "delta_note": "(a), (b), (d) hold for all ideals/elements including 0; (c) needs no nonzero hypothesis on P.",
+    "upstream": [
+      "Ideal.absNorm",
+      "Ideal.absNorm_span_singleton",
+      "Algebra.coe_norm_int",
+      "Ideal.absNorm_pow_inertiaDeg",
+      "Ideal.absNorm_algebraMap",
+      "IsFractionRing.finrank_eq"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T22.L",
+    "status": "covered",
+    "decls": [
+      "Marcus.T22.L"
+    ],
+    "delta": "equal",
+    "lean_summary": "If B is an additive group with ℤ-basis (b_j)_{j<n}, A ≤ B a subgroup with ℤ-basis (a_i)_{i<n}, and a_i = ∑_j M_ij b_j for an integer matrix M, then B ⧸ A is finite and Nat.card (B ⧸ A) = |det M|.",
+    "delta_note": "Free abelian groups of rank n are additive groups with a ℤ-basis indexed by Fin n; the matrix sends the basis of B to the basis of A row by row.",
+    "upstream": [
+      "AddSubgroup.index_eq_natAbs_det",
+      "Module.Basis.det_apply",
+      "Module.Basis.repr_sum_self",
+      "Matrix.det_transpose",
+      "Matrix.exists_vecMul_eq_zero_iff",
+      "Fintype.linearIndependent_iff"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T23",
+    "status": "covered",
+    "decls": [
+      "Marcus.T23"
+    ],
+    "delta": "equal",
+    "lean_summary": "For a Galois extension L/K of number fields and a prime P of 𝓞 K: each σ ∈ Gal(L/K) maps P.primesOver (𝓞 L) to itself (σ • Q, pointwise action on ideals), and for any Q, Q' over P some σ has σ • Q = Q'.",
+    "delta_note": "",
+    "upstream": [
+      "Ideal.exists_smul_eq_of_isGaloisGroup",
+      "Ideal.IsPrime.smul",
+      "Ideal.LiesOver.smul",
+      "IsGaloisGroup.of_isGalois"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T23.C",
+    "status": "covered",
+    "decls": [
+      "Marcus.T23.C"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For a Galois extension L/K of number fields and a prime P of 𝓞 K: all primes over P have the same e and f, and for each Q over P, (P.primesOver (𝓞 L)).ncard * (e(Q|P) * f(Q|P)) = [L:K].",
+    "delta_note": "P need not be nonzero.",
+    "upstream": [
+      "Ideal.ramificationIdx_eq_of_isGaloisGroup",
+      "Ideal.inertiaDeg_eq_of_isGaloisGroup",
+      "Ideal.ramificationIdxIn_eq_ramificationIdx",
+      "Ideal.inertiaDegIn_eq_inertiaDeg",
+      "Ideal.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn",
+      "IsGaloisGroup.card_eq_finrank"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "X21",
+    "status": "covered",
+    "decls": [
+      "Marcus.X21"
+    ],
+    "delta": "equal",
+    "lean_summary": "A Dedekind domain with only finitely many nonzero prime ideals is a principal ideal ring.",
+    "delta_note": "Finitely many nonzero primes is equivalent to finitely many primes (only ⊥ is added).",
+    "upstream": [
+      "IsPrincipalIdealRing.of_finite_primes"
+    ],
+    "gap": ""
+  }
+]
