@@ -34,8 +34,13 @@ These rules hold for every file under `Marcus/` and every record under `fidelity
   `C2.D1` → `Marcus.C2.D1`, `A.D1` → `Marcus.A.D1`, `C.L2` → `Marcus.C.L2`,
   `C8.F1` → `Marcus.C8.F1`, `X33` → `Marcus.X33`.
 * A node with several printed parts can use `Marcus.T2.a`, `Marcus.T2.b`, …; list every part in
-  the fidelity record. Helper lemmas are `private`, or live in a `Marcus.Aux…` namespace; they
-  never carry a node name.
+  the fidelity record. Helper lemmas are `private`, or live in the unit's namespace
+  `Marcus.Aux.<unit>` (for example `Marcus.Aux.ch2a`, `Marcus.Aux.hard_fermat`); they never
+  carry a node name.
+* All units are imported together by `Marcus.lean`, so nothing global may clash. Never write an
+  anonymous top-level `instance : C T`, because its generated name collides across files: name
+  it inside the unit namespace, or use `local instance`, `attribute [local instance]` or `haveI`.
+  No global `@[simp]`, notation or macros on helpers; use local or scoped versions.
 * Docstring of each node declaration: first line
   `` **`T1`** — Marcus, Theorem 1 (p. 9). `` followed by one to three lines saying, in your own
   words, what the Lean statement asserts. Do **not** copy proofs or exposition from the book;
