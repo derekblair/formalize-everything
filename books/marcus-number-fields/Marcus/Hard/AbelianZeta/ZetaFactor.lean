@@ -202,6 +202,36 @@ theorem inertiaDeg_cyclotomic (P : Ideal (𝓞 K)) [P.IsPrime] [P.LiesOver (span
     exact inertiaDeg_eq_of_not_dvd p K P hpn
 
 variable (K) in
+/-- The ramification index and residue degree of `p` in `ℚ(ω_n)`, `n = p ^ a * m'` with `p ∤ m'`:
+`e = φ(p ^ a)` and `f` is the order of `p` modulo `m'`. -/
+theorem ramificationIdxIn_inertiaDegIn_cyclotomic :
+    (span {(p : ℤ)}).ramificationIdxIn (𝓞 K) = (ordProj[p] n).totient ∧
+      (span {(p : ℤ)}).inertiaDegIn (𝓞 K) = orderOf (p : ZMod (ordCompl[p] n)) := by
+  by_cases hpn : p ∣ n
+  · obtain ⟨k, hn⟩ := exists_eq_pow_succ_mul (n := n) p hpn
+    have hv : n.factorization p = k + 1 := by
+      have := congrArg (fun t ↦ t.factorization p) hn
+      simp only [Nat.factorization_mul (pow_ne_zero _ hp.out.ne_zero)
+        (Nat.ordCompl_pos p (NeZero.ne n)).ne', Finsupp.add_apply,
+        Nat.Prime.factorization_pow hp.out, Finsupp.single_eq_same] at this
+      rw [Nat.factorization_ordCompl n p] at this
+      simpa using this
+    have hnd := Nat.not_dvd_ordCompl hp.out (NeZero.ne n)
+    have htp : (ordProj[p] n).totient = p ^ k * (p - 1) := by
+      rw [hv, Nat.totient_prime_pow_succ hp.out]
+    rw [htp]
+    exact ⟨ramificationIdxIn_eq n K hn hnd, inertiaDegIn_eq n K hn hnd⟩
+  · rw [Nat.factorization_eq_zero_of_not_dvd hpn, pow_zero, Nat.div_one, Nat.totient_one]
+    exact ⟨ramificationIdxIn_eq_of_not_dvd p K hpn, inertiaDegIn_eq_of_not_dvd p K hpn⟩
+
+omit [NeZero n] in
+/-- `φ(n) = φ(p ^ a) φ(m')` for `n = p ^ a * m'` with `p ∤ m'`. -/
+theorem totient_eq_totient_ordProj_mul (hn : n ≠ 0) :
+    n.totient = (ordProj[p] n).totient * (ordCompl[p] n).totient := by
+  conv_lhs => rw [← Nat.ordProj_mul_ordCompl_eq_self n p]
+  exact Nat.totient_mul ((Nat.coprime_ordCompl hp.out hn).pow_left _)
+
+variable (K) in
 /-- The number `g` of primes of `ℚ(ω_n)` above `p` satisfies `g * f = φ(m')`. -/
 theorem card_primesOverFinset_mul_orderOf :
     #(IsDedekindDomain.primesOverFinset (span {(p : ℤ)}) (𝓞 K)) *
@@ -215,29 +245,8 @@ theorem card_primesOverFinset_mul_orderOf :
   rw [IsGalois.card_aut_eq_finrank,
     IsCyclotomicExtension.finrank K (Polynomial.cyclotomic.irreducible_rat (NeZero.pos n)),
     ← IsDedekindDomain.coe_primesOverFinset hpb, Set.ncard_coe_finset] at h
-  have he : (span {(p : ℤ)}).ramificationIdxIn (𝓞 K) = (ordProj[p] n).totient ∧
-      (span {(p : ℤ)}).inertiaDegIn (𝓞 K) = orderOf (p : ZMod (ordCompl[p] n)) := by
-    by_cases hpn : p ∣ n
-    · obtain ⟨k, hn⟩ := exists_eq_pow_succ_mul (n := n) p hpn
-      have hv : n.factorization p = k + 1 := by
-        have := congrArg (fun t ↦ t.factorization p) hn
-        simp only [Nat.factorization_mul (pow_ne_zero _ hp.out.ne_zero)
-          (Nat.ordCompl_pos p (NeZero.ne n)).ne', Finsupp.add_apply,
-          Nat.Prime.factorization_pow hp.out, Finsupp.single_eq_same] at this
-        rw [Nat.factorization_ordCompl n p] at this
-        simpa using this
-      have hnd := Nat.not_dvd_ordCompl hp.out (NeZero.ne n)
-      have htp : (ordProj[p] n).totient = p ^ k * (p - 1) := by
-        rw [hv, Nat.totient_prime_pow_succ hp.out]
-      rw [htp]
-      exact ⟨ramificationIdxIn_eq n K hn hnd, inertiaDegIn_eq n K hn hnd⟩
-    · rw [Nat.factorization_eq_zero_of_not_dvd hpn, pow_zero, Nat.div_one, Nat.totient_one]
-      exact ⟨ramificationIdxIn_eq_of_not_dvd p K hpn, inertiaDegIn_eq_of_not_dvd p K hpn⟩
-  rw [he.1, he.2] at h
-  have htot : n.totient = (ordProj[p] n).totient * (ordCompl[p] n).totient := by
-    conv_lhs => rw [← Nat.ordProj_mul_ordCompl_eq_self n p]
-    exact Nat.totient_mul ((Nat.coprime_ordCompl hp.out (NeZero.ne n)).pow_left _)
-  rw [htot] at h
+  have he := ramificationIdxIn_inertiaDegIn_cyclotomic (n := n) K p
+  rw [he.1, he.2, totient_eq_totient_ordProj_mul p (NeZero.ne n)] at h
   have hpos : 0 < (ordProj[p] n).totient := Nat.totient_pos.mpr (pow_pos hp.out.pos _)
   apply Nat.eq_of_mul_eq_mul_left hpos
   rw [← h]
