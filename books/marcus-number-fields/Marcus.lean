@@ -29,9 +29,9 @@ import Marcus.Ch4.Defs
 import Marcus.Ch4.Different
 import Marcus.Ch4.Exercises
 import Marcus.Ch4.Frobenius
-import Marcus.Ch4.RamificationQuotients
 import Marcus.Ch4.HigherRamification
 import Marcus.Ch4.KroneckerWeber
+import Marcus.Ch4.RamificationQuotients
 import Marcus.Ch5.ClassGroup
 import Marcus.Ch5.Defs
 import Marcus.Ch5.Exercises
@@ -50,9 +50,9 @@ import Marcus.Ch7.Defs
 import Marcus.Ch7.Density
 import Marcus.Ch7.Exercises
 import Marcus.Ch8.Chebotarev
-import Marcus.Ch8.ClassNumberDivisible
 import Marcus.Ch8.ClassFieldTower
 import Marcus.Ch8.ClassFields
+import Marcus.Ch8.ClassNumberDivisible
 import Marcus.Ch8.Defs
 import Marcus.Ch8.Density
 import Marcus.Ch8.Genus
