@@ -20,6 +20,7 @@ import Marcus.Ch3.Different
 import Marcus.Ch3.Exercises
 import Marcus.Ch3.IdealFactorization
 import Marcus.Ch3.IdealNorm
+import Marcus.Ch3.RelativeDiscriminant
 import Marcus.Ch3.Splitting
 import Marcus.Ch4.CyclotomicSubfields
 import Marcus.Ch4.DecompositionInertia
