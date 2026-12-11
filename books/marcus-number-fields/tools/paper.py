@@ -11,7 +11,6 @@ FIDELITY.md cannot disagree. Tectonic runs with --only-cached: only the LaTeX pa
 in its local cache are used (article, amsmath/amssymb, booktabs, geometry, hyperref, lmodern),
 and all non-ASCII text is converted to LaTeX here.
 """
-import json
 import os
 import re
 import shutil
@@ -22,7 +21,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 GEN = ROOT / "preprint" / "generated"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from report import HARD_NODES, PARTS, load, classify, counts, part_of  # noqa: E402
+from report import (HARD_NODES, PARTS, load, load_build, classify, counts, part_of,  # noqa: E402
+                    fingerprint)
 
 TECTONIC_DEFAULT = Path.home() / ".cache/codex-runtimes/codex-primary-runtime/dependencies/native/tectonic/tectonic"
 
@@ -61,11 +61,14 @@ MATH = {
     "ₓ": "_{x}", "₀": "_{0}", "₁": "_{1}", "₂": "_{2}", "₃": "_{3}", "₄": "_{4}",
     "₅": "_{5}", "₆": "_{6}", "₇": "_{7}", "₈": "_{8}", "₉": "_{9}", "₊": "_{+}",
     "∠": r"\angle", "∝": r"\propto", "⊔": r"\sqcup", "⨆": r"\bigsqcup", "∐": r"\coprod",
+    "−": "-", "⊓": r"\sqcap", "±": r"\pm", "∓": r"\mp", "•": r"\bullet", "ι": r"\iota",
+    "↑": r"\uparrow", "⟮": "(", "⟯": ")", "∛": r"{}^{3}\!\surd",
 }
 TEXT = {"—": "---", "–": "--", "…": r"\ldots{}", "“": "``", "”": "''", "‘": "`", "’": "'",
         "\u00a0": "~", "é": r"\'e", "è": r"\`e", "ü": r'\"u', "ö": r'\"o', "ä": r'\"a',
         "É": r"\'E", "ñ": r"\~n", "ç": r"\c{c}", "à": r"\`a", "â": r"\^a", "ê": r"\^e",
-        "ô": r"\^o", "î": r"\^i", "ß": r"\ss{}", "§": r"\S{}", "°": r"$^\circ$"}
+        "ô": r"\^o", "î": r"\^i", "ß": r"\ss{}", "§": r"\S{}", "°": r"$^\circ$",
+        "ū": r"\={u}"}
 SPECIAL = {"\\": r"\textbackslash{}", "{": r"\{", "}": r"\}", "#": r"\#", "%": r"\%",
            "&": r"\&", "_": r"\_", "^": r"\^{}", "~": r"\~{}", "$": r"\$"}
 
@@ -252,9 +255,8 @@ def gen(nodes, recs, final, audit):
         out += rows + [r"\bottomrule", r"\end{tabular}", r"\end{center}"]
     write("status.tex", "\n".join(out))
 
-    build_path = ROOT / "audit" / "build.json"
-    if build_path.exists():
-        b = json.loads(build_path.read_text(encoding="utf-8"))
+    b = load_build()
+    if b is not None:
         write("build.tex", "\n".join([
             rf"\newcommand{{\NBuildExit}}{{{b['exit_code']}}}",
             rf"\newcommand{{\NBuildCommit}}{{\texttt{{{tex_plain(b['commit'][:12], code=True)}}}}}",
@@ -285,6 +287,7 @@ def main():
     final, problems = classify(nodes, recs, audit)
     try:
         m = gen(nodes, recs, final, audit)
+        write("fingerprint.txt", fingerprint(recs, final, audit, load_build()))
     except UnmappedChar as e:
         sys.exit(f"unmapped character {e.args[0]!r} (U+{ord(e.args[0]):04X}); add it to MATH/TEXT")
     print(f"generated preprint/generated/*.tex: covered {m['Covered']} / {m['Total']}")
