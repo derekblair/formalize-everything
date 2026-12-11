@@ -66,6 +66,7 @@ import Marcus.Hard.CaseIFermat.Regular
 import Marcus.Hard.CaseIFermat.UnitIndex
 import Marcus.Hard.PureCubic.ClassNumber
 import Marcus.Hard.PureCubic.Integers
+import Marcus.Hard.PureCubic.Splitting
 
 /-!
 # Daniel A. Marcus, *Number Fields* (2nd ed., Springer Universitext, 2018)
