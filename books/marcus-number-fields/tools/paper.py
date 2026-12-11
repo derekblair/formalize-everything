@@ -174,7 +174,8 @@ def gen(nodes, recs, final, audit):
          "Modules": len((audit or {}).get("modules", [])),
          "Decls": len((audit or {}).get("declarations", [])),
          "AuditProblems": len((audit or {}).get("problems", [])),
-         "ForbiddenHits": len((audit or {}).get("forbidden_token_hits", []))}
+         "ForbiddenHits": len((audit or {}).get("forbidden_token_hits", [])),
+         "Transcription": sum(1 for n in nodes if recs.get(n["id"], {}).get("transcription_issue"))}
     write("macros.tex", "\n".join(rf"\newcommand{{\N{k}}}{{{v}}}" for k, v in m.items()))
 
     rows = []

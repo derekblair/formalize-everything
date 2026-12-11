@@ -35,7 +35,10 @@ in a separate fidelity artifact, which names every case where the Lean statement
 than, or formulated differently from, Marcus's. An audit program checks every node declaration
 inside Lean: it exists, and its axioms, including all upstream dependencies, lie within
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The landed modules contain
-no \texttt{sorry}, \texttt{admit} or \texttt{native\_decide}.
+no \texttt{sorry}, \texttt{admit} or \texttt{native\_decide}. For \NTranscription{} nodes the
+dossier's transcription of the statement turned out to be false or ill-formed as written. They
+are listed separately, each with a counterexample or the defect and the reading that was
+formalized.
 \end{abstract}
 
 \section{Scope and provenance}
@@ -55,9 +58,13 @@ belong to the failed first dossier. They are superseded by the 191/253 census us
 main-text nodes (190 mathematical, plus the Appendix~D prime table) and 62 flagged exercise
 clusters.
 
-\textbf{Limitation.} The book itself was not available to this build. Marcus's wording is
-therefore taken from the dossier's transcription, with line references, and statement fidelity
-is measured against that transcription.
+\textbf{Limitation.} No licensed copy of the book was available to this build. Marcus's
+wording is therefore taken from the dossier's transcription, with line references, and statement
+fidelity is measured against that transcription. Two worker sessions (Chapters~3 and~6)
+consulted online copies of the second edition whose licensing could not be confirmed, before a
+rule against this was issued. Everything derived from those copies was then removed: section and
+exercise renumbering, remarks about the printed text, and declarations included only because of
+them. The fidelity records argue only from the dossier wording and from mathematics.
 
 \section{Pins and the live re-check}
 
