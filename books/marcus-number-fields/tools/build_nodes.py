@@ -128,9 +128,11 @@ def title_of(rest):
     else:
         return ""
     t = re.sub(r",\s*(?:`Ex\. [^`]*`,\s*)?pp?\. [0-9–\-, &]+.*$", "", t).strip()
+    if " — " in t and re.match(r"(?:to|for) Theorem", t):
+        t = t.split(" — ", 1)[1]  # "to Theorem 30 — **Title**": keep the title
     if re.fullmatch(r"pp?\. [0-9–\-, &]+", t) or re.match(r"(?:to|for) Theorem", t):
         return ""  # page reference or parent pointer, not a title
-    return t
+    return t.replace("**", "").strip()
 
 
 def exercise_title(raw):
@@ -148,8 +150,10 @@ def exercise_title(raw):
 def wording(raw):
     """The dossier's statement text for the node (markdown label stripped)."""
     s = raw.strip()
-    s = re.sub(r"^(?:-|\d+\.)\s+\*\*`[^`]+`.*?\*\*\s*", "", s, count=1)
-    return s
+    m = re.match(r"^(?:-|\d+\.)\s+\*\*`[^`]+`[^\n]*?\):\*\*\s*", s)
+    if m:  # label block "**`Label` (title, p. N):**"
+        return s[m.end():]
+    return re.sub(r"^(?:-|\d+\.)\s+\*\*`[^`]+`.*?\*\*\s*", "", s, count=1)
 
 
 def parse(lines):
