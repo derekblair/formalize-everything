@@ -21,8 +21,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 GEN = ROOT / "preprint" / "generated"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from report import (HARD_NODES, PARTS, load, load_build, classify, counts, part_of,  # noqa: E402
-                    fingerprint)
+from report import (HARD_NODES, PARTS, load, load_build, build_is_current, classify,  # noqa: E402
+                    counts, part_of, fingerprint)
 
 TECTONIC_DEFAULT = Path.home() / ".cache/codex-runtimes/codex-primary-runtime/dependencies/native/tectonic/tectonic"
 
@@ -344,6 +344,9 @@ def main():
     except UnmappedChar as e:
         sys.exit(f"unmapped character {e.args[0]!r} (U+{ord(e.args[0]):04X}); add it to MATH/TEXT")
     print(f"generated preprint/generated/*.tex: covered {m['Covered']} / {m['Total']}")
+    if not build_is_current(load_build()):
+        print("warning: audit/build.json is not a clean-slate build of the current Lean sources; "
+              "run tools/clean_build.py on the final commit before the PDF is final", file=sys.stderr)
     if "--pdf" in sys.argv[1:]:
         return build_pdf()
     return 0

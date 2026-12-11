@@ -12,6 +12,7 @@ passed the audit (exists; axioms within propext / Classical.choice / Quot.sound)
 """
 import hashlib
 import json
+import subprocess
 import sys
 from collections import Counter, OrderedDict
 from pathlib import Path
@@ -71,6 +72,21 @@ def load_build():
     """The clean-slate build record (audit/build.json), or None before it has been made."""
     p = ROOT / "audit" / "build.json"
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+
+# Everything the Lean build reads from the book directory.
+LEAN_INPUTS = ["Marcus", "Marcus.lean", "lakefile.toml", "lake-manifest.json", "lean-toolchain"]
+
+
+def build_is_current(build):
+    """True iff the working tree's Lean inputs are exactly those of the clean-built commit."""
+    if not build:
+        return False
+    changed = subprocess.run(["git", "diff", "--quiet", build["commit"], "--", *LEAN_INPUTS],
+                             cwd=ROOT).returncode
+    untracked = subprocess.run(["git", "ls-files", "--others", "--exclude-standard", "--",
+                                *LEAN_INPUTS], cwd=ROOT, capture_output=True, text=True).stdout
+    return changed == 0 and not untracked.strip()
 
 
 def fingerprint(recs, final, audit, build):
@@ -240,16 +256,24 @@ def deliverables(nodes, recs, final, audit):
         probs, hits = len(audit.get("problems", [])), len(audit.get("forbidden_token_hits", []))
         d3 = (f"{len(audit.get('modules', []))} modules audited; problems {probs}; "
               f"forbidden-token hits {hits}")
-        d3 += (f"; clean-slate build exit {build['exit_code']} at `{build['commit'][:12]}`"
-               if build else "; clean-slate build not yet recorded")
+        if build:
+            d3 += (f"; clean-slate build exit {build['exit_code']} at `{build['commit'][:12]}`"
+                   + ("" if build_is_current(build) else " (stale: Lean sources changed since)"))
+        else:
+            d3 += "; clean-slate build not yet recorded"
     pdf, stamp = ROOT / "preprint" / "paper.pdf", ROOT / "preprint" / "generated" / "fingerprint.txt"
     if not pdf.exists() or not stamp.exists():
         d4 = "not built"
     else:
         fresh = (stamp.read_text(encoding="utf-8").strip() == fingerprint(recs, final, audit, build)
                  and pdf.stat().st_mtime >= stamp.stat().st_mtime)
-        d4 = ("built: `preprint/paper.pdf`, generated from exactly these records and this audit"
-              if fresh else "stale: `preprint/paper.pdf` does not reflect the current records/audit")
+        if not fresh:
+            d4 = "stale: `preprint/paper.pdf` does not reflect the current records/audit"
+        elif not build_is_current(build):
+            d4 = "stale: `preprint/paper.pdf` cites a clean-slate build of older Lean sources"
+        else:
+            d4 = ("built: `preprint/paper.pdf`, generated from exactly these records, this audit "
+                  "and a clean-slate build of these Lean sources")
     return [("1. MILESTONE-1: canonical node list + live pin re-check", d1),
             ("2. Fidelity map covering every canonical node", d2),
             ("3. Lean build (covered nodes + hard nodes)", d3),
