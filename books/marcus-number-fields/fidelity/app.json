@@ -1,0 +1,393 @@
+[
+  {
+    "id": "A.D1",
+    "status": "covered",
+    "decls": [
+      "Marcus.A.D1.isDomain_iff",
+      "Marcus.A.D1.isPrime_iff",
+      "Marcus.A.D1.isMaximal_iff",
+      "Marcus.A.D1.quotient",
+      "Marcus.A.D1.quotient_isDomain_iff",
+      "Marcus.A.D1.quotient_isField_iff",
+      "Marcus.A.D1.isMaximal_isPrime",
+      "Marcus.A.D1.isPrincipalIdealRing_iff",
+      "Marcus.A.D1.irreducible_iff",
+      "Marcus.A.D1.prime_iff",
+      "Marcus.A.D1.prime_irreducible",
+      "Marcus.A.D1.uniqueFactorizationMonoid_iff",
+      "Marcus.A.D1.pid_ufd",
+      "Marcus.A.D1.gauss_mul",
+      "Marcus.A.D1.gauss_irreducible"
+    ],
+    "delta": "representation",
+    "lean_summary": "For a commutative ring R: IsDomain R iff 0 ≠ 1 and R has no zero divisors; I.IsPrime iff I ≠ R and ab ∈ I forces a ∈ I or b ∈ I; I.IsMaximal iff I ≠ R and every ideal containing I is I or R; R ⧸ I is the quotient (surjective projection with kernel I, a ≡ b iff a − b ∈ I); R ⧸ I is a domain iff I is prime and a field iff I is maximal; maximal ideals are prime; IsPrincipalIdealRing R iff every ideal is principal; Irreducible and Prime match the elementwise definitions, primes are irreducible, irreducible ⇔ prime in a UFD, and for p ≠ 0 the ideal (p) is prime iff p is prime; for a domain, UniqueFactorizationMonoid R iff every nonzero element is (up to a unit) a product of irreducibles, unique up to order and associates; a PID is a UFD; Gauss's lemma over a UFD R: a product of primitive polynomials is primitive, and a primitive f ∈ R[X] is irreducible iff it is irreducible over the fraction field of R.",
+    "delta_note": "Marcus's elementwise definitions are identified with Mathlib's IsDomain, Ideal.IsPrime, Ideal.IsMaximal, Ideal.Quotient, IsPrincipalIdealRing, Irreducible, Prime and UniqueFactorizationMonoid by correspondence theorems; uniqueness of factorizations is phrased with multisets related by Associated (= up to order and units). Gauss's lemma is stated for any UFD and its fraction field, with the irreducibility transfer as an iff.",
+    "upstream": [
+      "NoZeroDivisors.to_isDomain",
+      "Ideal.isPrime_iff",
+      "Ideal.isMaximal_def",
+      "Ideal.Quotient.mk_surjective",
+      "Ideal.mk_ker",
+      "Ideal.Quotient.eq",
+      "Ideal.Quotient.isDomain_iff_prime",
+      "Ideal.Quotient.maximal_ideal_iff_isField_quotient",
+      "Ideal.IsMaximal.isPrime",
+      "IsPrincipalIdealRing.principal",
+      "irreducible_iff",
+      "Ideal.span_singleton_prime",
+      "Prime.irreducible",
+      "UniqueFactorizationMonoid.irreducible_iff_prime",
+      "WfDvdMonoid.exists_factors",
+      "UniqueFactorizationMonoid.factors_unique",
+      "UniqueFactorizationMonoid.of_existsUnique_irreducible_factors",
+      "PrincipalIdealRing.to_uniqueFactorizationMonoid",
+      "Polynomial.IsPrimitive.mul",
+      "Polynomial.IsPrimitive.irreducible_iff_irreducible_map_fraction_map"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "B.D1",
+    "status": "covered",
+    "decls": [
+      "Marcus.B.D1.degree",
+      "Marcus.B.D1.algebraic",
+      "Marcus.B.D1.minimalPolynomial",
+      "Marcus.B.D1.simpleExtension"
+    ],
+    "delta": "representation",
+    "lean_summary": "[L:K] is Module.finrank K L, equal to the size of any finite K-basis of L; α is algebraic over K (IsAlgebraic) iff it is a root of a nonzero polynomial over K; for algebraic α, minpoly K α is monic, irreducible, has α as a root, divides every polynomial vanishing at α, has least degree among the nonzero ones, and is the unique monic polynomial of least degree and the unique monic irreducible polynomial with root α; K[α] = Algebra.adjoin K {α} is the set of values f(α), f ∈ K[X], and equals the field K⟮α⟯ when α is algebraic.",
+    "delta_note": "Abstract extension L/K instead of subfields of ℂ (G6). [L:K] is Mathlib's finrank: the correspondence is stated for finite bases; for an infinite-dimensional extension finrank is 0 rather than ∞.",
+    "upstream": [
+      "Module.finrank_eq_card_basis",
+      "minpoly.monic",
+      "minpoly.aeval",
+      "minpoly.irreducible",
+      "minpoly.dvd",
+      "minpoly.degree_le_of_ne_zero",
+      "minpoly.unique",
+      "minpoly.eq_of_irreducible_of_monic",
+      "Algebra.adjoin_singleton_eq_range_aeval",
+      "IntermediateField.adjoin_simple_toSubalgebra_of_isAlgebraic"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "B.D2",
+    "status": "covered",
+    "decls": [
+      "Marcus.B.D2.normal",
+      "Marcus.B.D2.splittingField",
+      "Marcus.B.D2.galoisGroup",
+      "Marcus.B.D2.fixedField"
+    ],
+    "delta": "representation",
+    "lean_summary": "For a finite extension K ⊂ L ⊂ ℂ (L : IntermediateField K ℂ): Normal K L iff every K-embedding σ : L → ℂ has σ(L) = L, and also iff every such σ has σ(L) ⊆ L; IsSplittingField K L f iff L is generated over K by the complex roots of f; L ≃ₐ[K] L consists exactly of the ring automorphisms of L fixing K pointwise (each such automorphism is exactly one element), with product = composition and 1 = identity; x ∈ fixedField H iff σ x = x for every σ ∈ H.",
+    "delta_note": "Marcus's embedding-based definition of a normal extension is proved equivalent to Mathlib's Normal (both the 'onto' and 'into' readings), which later nodes use; splitting fields are Mathlib's IsSplittingField, shown equivalent to 'generated by the roots in ℂ'; Gal(L/K) is L ≃ₐ[K] L (G6), shown to be the group of K-fixing ring automorphisms.",
+    "upstream": [
+      "AlgHom.fieldRange_of_normal",
+      "normal_iff",
+      "IntermediateField.splits_of_splits",
+      "IntermediateField.exists_algHom_of_splits_of_aeval",
+      "IsAlgClosed.splits",
+      "Complex.isAlgClosed",
+      "IntermediateField.isSplittingField_iff",
+      "AlgEquiv.ofRingEquiv",
+      "IntermediateField.mem_fixedField_iff"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T50",
+    "status": "covered",
+    "decls": [
+      "Marcus.T50",
+      "Marcus.T50.rank"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For a tower K ⊂ L ⊂ M (IsScalarTower) with [L:K] and [M:L] finite, M is finite over K and finrank K M = finrank L M * finrank K L; with no finiteness hypotheses (fields in one universe), Module.rank K M = Module.rank L M * Module.rank K L as cardinals.",
+    "delta_note": "Also proves that [M:K] is finite, and gives the cardinal version without finiteness assumptions. Abstract fields instead of subfields of ℂ (G6).",
+    "upstream": [
+      "Module.Finite.trans",
+      "Module.finrank_mul_finrank",
+      "rank_mul_rank"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T51",
+    "status": "covered",
+    "decls": [
+      "Marcus.T51"
+    ],
+    "delta": "equal",
+    "lean_summary": "For α algebraic over K in an extension field L: finrank K K[α] = natDegree (minpoly K α); and for every β ∈ L there is a K-algebra isomorphism K[α] ≃ K[β] sending α to β iff minpoly K α = minpoly K β (K[α] = Algebra.adjoin K {α}).",
+    "delta_note": "α and β lie in an abstract extension field instead of ℂ (G6); an isomorphism fixing K pointwise is a K-algebra equivalence.",
+    "upstream": [
+      "IntermediateField.adjoin.finrank",
+      "IntermediateField.adjoin_simple_toSubalgebra_of_isAlgebraic",
+      "minpoly.algEquiv",
+      "minpoly.algEquiv_apply",
+      "minpoly.algEquiv_eq",
+      "minpoly.algHom_eq",
+      "Subalgebra.equivOfEq"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T51.C",
+    "status": "covered",
+    "decls": [
+      "Marcus.T51.C"
+    ],
+    "delta": "equal",
+    "lean_summary": "For a finite extension L/K and any ring embedding σ : K →+* ℂ, the ring embeddings τ : L →+* ℂ with τ ∘ algebraMap K L = σ number exactly finrank K L.",
+    "delta_note": "Abstract fields with embeddings into ℂ as ring homomorphisms (G1/G6); characteristic zero of K is derived from σ rather than assumed.",
+    "upstream": [
+      "AlgHom.natCard_of_splits",
+      "IsAlgClosed.splits",
+      "Complex.isAlgClosed",
+      "RingHom.toAlgebra"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T52",
+    "status": "covered",
+    "decls": [
+      "Marcus.T52"
+    ],
+    "delta": "equal",
+    "lean_summary": "Every finite extension L/K of characteristic-zero fields has an α ∈ L with K[α] = Algebra.adjoin K {α} = L (and K⟮α⟯ = L).",
+    "delta_note": "Stated for any finite extension of characteristic-zero fields (G6), which contains subfields of ℂ.",
+    "upstream": [
+      "Field.exists_primitive_element",
+      "IntermediateField.adjoin_simple_toSubalgebra_of_isAlgebraic",
+      "IntermediateField.top_toSubalgebra"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T53",
+    "status": "covered",
+    "decls": [
+      "Marcus.T53"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For a finite extension K ⊂ L ⊂ ℂ the following are equivalent (List.TFAE): Normal K L; every K-embedding L → ℂ maps L onto L (Marcus's definition); Nat.card (L ≃ₐ[K] L) = finrank K L; L is a splitting field (IsSplittingField) over K of some polynomial; every irreducible f ∈ K[X] with a root in L splits over L; L is generated over K by the complex roots of some f ∈ K[X].",
+    "delta_note": "Besides Marcus's equivalent conditions (normality in his sense, |Gal(L/K)| = [L:K], splitting field, irreducibles with a root split), the list also contains Mathlib's Normal and the abstract IsSplittingField form.",
+    "upstream": [
+      "IsGalois.tfae",
+      "isGalois_iff",
+      "Normal.exists_isSplittingField",
+      "Normal.of_isSplittingField",
+      "normal_iff",
+      "minpoly.eq_of_irreducible",
+      "minpoly.irreducible",
+      "Polynomial.Splits.of_dvd",
+      "AlgHom.fieldRange_of_normal",
+      "IntermediateField.exists_algHom_of_splits_of_aeval",
+      "IntermediateField.isSplittingField_iff"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T54",
+    "status": "covered",
+    "decls": [
+      "Marcus.T54",
+      "Marcus.T54.subgroup"
+    ],
+    "delta": "equal",
+    "lean_summary": "For any field L and finite subgroup G of the ring automorphisms of L, with fixed field L^G = FixedPoints.subfield G L: finrank L^G L = |G|, and a ring automorphism of L lies in G iff it fixes L^G pointwise (G = Gal(L/L^G)). Variant: for a subgroup H of Gal(L/K), L finite over K, finrank (fixedField H) L = |H| and fixingSubgroup (fixedField H) = H.",
+    "delta_note": "Any field L instead of a subfield of ℂ (G6); Gal(L/L^G) is expressed as the set of ring automorphisms fixing L^G (B.D2).",
+    "upstream": [
+      "FixedPoints.finrank_eq_card",
+      "FixedPoints.toAlgAutMulEquiv",
+      "AlgEquiv.ofRingEquiv",
+      "IntermediateField.finrank_fixedField_eq_card",
+      "IntermediateField.fixingSubgroup_fixedField"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T55",
+    "status": "covered",
+    "decls": [
+      "Marcus.T55"
+    ],
+    "delta": "stronger",
+    "lean_summary": "For L/K finite and normal in characteristic zero, with G = Gal(L/K): F ↦ Gal(L/F) (fixingSubgroup) and H ↦ L^H (fixedField) are mutually inverse; F₁ ≤ F₂ iff Gal(L/F₂) ≤ Gal(L/F₁); finrank F L = |Gal(L/F)|; F/K is normal iff Gal(L/F) is a normal subgroup; and for normal F/K, restriction G → Gal(F/K) is surjective with kernel Gal(L/F).",
+    "delta_note": "Adds the degree formula [L:F] = |Gal(L/F)| and the restriction epimorphism G → Gal(F/K) with kernel Gal(L/F) to Marcus's bijection, order reversal and normality matching. Abstract fields of characteristic zero (G6).",
+    "upstream": [
+      "isGalois_iff",
+      "IsGalois.fixedField_fixingSubgroup",
+      "IntermediateField.fixingSubgroup_fixedField",
+      "IntermediateField.fixingSubgroup_le",
+      "IntermediateField.fixedField_le",
+      "IsGalois.card_fixingSubgroup_eq_finrank",
+      "IsGalois.fixingSubgroup_normal_of_isGalois",
+      "IsGalois.of_fixedField_normal_subgroup",
+      "AlgEquiv.restrictNormalHom_surjective",
+      "IntermediateField.restrictNormalHom_ker"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T56",
+    "status": "covered",
+    "decls": [
+      "Marcus.T56"
+    ],
+    "delta": "stronger",
+    "lean_summary": "Let K ⊂ Ω be fields with char K = 0, and L, E intermediate fields with L/K finite and normal (E arbitrary). The compositum LE := adjoin E L equals L ⊔ E as a field over K, is finite and normal over E, and there is a group isomorphism φ : Gal(LE/E) ≃* Gal(L/(L ⊓ E)) with φ(σ)(x) = σ(x) for all x ∈ L (restriction).",
+    "delta_note": "Any ambient field Ω of characteristic zero replaces ℂ. Gal(L/(L∩E)) is the automorphism group of L regarded as an extension of L ⊓ E (IntermediateField.extendScalars), i.e. Marcus's subgroup of Gal(L/K) fixing L∩E. Extra conclusions: LE/E is finite and LE = L ⊔ E. The restriction map is built in Marcus.Aux.app; surjectivity is proved by Galois correspondence for L/(L ⊓ E).",
+    "upstream": [
+      "Normal.exists_isSplittingField",
+      "IntermediateField.isSplittingField_iff",
+      "Polynomial.rootSet_map",
+      "IntermediateField.adjoin_rootSet_isSplittingField",
+      "Normal.of_isSplittingField",
+      "Polynomial.IsSplittingField.finiteDimensional",
+      "IntermediateField.splits_iff_mem",
+      "IntermediateField.minpoly_eq",
+      "IntermediateField.adjoin_algHom_ext",
+      "IsGalois.mem_bot_iff_fixed",
+      "IntermediateField.fixingSubgroup_fixedField",
+      "IntermediateField.fixingSubgroup_bot",
+      "IntermediateField.restrictScalars_adjoin_eq_sup",
+      "isGalois_iff",
+      "MulEquiv.ofBijective"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T56.C",
+    "status": "covered",
+    "decls": [
+      "Marcus.T56.C.a",
+      "Marcus.T56.C.b"
+    ],
+    "delta": "equal",
+    "lean_summary": "(a) In the setting of T56 (L/K finite normal, E arbitrary, characteristic zero): finrank E (adjoin E L) = finrank (L ⊓ E) L, i.e. [LE:E] = [L:L∩E]. (b) For L, E finite over K inside Ω (characteristic zero), with L or E normal over K and L ⊓ E = ⊥: finrank K (L ⊔ E) = finrank K L * finrank K E.",
+    "delta_note": "Ambient field Ω of characteristic zero instead of ℂ (G6); in (b) both extensions are assumed finite, so that the degrees in the formula are finite.",
+    "upstream": [
+      "IsGalois.card_aut_eq_finrank",
+      "Normal.tower_top_of_normal",
+      "Module.Finite.of_restrictScalars_finite",
+      "Algebra.IsAlgebraic.isSeparable_of_perfectField",
+      "IntermediateField.LinearDisjoint.of_inf_eq_bot",
+      "IntermediateField.LinearDisjoint.finrank_sup"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C.D1",
+    "status": "covered",
+    "decls": [
+      "Marcus.C.D1.characteristic",
+      "Marcus.C.D1.primeSubfield",
+      "Marcus.C.D1.frobeniusMap"
+    ],
+    "delta": "representation",
+    "lean_summary": "For a finite field F, ringChar F is prime, (ringChar F)·1 = 0, it is the least positive n with n·1 = 0, and it equals the additive order of 1. For a field of prime characteristic p, ZMod.castHom : ℤ/pℤ → F is injective with image the prime subfield ⊥, which has p elements. For a finite field of characteristic p, frobenius F p is x ↦ x^p, satisfies (x + y)^p = x^p + y^p, is bijective, and fixes the prime subfield pointwise.",
+    "delta_note": "The characteristic is Mathlib's ringChar; Marcus's ℤ_p ⊂ F is the bottom subfield ⊥, identified with ℤ/pℤ through ZMod.castHom; the Frobenius map is Mathlib's frobenius ring homomorphism.",
+    "upstream": [
+      "CharP.char_is_prime",
+      "ringChar.Nat.cast_ringChar",
+      "ringChar.dvd",
+      "CharP.addOrderOf_one",
+      "ringChar.eq",
+      "ZMod.castHom",
+      "ZMod.fieldRange_castHom_eq_bot",
+      "Subfield.card_bot",
+      "frobenius_def",
+      "add_pow_char",
+      "frobenius_inj",
+      "Finite.injective_iff_bijective",
+      "ZMod.pow_card"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C.D2",
+    "status": "covered",
+    "decls": [
+      "Marcus.C.D2.units",
+      "Marcus.C.D2.totient"
+    ],
+    "delta": "representation",
+    "lean_summary": "For a finite field F, the unit group Fˣ corresponds bijectively (compatibly with the inclusion into F) to F ∖ {0}, and |Fˣ| = |F| − 1. For m ≥ 1, |(ℤ/mℤ)ˣ| = φ(m) (Nat.totient m) and φ(m) = #{0 ≤ k < m : gcd(m, k) = 1}.",
+    "delta_note": "F^× is Mathlib's unit group Fˣ, identified with the nonzero elements; φ is Nat.totient, shown equal both to |(ZMod m)ˣ| and to the coprime-residue count.",
+    "upstream": [
+      "unitsEquivNeZero",
+      "Nat.card_units",
+      "ZMod.card_units_eq_totient",
+      "Nat.totient_eq_card_coprime"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C.L1",
+    "status": "covered",
+    "decls": [
+      "Marcus.C.L1"
+    ],
+    "delta": "stronger",
+    "lean_summary": "A finite group G in which, for every n dividing |G|, at most n elements satisfy x^n = 1, is cyclic.",
+    "delta_note": "G is not assumed abelian. The upstream lemma isCyclic_of_card_pow_eq_one_le needs the bound for every n > 0; it is reduced to divisors of |G| via gcd(n, |G|).",
+    "upstream": [
+      "isCyclic_of_card_pow_eq_one_le",
+      "pow_gcd_eq_one",
+      "pow_card_eq_one"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "C.L2",
+    "status": "covered",
+    "decls": [
+      "Marcus.C.L2.card",
+      "Marcus.C.L2.units_isCyclic",
+      "Marcus.C.L2.galois",
+      "Marcus.C.L2.units_prime_pow_odd",
+      "Marcus.C.L2.units_two_pow"
+    ],
+    "delta": "stronger",
+    "lean_summary": "A finite field of characteristic p has p^n elements for some n ≥ 1; Fˣ is cyclic; for a finite field F with an ℤ/pℤ-algebra structure (p prime), Gal(F/ℤ_p) = F ≃ₐ[ZMod p] F is cyclic and generated by the Frobenius automorphism x ↦ x^p, whose order is n = [F:ℤ_p]; (ℤ/p^kℤ)ˣ is cyclic for every odd prime p and every k; for k ≥ 2, (ℤ/2^kℤ)ˣ ≃* ℤˣ × Multiplicative (ZMod 2^(k−2)).",
+    "delta_note": "Gal(F/ℤ_p) is expressed through an [Algebra (ZMod p) F] instance (one exists exactly in characteristic p, and it is unique); the order of the Frobenius is an extra conclusion. {±1} is ℤˣ and ℤ/2^(k−2)ℤ is written multiplicatively. The pinned ZMod.isCyclic_units_of_prime_pow covers odd primes only; the 2-power branch is assembled from ZMod.isComplement'_zpowers_unitFive_neg_one.",
+    "upstream": [
+      "CharP.char_is_prime",
+      "ZMod.algebra",
+      "Module.finrank_pos",
+      "Module.card_eq_pow_finrank",
+      "ZMod.card",
+      "instIsCyclicUnitsOfFinite",
+      "FiniteField.frobeniusAlgEquivOfAlgebraic",
+      "FiniteField.coe_frobeniusAlgEquivOfAlgebraic",
+      "FiniteField.orderOf_frobeniusAlgEquivOfAlgebraic",
+      "FiniteField.bijective_frobeniusAlgEquivOfAlgebraic_pow",
+      "FiniteField.instIsCyclicAlgEquivOfFinite",
+      "ZMod.isCyclic_units_of_prime_pow",
+      "ZMod.isComplement'_zpowers_unitFive_neg_one",
+      "ZMod.orderOf_unitFive",
+      "Units.orderOf_neg_one",
+      "ZMod.ringChar_zmod_n",
+      "Fintype.card_units_int",
+      "Nat.card_zpowers",
+      "mulEquivOfPrimeCardEq",
+      "mulEquivOfCyclicCardEq"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "D.D1",
+    "status": "open",
+    "decls": [],
+    "delta": "none",
+    "lean_summary": "",
+    "delta_note": "",
+    "upstream": [],
+    "gap": "printed lookup table; not verified (no native_decide; kernel `decide` on the full table is impractical)"
+  }
+]
