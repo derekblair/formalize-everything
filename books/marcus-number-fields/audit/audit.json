@@ -4,7 +4,10 @@
   "Marcus.AppB.Galois",
   "Marcus.AppC.FiniteFields",
   "Marcus.Ch1.Basic",
+  "Marcus.Ch1.CyclotomicCertificates",
   "Marcus.Ch1.CyclotomicEleven",
+  "Marcus.Ch1.CyclotomicSeventeen",
+  "Marcus.Ch1.CyclotomicSeventeenCertificates",
   "Marcus.Ch1.CyclotomicThirteen",
   "Marcus.Ch1.Exercises",
   "Marcus.Ch2.AlgebraicIntegers",
@@ -70,6 +73,7 @@
   "Marcus.Hard.AbelianZeta.Quadratic",
   "Marcus.Hard.AbelianZeta.ZetaFactor",
   "Marcus.Hard.CaseIFermat.CaseI",
+  "Marcus.Hard.CaseIFermat.ClassNumberRatio",
   "Marcus.Hard.CaseIFermat.KummerLemma",
   "Marcus.Hard.CaseIFermat.Regular",
   "Marcus.Hard.CaseIFermat.UnitIndex",
@@ -6045,6 +6049,19 @@
     "Quot.sound"
    ],
    "exists": true,
+   "name": "Marcus.X50.classNumber_dvd",
+   "signature": "Marcus.X50.classNumber_dvd (p : ℕ) [Fact (Nat.Prime p)] (hp : p ≠ 2) (K : Type) [Field K]\n  [NumberField K] [IsCyclotomicExtension {p} ℚ K] :\n  NumberField.classNumber ↥(NumberField.maximalRealSubfield K) ∣ NumberField.classNumber K",
+   "nodes": [
+    "X50"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
    "name": "Marcus.X50.unitIndex",
    "signature": "Marcus.X50.unitIndex.{u_1} (p : ℕ) [Fact (Nat.Prime p)] (hp : p ≠ 2) (K : Type u_1) [Field K]\n  [NumberField K] [IsCyclotomicExtension {p} ℚ K] :\n  ∃ (_ : NumberField.IsCMField K),\n    NumberField.IsCMField.realUnits K ⊔ NumberField.Units.torsion K = ⊤ ∧\n      NumberField.IsCMField.indexRealUnits K = 1 ∧\n        NumberField.Units.regulator K /\n            NumberField.Units.regulator ↥(NumberField.maximalRealSubfield K) =\n          2 ^ ((p - 3) / 2)",
    "nodes": [
@@ -6306,7 +6323,7 @@
    ],
    "exists": true,
    "name": "Marcus.X6",
-   "signature": "Marcus.X6.{u} :\n  (∀ (K : Type u) [inst : Field K] [inst_1 : NumberField K] [IsCyclotomicExtension {23} ℚ K]\n      (ζ : K), IsPrimitiveRoot ζ 23 → WfDvdMonoid ↥ℤ[ζ] ∧ ¬UniqueFactorizationMonoid ↥ℤ[ζ]) ∧\n    ∀ p ∈ {2, 3, 5, 7, 11, 13},\n      ∀ (K : Type u) [inst : Field K] [inst_1 : NumberField K] [IsCyclotomicExtension {p} ℚ K]\n        (ζ : K), IsPrimitiveRoot ζ p → UniqueFactorizationMonoid ↥ℤ[ζ]",
+   "signature": "Marcus.X6.{u} :\n  (∀ (K : Type u) [inst : Field K] [inst_1 : NumberField K] [IsCyclotomicExtension {23} ℚ K]\n      (ζ : K), IsPrimitiveRoot ζ 23 → WfDvdMonoid ↥ℤ[ζ] ∧ ¬UniqueFactorizationMonoid ↥ℤ[ζ]) ∧\n    ∀ p ∈ {2, 3, 5, 7, 11, 13, 17},\n      ∀ (K : Type u) [inst : Field K] [inst_1 : NumberField K] [IsCyclotomicExtension {p} ℚ K]\n        (ζ : K), IsPrimitiveRoot ζ p → UniqueFactorizationMonoid ↥ℤ[ζ]",
    "nodes": [
     "X6"
    ]
@@ -6332,7 +6349,7 @@
    ],
    "exists": true,
    "name": "Marcus.X6.b",
-   "signature": "Marcus.X6.b.{u_1} {p : ℕ} (hp : p ∈ {2, 3, 5, 7, 11, 13}) {K : Type u_1} [Field K] [NumberField K]\n  [IsCyclotomicExtension {p} ℚ K] {ζ : K} (hζ : IsPrimitiveRoot ζ p) :\n  UniqueFactorizationMonoid ↥ℤ[ζ]",
+   "signature": "Marcus.X6.b.{u_1} {p : ℕ} (hp : p ∈ {2, 3, 5, 7, 11, 13, 17}) {K : Type u_1} [Field K]\n  [NumberField K] [IsCyclotomicExtension {p} ℚ K] {ζ : K} (hζ : IsPrimitiveRoot ζ p) :\n  UniqueFactorizationMonoid ↥ℤ[ζ]",
    "nodes": [
     "X6"
    ]

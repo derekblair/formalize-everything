@@ -2,7 +2,10 @@ import Marcus.AppA.Basic
 import Marcus.AppB.Galois
 import Marcus.AppC.FiniteFields
 import Marcus.Ch1.Basic
+import Marcus.Ch1.CyclotomicCertificates
 import Marcus.Ch1.CyclotomicEleven
+import Marcus.Ch1.CyclotomicSeventeen
+import Marcus.Ch1.CyclotomicSeventeenCertificates
 import Marcus.Ch1.CyclotomicThirteen
 import Marcus.Ch1.Exercises
 import Marcus.Ch2.AlgebraicIntegers
@@ -68,6 +71,7 @@ import Marcus.Hard.AbelianZeta.LValueOne
 import Marcus.Hard.AbelianZeta.Quadratic
 import Marcus.Hard.AbelianZeta.ZetaFactor
 import Marcus.Hard.CaseIFermat.CaseI
+import Marcus.Hard.CaseIFermat.ClassNumberRatio
 import Marcus.Hard.CaseIFermat.KummerLemma
 import Marcus.Hard.CaseIFermat.Regular
 import Marcus.Hard.CaseIFermat.UnitIndex
