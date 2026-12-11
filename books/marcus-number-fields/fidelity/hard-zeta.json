@@ -147,12 +147,19 @@
   },
   {
     "id": "X50",
-    "status": "open",
-    "decls": [],
-    "delta": "none",
-    "lean_summary": "",
+    "status": "partial",
+    "decls": [
+      "Marcus.X50.unitIndex"
+    ],
+    "delta": "weaker",
+    "lean_summary": "For an odd prime p and K = ℚ(ζ_p): K is a CM field, every unit of K is a root of unity times a unit of the maximal real subfield K⁺ (W·U(K⁺) = U(K), i.e. the unit index Q = [U(K) : W U(K⁺)] is 1), and reg(K)/reg(K⁺) = 2^{(p-3)/2}.",
     "delta_note": "",
-    "upstream": [],
-    "gap": "Exercises 7.30-7.49 are not formalized: Kummer's h = h+ h- for Q(omega_p), the relative class number formula for h-(p) (Ex. 7.35) and [U(Q(omega_p)+) : C_p] = h+ for the cyclotomic units C_p (Ex. 7.36-7.49). The analytic class number formula for the maximal real subfield Q(omega_p)+ is available as Marcus.T44.C2.c with K = Q(omega_p)+ as an intermediate field of Q(omega_p). Still needed: the identification of its index set with the even characters mod p (complex conjugation corresponds to -1 in (Z/p)^x), the substitution of the proved even-character formula Marcus.T46.a for each L(1, chi), the unit index [U(Q(omega_p)) : W U(Q(omega_p)+)] relating the two regulators, and the regulator of the cyclotomic units; TauCeti's CircularUnits and cyclotomic zeta factorization exist only at commits newer than the pin 23caf731, which need an uninstalled toolchain."
+    "upstream": [
+      "Marcus.CaseIFermat.unitsMulComplexConjInv_eq_pow",
+      "NumberField.IsCMField.regulator_div_regulator_eq_two_pow_mul_indexRealUnits_inv",
+      "IsCyclotomicExtension.Rat.isCMField",
+      "IsCyclotomicExtension.Rat.nrComplexPlaces_eq_totient_div_two"
+    ],
+    "gap": "Only the unit index Q = 1 (with the regulator ratio) is proved. Missing: (i) h⁺ | h for ℚ(ζ_p) (surjectivity of the norm Cl(K) → Cl(K⁺), or H(K⁺)·K ⊆ H(K) with [H(K⁺)K : K] = h⁺); (ii) the relative class number formula h⁻ = Q w ∏_{χ odd} (−½ B_{1,χ}) (Ex. 7.35): T44.C2.c for K and K⁺, the regulator ratio above, the discriminant ratio from T44.C3 and T46.b give it up to the product of the odd Gauss sums, whose sign needs Gauss's sign τ(χ) = i√p for the odd quadratic character (p ≡ 3 mod 4), absent at the pin (as for T47); (iii) [U(K⁺) : C_p] = h⁺ (Ex. 7.36–7.49): this needs the regulator of the cyclotomic units ξ_a as a group determinant ∏_{χ even ≠ 1} |½ Σ χ(a) log|1 − ζ^a||, and that C_p has full rank. Neither exists upstream."
   }
 ]

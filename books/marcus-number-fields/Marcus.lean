@@ -64,6 +64,7 @@ import Marcus.Hard.AbelianZeta.ZetaFactor
 import Marcus.Hard.CaseIFermat.CaseI
 import Marcus.Hard.CaseIFermat.KummerLemma
 import Marcus.Hard.CaseIFermat.Regular
+import Marcus.Hard.CaseIFermat.UnitIndex
 
 /-!
 # Daniel A. Marcus, *Number Fields* (2nd ed., Springer Universitext, 2018)
