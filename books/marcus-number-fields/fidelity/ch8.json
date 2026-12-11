@@ -387,13 +387,23 @@
   },
   {
     "id": "X58",
-    "status": "open",
-    "decls": [],
-    "delta": "none",
-    "lean_summary": "",
-    "delta_note": "",
-    "upstream": [],
-    "gap": "Not formalized; the PIN lists it as OPEN. Missing: the criterion named in the dossier, that p = x² + ny² iff p splits completely in H(ℚ(√−n)). It holds under the usual hypotheses: n > 0 squarefree, n ≢ 3 (mod 4), p an odd prime not dividing n. Upstream has the splitting law in H(K) for primes of K (C8.F1, part 4) and ring class field APIs (ClassFields/RingClass). It has neither the link between representations p = x² + ny² and principal primes of ℤ[√−n] over p, nor complete splitting of rational primes in H(K) as a field over ℚ."
+    "status": "covered",
+    "decls": [
+      "Marcus.X58"
+    ],
+    "delta": "representation",
+    "lean_summary": "For squarefree n > 0 with n ≢ 3 (mod 4) and an odd prime p ∤ n: p = x² + n y² for some integers x, y iff p splits completely in the Hilbert class field H of K = ℚ(√−n), i.e. there are [H : ℚ] primes of 𝓞 H above p.",
+    "delta_note": "K = ℚ(√−n) is TauCeti's model QuadraticAlgebra ℚ (−n) 0 and H(K) is TauCeti's hilbertClassField K (an intermediate field of a separable closure of K, viewed as a field over ℚ). 'p splits completely in H' is represented, as in T26.C, by 'there are [H : ℚ] primes of 𝓞 H over p' (equivalent to e = f = 1 for all of them by Σ e f = [H : ℚ]). The hypotheses n > 0 squarefree, n ≢ 3 (mod 4), p odd, p ∤ n are the usual ones under which the criterion holds (the dossier names only the criterion). The proof counts primes of H over p fibrewise over the primes of K, so no Galois property of H/ℚ is needed.",
+    "upstream": [
+      "TauCeti.ClassFieldTheory.ncard_primesOver_hilbertClassField_eq_finrank_iff",
+      "QuadraticAlgebra.ringOfIntegersEquiv",
+      "QuadraticAlgebra.norm_ringOfIntegersEquiv_symm",
+      "NumberField.ncard_primesOver_eq_one_or_eq_two",
+      "TauCeti.RamificationInertia.ncard_primesOver_le_finrank",
+      "Ideal.absNorm_span_singleton",
+      "Ideal.isPrime_of_irreducible_absNorm"
+    ],
+    "gap": ""
   },
   {
     "id": "X59",

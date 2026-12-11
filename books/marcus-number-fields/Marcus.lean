@@ -52,6 +52,7 @@ import Marcus.Ch8.ClassFields
 import Marcus.Ch8.Defs
 import Marcus.Ch8.Density
 import Marcus.Ch8.Genus
+import Marcus.Ch8.PrimesXsqNYsq
 import Marcus.Hard.AbelianZeta.Abelian
 import Marcus.Hard.AbelianZeta.LValueOne
 import Marcus.Hard.AbelianZeta.Quadratic
