@@ -17,7 +17,8 @@ Correspondence theorems for the definitions of Chapter 7 that concern characters
 * `Marcus.C7.D6`: the Gauss sum `τ(χ) = ∑_{x=1}^{f} χ(x) ω^x`;
 * `Marcus.C7.D7`: even and odd characters;
 * `Marcus.C7.D8`: the quadratic character `χ_d` of `ℚ(√m)`;
-* `Marcus.C7.D9`: cyclotomic units of `ℚ(ζ_n)` (definition only).
+* `Marcus.Aux.ch7.cyclotomicUnits`: the generators `-1`, `ζ_n`, `(ζ_n^a - 1)/(ζ_n - 1)` of the
+  cyclotomic units of `ℚ(ζ_n)` (node `C7.D9` is in `Marcus.Ch7.CyclotomicUnits`).
 
 The group `X_K` is defined here as `Marcus.Aux.ch7.charGroupX`, for later use in the unit.
 -/
@@ -407,23 +408,5 @@ noncomputable def cyclotomicUnits (n : ℕ) [NeZero n] :
         ∑ i ∈ Finset.range a, zetaInt n ^ i}
 
 end Aux.ch7
-
-/-- **`C7.D9`** — Marcus, Chapter 7, cyclotomic units (Exercises 7.36–7.49, pp. 155–158).
-For `n ≥ 2`, the group `Marcus.Aux.ch7.cyclotomicUnits n` contains `-1`, `ζ_n`, and for each `a`
-prime to `n` a unit `u` with `u (ζ_n - 1) = ζ_n^a - 1`, i.e. `(ζ_n^a - 1)/(ζ_n - 1)`. -/
-theorem C7.D9 (n : ℕ) [NeZero n] (hn : 2 ≤ n) :
-    (∃ u ∈ cyclotomicUnits n, (u : NumberField.RingOfIntegers (CyclotomicField n ℚ)) = -1) ∧
-    (∃ u ∈ cyclotomicUnits n,
-      (u : NumberField.RingOfIntegers (CyclotomicField n ℚ)) = zetaInt n) ∧
-    ∀ a : ℕ, a.Coprime n → ∃ u ∈ cyclotomicUnits n,
-      (u : NumberField.RingOfIntegers (CyclotomicField n ℚ)) * (zetaInt n - 1) =
-        zetaInt n ^ a - 1 := by
-  have hζ := zetaInt_isPrimitiveRoot n
-  refine ⟨⟨-1, Subgroup.subset_closure (Or.inl rfl), rfl⟩,
-    ⟨hζ.isUnit (NeZero.ne n) |>.unit, Subgroup.subset_closure (Or.inr (Or.inl rfl)), rfl⟩,
-    fun a ha ↦ ?_⟩
-  have hu := hζ.geom_sum_isUnit hn ha
-  refine ⟨hu.unit, Subgroup.subset_closure (Or.inr (Or.inr ⟨a, ha, rfl⟩)), ?_⟩
-  rw [IsUnit.unit_spec, geom_sum_mul]
 
 end Marcus

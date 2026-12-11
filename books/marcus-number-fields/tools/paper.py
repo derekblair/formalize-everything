@@ -11,6 +11,7 @@ FIDELITY.md cannot disagree. Tectonic runs with --only-cached: only the LaTeX pa
 in its local cache are used (article, amsmath/amssymb, booktabs, geometry, hyperref, lmodern),
 and all non-ASCII text is converted to LaTeX here.
 """
+import json
 import os
 import re
 import shutil
@@ -54,7 +55,7 @@ MATH = {
     "⌈": r"\lceil", "⌉": r"\rceil", "ℓ": r"\ell", "†": r"\dagger", "′": r"^{\prime}",
     "″": r"^{\prime\prime}", "⋯": r"\cdots", "ℜ": r"\Re", "ℑ": r"\Im", "⊢": r"\vdash",
     "≺": r"\prec", "≼": r"\preceq", "∗": "*", "⁻¹": r"^{-1}", "ˣ": r"^{\times}",
-    "⁺": "^{+}", "⁻": "^{-}", "⁰": "^{0}", "¹": "^{1}", "²": "^{2}", "³": "^{3}",
+    "½": r"\tfrac{1}{2}", "ϖ": r"\varpi", "⇐": r"\Leftarrow", "⁺": "^{+}", "⁻": "^{-}", "⁰": "^{0}", "¹": "^{1}", "²": "^{2}", "³": "^{3}",
     "⁴": "^{4}", "⁵": "^{5}", "⁶": "^{6}", "⁷": "^{7}", "⁸": "^{8}", "⁹": "^{9}",
     "ⁿ": "^{n}", "ᵏ": "^{k}", "ᵐ": "^{m}", "ᵢ": "_{i}", "ⱼ": "_{j}", "ₐ": "_{a}",
     "ₖ": "_{k}", "ₘ": "_{m}", "ₙ": "_{n}", "ₚ": "_{p}", "ᵣ": "_{r}", "ₛ": "_{s}",
@@ -263,6 +264,12 @@ def gen(nodes, recs, final, audit):
                           rf"({final[n['id']]['status']}): {tex(ti)}")
     issues.append(r"\end{itemize}")
     write("transcription.tex", "\n".join(issues) if len(issues) > 2 else "None recorded.")
+    sc_path = ROOT / "audit" / "source-check.json"
+    sc = json.loads(sc_path.read_text(encoding="utf-8")) if sc_path.exists() else None
+    write("sourcecheck.tex",
+          rf"\emph{{Source check ({tex(sc['date'])}, \texttt{{{tex_plain(sc['lane'], code=True)}}}): "
+          rf"{tex(sc['result'])}.}} {tex(sc['rule'])} {tex(sc['searched'])} {tex(sc['consequence'])}"
+          if sc else "")
 
     opens = []
     for p, title in PARTS.items():

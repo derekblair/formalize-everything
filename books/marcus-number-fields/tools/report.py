@@ -196,6 +196,11 @@ def fidelity_md(nodes, recs, final, audit):
     L += ["", "## Transcription issues (dossier wording false or ill-formed as written)", "",
           "Statuses of these nodes are judged against the reading named here, which should be "
           "re-checked against the printed book.", ""]
+    sc_path = ROOT / "audit" / "source-check.json"
+    if sc_path.exists():
+        sc = json.loads(sc_path.read_text(encoding="utf-8"))
+        L += [f"**Source check ({sc['date']}, `{sc['lane']}`): {sc['result']}.** {sc['rule']} "
+              f"{sc['searched']} {sc['consequence']}", ""]
     if issues:
         L += ["| Node | Status | Issue and formalized reading |", "|---|---|---|"]
         L += [f"| `{n['id']}` | {final[n['id']]['status']} | "

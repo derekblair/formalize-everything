@@ -4,6 +4,7 @@ import Marcus.AppC.FiniteFields
 import Marcus.Ch1.Basic
 import Marcus.Ch1.Exercises
 import Marcus.Ch2.AlgebraicIntegers
+import Marcus.Ch2.Biquadratic
 import Marcus.Ch2.Compositum
 import Marcus.Ch2.Cyclotomic
 import Marcus.Ch2.CyclotomicIntegers
@@ -20,6 +21,7 @@ import Marcus.Ch3.Different
 import Marcus.Ch3.Exercises
 import Marcus.Ch3.IdealFactorization
 import Marcus.Ch3.IdealNorm
+import Marcus.Ch3.RelativeDiscriminant
 import Marcus.Ch3.Splitting
 import Marcus.Ch4.CyclotomicSubfields
 import Marcus.Ch4.DecompositionInertia
@@ -29,6 +31,7 @@ import Marcus.Ch4.Exercises
 import Marcus.Ch4.Frobenius
 import Marcus.Ch4.HigherRamification
 import Marcus.Ch4.KroneckerWeber
+import Marcus.Ch4.RamificationQuotients
 import Marcus.Ch5.ClassGroup
 import Marcus.Ch5.Defs
 import Marcus.Ch5.Exercises
@@ -41,22 +44,32 @@ import Marcus.Ch6.Defs
 import Marcus.Ch6.Exercises
 import Marcus.Ch6.Regulator
 import Marcus.Ch7.Characters
+import Marcus.Ch7.CyclotomicUnits
 import Marcus.Ch7.DedekindZeta
 import Marcus.Ch7.Defs
 import Marcus.Ch7.Density
 import Marcus.Ch7.Exercises
 import Marcus.Ch8.Chebotarev
+import Marcus.Ch8.ClassFieldTower
 import Marcus.Ch8.ClassFields
+import Marcus.Ch8.ClassNumberDivisible
 import Marcus.Ch8.Defs
 import Marcus.Ch8.Density
 import Marcus.Ch8.Genus
+import Marcus.Ch8.PrimesXsqNYsq
 import Marcus.Hard.AbelianZeta.Abelian
+import Marcus.Hard.AbelianZeta.ClassNumberFormulas
+import Marcus.Hard.AbelianZeta.GaussSign
 import Marcus.Hard.AbelianZeta.LValueOne
 import Marcus.Hard.AbelianZeta.Quadratic
 import Marcus.Hard.AbelianZeta.ZetaFactor
 import Marcus.Hard.CaseIFermat.CaseI
 import Marcus.Hard.CaseIFermat.KummerLemma
 import Marcus.Hard.CaseIFermat.Regular
+import Marcus.Hard.CaseIFermat.UnitIndex
+import Marcus.Hard.PureCubic.ClassNumber
+import Marcus.Hard.PureCubic.Integers
+import Marcus.Hard.PureCubic.Splitting
 
 /-!
 # Daniel A. Marcus, *Number Fields* (2nd ed., Springer Universitext, 2018)

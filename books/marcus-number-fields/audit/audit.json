@@ -6,6 +6,7 @@
   "Marcus.Ch1.Basic",
   "Marcus.Ch1.Exercises",
   "Marcus.Ch2.AlgebraicIntegers",
+  "Marcus.Ch2.Biquadratic",
   "Marcus.Ch2.Compositum",
   "Marcus.Ch2.Cyclotomic",
   "Marcus.Ch2.CyclotomicIntegers",
@@ -22,6 +23,7 @@
   "Marcus.Ch3.Exercises",
   "Marcus.Ch3.IdealFactorization",
   "Marcus.Ch3.IdealNorm",
+  "Marcus.Ch3.RelativeDiscriminant",
   "Marcus.Ch3.Splitting",
   "Marcus.Ch4.CyclotomicSubfields",
   "Marcus.Ch4.DecompositionInertia",
@@ -31,6 +33,7 @@
   "Marcus.Ch4.Frobenius",
   "Marcus.Ch4.HigherRamification",
   "Marcus.Ch4.KroneckerWeber",
+  "Marcus.Ch4.RamificationQuotients",
   "Marcus.Ch5.ClassGroup",
   "Marcus.Ch5.Defs",
   "Marcus.Ch5.Exercises",
@@ -43,22 +46,32 @@
   "Marcus.Ch6.Exercises",
   "Marcus.Ch6.Regulator",
   "Marcus.Ch7.Characters",
+  "Marcus.Ch7.CyclotomicUnits",
   "Marcus.Ch7.DedekindZeta",
   "Marcus.Ch7.Defs",
   "Marcus.Ch7.Density",
   "Marcus.Ch7.Exercises",
   "Marcus.Ch8.Chebotarev",
+  "Marcus.Ch8.ClassFieldTower",
   "Marcus.Ch8.ClassFields",
+  "Marcus.Ch8.ClassNumberDivisible",
   "Marcus.Ch8.Defs",
   "Marcus.Ch8.Density",
   "Marcus.Ch8.Genus",
+  "Marcus.Ch8.PrimesXsqNYsq",
   "Marcus.Hard.AbelianZeta.Abelian",
+  "Marcus.Hard.AbelianZeta.ClassNumberFormulas",
+  "Marcus.Hard.AbelianZeta.GaussSign",
   "Marcus.Hard.AbelianZeta.LValueOne",
   "Marcus.Hard.AbelianZeta.Quadratic",
   "Marcus.Hard.AbelianZeta.ZetaFactor",
   "Marcus.Hard.CaseIFermat.CaseI",
   "Marcus.Hard.CaseIFermat.KummerLemma",
-  "Marcus.Hard.CaseIFermat.Regular"
+  "Marcus.Hard.CaseIFermat.Regular",
+  "Marcus.Hard.CaseIFermat.UnitIndex",
+  "Marcus.Hard.PureCubic.ClassNumber",
+  "Marcus.Hard.PureCubic.Integers",
+  "Marcus.Hard.PureCubic.Splitting"
  ],
  "declarations": [
   {
@@ -420,6 +433,19 @@
    "signature": "Marcus.Aux.ch4.χ₈_nat_eq_neg_one_pow {n : ℕ} (hn : n % 2 = 1) :\n  ZMod.χ₈ ↑n = (-1) ^ ((n ^ 2 - 1) / 8)",
    "nodes": [
     "T30.C"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.Aux.ch8_x60.two_pow_dvd_classNumber",
+   "signature": "Marcus.Aux.ch8_x60.two_pow_dvd_classNumber {d : ℤ} (hd : d < 0) (hsf : Squarefree d) :\n  2 ^ (d.natAbs.primeFactors.card - 1) ∣ NumberField.classNumber (QuadraticAlgebra ℚ (↑d) 0)",
+   "nodes": [
+    "X60"
    ]
   },
   {
@@ -1429,6 +1455,34 @@
     "Quot.sound"
    ],
    "exists": true,
+   "name": "Marcus.C4.D6.tame",
+   "signature": "Marcus.C4.D6.tame.{u_1, u_2} {K : Type u_1} {L : Type u_2} [Field K] [NumberField K] [Field L]\n  [NumberField L] [Algebra K L] (Q : Ideal (NumberField.RingOfIntegers L)) [Q.IsMaximal] :\n  ∃ f, Function.Injective ⇑f",
+   "nodes": [
+    "C4.D6",
+    "X30"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.C4.D6.wild",
+   "signature": "Marcus.C4.D6.wild.{u_1, u_2} {K : Type u_1} {L : Type u_2} [Field K] [NumberField K] [Field L]\n  [NumberField L] [Algebra K L] (Q : Ideal (NumberField.RingOfIntegers L)) [Q.IsMaximal] (m : ℕ)\n  (hm : 1 ≤ m) : ∃ f, Function.Injective ⇑f",
+   "nodes": [
+    "C4.D6",
+    "X31"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
    "name": "Marcus.C4.D7",
    "signature": "Marcus.C4.D7.{u_1, u_2} {K : Type u_1} {L : Type u_2} [Field K] [NumberField K] [Field L]\n  [Algebra K L] : IsAbelianGalois K L ↔ Normal K L ∧ IsMulCommutative Gal(L/K)",
    "nodes": [
@@ -2074,7 +2128,20 @@
    ],
    "exists": true,
    "name": "Marcus.C7.D9",
-   "signature": "Marcus.C7.D9 (n : ℕ) [NeZero n] (hn : 2 ≤ n) :\n  (∃ u ∈ Marcus.Aux.ch7.cyclotomicUnits n, ↑u = -1) ∧\n    (∃ u ∈ Marcus.Aux.ch7.cyclotomicUnits n, ↑u = Marcus.Aux.ch7.zetaInt n) ∧\n      ∀ (a : ℕ),\n        a.Coprime n →\n          ∃ u ∈ Marcus.Aux.ch7.cyclotomicUnits n,\n            ↑u * (Marcus.Aux.ch7.zetaInt n - 1) = Marcus.Aux.ch7.zetaInt n ^ a - 1",
+   "signature": "Marcus.C7.D9 (n : ℕ) [NeZero n] (hn : 2 ≤ n) :\n  (∀ (K : Subfield (CyclotomicField n ℚ)) (u : (NumberField.RingOfIntegers ↥K)ˣ),\n      u ∈ Marcus.Aux.ch7.cyclotomicUnitsOf K ↔\n        (Marcus.Aux.ch7.unitsToCyclotomic K) u ∈ Marcus.Aux.ch7.cyclotomicNumbers n) ∧\n    (∀ (a : ℕ),\n        ¬n ∣ a →\n          ∃ v ∈ Marcus.Aux.ch7.cyclotomicNumbers n,\n            ↑v = (1 - Marcus.Aux.ch7.zeta n ^ a) / (1 - Marcus.Aux.ch7.zeta n)) ∧\n      ∀ u ∈ Marcus.Aux.ch7.cyclotomicUnits n,\n        (Units.map\n              ↑(algebraMap (NumberField.RingOfIntegers (CyclotomicField n ℚ))\n                  (CyclotomicField n ℚ)))\n            u ∈\n          Marcus.Aux.ch7.cyclotomicNumbers n",
+   "nodes": [
+    "C7.D9"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.C7.D9.real",
+   "signature": "Marcus.C7.D9.real (p : ℕ) [Fact (Nat.Prime p)] (hodd : p ≠ 2) :\n  (∀ (a : ℕ),\n      a.Coprime p →\n        Marcus.Aux.ch7.xi p a ∈ NumberField.maximalRealSubfield (CyclotomicField p ℚ) ∧\n          ∃ u ∈ Marcus.Aux.ch7.realCyclotomicUnits p hodd,\n            ↑((Marcus.Aux.ch7.unitsToCyclotomic\n                    (NumberField.maximalRealSubfield (CyclotomicField p ℚ)))\n                  u) =\n              Marcus.Aux.ch7.xi p a) ∧\n    -1 ∈ Marcus.Aux.ch7.realCyclotomicUnits p hodd ∧\n      Marcus.Aux.ch7.realCyclotomicUnits p hodd ≤\n        Marcus.Aux.ch7.cyclotomicUnitsOf (NumberField.maximalRealSubfield (CyclotomicField p ℚ))",
    "nodes": [
     "C7.D9"
    ]
@@ -4023,6 +4090,32 @@
     "Quot.sound"
    ],
    "exists": true,
+   "name": "Marcus.T47.b",
+   "signature": "Marcus.T47.b.{u_1} (K : Type u_1) [Field K] [NumberField K] [NumberField.IsTotallyComplex K]\n  (hK : Module.finrank ℚ K = 2) :\n  ↑(NumberField.classNumber K) =\n    -(↑(Nat.card (NumberField.RingOfIntegers K)ˣ) / (2 * ↑(NumberField.discr K).natAbs)) *\n      ↑(∑ x ∈ Finset.Icc 1 ((NumberField.discr K).natAbs - 1),\n          (TauCeti.Multiquadratic.fundamentalDiscriminantChar (NumberField.discr K) ⋯) ↑x * ↑x)",
+   "nodes": [
+    "T47"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.T47.c",
+   "signature": "Marcus.T47.c.{u_1} (K : Type u_1) [Field K] [NumberField K] [NumberField.IsTotallyReal K]\n  (hK : Module.finrank ℚ K = 2) (ε : (NumberField.RingOfIntegers K)ˣ)\n  (hε : Subgroup.closure {ε} ⊔ NumberField.Units.torsion K = ⊤) (σ : K →+* ℝ)\n  (hσ : 1 < σ ((algebraMap (NumberField.RingOfIntegers K) K) ↑ε)) :\n  NumberField.Units.regulator K = Real.log (σ ((algebraMap (NumberField.RingOfIntegers K) K) ↑ε)) ∧\n    σ ((algebraMap (NumberField.RingOfIntegers K) K) ↑ε) ^ (2 * NumberField.classNumber K) =\n        ∏ x ∈ Finset.Icc 1 ((NumberField.discr K).natAbs - 1),\n          Real.sin (Real.pi * ↑x / ↑(NumberField.discr K).natAbs) ^\n            (-(TauCeti.Multiquadratic.fundamentalDiscriminantChar (NumberField.discr K) ⋯) ↑x) ∧\n      ↑(σ ((algebraMap (NumberField.RingOfIntegers K) K) ↑ε)) ^ (2 * NumberField.classNumber K) =\n        ∏ x ∈ Finset.Icc 1 ((NumberField.discr K).natAbs - 1),\n          (1 - Complex.exp (2 * ↑Real.pi * Complex.I / ↑(NumberField.discr K).natAbs) ^ x) ^\n            (-(TauCeti.Multiquadratic.fundamentalDiscriminantChar (NumberField.discr K) ⋯) ↑x)",
+   "nodes": [
+    "T47"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
    "name": "Marcus.T48",
    "signature": "Marcus.T48 {m k : ℕ} (hm : 0 < m) (hmk : m.Coprime k) :\n  NumberField.Set.HasDirichletDensity {P | Ideal.absNorm P.asIdeal ≡ k [MOD m]} (1 / ↑m.totient) ∧\n    {p | Nat.Prime p ∧ p ≡ k [MOD m]}.Infinite",
    "nodes": [
@@ -4439,10 +4532,167 @@
     "Quot.sound"
    ],
    "exists": true,
+   "name": "Marcus.X13.integralBasis_coprime_one_ne",
+   "signature": "Marcus.X13.integralBasis_coprime_one_ne.{u_1} {E : Type u_1} [Field E] [NumberField E] {m n : ℤ}\n  {s t : E} (hm : Squarefree m) (hn : Squarefree n) (hmn : IsCoprime m n) (hm4 : m % 4 = 1)\n  (hn4 : n % 4 ≠ 1) (hs : s ^ 2 = ↑m) (ht : t ^ 2 = ↑n) (hE : Module.finrank ℚ E = 4)\n  (hgen : ℚ⟮s, t⟯ = ⊤) :\n  (∃ w,\n      (∀ (j : Fin 4),\n          (algebraMap (NumberField.RingOfIntegers E) E) (w j) =\n            ![1, (1 + s) / 2, t, (t + s * t) / 2] j) ∧\n        Submodule.span ℤ (Set.range w) = ⊤) ∧\n    NumberField.discr E = 16 * m ^ 2 * n ^ 2",
+   "nodes": [
+    "X13"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X13.integralBasis_coprime_one_one",
+   "signature": "Marcus.X13.integralBasis_coprime_one_one.{u_1} {E : Type u_1} [Field E] [NumberField E] {m n : ℤ}\n  {s t : E} (hm : Squarefree m) (hn : Squarefree n) (hmn : IsCoprime m n) (hm4 : m % 4 = 1)\n  (hn4 : n % 4 = 1) (hs : s ^ 2 = ↑m) (ht : t ^ 2 = ↑n) (hE : Module.finrank ℚ E = 4)\n  (hgen : ℚ⟮s, t⟯ = ⊤) :\n  (∃ w,\n      (∀ (j : Fin 4),\n          (algebraMap (NumberField.RingOfIntegers E) E) (w j) =\n            ![1, (1 + s) / 2, (1 + t) / 2, (1 + s) / 2 * ((1 + s * t) / 2)] j) ∧\n        Submodule.span ℤ (Set.range w) = ⊤) ∧\n    NumberField.discr E = m ^ 2 * n ^ 2",
+   "nodes": [
+    "X13"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X13.integralBasis_coprime_three_two",
+   "signature": "Marcus.X13.integralBasis_coprime_three_two.{u_1} {E : Type u_1} [Field E] [NumberField E] {m n : ℤ}\n  {s t : E} (hm : Squarefree m) (hn : Squarefree n) (hmn : IsCoprime m n) (hm4 : m % 4 = 3)\n  (hn4 : n % 4 = 2) (hs : s ^ 2 = ↑m) (ht : t ^ 2 = ↑n) (hE : Module.finrank ℚ E = 4)\n  (hgen : ℚ⟮s, t⟯ = ⊤) :\n  (∃ w,\n      (∀ (j : Fin 4),\n          (algebraMap (NumberField.RingOfIntegers E) E) (w j) = ![1, s, t, (t + s * t) / 2] j) ∧\n        Submodule.span ℤ (Set.range w) = ⊤) ∧\n    NumberField.discr E = 64 * m ^ 2 * n ^ 2",
+   "nodes": [
+    "X13"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X13.not_monogenic_sqrt7_sqrt10",
+   "signature": "Marcus.X13.not_monogenic_sqrt7_sqrt10.{u_1} {E : Type u_1} [Field E] [NumberField E] {s t : E}\n  (hs : s ^ 2 = 7) (ht : t ^ 2 = 10) (hE : Module.finrank ℚ E = 4) (hgen : ℚ⟮s, t⟯ = ⊤)\n  (α : NumberField.RingOfIntegers E) :\n  3 ∣ α ^ 3 - α ∧ 3 ∣ (Subalgebra.toSubmodule ℤ[α]).toAddSubgroup.index ∧ ℤ[α] ≠ ⊤",
+   "nodes": [
+    "X13"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
    "name": "Marcus.X14",
    "signature": "Marcus.X14.{u_1} {m : ℕ} [NeZero m] {K : Type u_1} [Field K] [NumberField K]\n  [IsCyclotomicExtension {m} ℚ K] {ζ : K} (hζ : IsPrimitiveRoot ζ m) (x : K) :\n  x ∈ ℚ[ζ + ζ⁻¹] ∧ IsIntegral ℤ x ↔ x ∈ ℤ[ζ + ζ⁻¹]",
    "nodes": [
     "X14"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X15.basis",
+   "signature": "Marcus.X15.basis.{u_1} {K : Type u_1} [Field K] [NumberField K] {h k : ℕ} (hh : Squarefree h)\n  (hk : Squarefree k) (hhk : h.Coprime k) (h1 : 1 < h * k) {α : K} (hα : α ^ 3 = ↑h * ↑k ^ 2)\n  (hgen : ℚ[α] = ⊤) :\n  (¬(h * k ^ 2 % 9 = 1 ∨ h * k ^ 2 % 9 = 8) → ∃ B, ↑(B 0) = 1 ∧ ↑(B 1) = α ∧ ↑(B 2) = α ^ 2 / ↑k) ∧\n    ∀ (s : ℤ),\n      s = 1 ∨ s = -1 →\n        ↑(h * k ^ 2) ≡ s [ZMOD 9] →\n          ∃ B, ↑(B 0) = 1 ∧ ↑(B 1) = α ∧ ↑(B 2) = (↑k ^ 2 + ↑s * ↑k ^ 2 * α + α ^ 2) / (3 * ↑k)",
+   "nodes": [
+    "X15"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X15.disc",
+   "signature": "Marcus.X15.disc.{u_1} {K : Type u_1} [Field K] [NumberField K] {h k : ℕ} (hh : Squarefree h)\n  (hk : Squarefree k) (hhk : h.Coprime k) (h1 : 1 < h * k) {α : K} (hα : α ^ 3 = ↑h * ↑k ^ 2)\n  (hgen : ℚ[α] = ⊤) :\n  NumberField.discr K =\n    if h * k ^ 2 % 9 = 1 ∨ h * k ^ 2 % 9 = 8 then -3 * ↑h ^ 2 * ↑k ^ 2 else -27 * ↑h ^ 2 * ↑k ^ 2",
+   "nodes": [
+    "X15"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X16.integralBasis_one_ne",
+   "signature": "Marcus.X16.integralBasis_one_ne.{u_1} {E : Type u_1} [Field E] [NumberField E] {m n : ℤ} {s t : E}\n  (hm : Squarefree m) (hn : Squarefree n) {k : ℤ} (hk : m * n = ↑(m.gcd n) ^ 2 * k)\n  (hm4 : m % 4 = 1) (hn4 : n % 4 ≠ 1) (hs : s ^ 2 = ↑m) (ht : t ^ 2 = ↑n)\n  (hE : Module.finrank ℚ E = 4) (hgen : ℚ⟮s, t⟯ = ⊤) :\n  (∃ w,\n      (∀ (j : Fin 4),\n          (algebraMap (NumberField.RingOfIntegers E) E) (w j) =\n            ![1, (1 + s) / 2, t, (t + s * t / ↑↑(m.gcd n)) / 2] j) ∧\n        Submodule.span ℤ (Set.range w) = ⊤) ∧\n    NumberField.discr E = 16 * m * n * k",
+   "nodes": [
+    "X16"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X16.integralBasis_one_one",
+   "signature": "Marcus.X16.integralBasis_one_one.{u_1} {E : Type u_1} [Field E] [NumberField E] {m n : ℤ} {s t : E}\n  (hm : Squarefree m) (hn : Squarefree n) {k : ℤ} (hk : m * n = ↑(m.gcd n) ^ 2 * k)\n  (hm4 : m % 4 = 1) (hn4 : n % 4 = 1) (hs : s ^ 2 = ↑m) (ht : t ^ 2 = ↑n)\n  (hE : Module.finrank ℚ E = 4) (hgen : ℚ⟮s, t⟯ = ⊤) :\n  (∃ w,\n      (∀ (j : Fin 4),\n          (algebraMap (NumberField.RingOfIntegers E) E) (w j) =\n            ![1, (1 + s) / 2, (1 + t) / 2, (1 + s) / 2 * ((1 + s * t / ↑↑(m.gcd n)) / 2)] j) ∧\n        Submodule.span ℤ (Set.range w) = ⊤) ∧\n    NumberField.discr E = m * n * k",
+   "nodes": [
+    "X16"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X16.integralBasis_three_three",
+   "signature": "Marcus.X16.integralBasis_three_three.{u_1} {E : Type u_1} [Field E] [NumberField E] {m n : ℤ}\n  {s t : E} (hm : Squarefree m) (hn : Squarefree n) {k : ℤ} (hk : m * n = ↑(m.gcd n) ^ 2 * k)\n  (hm4 : m % 4 = 3) (hn4 : n % 4 = 3) (hs : s ^ 2 = ↑m) (ht : t ^ 2 = ↑n)\n  (hE : Module.finrank ℚ E = 4) (hgen : ℚ⟮s, t⟯ = ⊤) :\n  have u := s * t / ↑↑(m.gcd n);\n  (∃ w,\n      (∀ (j : Fin 4),\n          (algebraMap (NumberField.RingOfIntegers E) E) (w j) =\n            ![1, (1 + u) / 2, s, (s + u * s / ↑↑(k.gcd m)) / 2] j) ∧\n        Submodule.span ℤ (Set.range w) = ⊤) ∧\n    NumberField.discr E = 16 * k * m * n",
+   "nodes": [
+    "X13",
+    "X16"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X16.integralBasis_three_two",
+   "signature": "Marcus.X16.integralBasis_three_two.{u_1} {E : Type u_1} [Field E] [NumberField E] {m n : ℤ}\n  {s t : E} (hm : Squarefree m) (hn : Squarefree n) {k : ℤ} (hk : m * n = ↑(m.gcd n) ^ 2 * k)\n  (hm4 : m % 4 = 3) (hn4 : n % 4 = 2) (hs : s ^ 2 = ↑m) (ht : t ^ 2 = ↑n)\n  (hE : Module.finrank ℚ E = 4) (hgen : ℚ⟮s, t⟯ = ⊤) :\n  (∃ w,\n      (∀ (j : Fin 4),\n          (algebraMap (NumberField.RingOfIntegers E) E) (w j) =\n            ![1, s, t, (t + s * t / ↑↑(m.gcd n)) / 2] j) ∧\n        Submodule.span ℤ (Set.range w) = ⊤) ∧\n    NumberField.discr E = 64 * m * n * k",
+   "nodes": [
+    "X16"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X16.integralBasis_two_two_one",
+   "signature": "Marcus.X16.integralBasis_two_two_one.{u_1} {E : Type u_1} [Field E] [NumberField E] {m n : ℤ}\n  {s t : E} (hm : Squarefree m) (hn : Squarefree n) {k : ℤ} (hk : m * n = ↑(m.gcd n) ^ 2 * k)\n  (hm4 : m % 4 = 2) (hk4 : k % 4 = 1) (hs : s ^ 2 = ↑m) (ht : t ^ 2 = ↑n)\n  (hE : Module.finrank ℚ E = 4) (hgen : ℚ⟮s, t⟯ = ⊤) :\n  have u := s * t / ↑↑(m.gcd n);\n  (∃ w,\n      (∀ (j : Fin 4),\n          (algebraMap (NumberField.RingOfIntegers E) E) (w j) =\n            ![1, (1 + u) / 2, s, (s + u * s / ↑↑(k.gcd m)) / 2] j) ∧\n        Submodule.span ℤ (Set.range w) = ⊤) ∧\n    NumberField.discr E = 16 * k * m * n",
+   "nodes": [
+    "X16"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X16.integralBasis_two_two_three",
+   "signature": "Marcus.X16.integralBasis_two_two_three.{u_1} {E : Type u_1} [Field E] [NumberField E] {m n : ℤ}\n  {s t : E} (hm : Squarefree m) (hn : Squarefree n) {k : ℤ} (hk : m * n = ↑(m.gcd n) ^ 2 * k)\n  (hm4 : m % 4 = 2) (hk4 : k % 4 = 3) (hs : s ^ 2 = ↑m) (ht : t ^ 2 = ↑n)\n  (hE : Module.finrank ℚ E = 4) (hgen : ℚ⟮s, t⟯ = ⊤) :\n  have u := s * t / ↑↑(m.gcd n);\n  (∃ w,\n      (∀ (j : Fin 4),\n          (algebraMap (NumberField.RingOfIntegers E) E) (w j) =\n            ![1, u, s, (s + u * s / ↑↑(k.gcd m)) / 2] j) ∧\n        Submodule.span ℤ (Set.range w) = ⊤) ∧\n    NumberField.discr E = 64 * k * m * n",
+   "nodes": [
+    "X16"
    ]
   },
   {
@@ -4686,6 +4936,71 @@
     "Quot.sound"
    ],
    "exists": true,
+   "name": "Marcus.X20.dvd",
+   "signature": "Marcus.X20.dvd.{u_1} {K : Type u_1} [Field K] [NumberField K] {h k : ℕ} (hh : Squarefree h)\n  (hk : Squarefree k) (hhk : h.Coprime k) (h1 : 1 < h * k) {α : K} (hα : α ^ 3 = ↑h * ↑k ^ 2)\n  (hgen : ℚ[α] = ⊤) (p : ℕ) [hp : Fact (Nat.Prime p)] (hpm : p ∣ h * k) :\n  Marcus.Aux.hard_purecubic_split.splitType K p = {(3, 1)}",
+   "nodes": [
+    "X20"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X20.one_mod_three_cube",
+   "signature": "Marcus.X20.one_mod_three_cube.{u_1} {K : Type u_1} [Field K] [NumberField K] {h k : ℕ}\n  (hh : Squarefree h) (hk : Squarefree k) (hhk : h.Coprime k) (h1 : 1 < h * k) {α : K}\n  (hα : α ^ 3 = ↑h * ↑k ^ 2) (hgen : ℚ[α] = ⊤) (p : ℕ) [Fact (Nat.Prime p)] (hp3 : p % 3 = 1)\n  (hpm : ¬p ∣ h * k) (hc : ∃ r, r ^ 3 = ↑h * ↑k ^ 2) :\n  Marcus.Aux.hard_purecubic_split.splitType K p = {(1, 1), (1, 1), (1, 1)}",
+   "nodes": [
+    "X20"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X20.one_mod_three_not_cube",
+   "signature": "Marcus.X20.one_mod_three_not_cube.{u_1} {K : Type u_1} [Field K] [NumberField K] {h k : ℕ}\n  (hh : Squarefree h) (hk : Squarefree k) (hhk : h.Coprime k) (h1 : 1 < h * k) {α : K}\n  (hα : α ^ 3 = ↑h * ↑k ^ 2) (hgen : ℚ[α] = ⊤) (p : ℕ) [Fact (Nat.Prime p)] (hp3 : p % 3 = 1)\n  (hc : ¬∃ r, r ^ 3 = ↑h * ↑k ^ 2) : Marcus.Aux.hard_purecubic_split.splitType K p = {(1, 3)}",
+   "nodes": [
+    "X20"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X20.three",
+   "signature": "Marcus.X20.three.{u_1} {K : Type u_1} [Field K] [NumberField K] {h k : ℕ} (hh : Squarefree h)\n  (hk : Squarefree k) (hhk : h.Coprime k) (h1 : 1 < h * k) {α : K} (hα : α ^ 3 = ↑h * ↑k ^ 2)\n  (hgen : ℚ[α] = ⊤) (h3 : ¬3 ∣ h * k) :\n  Marcus.Aux.hard_purecubic_split.splitType K 3 =\n    if h * k ^ 2 % 9 = 1 ∨ h * k ^ 2 % 9 = 8 then {(2, 1), (1, 1)} else {(3, 1)}",
+   "nodes": [
+    "X20"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X20.two_mod_three",
+   "signature": "Marcus.X20.two_mod_three.{u_1} {K : Type u_1} [Field K] [NumberField K] {h k : ℕ}\n  (hh : Squarefree h) (hk : Squarefree k) (hhk : h.Coprime k) (h1 : 1 < h * k) {α : K}\n  (hα : α ^ 3 = ↑h * ↑k ^ 2) (hgen : ℚ[α] = ⊤) (p : ℕ) [Fact (Nat.Prime p)] (hp3 : p % 3 = 2)\n  (hpm : ¬p ∣ h * k) : Marcus.Aux.hard_purecubic_split.splitType K p = {(1, 1), (1, 2)}",
+   "nodes": [
+    "X20"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
    "name": "Marcus.X21",
    "signature": "Marcus.X21.{u_1} {R : Type u_1} [CommRing R] [IsDedekindDomain R]\n  (h : {P | P.IsPrime ∧ P ≠ ⊥}.Finite) : IsPrincipalIdealRing R",
    "nodes": [
@@ -4842,6 +5157,19 @@
     "Quot.sound"
    ],
    "exists": true,
+   "name": "Marcus.X25.d",
+   "signature": "Marcus.X25.d.{u_1, u_2} (K : Type u_1) (L : Type u_2) [Field K] [NumberField K] [Field L]\n  [NumberField L] [Algebra K L] :\n  (Ideal.relNorm (NumberField.RingOfIntegers K))\n      (differentIdeal (NumberField.RingOfIntegers K) (NumberField.RingOfIntegers L)) =\n    Marcus.Aux.ch3_reldisc.relDisc K L",
+   "nodes": [
+    "X25"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
    "name": "Marcus.X26",
    "signature": "Marcus.X26 (m n : ℕ) (hm : Odd m) (hn : Odd n) (hmn : m.Coprime n) :\n  jacobiSym (↑m) n * jacobiSym (↑n) m = (-1) ^ ((m - 1) / 2 * ((n - 1) / 2))",
    "nodes": [
@@ -4896,6 +5224,19 @@
    "exists": true,
    "name": "Marcus.X29.b",
    "signature": "Marcus.X29.b.{u_1, u_2} {K : Type u_1} {L : Type u_2} [Field K] [NumberField K] [Field L]\n  [NumberField L] [Algebra K L] (P : Ideal (NumberField.RingOfIntegers K)) [P.IsPrime] :\n  (∃ Q ∈ P.primesOver (NumberField.RingOfIntegers L),\n      1 < Q.ramificationIdx (NumberField.RingOfIntegers K)) ↔\n    P ∣ TauCeti.relDiscr (NumberField.RingOfIntegers K) (NumberField.RingOfIntegers L)",
+   "nodes": [
+    "X29"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X29.disc",
+   "signature": "Marcus.X29.disc.{u_1, u_2} (K : Type u_1) (L : Type u_2) [Field K] [NumberField K] [Field L]\n  [NumberField L] [Algebra K L] (P : Ideal (NumberField.RingOfIntegers K)) [P.IsPrime] :\n  (∃ Q ∈ P.primesOver (NumberField.RingOfIntegers L),\n      1 < Q.ramificationIdx (NumberField.RingOfIntegers K)) ↔\n    P ∣ Marcus.Aux.ch3_reldisc.relDisc K L",
    "nodes": [
     "X29"
    ]
@@ -4998,6 +5339,32 @@
     "Quot.sound"
    ],
    "exists": true,
+   "name": "Marcus.X31.inertia",
+   "signature": "Marcus.X31.inertia.{u_1, u_2} {K : Type u_1} {L : Type u_2} [Field K] [NumberField K] [Field L]\n  [NumberField L] [Algebra K L] [IsGalois K L] (Q : Ideal (NumberField.RingOfIntegers L))\n  [Q.IsMaximal] (p : ℕ) [hp : Fact (Nat.Prime p)] (hpQ : ↑p ∈ Q) :\n  IsPGroup p ↥(Ideal.ramificationGroup Gal(L/K) Q 1) ∧\n    IsCyclic\n        (↥(Ideal.ramificationGroup Gal(L/K) Q 0) ⧸\n          (Ideal.ramificationGroup Gal(L/K) Q 1).subgroupOf\n            (Ideal.ramificationGroup Gal(L/K) Q 0)) ∧\n      ¬p ∣\n            Nat.card\n              (↥(Ideal.ramificationGroup Gal(L/K) Q 0) ⧸\n                (Ideal.ramificationGroup Gal(L/K) Q 1).subgroupOf\n                  (Ideal.ramificationGroup Gal(L/K) Q 0)) ∧\n        ∀ (P : Sylow p ↥(Ideal.ramificationGroup Gal(L/K) Q 0)),\n          ↑P =\n            (Ideal.ramificationGroup Gal(L/K) Q 1).subgroupOf (Ideal.ramificationGroup Gal(L/K) Q 0)",
+   "nodes": [
+    "X31"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X31.wild",
+   "signature": "Marcus.X31.wild.{u_1, u_2} {K : Type u_1} {L : Type u_2} [Field K] [NumberField K] [Field L]\n  [NumberField L] [Algebra K L] (Q : Ideal (NumberField.RingOfIntegers L)) [Q.IsMaximal] (p : ℕ)\n  (hpQ : ↑p ∈ Q) (m : ℕ) (hm : 1 ≤ m) :\n  (∀\n      (a b :\n        ↥(Ideal.ramificationGroup Gal(L/K) Q m) ⧸\n          (Ideal.ramificationGroup Gal(L/K) Q (m + 1)).subgroupOf\n            (Ideal.ramificationGroup Gal(L/K) Q m)),\n      a * b = b * a) ∧\n    (∀\n        (a :\n          ↥(Ideal.ramificationGroup Gal(L/K) Q m) ⧸\n            (Ideal.ramificationGroup Gal(L/K) Q (m + 1)).subgroupOf\n              (Ideal.ramificationGroup Gal(L/K) Q m)),\n        a ^ p = 1) ∧\n      IsPGroup p\n        (↥(Ideal.ramificationGroup Gal(L/K) Q m) ⧸\n          (Ideal.ramificationGroup Gal(L/K) Q (m + 1)).subgroupOf\n            (Ideal.ramificationGroup Gal(L/K) Q m))",
+   "nodes": [
+    "X31"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
    "name": "Marcus.X32.a",
    "signature": "Marcus.X32.a.{u_1, u_2} {K : Type u_1} {L : Type u_2} [Field K] [NumberField K] [Field L]\n  [NumberField L] [Algebra K L] (P : Ideal (NumberField.RingOfIntegers K)) [P.IsMaximal]\n  (hP : P ≠ ⊥) (Q : Ideal (NumberField.RingOfIntegers L)) [Q.IsMaximal] [Q.LiesOver P] :\n  Q.ramificationIdx (NumberField.RingOfIntegers K) - 1 ≤\n      multiplicity Q\n        (differentIdeal (NumberField.RingOfIntegers K) (NumberField.RingOfIntegers L)) ∧\n    multiplicity Q (differentIdeal (NumberField.RingOfIntegers K) (NumberField.RingOfIntegers L)) ≤\n      Q.ramificationIdx (NumberField.RingOfIntegers K) - 1 +\n        Q.ramificationIdx (NumberField.RingOfIntegers K) *\n          multiplicity P (Ideal.span {↑(Q.ramificationIdx (NumberField.RingOfIntegers K))})",
    "nodes": [
@@ -5065,6 +5432,45 @@
    "exists": true,
    "name": "Marcus.X35",
    "signature": "Marcus.X35 :\n  (∀ (d : ℕ) [inst : NeZero d],\n      d = 1 ∨ d = 2 ∨ d = 3 ∨ d = 7 ∨ d = 11 ∨ d = 19 ∨ d = 43 ∨ d = 67 ∨ d = 163 →\n        NumberField.classNumber (QuadraticAlgebra ℚ (↑(-↑d)) 0) = 1) ∧\n    NumberField.classNumber (QuadraticAlgebra ℚ (↑2) 0) = 1 ∧\n      NumberField.classNumber (QuadraticAlgebra ℚ (↑5) 0) = 1 ∧\n        NumberField.classNumber (QuadraticAlgebra ℚ (↑(-5)) 0) = 2",
+   "nodes": [
+    "X35"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X35.cbrt2",
+   "signature": "Marcus.X35.cbrt2.{u_1} {K : Type u_1} [Field K] [NumberField K] {α : K} (hα : α ^ 3 = 2)\n  (hgen : ℚ[α] = ⊤) : NumberField.classNumber K = 1",
+   "nodes": [
+    "X35"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X35.cbrt6",
+   "signature": "Marcus.X35.cbrt6.{u_1} {K : Type u_1} [Field K] [NumberField K] {α : K} (hα : α ^ 3 = 6)\n  (hgen : ℚ[α] = ⊤) : NumberField.classNumber K = 1",
+   "nodes": [
+    "X35"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X35.cbrt_exists",
+   "signature": "Marcus.X35.cbrt_exists (m : ℤ) (hm : m = 2 ∨ m = 6) :\n  ∃ K x, ∃ (x_1 : NumberField K), ∃ α, α ^ 3 = ↑m ∧ ℚ[α] = ⊤",
    "nodes": [
     "X35"
    ]
@@ -5622,6 +6028,19 @@
     "Quot.sound"
    ],
    "exists": true,
+   "name": "Marcus.X50.unitIndex",
+   "signature": "Marcus.X50.unitIndex.{u_1} (p : ℕ) [Fact (Nat.Prime p)] (hp : p ≠ 2) (K : Type u_1) [Field K]\n  [NumberField K] [IsCyclotomicExtension {p} ℚ K] :\n  ∃ (_ : NumberField.IsCMField K),\n    NumberField.IsCMField.realUnits K ⊔ NumberField.Units.torsion K = ⊤ ∧\n      NumberField.IsCMField.indexRealUnits K = 1 ∧\n        NumberField.Units.regulator K /\n            NumberField.Units.regulator ↥(NumberField.maximalRealSubfield K) =\n          2 ^ ((p - 3) / 2)",
+   "nodes": [
+    "X50"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
    "name": "Marcus.X51",
    "signature": "Marcus.X51.{u_1} {K : Type u_1} [Field K] [NumberField K]\n  {S : Set (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K))} {δ : ℝ}\n  (h : NumberField.Set.HasNaturalDensity S δ) : NumberField.Set.HasDirichletDensity S δ",
    "nodes": [
@@ -5856,6 +6275,19 @@
     "Quot.sound"
    ],
    "exists": true,
+   "name": "Marcus.X58",
+   "signature": "Marcus.X58 (n : ℕ) [NeZero n] (hsf : Squarefree n) (h3 : n % 4 ≠ 3) (p : ℕ)\n  [hp : Fact (Nat.Prime p)] (hp2 : p ≠ 2) (hpn : ¬p ∣ n) :\n  (∃ x y, ↑p = x ^ 2 + ↑n * y ^ 2) ↔\n    ((Ideal.span {↑p}).primesOver\n          (NumberField.RingOfIntegers\n            ↥(TauCeti.ClassFieldTheory.hilbertClassField (QuadraticAlgebra ℚ (↑(-↑n)) 0)))).ncard =\n      Module.finrank ℚ ↥(TauCeti.ClassFieldTheory.hilbertClassField (QuadraticAlgebra ℚ (↑(-↑n)) 0))",
+   "nodes": [
+    "X58"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
    "name": "Marcus.X6",
    "signature": "Marcus.X6.{u} :\n  (∀ (K : Type u) [inst : Field K] [inst_1 : NumberField K] [IsCyclotomicExtension {23} ℚ K]\n      (ζ : K), IsPrimitiveRoot ζ 23 → WfDvdMonoid ↥ℤ[ζ] ∧ ¬UniqueFactorizationMonoid ↥ℤ[ζ]) ∧\n    ∀ p ∈ {2, 3, 5, 7},\n      ∀ (K : Type u) [inst : Field K] [inst_1 : NumberField K] [IsCyclotomicExtension {p} ℚ K]\n        (ζ : K), IsPrimitiveRoot ζ p → UniqueFactorizationMonoid ↥ℤ[ζ]",
    "nodes": [
@@ -5895,10 +6327,36 @@
     "Quot.sound"
    ],
    "exists": true,
+   "name": "Marcus.X60.two_pow",
+   "signature": "Marcus.X60.two_pow (a : ℕ) :\n  {d |\n      ∃ (hd : d < 0),\n        Squarefree d ∧ 2 ^ a ∣ NumberField.classNumber (QuadraticAlgebra ℚ (↑d) 0)}.Infinite",
+   "nodes": [
+    "X60"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
    "name": "Marcus.X61",
    "signature": "Marcus.X61 (n : ℕ) [NeZero n] (F : Type) [Field F] [NumberField F] [IsCyclotomicExtension {n} ℚ F]\n  (ι : F →ₐ[ℚ] SeparableClosure ℚ) :\n  Nonempty\n      (TauCeti.GlobalNumberFields.RayClassGroup (TauCeti.GlobalNumberFields.ratModulus n ⋯) ≃*\n        (ZMod n)ˣ) ∧\n    ι.fieldRange =\n        TauCeti.ClassFieldTheory.rayClassField (TauCeti.GlobalNumberFields.ratModulus n ⋯) ∧\n      (2 < n →\n        n % 4 ≠ 2 →\n          TauCeti.ClassFieldTheory.abelianConductor ℚ F = TauCeti.GlobalNumberFields.ratModulus n ⋯)",
    "nodes": [
     "X61"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X62",
+   "signature": "Marcus.X62 (K : Type) [Field K] [NumberField K] :\n  (∃ n,\n      ∀ (m : ℕ),\n        n ≤ m →\n          Module.finrank (Marcus.Aux.ch8_tower.hilbertTower K m).F\n              (Marcus.Aux.ch8_tower.hilbertTower K (m + 1)).F =\n            1) ↔\n    ∃ L x, ∃ (x_1 : NumberField L), ∃ x_2, NumberField.classNumber L = 1",
+   "nodes": [
+    "X62"
    ]
   },
   {

@@ -24,7 +24,7 @@ import TauCeti.NumberTheory.NumberField.Quadratic.Model
 
 * `X34` (Ex. 5.3): UFD ⟺ PID ⟺ class number one;
 * `X35` (Ex. 5.6–5.21): explicit class numbers (quadratic cases from TauCeti, the cubic field of
-  `x³ - x - 1` via TauCeti's `Cubic23`); the pure cubic fields `ℚ(∛2)`, `ℚ(∛6)` are not covered;
+  `x³ - x - 1` via TauCeti's `Cubic23`); the pure cubic fields `ℚ(∛2)`, `ℚ(∛6)` are in `Marcus.Hard.PureCubic.ClassNumber`;
 * `X36` (Ex. 5.22–5.30): ideal classes of quadratic fields versus classes of binary quadratic
   forms, and Gauss reduction (TauCeti `BinaryQuadraticForm`);
 * `X37` (Ex. 5.31–5.32): the volume `2^r (π/2)^s tⁿ / n!` of Marcus's octahedral region, for

@@ -1,158 +1,166 @@
 [
- {
-  "id": "T44",
-  "status": "covered",
-  "decls": [
-   "Marcus.T44.a",
-   "Marcus.T44.b",
-   "Marcus.T44.c",
-   "Marcus.T44.d",
-   "Marcus.T44.e",
-   "Marcus.T44.f",
-   "Marcus.T44.g"
-  ],
-  "delta": "representation",
-  "lean_summary": "For every subfield K of L = Q(omega_n) (K : IntermediateField Q L, IsCyclotomicExtension {n} Q L), X_K is indexed by the Dirichlet characters chi mod n with chi(galEquivZMod sigma) = 1 for every sigma in Gal(L/K), each through its primitive character chi~. T44.e: for every prime p and every complex s, prod over the primes P of O_K above p of (1 - N(P)^(-s)) = prod_chi (1 - chi~(p) p^(-s)). T44.f: for Re s > 1, zeta_K(s) = prod_chi L(s, chi~). T44.g: for Re s > 1, zeta_K(s) = zeta(s) prod_{chi != 1} L(s, chi~). T44.a-c are the same three statements for K = Q(omega_n), stated for the cyclotomic field itself. T44.d: for [K:Q] = 2 the Kronecker character chi_K = (d_K / .) mod |d_K| is primitive and zeta_K(s) = zeta(s) L(s, chi_K) for Re s > 1.",
-  "delta_note": "X_K, the group of primitive characters of K, is represented by the characters chi mod n that are trivial on the image of Gal(L/K) under the cyclotomic character IsCyclotomicExtension.Rat.galEquivZMod, each mapped to its primitive character chi~ = DirichletCharacter.primitiveCharacter. This index set is Mathlib's subgroup IsCyclotomicExtension.Rat.intermediateFieldEquivSubgroupChar n L C K (Marcus.Aux.hard_zeta.mem_filter_fixingSubgroup_iff) and has [K:Q] elements (Marcus.Aux.hard_zeta.card_filter_fixingSubgroup); chi -> chi~ is injective (Marcus.Aux.hard_zeta.primitiveCharacter_sigma_injective), so each product over chi is Marcus's product over X_K. Every subfield of Q(omega_n) is abelian over Q, so K needs no further hypothesis. s is complex with Re s > 1 (G7), and the Euler-factor identity is proved for every complex s. L(s, chi~) is DirichletCharacter.LFunction, which equals the L-series for Re s > 1 (DirichletCharacter.LFunction_eq_LSeries). The primes above p are IsDedekindDomain.primesOverFinset (span {p}) (O_K) and N(P) is Ideal.absNorm. Proof outline: write n = p^a m' with p not dividing m'. The cyclotomic character maps the inertia group of every prime of O_L above p onto the kernel J of (Z/n)^x -> (Z/m')^x, and its decomposition group onto the preimage D of <p mod m'> (Marcus.Aux.hard_zeta.map_inertia_galEquivZMod and map_stabilizer_galEquivZMod). TauCeti's invariant-ring formulas then give e(P) = [HJ : H] and e(P) f(P) = [HD : H], where H is the image of Gal(L/K); hence f = [HD : HJ] and g = [(Z/n)^x : HD]. On the character side, chi~(p) = chi(pi) for pi = p mod m' when chi is trivial on J, and chi~(p) = 0 otherwise. Finally prod over chi in the annihilator of S of (1 - chi(g) X) equals (1 - X^d)^[G : S<g>] with d = [S<g> : S] (Marcus.Aux.hard_zeta.prod_annihilator_one_sub_mul). For an abstract quadratic field K (T44.d) the nontrivial element of X_K is taken to be the Kronecker character of d_K. That is the classical identification, not derived here from the Galois correspondence, and T44.d states only the zeta factorization, from TauCeti. Quadratic subfields of Q(omega_n) are covered by T44.e-g.",
-  "upstream": [
-   "IsCyclotomicExtension.Rat.inertiaDeg_eq",
-   "IsCyclotomicExtension.Rat.inertiaDeg_eq_of_not_dvd",
-   "IsCyclotomicExtension.Rat.inertiaDegIn_eq",
-   "IsCyclotomicExtension.Rat.inertiaDegIn_eq_of_not_dvd",
-   "IsCyclotomicExtension.Rat.ramificationIdxIn_eq",
-   "IsCyclotomicExtension.Rat.ramificationIdxIn_eq_of_not_dvd",
-   "Ideal.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn",
-   "Ideal.pow_inertiaDeg",
-   "MulChar.card_subgroupOrderIsoSubgroupMulChar",
-   "MulChar.card_eq_card_units_of_hasEnoughRootsOfUnity",
-   "MonoidHom.card_fiber_eq_of_mem_range",
-   "Polynomial.X_pow_sub_one_eq_prod",
-   "DirichletCharacter.primitiveCharacter_changeLevel_apply",
-   "DirichletCharacter.primitiveCharacter_apply_of_isCoprime",
-   "DirichletCharacter.mem_conductorSet_iff_conductor_dvd",
-   "DirichletCharacter.changeLevel_primitiveCharacter",
-   "TauCeti.dedekindZeta_eulerProduct_hasProd",
-   "TauCeti.rationalPrimeBelow",
-   "TauCeti.under_eq_span_rationalPrimeBelow",
-   "DirichletCharacter.LSeries_eulerProduct_hasProd",
-   "DirichletCharacter.LFunction_eq_LSeries",
-   "DirichletCharacter.LFunction_modOne_eq",
-   "HasProd.sigma",
-   "TauCeti.NumberField.dedekindZeta_eq_riemannZeta_mul_LFunction",
-   "TauCeti.Multiquadratic.isPrimitive_fundamentalDiscriminantChar",
-   "DirichletCharacter.isPrimitive_ringHomComp_iff",
-   "IsCyclotomicExtension.Rat.galEquivZMod",
-   "IsCyclotomicExtension.Rat.galEquivZMod_smul_of_pow_eq",
-   "IsCyclotomicExtension.Rat.mem_intermediateFieldEquivSubgroupChar_iff",
-   "IsCyclotomicExtension.Rat.card_intermediateFieldEquivSubgroupChar",
-   "Ideal.ramificationIdx_under_eq_relIndex_inertia",
-   "Ideal.ramificationIdx_mul_inertiaDeg_under_eq_relIndex",
-   "Ideal.card_inertia_eq_ramificationIdxIn",
-   "Ideal.card_stabilizer_eq_ramificationIdxIn_mul_inertiaDegIn",
-   "Ideal.sum_ramification_inertia_eq_finrank",
-   "IntermediateField.finrank_eq_fixingSubgroup_index",
-   "IsFractionRing.stabilizerHom_apply_apply_mk",
-   "FiniteField.exists_forall_apply_eq_pow",
-   "IsPrimitiveRoot.idealQuotient_mk",
-   "DirichletCharacter.factorsThrough_iff_ker_unitsMap",
-   "MulChar.mem_subgroupOrderIsoSubgroupMulChar_iff",
-   "Subgroup.relIndex_sup_left"
-  ],
-  "gap": ""
- },
- {
-  "id": "T44.C2",
-  "status": "covered",
-  "decls": [
-   "Marcus.T44.C2.a",
-   "Marcus.T44.C2.b",
-   "Marcus.T44.C2.c"
-  ],
-  "delta": "representation",
-  "lean_summary": "T44.C2.c: for every subfield K of L = Q(omega_n), 2^{r1} (2 pi)^{r2} h reg(K) / (w sqrt|d_K|) = prod L(1, chi~) over the nontrivial characters chi mod n trivial on Gal(L/K), chi~ the attached primitive character (the index set of Marcus.T44.e-g without the trivial character). T44.C2.a is the case K = Q(omega_n), stated for the cyclotomic field itself. T44.C2.b: for a quadratic field K, the same left side equals L(1, chi_K) with chi_K = (d_K / .) primitive mod |d_K|.",
-  "delta_note": "X_K \\ {1} is represented as in the T44 record: by the characters chi != 1 mod n trivial on the image of Gal(L/K), through chi -> chi~. That map is injective and sends only chi = 1 to the trivial character. The left side is written out exactly as Mathlib's NumberField.dedekindZeta_residue: r1 = nrRealPlaces, r2 = nrComplexPlaces, w = torsionOrder, reg = NumberField.Units.regulator, h = classNumber; this is Marcus's 2^r (2 pi)^s h reg(K) / (w sqrt|disc|). L(1, chi~) is the value at 1 of DirichletCharacter.LFunction (chi~ != 1, so this is the value of the convergent series, cf. Marcus.T45.b). T44.C2.c and T44.C2.a are derived from Marcus.T44.g and Marcus.T44.c respectively, together with Mathlib's analytic class number formula NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT, riemannZeta_residue_one and continuity of L(s, chi~) at s = 1. T44.C2.b is TauCeti's quadratic residue formula.",
-  "upstream": [
-   "NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT",
-   "NumberField.dedekindZeta_residue_def",
-   "riemannZeta_residue_one",
-   "DirichletCharacter.differentiable_LFunction",
-   "DirichletCharacter.changeLevel_primitiveCharacter",
-   "TauCeti.NumberField.dedekindZeta_residue_eq_LFunction_one",
-   "Marcus.T44.c",
-   "Marcus.T44.g"
-  ],
-  "gap": ""
- },
- {
-  "id": "T45",
-  "status": "covered",
-  "decls": [
-   "Marcus.T45.a",
-   "Marcus.T45.b",
-   "Marcus.T45.c"
-  ],
-  "delta": "stronger",
-  "lean_summary": "T45.a: for a primitive Dirichlet character chi of conductor f > 1, L(1,chi) = -(tau(chi)/f) * sum_{x=1}^{f-1} conj(chi x) * log(1 - omega^(-x)), with omega = exp(2 pi i/f) and tau(chi) = sum_{k=1}^{f} chi(k) omega^k written out explicitly; L(1,chi) is the value of DirichletCharacter.LFunction. T45.b: the partial sums sum_{n=1}^{K} chi(n)/n converge to the same right-hand side. T45.c: for 0 < theta < 2 pi, log(1 - e^{-i theta}) = log(2 sin(theta/2)) + i(pi - theta)/2 and log(1 - e^{i theta}) = log(2 sin(theta/2)) - i(pi - theta)/2 (principal complex logarithm).",
-  "delta_note": "The main formula is Marcus's exactly; T45.b adds that the defining series sum chi(n)/n converges (in natural order) to it, so the value does not depend on reading L(1,chi) as the analytic continuation. The logarithm identity is proved for both 1 - e^{-i theta} and 1 - e^{i theta} (see transcription_issue).",
-  "upstream": [
-   "DirichletCharacter.tendsto_sum_Icc_div_LFunction_one",
-   "Complex.tendsto_tsum_powerSeries_nhdsWithin_lt",
-   "Complex.hasSum_taylorSeries_neg_log",
-   "gaussSum_mulShift_of_isPrimitive",
-   "DirichletCharacter.gaussSum_mul_gaussSum_inv_eq_neg_one_mul_card_of_isPrimitive",
-   "ContinuousAt.clog",
-   "Complex.log_exp",
-   "ZMod.stdAddChar"
-  ],
-  "gap": "",
-  "transcription_issue": "The auxiliary identity ln(1 - e^{-i theta}) = ln(2 sin(theta/2)) - i(pi - theta)/2 (0 < theta < 2 pi) is false as transcribed. Counterexample: at theta = pi/2 the left side is log(1 + i) = ln sqrt 2 + i pi/4, while the right side is ln sqrt 2 - i pi/4. In general 1 - e^{-i theta} = e^{-i theta/2}(e^{i theta/2} - e^{-i theta/2}) = 2 sin(theta/2) e^{i(pi - theta)/2}, with 2 sin(theta/2) > 0 and (pi - theta)/2 in (-pi/2, pi/2). So its principal logarithm is ln(2 sin(theta/2)) + i(pi - theta)/2. The transcribed right side is the logarithm of the conjugate 1 - e^{i theta}. Formalized reading (Marcus.T45.c): log(1 - e^{-i theta}) = log(2 sin(theta/2)) + i(pi - theta)/2 and log(1 - e^{i theta}) = log(2 sin(theta/2)) - i(pi - theta)/2. The main formula for L(1, chi), which uses the principal logarithm directly, is unaffected."
- },
- {
-  "id": "T46",
-  "status": "covered",
-  "decls": [
-   "Marcus.T46.a",
-   "Marcus.T46.b"
-  ],
-  "delta": "equal",
-  "lean_summary": "For a primitive Dirichlet character chi of conductor f > 1 with omega = exp(2 pi i/f) and tau(chi) = sum_{k=1}^{f} chi(k) omega^k: if chi is even, L(1,chi) = -(tau(chi)/f) sum_{x=1}^{f-1} conj(chi x) ln|1 - omega^(-x)| = -(tau(chi)/f) sum_{x=1}^{f-1} conj(chi x) ln(2 sin(pi x/f)) (T46.a); if chi is odd, L(1,chi) = (pi i tau(chi)/f^2) sum_{x=1}^{f-1} conj(chi x) x (T46.b).",
-  "delta_note": "L(1,chi) is DirichletCharacter.LFunction chi 1, which equals the value of the series by Marcus.T45.b.",
-  "upstream": [
-   "Marcus.T45.a",
-   "Marcus.T45.c",
-   "DirichletCharacter.Even",
-   "DirichletCharacter.Odd"
-  ],
-  "gap": ""
- },
- {
-  "id": "T47",
-  "status": "partial",
-  "decls": [
-   "Marcus.T47.a"
-  ],
-  "delta": "weaker",
-  "lean_summary": "For an imaginary quadratic field K (IsTotallyComplex K, [K:Q] = 2) with f = |d_K|, w = #(O_K)^x and chi_K = (d_K / .) mod f: h = (w / (2 f)) * |sum_{x=1}^{f-1} chi_K(x) x|.",
-  "delta_note": "w is Nat.card (O_K)^x, which for an imaginary quadratic field is the number of roots of unity in K. The proof combines TauCeti's class number formula h = w sqrt|d_K| L(1, chi_K) / (2 pi), Marcus.T46.b and |tau(chi_K)| = sqrt f. The absolute value replaces Marcus's sign: his h = -(w/2f) sum chi(x) x is equivalent to sum chi(x) x < 0.",
-  "upstream": [
-   "TauCeti.NumberField.classNumber_eq_card_units_mul_LFunction_one",
-   "DirichletCharacter.norm_gaussSum_stdAddChar",
-   "TauCeti.kroneckerChar_neg_one",
-   "NumberField.sign_discr",
-   "NumberField.abs_discr_gt_two",
-   "Marcus.T46.b",
-   "Marcus.T44.d"
-  ],
-  "gap": "(1) The sign in the imaginary quadratic formula h = -(w/2f) sum_{x=1}^{f-1} chi(x) x requires Gauss's sign tau(chi_K) = i sqrt f for odd quadratic characters of composite conductor; at the TauCeti pin only |tau(chi)| = sqrt f is available (DirichletCharacter.norm_gaussSum_stdAddChar, DirichletCharacter.IsPrimitive.norm_gaussSum) besides the quadratic exponential sum sum_range_cexp_two_pi_I_sq_div. (2) The real quadratic formula u^{2h} = prod (1 - omega_f^x)^{-chi(x)} = prod (sin(pi x/f))^{-chi(x)} needs the real-quadratic class number formula (regulator log u), absent at the pin, and the sign tau(chi_K) = sqrt f. (3) The general explicit finite product for h reg(K) of an abelian K in Q(omega_m) is not assembled. Its ingredients are proved: Marcus.T44.C2.c (2^{r1} (2 pi)^{r2} h reg(K) / (w sqrt|d_K|) = prod_{chi != 1} L(1, chi~) for every subfield of Q(omega_n)), Marcus.T46 for each L(1, chi~), the conductor-discriminant formula Marcus.T44.C3 (|d_K| = prod f_chi), and |tau(chi)| = sqrt f_chi (see (1)). Missing is the substitution itself, including matching the index set of T44.C2.c (the characters mod n trivial on Gal(L/K), made primitive) with X_K as T44.C3 states it."
- },
- {
-  "id": "X50",
-  "status": "open",
-  "decls": [],
-  "delta": "none",
-  "lean_summary": "",
-  "delta_note": "",
-  "upstream": [],
-  "gap": "Exercises 7.30-7.49 are not formalized: Kummer's h = h+ h- for Q(omega_p), the relative class number formula for h-(p) (Ex. 7.35) and [U(Q(omega_p)+) : C_p] = h+ for the cyclotomic units C_p (Ex. 7.36-7.49). The analytic class number formula for the maximal real subfield Q(omega_p)+ is available as Marcus.T44.C2.c with K = Q(omega_p)+ as an intermediate field of Q(omega_p). Still needed: the identification of its index set with the even characters mod p (complex conjugation corresponds to -1 in (Z/p)^x), the substitution of the proved even-character formula Marcus.T46.a for each L(1, chi), the unit index [U(Q(omega_p)) : W U(Q(omega_p)+)] relating the two regulators, and the regulator of the cyclotomic units; TauCeti's CircularUnits and cyclotomic zeta factorization exist only at commits newer than the pin 23caf731, which need an uninstalled toolchain."
- }
+  {
+    "id": "T44",
+    "status": "covered",
+    "decls": [
+      "Marcus.T44.a",
+      "Marcus.T44.b",
+      "Marcus.T44.c",
+      "Marcus.T44.d",
+      "Marcus.T44.e",
+      "Marcus.T44.f",
+      "Marcus.T44.g"
+    ],
+    "delta": "representation",
+    "lean_summary": "For every subfield K of L = Q(omega_n) (K : IntermediateField Q L, IsCyclotomicExtension {n} Q L), X_K is indexed by the Dirichlet characters chi mod n with chi(galEquivZMod sigma) = 1 for every sigma in Gal(L/K), each through its primitive character chi~. T44.e: for every prime p and every complex s, prod over the primes P of O_K above p of (1 - N(P)^(-s)) = prod_chi (1 - chi~(p) p^(-s)). T44.f: for Re s > 1, zeta_K(s) = prod_chi L(s, chi~). T44.g: for Re s > 1, zeta_K(s) = zeta(s) prod_{chi != 1} L(s, chi~). T44.a-c are the same three statements for K = Q(omega_n), stated for the cyclotomic field itself. T44.d: for [K:Q] = 2 the Kronecker character chi_K = (d_K / .) mod |d_K| is primitive and zeta_K(s) = zeta(s) L(s, chi_K) for Re s > 1.",
+    "delta_note": "X_K, the group of primitive characters of K, is represented by the characters chi mod n that are trivial on the image of Gal(L/K) under the cyclotomic character IsCyclotomicExtension.Rat.galEquivZMod, each mapped to its primitive character chi~ = DirichletCharacter.primitiveCharacter. This index set is Mathlib's subgroup IsCyclotomicExtension.Rat.intermediateFieldEquivSubgroupChar n L C K (Marcus.Aux.hard_zeta.mem_filter_fixingSubgroup_iff) and has [K:Q] elements (Marcus.Aux.hard_zeta.card_filter_fixingSubgroup); chi -> chi~ is injective (Marcus.Aux.hard_zeta.primitiveCharacter_sigma_injective), so each product over chi is Marcus's product over X_K. Every subfield of Q(omega_n) is abelian over Q, so K needs no further hypothesis. s is complex with Re s > 1 (G7), and the Euler-factor identity is proved for every complex s. L(s, chi~) is DirichletCharacter.LFunction, which equals the L-series for Re s > 1 (DirichletCharacter.LFunction_eq_LSeries). The primes above p are IsDedekindDomain.primesOverFinset (span {p}) (O_K) and N(P) is Ideal.absNorm. Proof outline: write n = p^a m' with p not dividing m'. The cyclotomic character maps the inertia group of every prime of O_L above p onto the kernel J of (Z/n)^x -> (Z/m')^x, and its decomposition group onto the preimage D of <p mod m'> (Marcus.Aux.hard_zeta.map_inertia_galEquivZMod and map_stabilizer_galEquivZMod). TauCeti's invariant-ring formulas then give e(P) = [HJ : H] and e(P) f(P) = [HD : H], where H is the image of Gal(L/K); hence f = [HD : HJ] and g = [(Z/n)^x : HD]. On the character side, chi~(p) = chi(pi) for pi = p mod m' when chi is trivial on J, and chi~(p) = 0 otherwise. Finally prod over chi in the annihilator of S of (1 - chi(g) X) equals (1 - X^d)^[G : S<g>] with d = [S<g> : S] (Marcus.Aux.hard_zeta.prod_annihilator_one_sub_mul). For an abstract quadratic field K (T44.d) the nontrivial element of X_K is taken to be the Kronecker character of d_K. That is the classical identification, not derived here from the Galois correspondence, and T44.d states only the zeta factorization, from TauCeti. Quadratic subfields of Q(omega_n) are covered by T44.e-g.",
+    "upstream": [
+      "IsCyclotomicExtension.Rat.inertiaDeg_eq",
+      "IsCyclotomicExtension.Rat.inertiaDeg_eq_of_not_dvd",
+      "IsCyclotomicExtension.Rat.inertiaDegIn_eq",
+      "IsCyclotomicExtension.Rat.inertiaDegIn_eq_of_not_dvd",
+      "IsCyclotomicExtension.Rat.ramificationIdxIn_eq",
+      "IsCyclotomicExtension.Rat.ramificationIdxIn_eq_of_not_dvd",
+      "Ideal.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn",
+      "Ideal.pow_inertiaDeg",
+      "MulChar.card_subgroupOrderIsoSubgroupMulChar",
+      "MulChar.card_eq_card_units_of_hasEnoughRootsOfUnity",
+      "MonoidHom.card_fiber_eq_of_mem_range",
+      "Polynomial.X_pow_sub_one_eq_prod",
+      "DirichletCharacter.primitiveCharacter_changeLevel_apply",
+      "DirichletCharacter.primitiveCharacter_apply_of_isCoprime",
+      "DirichletCharacter.mem_conductorSet_iff_conductor_dvd",
+      "DirichletCharacter.changeLevel_primitiveCharacter",
+      "TauCeti.dedekindZeta_eulerProduct_hasProd",
+      "TauCeti.rationalPrimeBelow",
+      "TauCeti.under_eq_span_rationalPrimeBelow",
+      "DirichletCharacter.LSeries_eulerProduct_hasProd",
+      "DirichletCharacter.LFunction_eq_LSeries",
+      "DirichletCharacter.LFunction_modOne_eq",
+      "HasProd.sigma",
+      "TauCeti.NumberField.dedekindZeta_eq_riemannZeta_mul_LFunction",
+      "TauCeti.Multiquadratic.isPrimitive_fundamentalDiscriminantChar",
+      "DirichletCharacter.isPrimitive_ringHomComp_iff",
+      "IsCyclotomicExtension.Rat.galEquivZMod",
+      "IsCyclotomicExtension.Rat.galEquivZMod_smul_of_pow_eq",
+      "IsCyclotomicExtension.Rat.mem_intermediateFieldEquivSubgroupChar_iff",
+      "IsCyclotomicExtension.Rat.card_intermediateFieldEquivSubgroupChar",
+      "Ideal.ramificationIdx_under_eq_relIndex_inertia",
+      "Ideal.ramificationIdx_mul_inertiaDeg_under_eq_relIndex",
+      "Ideal.card_inertia_eq_ramificationIdxIn",
+      "Ideal.card_stabilizer_eq_ramificationIdxIn_mul_inertiaDegIn",
+      "Ideal.sum_ramification_inertia_eq_finrank",
+      "IntermediateField.finrank_eq_fixingSubgroup_index",
+      "IsFractionRing.stabilizerHom_apply_apply_mk",
+      "FiniteField.exists_forall_apply_eq_pow",
+      "IsPrimitiveRoot.idealQuotient_mk",
+      "DirichletCharacter.factorsThrough_iff_ker_unitsMap",
+      "MulChar.mem_subgroupOrderIsoSubgroupMulChar_iff",
+      "Subgroup.relIndex_sup_left"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T44.C2",
+    "status": "covered",
+    "decls": [
+      "Marcus.T44.C2.a",
+      "Marcus.T44.C2.b",
+      "Marcus.T44.C2.c"
+    ],
+    "delta": "representation",
+    "lean_summary": "T44.C2.c: for every subfield K of L = Q(omega_n), 2^{r1} (2 pi)^{r2} h reg(K) / (w sqrt|d_K|) = prod L(1, chi~) over the nontrivial characters chi mod n trivial on Gal(L/K), chi~ the attached primitive character (the index set of Marcus.T44.e-g without the trivial character). T44.C2.a is the case K = Q(omega_n), stated for the cyclotomic field itself. T44.C2.b: for a quadratic field K, the same left side equals L(1, chi_K) with chi_K = (d_K / .) primitive mod |d_K|.",
+    "delta_note": "X_K \\ {1} is represented as in the T44 record: by the characters chi != 1 mod n trivial on the image of Gal(L/K), through chi -> chi~. That map is injective and sends only chi = 1 to the trivial character. The left side is written out exactly as Mathlib's NumberField.dedekindZeta_residue: r1 = nrRealPlaces, r2 = nrComplexPlaces, w = torsionOrder, reg = NumberField.Units.regulator, h = classNumber; this is Marcus's 2^r (2 pi)^s h reg(K) / (w sqrt|disc|). L(1, chi~) is the value at 1 of DirichletCharacter.LFunction (chi~ != 1, so this is the value of the convergent series, cf. Marcus.T45.b). T44.C2.c and T44.C2.a are derived from Marcus.T44.g and Marcus.T44.c respectively, together with Mathlib's analytic class number formula NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT, riemannZeta_residue_one and continuity of L(s, chi~) at s = 1. T44.C2.b is TauCeti's quadratic residue formula.",
+    "upstream": [
+      "NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT",
+      "NumberField.dedekindZeta_residue_def",
+      "riemannZeta_residue_one",
+      "DirichletCharacter.differentiable_LFunction",
+      "DirichletCharacter.changeLevel_primitiveCharacter",
+      "TauCeti.NumberField.dedekindZeta_residue_eq_LFunction_one",
+      "Marcus.T44.c",
+      "Marcus.T44.g"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T45",
+    "status": "covered",
+    "decls": [
+      "Marcus.T45.a",
+      "Marcus.T45.b",
+      "Marcus.T45.c"
+    ],
+    "delta": "stronger",
+    "lean_summary": "T45.a: for a primitive Dirichlet character chi of conductor f > 1, L(1,chi) = -(tau(chi)/f) * sum_{x=1}^{f-1} conj(chi x) * log(1 - omega^(-x)), with omega = exp(2 pi i/f) and tau(chi) = sum_{k=1}^{f} chi(k) omega^k written out explicitly; L(1,chi) is the value of DirichletCharacter.LFunction. T45.b: the partial sums sum_{n=1}^{K} chi(n)/n converge to the same right-hand side. T45.c: for 0 < theta < 2 pi, log(1 - e^{-i theta}) = log(2 sin(theta/2)) + i(pi - theta)/2 and log(1 - e^{i theta}) = log(2 sin(theta/2)) - i(pi - theta)/2 (principal complex logarithm).",
+    "delta_note": "The main formula is Marcus's exactly; T45.b adds that the defining series sum chi(n)/n converges (in natural order) to it, so the value does not depend on reading L(1,chi) as the analytic continuation. The logarithm identity is proved for both 1 - e^{-i theta} and 1 - e^{i theta} (see transcription_issue).",
+    "upstream": [
+      "DirichletCharacter.tendsto_sum_Icc_div_LFunction_one",
+      "Complex.tendsto_tsum_powerSeries_nhdsWithin_lt",
+      "Complex.hasSum_taylorSeries_neg_log",
+      "gaussSum_mulShift_of_isPrimitive",
+      "DirichletCharacter.gaussSum_mul_gaussSum_inv_eq_neg_one_mul_card_of_isPrimitive",
+      "ContinuousAt.clog",
+      "Complex.log_exp",
+      "ZMod.stdAddChar"
+    ],
+    "gap": "",
+    "transcription_issue": "The auxiliary identity ln(1 - e^{-i theta}) = ln(2 sin(theta/2)) - i(pi - theta)/2 (0 < theta < 2 pi) is false as transcribed. Counterexample: at theta = pi/2 the left side is log(1 + i) = ln sqrt 2 + i pi/4, while the right side is ln sqrt 2 - i pi/4. In general 1 - e^{-i theta} = e^{-i theta/2}(e^{i theta/2} - e^{-i theta/2}) = 2 sin(theta/2) e^{i(pi - theta)/2}, with 2 sin(theta/2) > 0 and (pi - theta)/2 in (-pi/2, pi/2). So its principal logarithm is ln(2 sin(theta/2)) + i(pi - theta)/2. The transcribed right side is the logarithm of the conjugate 1 - e^{i theta}. Formalized reading (Marcus.T45.c): log(1 - e^{-i theta}) = log(2 sin(theta/2)) + i(pi - theta)/2 and log(1 - e^{i theta}) = log(2 sin(theta/2)) - i(pi - theta)/2. The main formula for L(1, chi), which uses the principal logarithm directly, is unaffected."
+  },
+  {
+    "id": "T46",
+    "status": "covered",
+    "decls": [
+      "Marcus.T46.a",
+      "Marcus.T46.b"
+    ],
+    "delta": "equal",
+    "lean_summary": "For a primitive Dirichlet character chi of conductor f > 1 with omega = exp(2 pi i/f) and tau(chi) = sum_{k=1}^{f} chi(k) omega^k: if chi is even, L(1,chi) = -(tau(chi)/f) sum_{x=1}^{f-1} conj(chi x) ln|1 - omega^(-x)| = -(tau(chi)/f) sum_{x=1}^{f-1} conj(chi x) ln(2 sin(pi x/f)) (T46.a); if chi is odd, L(1,chi) = (pi i tau(chi)/f^2) sum_{x=1}^{f-1} conj(chi x) x (T46.b).",
+    "delta_note": "L(1,chi) is DirichletCharacter.LFunction chi 1, which equals the value of the series by Marcus.T45.b.",
+    "upstream": [
+      "Marcus.T45.a",
+      "Marcus.T45.c",
+      "DirichletCharacter.Even",
+      "DirichletCharacter.Odd"
+    ],
+    "gap": ""
+  },
+  {
+    "id": "T47",
+    "status": "covered",
+    "decls": [
+      "Marcus.T47.a",
+      "Marcus.T47.b",
+      "Marcus.T47.c"
+    ],
+    "delta": "stronger",
+    "lean_summary": "Gauss's sign τ(χ_D) = √D (D > 0), i√|D| (D < 0) for every fundamental discriminant D (Marcus.Aux.hard_gauss.gaussSum_fundamentalDiscriminantChar). T47.b, imaginary quadratic K (f = |d_K|, w = #(𝓞 K)ˣ): h = −(w/2f) Σ_{x=1}^{f−1} χ_K(x)·x. T47.c, real quadratic K with fundamental unit ε (u = σε > 1 for a real embedding σ): reg(K) = log u and u^{2h} = Π_{x=1}^{f−1} sin(πx/f)^{−χ_K(x)} = Π (1 − ω_f^x)^{−χ_K(x)}. T47.a is the absolute-value form of T47.b.",
+    "delta_note": "The authorized Springer/Google Books preview shows that printed Theorem 47 (p. 144) is the quadratic class number formula only; the dossier's opening clause about a separate general abelian product is not part of the printed theorem. The declarations prove the printed real and imaginary quadratic formulas, together with the absolute-value form and Gauss's sign as extra results. w is Nat.card (O_K)^x, which for an imaginary quadratic field is the number of roots of unity in K. The proof combines TauCeti's class number formula h = w sqrt|d_K| L(1, chi_K) / (2 pi), Marcus.T46.b and |tau(chi_K)| = sqrt f.",
+    "upstream": [
+      "TauCeti.sum_range_cexp_two_pi_I_sq_div",
+      "TauCeti.fundamentalDiscriminantGaussSum_sq",
+      "legendreSym.card_sqrts",
+      "TauCeti.mult_abs_log_eq_index_mul_regulator",
+      "DirichletCharacter.norm_gaussSum_stdAddChar"
+    ],
+    "gap": "",
+    "transcription_issue": "Resolved against the authorized Springer/Google Books preview (audit/source-check.json): printed Theorem 47 (p. 144) begins 'Let R = A ∩ Q[√d]' and gives the real and imaginary quadratic class number formulas. It does not contain the dossier's prepended general abelian h·reg(K) product. The formalized reading is the printed quadratic theorem; T47.b and T47.c prove it exactly, and T47.a plus Gauss's sign are extra conclusions."
+  },
+  {
+    "id": "X50",
+    "status": "partial",
+    "decls": [
+      "Marcus.X50.unitIndex"
+    ],
+    "delta": "weaker",
+    "lean_summary": "For an odd prime p and K = ℚ(ζ_p): K is a CM field, every unit of K is a root of unity times a unit of the maximal real subfield K⁺ (W·U(K⁺) = U(K), i.e. the unit index Q = [U(K) : W U(K⁺)] is 1), and reg(K)/reg(K⁺) = 2^{(p-3)/2}.",
+    "delta_note": "",
+    "upstream": [
+      "Marcus.CaseIFermat.unitsMulComplexConjInv_eq_pow",
+      "NumberField.IsCMField.regulator_div_regulator_eq_two_pow_mul_indexRealUnits_inv",
+      "IsCyclotomicExtension.Rat.isCMField",
+      "IsCyclotomicExtension.Rat.nrComplexPlaces_eq_totient_div_two"
+    ],
+    "gap": "Only the unit index Q = 1 (with the regulator ratio) is proved. Missing: (i) h⁺ | h for ℚ(ζ_p) (surjectivity of the norm Cl(K) → Cl(K⁺), or H(K⁺)·K ⊆ H(K) with [H(K⁺)K : K] = h⁺); (ii) the relative class number formula h⁻ = Q w ∏_{χ odd} (−½ B_{1,χ}) (Ex. 7.35): T44.C2.c for K and K⁺, the regulator ratio above, the discriminant ratio from T44.C3 and T46.b give it up to the product of the odd Gauss sums, whose sign is now available (Gauss's sign for fundamental discriminants, Marcus.Aux.hard_gauss.gaussSum_fundamentalDiscriminantChar) but whose assembly with the generalized Bernoulli numbers B_{1,χ} and the index of K⁺'s characters is not done; (iii) [U(K⁺) : C_p] = h⁺ (Ex. 7.36–7.49): this needs the regulator of the cyclotomic units ξ_a as a group determinant ∏_{χ even ≠ 1} |½ Σ χ(a) log|1 − ζ^a||, and that C_p has full rank. Neither exists upstream."
+  }
 ]

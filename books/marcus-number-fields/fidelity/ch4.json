@@ -92,17 +92,22 @@
   },
   {
     "id": "C4.D6",
-    "status": "open",
-    "decls": [],
-    "delta": "none",
-    "lean_summary": "",
-    "delta_note": "",
+    "status": "covered",
+    "decls": [
+      "Marcus.C4.D6.tame",
+      "Marcus.C4.D6.wild"
+    ],
+    "delta": "representation",
+    "lean_summary": "For a nonzero prime Q of 𝓞 L: an injective homomorphism V_0/V_1 → (𝓞 L/Q)ˣ, and for every m ≥ 1 an injective additive homomorphism V_m/V_{m+1} → 𝓞 L/Q, where V_m = Q.ramificationGroup (L ≃ₐ[K] L) m.",
+    "delta_note": "The embeddings are stated to exist. They are TauCeti's local maps on L_w/K_v (the tame character σ ↦ σϖ/ϖ and the graded residue coordinate, for a uniformizer ϖ of L_w), pulled back along decompositionHom v w (which matches global and local ramification groups index by index) and pushed through the residue-field isomorphism 𝓞 L/Q ≃ 𝓀[L_w]. Marcus's explicit formula through a global π ∈ Q∖Q² is not stated. No Galois hypothesis is needed.",
     "upstream": [
+      "IsDedekindDomain.HeightOneSpectrum.mem_ramificationGroup_iff_decompositionHom_mem",
+      "IsDedekindDomain.HeightOneSpectrum.residueFieldEquivAdicCompletion",
       "TauCeti.tameCharacterGraded_injective",
       "TauCeti.ramificationGroupGradedToResidueField_injective",
       "IsDedekindDomain.HeightOneSpectrum.decompositionHom"
     ],
-    "gap": "No global embeddings V_0/V_1 ↪ (𝓞 L/Q)^× or V_m/V_{m+1} ↪ (𝓞 L/Q, +) upstream. TauCeti has them only for the completion L_w/K_v; transferring needs the quotient isomorphisms along decompositionHom plus a residue-field identification 𝓀[L_w] ≃ 𝓞 L/Q, neither available."
+    "gap": ""
   },
   {
     "id": "C4.D7",
@@ -193,7 +198,7 @@
     ],
     "delta": "representation",
     "lean_summary": "L/K Galois, Q | P maximal, F intermediate, Q_F = Q ∩ 𝓞 F. (a) F ≤ L^D ↔ e(Q_F|P) = f(Q_F|P) = 1; L^D ≤ F ↔ Q is the only prime of 𝓞 L over Q_F. (b) F ≤ L^E ↔ e(Q_F|P) = 1; L^E ≤ F ↔ e(Q|Q_F) = [L:F] (Q totally ramified over Q_F); L^E ≤ F → f(Q|Q_F) = 1.",
-    "delta_note": "The dossier's last clause 'F ⊃ L^E ⟺ f(Q|Q_F) = 1' is false as transcribed: splitting field of x^3 − 2, P = 5, D of order 2, E = 1, F = fixed field of another transposition gives f(Q|Q_F) = 1 but F ⊉ L^E = L. Formalised the intended 'Q totally ramified over Q_F' and the true direction L^E ⊆ F → f(Q|Q_F) = 1.",
+    "delta_note": "Source check resolved: the authorized printed Theorem 29 on page 73 states clause (4) as 'L^E is the smallest K such that Q is totally ramified over P (i.e., e(Q|P) = [L:K])', not the dossier's residue-degree-one equivalence. The Lean statement matches the printed total-ramification reading and adds the true residue-degree-one implication.",
     "upstream": [
       "Ideal.ramificationIdx_mul_inertiaDeg_under_fixedField_eq_relIndex",
       "Ideal.ramificationIdx_under_fixedField_eq_one_iff",
@@ -204,8 +209,7 @@
       "IntermediateField.finrank_fixedField_eq_card",
       "IsGalois.fixedField_le_iff_fixingSubgroup_le"
     ],
-    "gap": "",
-    "transcription_issue": "The transcribed last clause 'F ⊃ L^E ⟺ f(Q|Q_F) = 1' is false: in the splitting field L of x³ − 2 over ℚ at P = 5 (e = 1, f = 2, g = 3, so D has order 2 and E = 1), the fixed field F of a transposition outside D has D(Q|Q_F) = 1, hence f(Q|Q_F) = 1, while F ⊉ L^E = L. Formalized reading: F ⊃ L^E ⟺ Q is totally ramified over Q_F (e(Q|Q_F) = [L:F]), together with the true direction F ⊃ L^E ⟹ f(Q|Q_F) = 1."
+    "gap": ""
   },
   {
     "id": "T29.C",
@@ -336,7 +340,7 @@
     ],
     "delta": "representation",
     "lean_summary": "M/K Galois, H ≤ G, L = M^H, U | P maximal. (a) An equivalence from D(U|P)-orbits on G/H to primes of 𝓞 L over P, the orbit of σ⁻¹H going to σU ∩ L. (b) That orbit has e·f(σU∩L|P) elements and every E(U|P)-orbit in it has e(σU∩L|P) elements. (c) If e(U|P) = 1 and φ is the Frobenius at U, the full cycle type of φ on G/H is the multiset of f(Q|P), Q over P in L.",
-    "delta_note": "The dossier's 'splits into e′ orbits under E, then e(Q|P) = e′' is read as 'into E-orbits of size e′' (the literal count reading is false: E = 1 gives m orbits while e = 1); the number of E-orbits is then m/e = f. Cycle type includes fixed points (fullCycleType).",
+    "delta_note": "Source check resolved: the authorized printed Theorem 33 on page 78 states the unramified Frobenius cycle law, with the residue degrees as the cycle lengths. T33.c proves that statement, including fixed points (fullCycleType); T33.a-b add a general ramified orbit formula. The dossier's phrase 'splits into e′ orbits under E' is corrected to 'into E-orbits of size e′'; its literal count reading is false when E = 1.",
     "upstream": [
       "Ideal.orbitQuotientEquivPrimesOver",
       "Ideal.coe_primesOverOfCoset_mk",
@@ -346,8 +350,7 @@
       "Ideal.ramificationIdx_under_smul_eq_relIndex_inertia",
       "Ideal.fullCycleType_toPerm_quotient_eq_map_inertiaDeg"
     ],
-    "gap": "",
-    "transcription_issue": "The transcribed clause 'if an orbit of size m splits into e′ orbits under E, then e(Q|P) = e′' is false as a count: when P is unramified (E = 1) an orbit of size m splits into m orbits under E while e(Q|P) = 1. Formalized reading: the orbit splits into E-orbits of size e′, with e(Q|P) = e′ and f(Q|P) = m/e′ (so the number of E-orbits is f)."
+    "gap": ""
   },
   {
     "id": "T34",
@@ -411,55 +414,64 @@
   },
   {
     "id": "X29",
-    "status": "partial",
+    "status": "covered",
     "decls": [
       "Marcus.X29.a",
-      "Marcus.X29.b"
+      "Marcus.X29.b",
+      "Marcus.X29.disc"
     ],
-    "delta": "weaker",
-    "lean_summary": "(a) For a prime Q of 𝓞 L: Q ∣ differentIdeal (𝓞 K) (𝓞 L) ↔ e(Q) > 1. (b) For a prime P of 𝓞 K: (∃ Q | P with e(Q|P) > 1) ↔ P ∣ TauCeti.relDiscr (𝓞 K) (𝓞 L), where TauCeti.relDiscr is defined as N^L_K(diff(S|R)), the relative norm of the different.",
-    "delta_note": "Part (a) is the different clause as stated. Part (b) is the discriminant clause with N^L_K(diff(S|R)) (TauCeti.relDiscr, defined as the relative norm of the different) in place of disc(S|R), the ideal generated by the discriminants of the K-bases of L contained in S. The dossier itself treats N^L_K(diff(S|R)) = disc(S|R) as a theorem (X25), and its general case is not formalized, so part (b) does not state the clause for disc(S|R).",
+    "delta": "representation",
+    "lean_summary": "(a) For a prime Q of 𝓞 L: Q ∣ differentIdeal (𝓞 K) (𝓞 L) ↔ e(Q) > 1. (disc) For a prime P of 𝓞 K: (∃ Q | P with e(Q|P) > 1) ↔ P ∣ disc(𝓞 L | 𝓞 K), the ideal generated by the discriminants of the K-bases of L contained in 𝓞 L. (b) The same clause for N^L_K(diff(S|R)) (TauCeti.relDiscr).",
+    "delta_note": "'P ramifies in S' is represented as 'some prime Q of 𝓞 L over P has e(Q|P) > 1'. The discriminant clause is stated for Marcus's disc(S|R) (Marcus.Aux.ch3_reldisc.relDisc), obtained from X29.b through X25.d (N^L_K(diff(S|R)) = disc(S|R)).",
     "upstream": [
       "dvd_differentIdeal_iff",
       "TauCeti.NumberField.dvd_relDiscr_iff_exists_one_lt_ramificationIdx",
       "TauCeti.relDiscr"
     ],
-    "gap": "The discriminant clause 'P ramifies in S ⟺ P ∣ disc(S|R)' is proved only for N^L_K(diff(S|R)) (TauCeti.relDiscr) in place of disc(S|R). Closing it needs the general case of X25, N^L_K(diff(S|R)) = disc(S|R), or a direct proof for the discriminant ideal; neither Mathlib nor TauCeti defines a relative discriminant ideal from discriminants of bases at the pin."
+    "gap": ""
   },
   {
     "id": "X30",
-    "status": "partial",
+    "status": "covered",
     "decls": [
       "Marcus.X30.a",
       "Marcus.X30.b",
+      "Marcus.C4.D6.tame",
       "Marcus.Aux.ch4.natCast_quot_eq_zero_iff"
     ],
-    "delta": "weaker",
-    "lean_summary": "(a) L/K Galois, Q ≠ 0 prime: Q^k ∣ 𝔇 and ¬ Q^(k+1) ∣ 𝔇 for k = ∑ᶠ m, (|V_m| − 1). (b) For Q | P | p: p ∤ e ↔ V_1 = ⊥; V_1 = ⊥ ↔ multiplicity Q 𝔇 = e − 1; p ∣ e → e ≤ multiplicity Q 𝔇.",
-    "delta_note": "Omits the embedding V_0/V_1 ↪ (𝓞 L/Q)^×.",
+    "delta": "stronger",
+    "lean_summary": "(a) L/K Galois, Q ≠ 0 prime: Q^k ∣ 𝔇 and ¬ Q^(k+1) ∣ 𝔇 for k = ∑ᶠ m, (|V_m| − 1). (b) For Q | P | p: p ∤ e ↔ V_1 = ⊥; V_1 = ⊥ ↔ multiplicity Q 𝔇 = e − 1; p ∣ e → e ≤ multiplicity Q 𝔇. The embedding V_0/V_1 ↪ (𝓞 L/Q)ˣ is Marcus.C4.D6.tame.",
+    "delta_note": "The embedding V_0/V_1 ↪ (𝓞 L/Q)ˣ holds without the Galois hypothesis and is stated as the existence of an injective homomorphism (see C4.D6).",
     "upstream": [
       "IsDedekindDomain.HeightOneSpectrum.multiplicity_differentIdeal_eq_finsum_card_ramificationGroup_sub_one",
       "IsDedekindDomain.HeightOneSpectrum.ramificationGroup_one_eq_bot_iff_natCast_ramificationIdx_ne_zero",
       "IsDedekindDomain.HeightOneSpectrum.ramificationGroup_one_eq_bot_iff_multiplicity_differentIdeal_eq",
-      "TauCeti.ramificationIdx_le_multiplicity_differentIdeal_iff"
+      "TauCeti.ramificationIdx_le_multiplicity_differentIdeal_iff",
+      "TauCeti.tameCharacterGraded_injective"
     ],
-    "gap": "V_0/V_1 ↪ (𝓞 L/Q)^× is not formalised: TauCeti has it only on the completion (tameCharacterGraded_injective); the global transfer needs the quotient isomorphism along decompositionHom and a residue-field identification 𝓀[L_w] ≃ 𝓞 L/Q, not upstream."
+    "gap": ""
   },
   {
     "id": "X31",
-    "status": "partial",
+    "status": "covered",
     "decls": [
-      "Marcus.X31"
+      "Marcus.X31",
+      "Marcus.X31.wild",
+      "Marcus.X31.inertia",
+      "Marcus.C4.D6.wild"
     ],
-    "delta": "weaker",
-    "lean_summary": "L/K Galois, Q maximal: the inertia group E = V_0 is solvable (it embeds via TauCeti's injective decompositionHom into the solvable local Galois group).",
-    "delta_note": "Only the solvability of E is proved.",
+    "delta": "stronger",
+    "lean_summary": "For Q a nonzero prime of 𝓞 L over p: for m ≥ 1, V_m/V_{m+1} embeds in (𝓞 L/Q, +) (C4.D6.wild) and is commutative with a^p = 1 for all a, hence an elementary abelian p-group (X31.wild). For L/K Galois: V_1 is a p-group, E/V_1 = V_0/V_1 is cyclic of order prime to p, every Sylow p-subgroup of E equals V_1 (X31.inertia), and E is solvable (X31).",
+    "delta_note": "X31.wild needs no Galois hypothesis. 'Q over p' is the hypothesis (p : 𝓞 L) ∈ Q. Uniqueness of the Sylow subgroup is stated as every Sylow p-subgroup of E being V_1. E is V_0, identified with the inertia group by C4.D5.",
     "upstream": [
-      "IsDedekindDomain.HeightOneSpectrum.decompositionHom",
+      "IsDedekindDomain.HeightOneSpectrum.card_ramificationGroup_eq_card_lowerRamificationGroup",
+      "TauCeti.isPGroup_ramificationGroup",
+      "TauCeti.ramificationGroupGradedToResidueField_injective",
+      "TauCeti.tameCharacterGraded_injective",
       "IsDedekindDomain.HeightOneSpectrum.decompositionHom_injective",
       "TauCeti.LocalFieldsRamification.isSolvable_algEquiv"
     ],
-    "gap": "Missing: V_m/V_{m+1} ↪ (𝓞 L/Q, +) elementary abelian p-group (m ≥ 1); V_1 the unique Sylow p-subgroup of E; E/V_1 cyclic of order prime to p. TauCeti proves these only for the local filtration (ramificationGroupGradedToResidueField_injective, isPGroup_ramificationGroup, ramificationGroupOneSylow, isCyclic_ramificationGroupGraded_zero); the global transfer (quotients along decompositionHom, CharP of 𝓀[L_w]) is not upstream."
+    "gap": ""
   },
   {
     "id": "X32",
