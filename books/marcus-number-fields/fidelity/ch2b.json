@@ -369,13 +369,25 @@
   },
   {
     "id": "X13",
-    "status": "open",
-    "decls": [],
-    "delta": "none",
-    "lean_summary": "",
-    "delta_note": "",
-    "upstream": [],
-    "gap": "Not formalized. Ex. 2.29 needs the integral bases of the quadratic subfields ℚ[√m], ℚ[√n] of an abstract biquadratic field: TauCeti's quadratic library computes 𝓞 only for its fixed model `QuadraticAlgebra ℚ d 0`, and the transfer to intermediate fields of ℚ[√m, √n], plus the degree-4 and coprime-discriminant hypotheses of `Marcus.T12.C1`, would have to be built. The dossier gives only '(m, n) = 1'; the residue conditions mod 4 under which disc ℚ[√m] and disc ℚ[√n] are coprime would also have to be fixed. Ex. 2.30 needs the explicit ring of integers R of ℚ[√7, √10] (quadratic discriminants 28 and 40 are not coprime, so T12.C1 does not apply) and R/3R ≅ 𝔽₃⁴ (3 splits completely), or equivalently α³ ≡ α (mod 3R) for all α ∈ R. Neither is upstream."
+    "status": "covered",
+    "decls": [
+      "Marcus.X13.integralBasis_coprime_one_one",
+      "Marcus.X13.integralBasis_coprime_one_ne",
+      "Marcus.X13.integralBasis_coprime_three_two",
+      "Marcus.X16.integralBasis_three_three",
+      "Marcus.X13.not_monogenic_sqrt7_sqrt10"
+    ],
+    "delta": "representation",
+    "lean_summary": "Ex. 2.29: for coprime squarefree m, n, explicit ℤ-bases of 𝓞_E for E = ℚ(√m,√n) with d_E = m²n² (m ≡ n ≡ 1), 16m²n² (m ≡ 1 ≢ n), 64m²n² (m ≡ 3, n ≡ 2); the case m ≡ n ≡ 3 is X16.integralBasis_three_three with gcd(m,n) = 1 (d_E = 16m²n²). Ex. 2.30: in ℚ(√7,√10), α³ ≡ α mod 3 for all α ∈ 𝓞_E, 3 ∣ (𝓞_E : ℤ[α]) for every α, hence ℤ[α] ≠ 𝓞_E.",
+    "delta_note": "Abstract biquadratic field: number field E with s² = m, t² = n, [E:ℚ] = 4, ℚ(s,t) = E; residue cases are separate theorems, stated up to swapping m and n. Ex. 2.30 is proved without computing R: the index of ℤ[√7,√10] is prime to 3, and α³ ≡ α forces the degree-4 minimal polynomial of α to divide X³ − X mod 3 if 3 ∤ (𝓞_E : ℤ[α]). The index is AddSubgroup.index (0 if infinite).",
+    "upstream": [
+      "TauCeti.Multiquadratic.discr_adjoin_singleton_eq_fundamentalDiscriminant",
+      "Submodule.discr_eq_cardQuot_sq_mul_discr",
+      "TauCeti.isIntegral_one_add_div_two_of_sq_eq",
+      "NumberField.natAbs_discr_eq_absNorm_differentIdeal_mul_natAbs_discr_pow",
+      "mem_adjoin_of_smul_prime_smul_of_minpoly_isEisensteinAt"
+    ],
+    "gap": ""
   },
   {
     "id": "X14",
@@ -417,12 +429,25 @@
   },
   {
     "id": "X16",
-    "status": "open",
-    "decls": [],
-    "delta": "none",
-    "lean_summary": "",
-    "delta_note": "",
-    "upstream": [],
-    "gap": "Not formalized. It needs the rings of integers and discriminants of all biquadratic fields ℚ[√m, √n], split by (m mod 4, n mod 4) as in Yang's classification, with k = mn/gcd(m, n)². Only the case of coprime quadratic discriminants follows from `Marcus.T12.C1`, and even that case needs the quadratic integral bases transferred from TauCeti's `QuadraticAlgebra` model to intermediate fields. The cases where both m, n ≢ 1 (mod 4) or gcd(m, n) > 1 need an explicit 2-adic maximality computation, which is not upstream."
+    "status": "covered",
+    "decls": [
+      "Marcus.X16.integralBasis_one_one",
+      "Marcus.X16.integralBasis_one_ne",
+      "Marcus.X16.integralBasis_three_three",
+      "Marcus.X16.integralBasis_three_two",
+      "Marcus.X16.integralBasis_two_two_one",
+      "Marcus.X16.integralBasis_two_two_three"
+    ],
+    "delta": "representation",
+    "lean_summary": "For every biquadratic E = ℚ(√m,√n), g = gcd(m,n), k = mn/g²: explicit integral bases and d_E = mnk (m ≡ n ≡ 1), 16mnk (m ≡ 1 ≢ n; m ≡ n ≡ 3; m ≡ n ≡ 2 with k ≡ 1), 64mnk (m ≡ 3, n ≡ 2; m ≡ n ≡ 2 with k ≡ 3). In the cases with none of m, n, k ≡ 1 (mod 4), maximality at 2 comes from the 2-Eisenstein generator (√n+√k)/2 − 1.",
+    "delta_note": "Abstract biquadratic field: number field E with s² = m, t² = n, [E:ℚ] = 4, ℚ(s,t) = E, and k supplied via mn = gcd(m,n)²·k. Cases are split by (m mod 4, n mod 4) up to swapping m and n; cases m ≡ n ≡ 3 and m ≡ n ≡ 2 are stated in the relabelled generators √k = √m√n/g, √m.",
+    "upstream": [
+      "TauCeti.Multiquadratic.discr_adjoin_singleton_eq_fundamentalDiscriminant",
+      "Submodule.discr_eq_cardQuot_sq_mul_discr",
+      "TauCeti.isIntegral_one_add_div_two_of_sq_eq",
+      "NumberField.natAbs_discr_eq_absNorm_differentIdeal_mul_natAbs_discr_pow",
+      "mem_adjoin_of_smul_prime_smul_of_minpoly_isEisensteinAt"
+    ],
+    "gap": ""
   }
 ]

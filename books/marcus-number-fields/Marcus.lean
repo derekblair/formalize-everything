@@ -4,6 +4,7 @@ import Marcus.AppC.FiniteFields
 import Marcus.Ch1.Basic
 import Marcus.Ch1.Exercises
 import Marcus.Ch2.AlgebraicIntegers
+import Marcus.Ch2.Biquadratic
 import Marcus.Ch2.Compositum
 import Marcus.Ch2.Cyclotomic
 import Marcus.Ch2.CyclotomicIntegers
