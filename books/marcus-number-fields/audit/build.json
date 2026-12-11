@@ -1,93 +1,97 @@
 {
- "commit": "0cd60e7e6a23a152da845316cd37183d5129fa0f",
- "on_origin": false,
+ "commit": "98a6cc2a69bc0098ce7622683eafa71c119756be",
+ "on_origin": true,
  "fresh_checkout": true,
  "seeded_from_local_sources": true,
- "date": "2026-12-11 07:48 UTC",
+ "date": "2026-12-11 10:45 UTC",
  "steps": {
   "mathlib_cache_get": {
    "exit_code": 0,
-   "seconds": 16.2
+   "seconds": 33.2
   },
   "tauceti_cache_mapping": {
    "exit_code": 0,
-   "seconds": 4.8
+   "seconds": 6.0
   },
   "batch_00": {
    "exit_code": 0,
-   "seconds": 14.7
+   "seconds": 20.8
   },
   "batch_01": {
    "exit_code": 0,
-   "seconds": 18.2
+   "seconds": 32.0
   },
   "batch_02": {
    "exit_code": 0,
-   "seconds": 7.2
+   "seconds": 25.1
   },
   "batch_03": {
    "exit_code": 0,
-   "seconds": 9.3
+   "seconds": 10.9
   },
   "batch_04": {
    "exit_code": 0,
-   "seconds": 8.4
+   "seconds": 13.3
   },
   "batch_05": {
    "exit_code": 0,
-   "seconds": 22.1
+   "seconds": 24.7
   },
   "batch_06": {
    "exit_code": 0,
-   "seconds": 15.4
+   "seconds": 14.1
   },
   "batch_07": {
    "exit_code": 0,
-   "seconds": 10.8
+   "seconds": 20.4
   },
   "batch_08": {
    "exit_code": 0,
-   "seconds": 31.3
+   "seconds": 35.3
   },
   "batch_09": {
    "exit_code": 0,
-   "seconds": 13.4
+   "seconds": 21.5
   },
   "batch_10": {
    "exit_code": 0,
-   "seconds": 11.8
+   "seconds": 16.8
   },
   "batch_11": {
    "exit_code": 0,
-   "seconds": 14.2
+   "seconds": 16.1
   },
   "batch_12": {
    "exit_code": 0,
-   "seconds": 11.4
+   "seconds": 16.6
   },
   "batch_13": {
    "exit_code": 0,
-   "seconds": 12.6
+   "seconds": 17.1
   },
   "batch_14": {
    "exit_code": 0,
-   "seconds": 11.3
+   "seconds": 13.8
   },
   "batch_15": {
    "exit_code": 0,
-   "seconds": 13.3
+   "seconds": 36.7
   },
   "batch_16": {
    "exit_code": 0,
-   "seconds": 6.8
+   "seconds": 19.3
   },
   "batch_17": {
    "exit_code": 0,
-   "seconds": 20.7
+   "seconds": 9.8
+  },
+  "batch_18": {
+   "exit_code": 0,
+   "seconds": 31.0
   },
   "build": {
    "exit_code": 0,
-   "seconds": 5.5
+   "seconds": 8.9
   }
  },
  "toolchain": "leanprover/lean4:v4.36.0-rc2",
@@ -96,11 +100,11 @@
   "mathlib": "1b1ccf4b088b32fa3f23f2de1127433254a81e1e"
  },
  "exit_code": 0,
- "jobs": 21893,
- "compiled_marcus_modules": 73,
+ "jobs": 21933,
+ "compiled_marcus_modules": 77,
  "build_errors": 0,
  "forbidden_token_hits": [],
- "lean_files": 73,
- "logs": "/tmp/marcus-cb2-logs",
+ "lean_files": 77,
+ "logs": "/tmp/marcus-cleanlogs",
  "checkout_removed": true
 }
