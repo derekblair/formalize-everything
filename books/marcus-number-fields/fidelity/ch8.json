@@ -458,12 +458,25 @@
   },
   {
     "id": "X62",
-    "status": "open",
-    "decls": [],
-    "delta": "none",
-    "lean_summary": "",
-    "delta_note": "",
-    "upstream": [],
-    "gap": "Not formalized; the PIN lists it as OPEN. Missing: the tower-termination equivalence named in the dossier. In its standard form: the tower K ⊆ H(K) ⊆ H(H(K)) ⊆ … is finite iff K lies in a number field of class number 1. One direction also needs H(K)·L ⊆ H(L) for finite L/K. At the pin TauCeti's HilbertTower.lean only identifies the maximal abelian layer of an unramified Galois extension containing H(K) (classField_maximalAbelianLayer_eq_hilbertClassField). It has no iterated tower, no termination statement and no functoriality of Hilbert class fields."
+    "status": "covered",
+    "decls": [
+      "Marcus.X62"
+    ],
+    "delta": "representation",
+    "lean_summary": "`Marcus.Aux.ch8_tower.hilbertTower K` is the tower K = H⁰ ⊆ H¹ = H(K) ⊆ H² = H(H(K)) ⊆ ⋯, each layer TauCeti's Hilbert class field of the layer below, with [Hⁿ⁺¹ : Hⁿ] = h(Hⁿ) (`finrank_tower_succ`). X62: the tower is finite (from some layer on every step has degree 1) iff K lies in a number field L (an abstract number field with an algebra map K → L) of class number 1. The direction ⇐ rests on `Marcus.Aux.ch8_tower.nonempty_algHom_of_classNumber_eq_one`: an abelian extension E/k unramified at all finite and infinite places embeds over k into every L ⊇ k with h_L = 1, because the compositum E·L is abelian over L and unramified everywhere (restriction Gal(E·L/L) → Gal(E/k) is injective and maps inertia groups and stabilizers of infinite places into the trivial ones of E/k), so E·L ⊆ H(L) = L.",
+    "delta_note": "The dossier names only the equivalence ('Hilbert class field tower termination equivalence', Ex. 8.32–8.33); the standard form is formalized. 'The tower is finite' is stated as: there is n with [Hᵐ⁺¹ : Hᵐ] = 1 for all m ≥ n (equivalently h(Hᵐ) = 1 from n on). Each layer is a separate type: Hⁿ⁺¹ is the Hilbert class field of Hⁿ inside its own separable closure (TauCeti's `hilbertClassField`), linked by algebra maps, rather than one chain of subfields of ℂ (convention G1). 'K lies in L' is an algebra map K → L (G1). The general functoriality H(K)·L ⊆ H(L) is proved only in the case needed, h_L = 1, as an embedding H(K) → L over K.",
+    "upstream": [
+      "TauCeti.ClassFieldTheory.hilbertClassField",
+      "TauCeti.ClassFieldTheory.finrank_hilbertClassField",
+      "TauCeti.ClassFieldTheory.fieldRange_le_hilbertClassField_iff",
+      "TauCeti.ClassFieldTheory.isUnramifiedAt_hilbertClassField",
+      "TauCeti.ClassFieldTheory.isUnramifiedAtInfinitePlaces_hilbertClassField",
+      "Ideal.isUnramifiedAt_iff_inertia_eq_bot",
+      "NumberField.InfinitePlace.isUnramified_iff_stabilizer_eq_bot",
+      "IntermediateField.adjoin_rootSet_isSplittingField",
+      "AlgEquiv.restrictNormalHom",
+      "Polynomial.Splits.mem_range_of_isRoot"
+    ],
+    "gap": ""
   }
 ]
