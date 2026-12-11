@@ -10,11 +10,12 @@ import TauCeti.NumberTheory.NumberField.Global.RayClass.MainTerm
 /-!
 # Marcus, Chapter 6 — exercises (`X40`, `X41`, `X43`, `X44`)
 
-* `X40`: narrow ideal classes (Marcus's `G⁺`): the narrow relation, `h⁺ = h 2^r / [U : U⁺]`,
-  the forgetful map to the class group, and `i_C(t) = κ⁺ t + O(t^{1-1/n})` with `h⁺ κ⁺ = h κ`;
-* `X41`: ray classes modulo `M` (Marcus's `G⁺_M`): finiteness, the identity class, and
-  `i_C(t) = κ⁺_M t + O(t^{1-1/n})` with `κ⁺_M` independent of the class;
-* `X43`: counting integers in a residue class (the printed claim is corrected), `G⁺_(m) ≅ ℤ*_m`;
+* `X40`: narrow ideal classes: the narrow relation, `h⁺ = h 2^r / [U : U⁺]`, the forgetful map
+  to the class group, and `i_C(t) = κ⁺ t + O(t^{1-1/n})` with `h⁺ κ⁺ = h κ`;
+* `X41`: ray classes for every modulus (in particular `M · ∞`): finiteness, the identity class,
+  and `i_C(t) = κ_𝔪 t + O(t^{1-1/n})` with `κ_𝔪` independent of the class;
+* `X43`: counting integers in a residue class (the dossier's count is false and is corrected),
+  and the ray class group of `ℚ` modulo `(m)·∞` is `(ℤ/m)ˣ`;
 * `X44`: the totient `Φ(I) = |(R/I)ˣ|`: multiplicativity, prime powers, `Σ_{D ∣ I} Φ(D) = ‖I‖`
   and the product formula.
 -/
@@ -49,7 +50,8 @@ variable (K : Type*) [Field K] [NumberField K]
 
 /-! ### Narrow classes -/
 
-/-- Marcus's count `i_C(t)` for a narrow class `C`: nonzero integral ideals of norm `≤ t` in `C`. -/
+/-- The count `i_C(t)` for a narrow class `C` (`X40`): nonzero integral ideals of norm `≤ t`
+in `C`. -/
 noncomputable def narrowClassIdealCount (c : NarrowClassGroup K) (t : ℝ) : ℕ :=
   Nat.card {I : (Ideal (𝓞 K))⁰ //
     (Ideal.absNorm (I : Ideal (𝓞 K)) : ℝ) ≤ t ∧ NarrowClassGroup.mk0 I = c}
@@ -108,9 +110,9 @@ theorem card_narrow_mul_mainTerm :
 
 /-! ### Ray classes -/
 
-/-- Marcus's modulus for the ray classes `G⁺_M`: finite part `M` and every real place (the real
-places of TauCeti's `narrowModulus`). -/
-noncomputable def marcusModulus (M : Ideal (𝓞 K)) (hM : M ≠ ⊥) : Modulus K :=
+/-- The modulus `M · ∞`: finite part `M` and every real place (the real places of TauCeti's
+`narrowModulus`). -/
+noncomputable def allRealPlacesModulus (M : Ideal (𝓞 K)) (hM : M ≠ ⊥) : Modulus K :=
   { narrowModulus K with finitePart := M, finitePart_ne_bot := hM }
 
 /-! ### Counting integers in a residue class -/
@@ -155,7 +157,7 @@ theorem card_eq_card_Ioc (m a : ℕ) {t : ℝ} (ht : 0 ≤ t) :
 
 variable {K}
 
-/-- Marcus's generalized Euler totient `Φ(I) = |(R/I)ˣ|`. -/
+/-- The generalized Euler totient `Φ(I) = |(R/I)ˣ|` of `X44`. -/
 noncomputable def idealTotient (I : Ideal (𝓞 K)) : ℕ := Nat.card (𝓞 K ⧸ I)ˣ
 
 omit [NumberField K] in
@@ -294,7 +296,7 @@ open Aux.ch6
 
 variable (K : Type*) [Field K] [NumberField K]
 
-/-- **`X40`** — Marcus, Exercises 6.4–6.8 (pp. 125–126).
+/-- **`X40`** — Marcus, Ex. 6.4–6.5 (pp. 123–124).
 Narrow classes: `mk0 I = mk0 J` iff `α I = β J` for nonzero `α, β` positive under every real
 embedding; `U⁺` is the group of such units; `h⁺ = h 2^r / [U : U⁺]`; and there is one `κ⁺` with
 `h⁺ κ⁺ = h κ` and `i_C(t) = κ⁺ t + O(t^{1-1/n})` for every narrow class `C`. -/
@@ -336,7 +338,7 @@ theorem X40 :
       ← Nat.card_eq_fintype_card]
     exact_mod_cast card_narrow_mul_index K
 
-/-- **`X40`** — Marcus, Exercise 6.4 (c), (d) (p. 125).
+/-- **`X40.a`** — Marcus, Ex. 6.4–6.5 (pp. 123–124); extra results on `Cl⁺ → Cl`.
 The narrow class group is finite; the forgetful map `Cl⁺ → Cl` is a surjective homomorphism
 sending the narrow class of `I` to its ideal class, with kernel of order at most `2^r`. -/
 theorem X40.a :
@@ -355,19 +357,18 @@ theorem X40.a :
   rw [numRealEmbeddings_eq, ← h3]
   exact Nat.le_mul_of_pos_right _ (Nat.pos_of_ne_zero hidx)
 
-/-- **`X41`** — Marcus, Exercises 6.10 and 6.13 (pp. 126–127).
-For a nonzero ideal `M`, Marcus's ray class group `G⁺_M` (modulus `M` times all real places) is
-finite, its identity class consists of the `(α)` with `α ≡ 1 (mod M)` positive under every real
-embedding, and there is one `κ⁺_M > 0` with `i_C(t) = κ⁺_M t + O(t^{1-1/n})` for every ray
-class `C`. -/
+/-- **`X41`** — Marcus, Ex. 6.6–6.10 (pp. 124–125); the modulus `M` times all real places.
+For a nonzero ideal `M`, the ray class group modulo `M · ∞` is finite, its identity class consists
+of the `(α)` with `α ≡ 1 (mod M)` positive under every real embedding, and there is one `κ > 0`
+with `i_C(t) = κ t + O(t^{1-1/n})` for every ray class `C`. -/
 theorem X41 (M : Ideal (𝓞 K)) (hM : M ≠ ⊥) :
-    Finite (RayClassGroup (marcusModulus K M hM)) ∧
-      (∀ J : integralIdealsPrimeTo (marcusModulus K M hM),
-        idealClass (marcusModulus K M hM) J = 1 ↔
+    Finite (RayClassGroup (allRealPlacesModulus K M hM)) ∧
+      (∀ J : integralIdealsPrimeTo (allRealPlacesModulus K M hM),
+        idealClass (allRealPlacesModulus K M hM) J = 1 ↔
           ∃ α : 𝓞 K, α - 1 ∈ M ∧ (∀ σ : K →+* ℝ, 0 < σ (α : K)) ∧
             (J : Ideal (𝓞 K)) = Ideal.span {α}) ∧
-      ∃ κ : ℝ, 0 < κ ∧ ∀ c : RayClassGroup (marcusModulus K M hM),
-        (fun t : ℝ ↦ (rayClassIdealCountingFunction (marcusModulus K M hM) c t : ℝ) - κ * t)
+      ∃ κ : ℝ, 0 < κ ∧ ∀ c : RayClassGroup (allRealPlacesModulus K M hM),
+        (fun t : ℝ ↦ (rayClassIdealCountingFunction (allRealPlacesModulus K M hM) c t : ℝ) - κ * t)
           =O[atTop] fun t ↦ t ^ (1 - (finrank ℚ K : ℝ)⁻¹) := by
   refine ⟨inferInstance, fun J ↦ ?_, rayClassIdealMainTerm _, rayClassIdealMainTerm_pos _,
     fun c ↦ isBigO_rayClassIdealCountingFunction_sub _ c⟩
@@ -379,9 +380,10 @@ theorem X41 (M : Ideal (𝓞 K)) (hM : M ≠ ⊥) :
   · rintro ⟨α, h1, h2, h3⟩
     exact ⟨α, h1, fun w _ ↦ h2 w.1 w.2, h3⟩
 
-/-- **`X41`** — Marcus, Exercise 6.13 (p. 126), for every modulus.
-For any modulus `𝔪` (a nonzero ideal and any set of real places), the ray class group is finite
-and every ray class `C` has `i_C(t) = κ_𝔪 t + O(t^{1-1/n})` with the same `κ_𝔪 > 0`. -/
+/-- **`X41.a`** — Marcus, Ex. 6.6–6.10 (pp. 124–125); every modulus.
+For any modulus `𝔪` (a nonzero ideal and any set of real places, possibly empty), the ray class
+group is finite and every ray class `C` has `i_C(t) = κ_𝔪 t + O(t^{1-1/n})` with the same
+`κ_𝔪 > 0`. -/
 theorem X41.a (𝔪 : Modulus K) :
     Finite (RayClassGroup 𝔪) ∧ 0 < rayClassIdealMainTerm 𝔪 ∧
       ∀ c : RayClassGroup 𝔪,
@@ -390,7 +392,7 @@ theorem X41.a (𝔪 : Modulus K) :
   ⟨inferInstance, rayClassIdealMainTerm_pos 𝔪,
     fun c ↦ isBigO_rayClassIdealCountingFunction_sub 𝔪 c⟩
 
-/-- **`X43`** — Marcus, Exercise 6.13 (p. 126), the case `R = ℤ` (corrected count).
+/-- **`X43`** — Marcus, Ex. 6.13 (p. 126); the corrected count (see the transcription issue).
 For `m ≥ 1` and any residue `a`, the number of integers `1 ≤ k ≤ t` with `k ≡ a (mod m)` is
 `t/m + O(1)`. -/
 theorem X43 (m : ℕ) (hm : 0 < m) (a : ℕ) :
@@ -417,7 +419,7 @@ theorem X43 (m : ℕ) (hm : 0 < m) (a : ℕ) :
     _ ≤ |(C : ℝ) - ⌊t⌋₊ / m| + |(⌊t⌋₊ : ℝ) / m - t / m| := abs_add_le _ _
     _ ≤ 2 := by linarith
 
-/-- **`X43`** — Marcus, Exercise 6.13 (p. 126), as transcribed: the claim fails for `m ≥ 2`.
+/-- **`X43.a`** — Marcus, Ex. 6.13 (p. 126); the transcribed count fails for every `m ≥ 2`.
 The count of `X43` is **not** `t/φ(m) + O(1)`, for any residue `a`. -/
 theorem X43.a (m : ℕ) (hm : 2 ≤ m) (a : ℕ) :
     ¬ (fun t : ℝ ↦ (Nat.card {k : ℕ // 1 ≤ k ∧ (k : ℝ) ≤ t ∧ k ≡ a [MOD m]} : ℝ) -
@@ -441,8 +443,9 @@ theorem X43.a (m : ℕ) (hm : 2 ≤ m) (a : ℕ) :
   have := le_abs_self (c * t)
   linarith [le_abs_self B]
 
-/-- **`X43`** — Marcus, Exercise 6.11 (p. 126): for `R = ℤ` and `m ≠ 0`, the ray class group
-`G⁺_(m)` (modulus `(m)·∞`) is isomorphic to `(ℤ/m)ˣ`, the class of `I` going to `‖I‖ mod m`. -/
+/-- **`X43.b`** — Marcus, Ex. 6.13 (p. 126); extra result: the ray class groups of `ℚ`.
+For `R = ℤ` and `m ≠ 0`, the ray class group modulo `(m)·∞` is isomorphic to `(ℤ/m)ˣ`, the class
+of `I` going to `‖I‖ mod m`. -/
 theorem X43.b (m : ℕ) (hm : m ≠ 0) :
     Nonempty (RayClassGroup (ratModulus m hm) ≃* (ZMod m)ˣ) ∧
       ∀ I : integralIdealsPrimeTo (ratModulus m hm),
@@ -450,16 +453,17 @@ theorem X43.b (m : ℕ) (hm : m ≠ 0) :
           Ideal.absNorm (I : Ideal (𝓞 ℚ)) :=
   ⟨⟨ratModulusEquivZMod m hm⟩, fun I ↦ coe_ratModulusEquivZMod_idealClass m hm I⟩
 
-/-- **`X43`** — Marcus, Exercise 6.13 (p. 126), the node's title: Dirichlet's theorem.
+/-- **`X43.c`** — Marcus, Ex. 6.13 (p. 126); Dirichlet's theorem, named in the node's title.
 For `a` prime to `m ≠ 0` there are infinitely many primes `p ≡ a (mod m)` (Mathlib's proof). -/
 theorem X43.c {m a : ℕ} (hm : m ≠ 0) (ha : a.Coprime m) :
     Set.Infinite {p : ℕ | p.Prime ∧ p ≡ a [MOD m]} :=
   Nat.infinite_setOfPred_prime_and_modEq hm ha
 
 variable {K} in
-/-- **`X44`** — Marcus, Exercises 6.14–6.15 as listed (pp. 126–127): the totient of an ideal.
-With `Φ(I) = |(R/I)ˣ|`: `Φ(IJ) = Φ(I) Φ(J)` when `I + J = R`; `Φ(P^k) = ‖P‖^{k-1} (‖P‖ - 1)` for a nonzero prime `P` and
-`k ≥ 1`; and for `I ≠ 0` the divisors of `I` form a finite set with `Σ_{D ∣ I} Φ(D) = ‖I‖`. -/
+/-- **`X44`** — Marcus, Ex. 6.14–6.15 (pp. 126–127); the totient of an ideal.
+With `Φ(I) = |(R/I)ˣ|`: `Φ(IJ) = Φ(I) Φ(J)` when `I + J = R`; `Φ(P^k) = ‖P‖^{k-1} (‖P‖ - 1)`
+for a nonzero prime `P` and `k ≥ 1`; and for `I ≠ 0` the divisors of `I` form a finite set with
+`Σ_{D ∣ I} Φ(D) = ‖I‖`. -/
 theorem X44 :
     (∀ I J : Ideal (𝓞 K), I ⊔ J = ⊤ → idealTotient (I * J) = idealTotient I * idealTotient J) ∧
       (∀ P : Ideal (𝓞 K), P.IsPrime → P ≠ ⊥ → ∀ k : ℕ, 1 ≤ k →
@@ -471,7 +475,7 @@ theorem X44 :
   ⟨fun _ _ h ↦ idealTotient_mul h, fun _ hP hP0 _ hk ↦ idealTotient_prime_pow hP hP0 hk,
     fun I hI ↦ ⟨exists_finset_dvd hI, sum_idealTotient_dvd I hI⟩⟩
 
-/-- **`X44`** — Marcus, Exercises 6.14–6.15 as listed (pp. 126–127): the product formula.
+/-- **`X44.a`** — Marcus, Ex. 6.14–6.15 (pp. 126–127); extra result: the product formula.
 `Φ(I) = ‖I‖ ∏_{P ∣ I} (1 - 1/‖P‖)` for `I ≠ 0`, over the nonzero primes dividing `I`. -/
 theorem X44.a {I : Ideal (𝓞 K)} (hI : I ≠ ⊥) :
     (∃ S : Finset (HeightOneSpectrum (𝓞 K)), ∀ v, v ∈ S ↔ v.asIdeal ∣ I) ∧

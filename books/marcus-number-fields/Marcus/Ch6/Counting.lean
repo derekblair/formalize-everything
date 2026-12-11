@@ -8,11 +8,12 @@ import TauCeti.NumberTheory.NumberField.Global.RayClass.MainTerm
 
 * `T39`, `T39.C`: `i_C(t)/t → κ` and `i(t)/t → hκ` (Mathlib's `NumberField.Ideal` limits);
 * `T40`, `T41`: `i_C(t) = κ t + O(t^{1-1/n})` and `i(t) = hκ t + O(t^{1-1/n})` (TauCeti's
-  ray-class and ideal-counting asymptotics, at the trivial modulus); the exponent `1 - 1/n` is
-  exactly Marcus's;
-* `C6.L1`: `D₁` is bounded, Jordan measurable, of volume `2^r π^s reg` (and Marcus's group
-  lemma on coset representatives);
-* `C6.L2`: lattice points in `t^{1/n} D₁` (and Marcus's general Lemma 2);
+  ray-class and ideal-counting asymptotics, at the trivial modulus); TauCeti's error exponent is
+  exactly the dossier's `1 - 1/n`;
+* `C6.L1`: `D₁` is bounded, Jordan measurable, of volume `2^r π^s reg` (and, as an extra result,
+  a group lemma on coset representatives);
+* `C6.L2`: lattice points in `t^{1/n} D₁` (and, as an extra result, the same count for a bounded
+  set with Lipschitz-parametrizable boundary in any finite-dimensional real normed space);
 * `C6.L3`: the cells meeting the boundary of `t^{1/n} D₁` have total volume `O(t^{1-1/n})`.
 -/
 
@@ -47,7 +48,7 @@ theorem kappa_eq_residue_div : kappa K = dedekindZeta_residue K / classNumber K 
   have hh : (classNumber K : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (classNumber_ne_zero K)
   rw [← h, mul_div_cancel_left₀ _ hh]
 
-theorem kappa_eq_book : kappa K = 2 ^ (numRealEmbeddings K + numComplexPairs K) *
+theorem kappa_eq_two_pow_add : kappa K = 2 ^ (numRealEmbeddings K + numComplexPairs K) *
     π ^ numComplexPairs K * regulator K / (numRootsOfUnity K * Real.sqrt |(discr K : ℝ)|) := by
   rw [kappa, pow_add, mul_pow]
   ring
@@ -72,8 +73,8 @@ theorem tendsto_div_of_isBigO {f : ℝ → ℝ} {κ : ℝ}
   field_simp
   ring
 
-/-- Marcus's coset-representative predicate: every coset `g S` contains exactly one point of
-`D`. -/
+/-- `D` is a set of coset representatives for `S`: every coset `g S` contains exactly one point
+of `D`. -/
 def IsCosetReps {G : Type*} [CommGroup G] (S : Subgroup G) (D : Set G) : Prop :=
   ∀ g : G, ∃! d : G, d ∈ D ∧ g * d⁻¹ ∈ S
 
@@ -108,7 +109,7 @@ theorem T40 (C : ClassGroup (𝓞 K)) :
   · rw [classIdealCount_eq]
   · rw [kappa_eq_residue_div, classNumber, Nat.card_eq_fintype_card]
 
-/-- **`T39`** — Marcus, Theorem 39 (p. 111), as printed in the second edition.
+/-- **`T39.a`** — Marcus, Theorem 39 (p. 112); extra result: an `O`-form implying the limit.
 There is one constant `κ`, the same for every ideal class `C`, with
 `i_C(t) = κ t + O(t^{1-1/n})`. -/
 theorem T39.a : ∃ κ : ℝ, ∀ C : ClassGroup (𝓞 K),
@@ -116,15 +117,15 @@ theorem T39.a : ∃ κ : ℝ, ∀ C : ClassGroup (𝓞 K),
       fun t ↦ t ^ (1 - (finrank ℚ K : ℝ)⁻¹) :=
   ⟨kappa K, T40 K⟩
 
-/-- **`T40`** — Marcus, Theorem 40 (p. 123 of the second edition).
-The constant of Theorem 39 is `κ = 2^{r+s} π^s reg(R) / (w √|disc R|)`: any `κ'` with
-`i_C(t) = κ' t + O(t^{1-1/n})` for some class `C` equals this value. -/
+/-- **`T40.a`** — Marcus, Theorem 40 (p. 121); extra result: the estimate determines `κ`.
+Any `κ'` with `i_C(t) = κ' t + O(t^{1-1/n})` for some class `C` equals
+`2^{r+s} π^s reg(R) / (w √|disc R|)`, which is `κ` written differently. -/
 theorem T40.a (C : ClassGroup (𝓞 K)) (κ' : ℝ)
     (h : (fun t : ℝ ↦ (classIdealCount K C t : ℝ) - κ' * t) =O[atTop]
       fun t ↦ t ^ (1 - (finrank ℚ K : ℝ)⁻¹)) :
     κ' = 2 ^ (numRealEmbeddings K + numComplexPairs K) * π ^ numComplexPairs K * regulator K /
       (numRootsOfUnity K * Real.sqrt |(discr K : ℝ)|) := by
-  rw [← kappa_eq_book]
+  rw [← kappa_eq_two_pow_add]
   exact tendsto_nhds_unique (tendsto_div_of_isBigO K h) (T39 K C)
 
 /-- **`T39.C`** — Marcus, Corollary to Theorem 39 (p. 112), limit form.
@@ -183,9 +184,10 @@ theorem C6.L1 :
       ENNReal.ofReal_pow (by norm_num), ENNReal.ofReal_pow Real.pi_pos.le,
       ← NNReal.coe_real_pi, ENNReal.ofReal_coe_nnreal, ENNReal.ofReal_ofNat]
 
-/-- **`C6.L1`** — Marcus, Lemma 1 (p. 115) as printed: if `f : G → G'` is a homomorphism of
-abelian groups carrying the subgroup `S` isomorphically onto `S'`, and `D'` is a set of coset
-representatives for `S'` in `G'`, then `f⁻¹(D')` is a set of coset representatives for `S`. -/
+/-- **`C6.L1.a`** — Marcus, Lemma 1 (p. 116); extra result: a group lemma on coset representatives.
+If `f : G → G'` is a homomorphism of abelian groups carrying the subgroup `S` bijectively onto
+`S'`, and `D'` is a set of coset representatives for `S'` in `G'`, then `f⁻¹(D')` is a set of
+coset representatives for `S` in `G`. -/
 theorem C6.L1.a {G G' : Type*} [CommGroup G] [CommGroup G'] (f : G →* G') (S : Subgroup G)
     (S' : Subgroup G') (hmap : S.map f = S') (hinj : Set.InjOn f S) (D' : Set G')
     (hD' : IsCosetReps S' D') : IsCosetReps S (f ⁻¹' D') := by
@@ -236,23 +238,23 @@ theorem C6.L2 (L : Submodule ℤ (mixedSpace K)) [DiscreteTopology L] [IsZLattic
     rw [← Real.rpow_natCast, ← Real.rpow_mul ht.le, Nat.cast_sub finrank_pos, Nat.cast_one,
       inv_mul_eq_div, sub_div, div_self (Nat.cast_ne_zero.mpr finrank_pos.ne'), one_div]
 
-/-- **`C6.L2`** — Marcus, Lemma 2 (p. 116) as printed: for a full lattice `Λ` in a real
-finite-dimensional space of dimension `n` and a bounded `B` whose boundary is
-`(n-1)`-Lipschitz parametrizable (Marcus's sense, `C6.D6.a`),
-`|Λ ∩ a B| = vol(B)/vol(ℝⁿ/Λ) · aⁿ + O(a^{n-1})`. -/
+/-- **`C6.L2.a`** — Marcus, Lemma 2 (p. 119); extra result: the general lattice-point count.
+For a full lattice `Λ` in a real normed space of dimension `n`, a Haar measure `μ`, and a bounded
+`B` whose boundary is `(n-1)`-Lipschitz parametrizable (Euclidean cubes, `C6.D6.a`),
+`|Λ ∩ a B| = μ(B)/covol(Λ) · aⁿ + O(a^{n-1})`. -/
 theorem C6.L2.a {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (L : Submodule ℤ E) [DiscreteTopology L]
     [IsZLattice ℝ L] (μ : Measure E) [μ.IsAddHaarMeasure] {B : Set E} (hB : IsBounded B)
-    (hfr : MarcusLipschitzParametrizable (finrank ℝ E - 1) (frontier B)) :
+    (hfr : EuclideanLipschitzParametrizable (finrank ℝ E - 1) (frontier B)) :
     (fun a : ℝ ↦ ((a • B ∩ (L : Set E)).ncard : ℝ) -
         (μ B).toReal / ZLattice.covolume L μ * a ^ finrank ℝ E) =O[atTop]
       fun a ↦ a ^ (finrank ℝ E - 1) := by
   have h := TauCeti.isBigO_ncard_smul_inter_sub (L := L) (μ := μ) hB
-    (marcusLipschitzParametrizable_iff.mp hfr)
+    (euclideanLipschitzParametrizable_iff.mp hfr)
   simpa only [measureReal_def] using h
 
 open scoped Classical in
-/-- **`C6.L3`** — Marcus, Lemma 3 (p. 122), second clause.
+/-- **`C6.L3`** — Marcus, Lemma 3 (p. 122); the volume clause.
 For every discrete subgroup `L` of `ℝ^r × ℂ^s` and every bounded cell `F`, the union of the cells
 `ℓ + F` (`ℓ ∈ L`) meeting the boundary of `t^{1/n} D₁` has volume `O(t^{1-1/n})`. -/
 theorem C6.L3 (L : AddSubgroup (mixedSpace K)) [DiscreteTopology L] {F : Set (mixedSpace K)}
@@ -303,12 +305,12 @@ theorem C6.L3 (L : AddSubgroup (mixedSpace K)) [DiscreteTopology L] {F : Set (mi
     _ = A * (volume F).toReal * c ^ (finrank ℝ (mixedSpace K) - 1) := by ring
 
 open scoped Classical in
-/-- **`C6.L3`** — Marcus, Lemma 3 (p. 122), the boundary of `D₁` (Marcus pp. 117–121):
-`∂D₁` is `(n-1)`-Lipschitz parametrizable in Marcus's sense. -/
+/-- **`C6.L3.a`** — Marcus, Lemma 3 (p. 122); a Lipschitz bound on `∂D₁`.
+`∂D₁` is `(n-1)`-Lipschitz parametrizable (Euclidean cubes, `C6.D6.a`). -/
 theorem C6.L3.a :
-    MarcusLipschitzParametrizable (finrank ℝ (mixedSpace K) - 1)
+    EuclideanLipschitzParametrizable (finrank ℝ (mixedSpace K) - 1)
       (frontier (fundamentalCone.normLeOne K)) :=
-  marcusLipschitzParametrizable_iff.mpr
+  euclideanLipschitzParametrizable_iff.mpr
     (fundamentalCone.isLipschitzParametrizable_frontier_normLeOne K)
 
 end Marcus

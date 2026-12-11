@@ -1,15 +1,14 @@
 import Marcus.Ch6.Defs
 
 /-!
-# Marcus, Chapter 6 — the regulator (`X42`, and the determinant part of Theorem 41)
+# Marcus, Chapter 6 — the regulator (`X42`, and extra results on the regulator)
 
 * `X42`: `|det|` of the `(r+s-1)`-minor of the logarithmic matrix does not depend on the
-  fundamental system of units nor on the omitted column; `X42.a` (Marcus's exercise on the
-  regulator of an arbitrary family of units): `reg(u) = [U : ⟨u, W⟩] · reg(R)`, and
-  `reg(u) ≠ 0` exactly when `⟨u⟩` has finite index in `U`.
-* `T41.a`: for any family `v₁, …, v_{r+s-1}` spanning the log lattice `Λ_U` over `ℤ`, `reg(R)` is
-  the absolute value of the determinant obtained by deleting any column (Marcus's Theorem 41,
-  second part, in the second edition).
+  fundamental system of units nor on the omitted column; `X42.a` (extra result, the regulator of
+  an arbitrary family of units): `reg(u) = [U : ⟨u, W⟩] · reg(R)`, and `reg(u) ≠ 0` exactly when
+  `⟨u⟩` has finite index in `U`.
+* `T41.a` (extra result): for any family `v₁, …, v_{r+s-1}` spanning the log lattice `Λ_U` over
+  `ℤ`, `reg(R)` is the absolute value of the determinant obtained by deleting any column.
 -/
 
 open NumberField NumberField.InfinitePlace NumberField.Units
@@ -48,7 +47,7 @@ open Aux.ch6
 variable (K : Type*) [Field K] [NumberField K]
 
 open scoped Classical in
-/-- **`X42`** — Marcus, Exercise 6.11 (pp. 125–126).
+/-- **`X42`** — Marcus, Ex. 6.11 (pp. 125–126).
 For any two fundamental systems of units `u`, `v`, any omitted places `w₁`, `w₂` and any
 indexings, the two `(r+s-1)`-minors of the logarithmic matrices have the same `|det|`, namely
 `reg(K)`. -/
@@ -61,10 +60,10 @@ theorem X42 (u v : Fin (rank K) → (𝓞 K)ˣ) (hu : IsFundamentalSystem K u)
   exact ⟨rfl, rfl⟩
 
 open scoped Classical in
-/-- **`X42`** — Marcus, Exercise 6.11 (pp. 125–126), for an arbitrary family of `r+s-1` units `u`
-(Marcus's exercise on `reg(u)`): `reg(u) = [U : ⟨u⟩ W] · reg(K)` (the index is `0` when infinite),
-and `reg(u) ≠ 0` exactly when `⟨u⟩` has finite index in `U`. Here `reg(u)` is Mathlib's
-`regOfFamily u`, the `|det|` of any `(r+s-1)`-minor of the log matrix of `u`. -/
+/-- **`X42.a`** — Marcus, Ex. 6.11 (pp. 125–126); extra result: any family `u` of `r+s-1` units.
+`reg(u) = [U : ⟨u⟩ W] · reg(K)` (the index is `0` when infinite), and `reg(u) ≠ 0` exactly when
+`⟨u⟩` has finite index in `U`. Here `reg(u)` is Mathlib's `regOfFamily u`, the `|det|` of any
+`(r+s-1)`-minor of the log matrix of `u`. -/
 theorem X42.a (u : Fin (rank K) → (𝓞 K)ˣ) :
     regOfFamily u = (Subgroup.closure (Set.range u) ⊔ torsion K).index * regulator K ∧
       (regOfFamily u ≠ 0 ↔ (Subgroup.closure (Set.range u)).FiniteIndex) ∧
@@ -75,7 +74,7 @@ theorem X42.a (u : Fin (rank K) → (𝓞 K)ˣ) :
   rw [← regOfFamily_div_regulator u, div_mul_cancel₀ _ (regulator_ne_zero K)]
 
 open scoped Classical in
-/-- **`T41`** — Marcus, Theorem 41 (second edition, p. 124), second part.
+/-- **`T41.a`** — Marcus, Theorem 41 (p. 121); extra result on the regulator.
 If `v₁, …, v_{r+s-1}` lie in the log lattice `Λ_U` (each `vᵢ` is the log vector of a unit) and span
 it over `ℤ`, then for every omitted place `w'`, `reg(K)` is `|det|` of the matrix of the `vᵢ`
 with the column of `w'` deleted. -/

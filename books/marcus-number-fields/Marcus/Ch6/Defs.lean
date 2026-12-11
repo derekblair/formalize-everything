@@ -6,8 +6,8 @@ import TauCeti.NumberTheory.GeometryOfNumbers.LatticePointCount
 /-!
 # Marcus, Chapter 6 — definitions (`C6.D1` … `C6.D7`)
 
-The objects Marcus introduces in Chapter 6 (*The distribution of ideals in a number ring*), each
-with a correspondence theorem tying it to Mathlib/TauCeti:
+The definitions `C6.D1`–`C6.D7` of the dossier for Chapter 6 (*The Distribution of Ideals in a
+Number Ring*), each with a correspondence theorem tying it to Mathlib/TauCeti:
 
 * `C6.D1` the counting functions `i_C(t)` and `i(t)`;
 * `C6.D2` the regulator `reg(R)` (Mathlib's `NumberField.Units.regulator`);
@@ -15,10 +15,11 @@ with a correspondence theorem tying it to Mathlib/TauCeti:
 * `C6.D4` the extended logarithm on `(ℝ*)^r × (ℂ*)^s` and the norm `N(x)` on the mixed space;
 * `C6.D5` the fundamental domain `D` for the unit action and `D₁` (Mathlib's `fundamentalCone`
   and `normLeOne`);
-* `C6.D6` the coordinate bound on `D₁` and Lipschitz parametrizability;
+* `C6.D6` the coordinate bound on `D₁` (and, as an extra result, two equivalent forms of
+  Lipschitz parametrizability);
 * `C6.D7` the union of lattice cells meeting the boundary of a set.
 
-Marcus works in `ℝⁿ = ℝ^r × ℂ^s`; the Lean counterpart is Mathlib's `mixedSpace K =
+The dossier's `ℝⁿ = ℝ^r × ℂ^s` is Mathlib's `mixedSpace K =
 ({w // IsReal w} → ℝ) × ({w // IsComplex w} → ℂ)` with its Lebesgue measure.
 -/
 
@@ -35,12 +36,13 @@ variable (K : Type*) [Field K] [NumberField K]
 
 /-! ### Counting functions -/
 
-/-- Marcus's `i_C(t)`: the number of nonzero ideals of `𝓞 K` in the class `C` with norm `≤ t`. -/
+/-- The count `i_C(t)` of `C6.D1`: the number of nonzero ideals of `𝓞 K` in the class `C` with
+norm `≤ t`. -/
 noncomputable def classIdealCount (C : ClassGroup (𝓞 K)) (t : ℝ) : ℕ :=
   Nat.card {I : (Ideal (𝓞 K))⁰ //
     (Ideal.absNorm (I : Ideal (𝓞 K)) : ℝ) ≤ t ∧ ClassGroup.mk0 I = C}
 
-/-- Marcus's `i(t)`: the number of nonzero ideals of `𝓞 K` with norm `≤ t`. -/
+/-- The count `i(t)` of `C6.D1`: the number of nonzero ideals of `𝓞 K` with norm `≤ t`. -/
 noncomputable def idealCount (t : ℝ) : ℕ :=
   Nat.card {I : (Ideal (𝓞 K))⁰ // (Ideal.absNorm (I : Ideal (𝓞 K)) : ℝ) ≤ t}
 
@@ -63,17 +65,17 @@ theorem classIdealCount_eq_card_filter (C : ClassGroup (𝓞 K)) (t : ℝ) :
 
 /-! ### Signature, roots of unity and `κ` -/
 
-/-- Marcus's `r`: the number of embeddings of `K` into `ℂ` with real image. -/
+/-- `r`: the number of embeddings of `K` into `ℂ` with real image. -/
 noncomputable def numRealEmbeddings : ℕ := Nat.card {φ : K →+* ℂ // ComplexEmbedding.IsReal φ}
 
-/-- Marcus's `s`: half the number of non-real embeddings of `K` into `ℂ`. -/
+/-- `s`: half the number of non-real embeddings of `K` into `ℂ`. -/
 noncomputable def numComplexPairs : ℕ :=
   Nat.card {φ : K →+* ℂ // ¬ ComplexEmbedding.IsReal φ} / 2
 
-/-- Marcus's `w = |W_K|`: the number of roots of unity in `K`. -/
+/-- `w = |W_K|` (`C6.D3`): the number of roots of unity in `K`. -/
 noncomputable def numRootsOfUnity : ℕ := Nat.card {x : K // ∃ n : ℕ, 0 < n ∧ x ^ n = 1}
 
-/-- Marcus's constant `κ = 2^r (2π)^s reg(R) / (w √|disc R|)`. -/
+/-- The constant `κ = 2^r (2π)^s reg(R) / (w √|disc R|)` of `C6.D3`. -/
 noncomputable def kappa : ℝ :=
   2 ^ numRealEmbeddings K * (2 * π) ^ numComplexPairs K * regulator K /
     (numRootsOfUnity K * Real.sqrt |(discr K : ℝ)|)
@@ -110,8 +112,8 @@ theorem numRootsOfUnity_eq_torsionOrder : numRootsOfUnity K = torsionOrder K := 
 
 /-! ### Fundamental systems of units and the logarithmic matrix -/
 
-/-- Marcus's fundamental system of units: every unit is uniquely a root of unity times a product
-of integer powers of the `u i`. -/
+/-- A fundamental system of units: every unit is uniquely a root of unity times a product of
+integer powers of the `u i`. -/
 def IsFundamentalSystem (u : Fin (rank K) → (𝓞 K)ˣ) : Prop :=
   ∀ x : (𝓞 K)ˣ, ∃! ζk : torsion K × (Fin (rank K) → ℤ), x = ζk.1 * ∏ i, u i ^ ζk.2 i
 
@@ -126,8 +128,9 @@ noncomputable def logMinor (u : Fin (rank K) → (𝓞 K)ˣ) (w' : InfinitePlace
   Matrix.of fun i w ↦ (mult w.val : ℝ) * Real.log (w.val (u (e i) : K))
 
 open scoped Classical in
-/-- Marcus's `(r+s) × (r+s)` matrix `M` (p. 123): the log vectors of the units `u` in all rows but
-one, and `(1, …, 1, 2, …, 2) = (mult w)_w` in the remaining row (the row of `w'`). -/
+/-- The `(r+s) × (r+s)` matrix with the log vectors of the units `u` in all rows but one and
+`(mult w)_w = (1, …, 1, 2, …, 2)` in the remaining row (the row of `w'`); used in the extra
+result `C6.D2.b`. -/
 noncomputable def logMatrix (u : Fin (rank K) → (𝓞 K)ˣ) (w' : InfinitePlace K)
     (e : {w // w ≠ w'} ≃ Fin (rank K)) : Matrix (InfinitePlace K) (InfinitePlace K) ℝ :=
   Matrix.of fun i w ↦
@@ -184,7 +187,7 @@ theorem C6.D2 (u : Fin (rank K) → (𝓞 K)ˣ) (hu : IsFundamentalSystem K u)
   rw [← regOfFamily_eq_regulator K hu.exists, regOfFamily_eq_det u w' e]
   rfl
 
-/-- **`C6.D2`** — Marcus, Definition [6.D2] (p. 112), the degenerate case.
+/-- **`C6.D2.a`** — Marcus, Definition [6.D2] (p. 112); the degenerate case.
 When `r + s - 1 = 0` the regulator is `1`. -/
 theorem C6.D2.a (h : rank K = 0) : regulator K = 1 := by
   classical
@@ -193,8 +196,8 @@ theorem C6.D2.a (h : rank K = 0) : regulator K = 1 := by
   rw [regulator_eq_det', Matrix.det_eq_one_of_card_eq_zero hcard, abs_one]
 
 open scoped Classical in
-/-- **`C6.D2`** — Marcus, Definition [6.D2] (p. 112), Marcus's normalisation on p. 123.
-`reg(K) = |det M| / n` where `M` has the log vectors of a fundamental system in all rows but one
+/-- **`C6.D2.b`** — Marcus, Definition [6.D2] (p. 112); extra result: an equivalent normalisation.
+`reg(K) = |det M| / n`, where `M` has the log vectors of a fundamental system in all rows but one
 and `(1, …, 1, 2, …, 2)` in the remaining row. -/
 theorem C6.D2.b (u : Fin (rank K) → (𝓞 K)ˣ) (hu : IsFundamentalSystem K u)
     (w' : InfinitePlace K) (e : {w // w ≠ w'} ≃ Fin (rank K)) :
@@ -206,8 +209,8 @@ theorem C6.D2.b (u : Fin (rank K) → (𝓞 K)ˣ) (hu : IsFundamentalSystem K u)
   rfl
 
 /-- **`C6.D3`** — Marcus, Definition [6.D3] (p. 112).
-Marcus's `κ` (with `r`, `s` counted by embeddings and `w` the number of roots of unity in `K`)
-equals Mathlib's expression in `nrRealPlaces`, `nrComplexPlaces`, `torsionOrder`, and `h κ` is
+`κ` (with `r`, `s` counted by embeddings and `w` the number of roots of unity in `K`) equals
+Mathlib's expression in `nrRealPlaces`, `nrComplexPlaces`, `torsionOrder`, and `h κ` is
 the residue `dedekindZeta_residue K`. -/
 theorem C6.D3 :
     kappa K = 2 ^ nrRealPlaces K * (2 * π) ^ nrComplexPlaces K * regulator K /
@@ -225,13 +228,13 @@ namespace Aux.ch6
 
 /-! ### The extended logarithm and the norm on the mixed space -/
 
-/-- Marcus's extended logarithm `log : (ℝ*)^r × (ℂ*)^s → ℝ^{r+s}` (p. 114): its component at the
+/-- The extended logarithm `Log : (ℝ*)^r × (ℂ*)^s → ℝ^{r+s}` of `C6.D4`: its component at the
 place `w` is `log |x_w|` at a real place and `2 log |z_w|` at a complex place. -/
 noncomputable def extLog (x : mixedSpace K) : InfinitePlace K → ℝ :=
   fun w ↦ (mult w : ℝ) * Real.log (normAtPlace w x)
 
 open scoped Classical in
-/-- Marcus's norm `N(x) = x₁ ⋯ x_r |z₁|² ⋯ |z_s|²` on `ℝ^r × ℂ^s` (p. 114). -/
+/-- The norm `N(x) = x₁ ⋯ x_r |z₁|² ⋯ |z_s|²` on `ℝ^r × ℂ^s` (`C6.D4`). -/
 noncomputable def specialNorm (x : mixedSpace K) : ℝ :=
   (∏ w, x.1 w) * ∏ w, ‖x.2 w‖ ^ 2
 
@@ -273,12 +276,13 @@ theorem sum_extLog_unit (u : (𝓞 K)ˣ) : ∑ w, extLog K (mixedEmbedding K (u 
   simp_rw [extLog_unit]
   exact sum_mult_mul_log u
 
-/-! ### Marcus's fundamental domain -/
+/-! ### The fundamental domain `D` -/
 
-/-- Marcus's fundamental domain `D` (p. 115) built from a family of units `u`: the points of
-`(ℝ*)^r × (ℂ*)^s` whose extended logarithm lies in `F ⊕ ℝ v`, where `F` is the half-open
-parallelotope `{∑ aᵢ log uᵢ : 0 ≤ aᵢ < 1}` and `v = (1, …, 1, 2, …, 2)`. -/
-def marcusDomain (u : Fin (rank K) → (𝓞 K)ˣ) : Set (mixedSpace K) :=
+/-- The domain `D` of `C6.D5` built from a family of units `u` (a fundamental domain for the unit
+action when `u` is a fundamental system): the points of `(ℝ*)^r × (ℂ*)^s` whose extended
+logarithm lies in `F ⊕ ℝ v`, where `F` is the half-open parallelotope
+`{∑ aᵢ Log uᵢ : 0 ≤ aᵢ < 1}` and `v = (1, …, 1, 2, …, 2)`. -/
+def logDomain (u : Fin (rank K) → (𝓞 K)ˣ) : Set (mixedSpace K) :=
   {x | (∀ w, normAtPlace w x ≠ 0) ∧ ∃ a : Fin (rank K) → ℝ, (∀ i, a i ∈ Set.Ico (0 : ℝ) 1) ∧
     ∃ c : ℝ, extLog K x = (∑ i, a i • extLog K (mixedEmbedding K (u i : K))) +
       c • fun w ↦ (mult w : ℝ)}
@@ -305,7 +309,7 @@ private theorem sum_combination (u : Fin (rank K) → (𝓞 K)ˣ) (a : Fin (rank
   rw [Finset.sum_add_distrib, Finset.sum_comm, ← Finset.mul_sum, ← Nat.cast_sum, sum_mult_eq]
   simp [← Finset.mul_sum, sum_extLog_unit]
 
-theorem marcusDomain_fundSystem : marcusDomain K (fundSystem K) = fundamentalCone K := by
+theorem logDomain_fundSystem : logDomain K (fundSystem K) = fundamentalCone K := by
   classical
   set B := (basisUnitLattice K).ofZLatticeBasis ℝ (unitLattice K) with hB
   have hBw : ∀ i (w : {w : InfinitePlace K // w ≠ dirichletUnitTheorem.w₀}),
@@ -358,9 +362,10 @@ theorem marcusDomain_fundSystem : marcusDomain K (fundSystem K) = fundamentalCon
 end Aux.ch6
 
 /-- **`C6.D4`** — Marcus, Definition [6.D4] (p. 113).
-Marcus's norm `N` on `ℝ^r × ℂ^s` has `|N(x)| = ∏_w ‖x‖_w^{mult w}` (Mathlib's
+The norm `N` on `ℝ^r × ℂ^s` has `|N(x)| = ∏_w ‖x‖_w^{mult w}` (Mathlib's
 `mixedEmbedding.norm`) and `|N(α)| = ‖(α)‖` on algebraic integers; the extended logarithm is
-multiplicative on `(ℝ*)^r × (ℂ*)^s`, sums to `log |N(x)|`, and on units gives `mult w · log w(u)`. -/
+multiplicative on `(ℝ*)^r × (ℂ*)^s`, sums to `log |N(x)|`, and on units gives
+`mult w · log w(u)`. -/
 theorem C6.D4 :
     (∀ x : mixedSpace K, |specialNorm K x| = mixedEmbedding.norm x) ∧
     (∀ a : 𝓞 K, |specialNorm K (mixedEmbedding K (a : K))| = Ideal.absNorm (Ideal.span {a})) ∧
@@ -374,23 +379,23 @@ theorem C6.D4 :
     fun x hx ↦ by rw [sum_extLog K hx, abs_specialNorm], extLog_unit K⟩
 
 /-- **`C6.D5`** — Marcus, Definition [6.D5] (p. 114).
-Marcus's domain `D = {x ∈ (ℝ*)^r × (ℂ*)^s : log x ∈ F ⊕ ℝ(1,…,2)}`, built from Mathlib's
+The domain `D = {x ∈ (ℝ*)^r × (ℂ*)^s : Log x ∈ F ⊕ ℝ(1,…,1,2,…,2)}`, built from Mathlib's
 fundamental system of units, is Mathlib's `fundamentalCone K`, and
 `D₁ = {x ∈ D : |N(x)| ≤ 1}` is Mathlib's `normLeOne K`. -/
 theorem C6.D5 :
-    marcusDomain K (fundSystem K) = fundamentalCone K ∧
-      fundamentalCone.normLeOne K = {x | x ∈ marcusDomain K (fundSystem K) ∧
+    logDomain K (fundSystem K) = fundamentalCone K ∧
+      fundamentalCone.normLeOne K = {x | x ∈ logDomain K (fundSystem K) ∧
         |specialNorm K x| ≤ 1} := by
-  refine ⟨marcusDomain_fundSystem K, ?_⟩
+  refine ⟨logDomain_fundSystem K, ?_⟩
   ext x
   rw [fundamentalCone.mem_normLeOne]
-  show _ ↔ x ∈ marcusDomain K (fundSystem K) ∧ |specialNorm K x| ≤ 1
-  rw [marcusDomain_fundSystem, abs_specialNorm]
+  show _ ↔ x ∈ logDomain K (fundSystem K) ∧ |specialNorm K x| ≤ 1
+  rw [logDomain_fundSystem, abs_specialNorm]
 
-/-- **`C6.D5`** — Marcus, Definition [6.D5] (p. 114), the fundamental-domain property.
+/-- **`C6.D5.a`** — Marcus, Definition [6.D5] (p. 114); the fundamental-domain property.
 Every point of nonzero norm has a unit multiple in `D`; for `x ∈ D` the unit multiples `u • x`
-lying in `D` are exactly those with `u` a root of unity; and `D` is stable under nonzero real
-scalars (Marcus's homogeneity `D = a D`). -/
+lying in `D` are exactly those with `u` a root of unity; and (extra result) `D` is stable under
+nonzero real scalars. -/
 theorem C6.D5.a :
     (∀ x : mixedSpace K, mixedEmbedding.norm x ≠ 0 → ∃ u : (𝓞 K)ˣ, u • x ∈ fundamentalCone K) ∧
     (∀ x ∈ fundamentalCone K, ∀ u : (𝓞 K)ˣ, u • x ∈ fundamentalCone K ↔ u ∈ torsion K) ∧
@@ -407,9 +412,9 @@ namespace Aux.ch6
 def unitCube (d : ℕ) : Set (EuclideanSpace ℝ (Fin d)) :=
   {y | ∀ j, WithLp.ofLp y j ∈ Set.Icc (0 : ℝ) 1}
 
-/-- Marcus's `d`-Lipschitz parametrizability (p. 117): `S` is covered by the images of finitely
+/-- `d`-Lipschitz parametrizability with Euclidean cubes: `S` is covered by the images of finitely
 many maps `[0,1]^d → E` that are Lipschitz for the Euclidean metric on the cube. -/
-def MarcusLipschitzParametrizable {E : Type*} [PseudoMetricSpace E] (d : ℕ) (S : Set E) :
+def EuclideanLipschitzParametrizable {E : Type*} [PseudoMetricSpace E] (d : ℕ) (S : Set E) :
     Prop :=
   ∃ (k : ℕ) (f : Fin k → EuclideanSpace ℝ (Fin d) → E),
     (∀ i, ∃ C : NNReal, LipschitzOnWith C (f i) (unitCube d)) ∧ S ⊆ ⋃ i, f i '' unitCube d
@@ -426,9 +431,9 @@ theorem lipschitzWith_toLp (d : ℕ) :
   have h := PiLp.antilipschitzWith_ofLp 2 (fun _ : Fin d ↦ ℝ) (WithLp.toLp 2 a) (WithLp.toLp 2 b)
   simpa only [WithLp.ofLp_toLp] using h
 
-theorem marcusLipschitzParametrizable_iff {E : Type*} [PseudoMetricSpace E] {d : ℕ}
+theorem euclideanLipschitzParametrizable_iff {E : Type*} [PseudoMetricSpace E] {d : ℕ}
     {S : Set E} :
-    MarcusLipschitzParametrizable d S ↔ TauCeti.IsLipschitzParametrizable d S := by
+    EuclideanLipschitzParametrizable d S ↔ TauCeti.IsLipschitzParametrizable d S := by
   constructor
   · rintro ⟨k, f, hf, hS⟩
     choose C hC using hf
@@ -504,12 +509,13 @@ theorem C6.D6 :
     _ ≤ C := hC x hx
     _ ≤ max C 1 := le_max_left C 1
 
-/-- **`C6.D6`** — Marcus, Definition [6.D6] (p. 119), Marcus's "sufficiently nice boundary"
-(p. 117): `d`-Lipschitz parametrizability with Euclidean cubes agrees with TauCeti's
-`IsLipschitzParametrizable`, which uses the sup metric on `Fin d → ℝ`. -/
+/-- **`C6.D6.a`** — Marcus, Definition [6.D6] (p. 119); extra result on Lipschitz boundaries.
+`d`-Lipschitz parametrizability with Euclidean cubes agrees with TauCeti's
+`IsLipschitzParametrizable`, which uses the sup metric on `Fin d → ℝ`; it is the boundary
+condition of `C6.L2.a` and `C6.L3.a`. -/
 theorem C6.D6.a {E : Type*} [PseudoMetricSpace E] (d : ℕ) (S : Set E) :
-    MarcusLipschitzParametrizable d S ↔ TauCeti.IsLipschitzParametrizable d S :=
-  marcusLipschitzParametrizable_iff
+    EuclideanLipschitzParametrizable d S ↔ TauCeti.IsLipschitzParametrizable d S :=
+  euclideanLipschitzParametrizable_iff
 
 /-- **`C6.D7`** — Marcus, Definition [6.D7] (p. 122).
 The lattice cells `ℓ + F` meeting `∂X` are indexed by `(∂X - F) ∩ L`, and when there are finitely
