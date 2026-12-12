@@ -455,19 +455,6 @@
     "Quot.sound"
    ],
    "exists": true,
-   "name": "Marcus.Aux.ch8_x60.two_pow_dvd_classNumber",
-   "signature": "Marcus.Aux.ch8_x60.two_pow_dvd_classNumber {d : ℤ} (hd : d < 0) (hsf : Squarefree d) :\n  2 ^ (d.natAbs.primeFactors.card - 1) ∣ NumberField.classNumber (QuadraticAlgebra ℚ (↑d) 0)",
-   "nodes": [
-    "X60"
-   ]
-  },
-  {
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "exists": true,
    "name": "Marcus.B.D1.algebraic",
    "signature": "Marcus.B.D1.algebraic.{u_1, u_2} {K : Type u_1} {L : Type u_2} [Field K] [Field L] [Algebra K L]\n  (α : L) : IsAlgebraic K α ↔ ∃ f, f ≠ 0 ∧ (Polynomial.aeval α) f = 0",
    "nodes": [
@@ -6396,6 +6383,19 @@
    "signature": "Marcus.X6.b.{u_1} {p : ℕ} (hp : p ∈ {2, 3, 5, 7, 11, 13, 17, 19}) {K : Type u_1} [Field K]\n  [NumberField K] [IsCyclotomicExtension {p} ℚ K] {ζ : K} (hζ : IsPrimitiveRoot ζ p) :\n  UniqueFactorizationMonoid ↥ℤ[ζ]",
    "nodes": [
     "X6"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X60",
+   "signature": "Marcus.X60 (n : ℕ) (hn : 1 ≤ n) :\n  {d |\n      ∃ (hd : d < 0),\n        Squarefree d ∧ n ∣ NumberField.classNumber (QuadraticAlgebra ℚ (↑d) 0)}.Infinite",
+   "nodes": [
+    "X60"
    ]
   },
   {
