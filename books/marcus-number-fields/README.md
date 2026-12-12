@@ -43,7 +43,7 @@ source instead.
 | `preprint/` | the paper (`paper.tex`, generated tables in `generated/`, `paper.pdf`) |
 | `pins/` | live pin re-check report and its machine-readable result |
 | `inputs/` | frozen dossier v3, pin manifest v3, crossed review, pin ledgers (with SHA-256 sums) |
-| `tools/` | the node-list and pin re-check generators, `check_fidelity.py`, `audit.py`, `report.py`, `paper.py`, `clean_build.py` |
+| `tools/` | the node-list and pin re-check generators, `check_fidelity.py`, `audit.py`, `report.py`, `paper.py`, `clean_build.py`; `cyclotomic_pid.py` finds and emits the principal-prime certificates for the PID proofs of `ℤ[ζ_p]`, `p = 17, 19` (`X6`) — `python3 -I tools/cyclotomic_pid.py search --p 19 --out certs.json`, then `emit --p 19 --certs certs.json --out FILE.lean`; the emitted files are deterministic and are re-proved in Lean by `Marcus.Aux.ch1.exists_primesOver_isPrincipal_of_factor` |
 
 ## Regenerating the reports
 

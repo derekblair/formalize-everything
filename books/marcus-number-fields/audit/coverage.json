@@ -1,11 +1,11 @@
 {
  "totals": {
   "nodes": 253,
-  "covered": 246,
+  "covered": 247,
   "covered:stronger": 72,
   "covered:representation": 87,
-  "covered:equal": 87,
-  "partial": 5,
+  "covered:equal": 88,
+  "partial": 4,
   "open": 2
  },
  "main": {
@@ -18,11 +18,11 @@
  },
  "exercises": {
   "nodes": 62,
-  "covered": 56,
+  "covered": 57,
   "covered:stronger": 16,
   "covered:representation": 28,
-  "covered:equal": 12,
-  "partial": 5,
+  "covered:equal": 13,
+  "partial": 4,
   "open": 1
  },
  "nodes": {
@@ -75,8 +75,8 @@
    "unit": "hard-fermat"
   },
   "X6": {
-   "status": "partial",
-   "delta": "weaker",
+   "status": "covered",
+   "delta": "equal",
    "audit_ok": true,
    "unit": "ch1"
   },

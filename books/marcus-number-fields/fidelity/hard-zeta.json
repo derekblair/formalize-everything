@@ -150,17 +150,28 @@
     "id": "X50",
     "status": "partial",
     "decls": [
-      "Marcus.X50.unitIndex"
+      "Marcus.X50.unitIndex",
+      "Marcus.X50.classNumber_dvd"
     ],
     "delta": "weaker",
-    "lean_summary": "For an odd prime p and K = ℚ(ζ_p): K is a CM field, every unit of K is a root of unity times a unit of the maximal real subfield K⁺ (W·U(K⁺) = U(K), i.e. the unit index Q = [U(K) : W U(K⁺)] is 1), and reg(K)/reg(K⁺) = 2^{(p-3)/2}.",
-    "delta_note": "",
+    "lean_summary": "For an odd prime p and K = ℚ(ζ_p): K is a CM field, every unit of K is a root of unity times a unit of the maximal real subfield K⁺ (W·U(K⁺) = U(K), i.e. the unit index Q = [U(K) : W U(K⁺)] is 1), reg(K)/reg(K⁺) = 2^{(p-3)/2}, and h(K⁺) ∣ h(K) (part (i)).",
+    "delta_note": "Part (i) is proved for an arbitrary CM number field K: the relative norm Cl(K) → Cl(K⁺) on class groups is surjective. In an algebraic closure of K⁺, the Hilbert class field H of K⁺ is unramified at the infinite places while K (as the image K') ramifies at all of them, so H ∩ K' = K⁺; the restriction Gal(H·K'/K⁺) → Gal(H/K⁺) × Gal(K'/K⁺) is then bijective by linear disjointness, and for c ∈ Cl(K⁺) a lift ρ of (Artin(c), 1) has, by Chebotarev, a prime 𝔭 of K⁺ with Artin class [ρ] in H·K': residue degree 1 in K' (so 𝔭 = N(P) for a prime P of K) and Artin class Artin(c) in H (so [𝔭] = c). Divisibility follows since both class groups are finite.",
     "upstream": [
       "Marcus.CaseIFermat.unitsMulComplexConjInv_eq_pow",
       "NumberField.IsCMField.regulator_div_regulator_eq_two_pow_mul_indexRealUnits_inv",
       "IsCyclotomicExtension.Rat.isCMField",
-      "IsCyclotomicExtension.Rat.nrComplexPlaces_eq_totient_div_two"
+      "IsCyclotomicExtension.Rat.nrComplexPlaces_eq_totient_div_two",
+      "Marcus.Aux.hard_fermat_classnumber.classGroupNorm_surjective",
+      "TauCeti.ClassFieldTheory.hilbertClassArtinEquiv",
+      "TauCeti.NumberField.Chebotarev.infinite_frobeniusPrimeSet",
+      "TauCeti.NumberField.Chebotarev.frobeniusPrimeSet_subset_map_restrictNormalHom",
+      "TauCeti.NumberField.Chebotarev.mem_frobeniusPrimeSet_one_iff_inertiaDeg_eq_one",
+      "ClassGroup.relNorm",
+      "Ideal.relNorm_eq_pow_of_isMaximal",
+      "Ideal.relNorm_comap_algEquiv",
+      "IntermediateField.LinearDisjoint.of_inf_eq_bot",
+      "IntermediateField.restrictNormalHomSupProd"
     ],
-    "gap": "Only the unit index Q = 1 (with the regulator ratio) is proved. Missing: (i) h⁺ | h for ℚ(ζ_p) (surjectivity of the norm Cl(K) → Cl(K⁺), or H(K⁺)·K ⊆ H(K) with [H(K⁺)K : K] = h⁺); (ii) the relative class number formula h⁻ = Q w ∏_{χ odd} (−½ B_{1,χ}) (Ex. 7.35): T44.C2.c for K and K⁺, the regulator ratio above, the discriminant ratio from T44.C3 and T46.b give it up to the product of the odd Gauss sums, whose sign is now available (Gauss's sign for fundamental discriminants, Marcus.Aux.hard_gauss.gaussSum_fundamentalDiscriminantChar) but whose assembly with the generalized Bernoulli numbers B_{1,χ} and the index of K⁺'s characters is not done; (iii) [U(K⁺) : C_p] = h⁺ (Ex. 7.36–7.49): this needs the regulator of the cyclotomic units ξ_a as a group determinant ∏_{χ even ≠ 1} |½ Σ χ(a) log|1 − ζ^a||, and that C_p has full rank. Neither exists upstream."
+    "gap": "Parts (i) (h⁺ ∣ h, via norm surjectivity) and the unit index Q = 1 (with the regulator ratio) are proved. Missing: (ii) the relative class number formula h⁻ = Q w ∏_{χ odd} (−½ B_{1,χ}) (Ex. 7.35): T44.C2.c for K and K⁺, the regulator ratio above, the discriminant ratio from T44.C3 and T46.b give it up to the product of the odd Gauss sums, whose sign is now available (Gauss's sign for fundamental discriminants, Marcus.Aux.hard_gauss.gaussSum_fundamentalDiscriminantChar) but whose assembly with the generalized Bernoulli numbers B_{1,χ} and the index of K⁺'s characters is not done; (iii) [U(K⁺) : C_p] = h⁺ (Ex. 7.36–7.49): this needs the regulator of the cyclotomic units ξ_a as a group determinant ∏_{χ even ≠ 1} |½ Σ χ(a) log|1 − ζ^a||, and that C_p has full rank. Neither exists upstream."
   }
 ]

@@ -463,6 +463,7 @@ def auditNames : List String := [
   "Marcus.X5.of_isRegularPrime",
   "Marcus.X5.pow_modEq",
   "Marcus.X5.unit_mul_pow",
+  "Marcus.X50.classNumber_dvd",
   "Marcus.X50.unitIndex",
   "Marcus.X51",
   "Marcus.X51.add",
