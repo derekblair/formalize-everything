@@ -77,10 +77,6 @@ def prime_factors(n):
     return out
 
 
-def is_prime(n):
-    return n >= 2 and all(n % d for d in range(2, math.isqrt(n) + 1))
-
-
 def minkowski_floor(p):
     """⌊(4/π)^r2 · n!/n^n · √(p^(p-2))⌋ with n = p - 1, r2 = (p - 1)/2, as an integer."""
     n = p - 1
