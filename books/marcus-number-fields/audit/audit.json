@@ -70,9 +70,11 @@
   "Marcus.Ch8.RelativeRay",
   "Marcus.Hard.AbelianZeta.Abelian",
   "Marcus.Hard.AbelianZeta.ClassNumberFormulas",
+  "Marcus.Hard.AbelianZeta.CyclotomicUnitIndex",
   "Marcus.Hard.AbelianZeta.GaussSign",
   "Marcus.Hard.AbelianZeta.LValueOne",
   "Marcus.Hard.AbelianZeta.Quadratic",
+  "Marcus.Hard.AbelianZeta.RelativeClassNumber",
   "Marcus.Hard.AbelianZeta.ZetaFactor",
   "Marcus.Hard.CaseIFermat.CaseI",
   "Marcus.Hard.CaseIFermat.ClassNumberRatio",
@@ -6053,6 +6055,32 @@
    "exists": true,
    "name": "Marcus.X50.classNumber_dvd",
    "signature": "Marcus.X50.classNumber_dvd (p : ℕ) [Fact (Nat.Prime p)] (hp : p ≠ 2) (K : Type) [Field K]\n  [NumberField K] [IsCyclotomicExtension {p} ℚ K] :\n  NumberField.classNumber ↥(NumberField.maximalRealSubfield K) ∣ NumberField.classNumber K",
+   "nodes": [
+    "X50"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X50.cyclotomicUnitIndex",
+   "signature": "Marcus.X50.cyclotomicUnitIndex (p : ℕ) [hp : Fact (Nat.Prime p)] (hodd : p ≠ 2) :\n  (Marcus.Aux.ch7.realCyclotomicUnits p hodd).index =\n      NumberField.classNumber ↥(NumberField.maximalRealSubfield (CyclotomicField p ℚ)) ∧\n    (Marcus.Aux.ch7.realCyclotomicUnits p hodd).FiniteIndex",
+   "nodes": [
+    "X50"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X50.relativeClassNumber",
+   "signature": "Marcus.X50.relativeClassNumber (p : ℕ) [hp : Fact (Nat.Prime p)] (hodd : p ≠ 2) (K : Type) [Field K]\n  [NumberField K] [IsCyclotomicExtension {p} ℚ K] :\n  NumberField.classNumber K =\n      NumberField.classNumber ↥(NumberField.maximalRealSubfield K) *\n        (NumberField.classNumber K / NumberField.classNumber ↥(NumberField.maximalRealSubfield K)) ∧\n    ↑(NumberField.classNumber K / NumberField.classNumber ↥(NumberField.maximalRealSubfield K)) =\n        ↑(NumberField.IsCMField.indexRealUnits K) * ↑(NumberField.Units.torsionOrder K) *\n          ∏ χ with χ.Odd, -(1 / 2) * χ.generalizedBernoulli 1 ∧\n      ↑(NumberField.classNumber K / NumberField.classNumber ↥(NumberField.maximalRealSubfield K)) =\n        2 * ↑p * ∏ χ with χ.Odd, -(1 / (2 * ↑p)) * ∑ x ∈ Finset.Icc 1 (p - 1), χ ↑x * ↑x",
    "nodes": [
     "X50"
    ]

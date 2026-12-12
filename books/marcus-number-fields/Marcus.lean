@@ -68,9 +68,11 @@ import Marcus.Ch8.PrincipalIdeal
 import Marcus.Ch8.RelativeRay
 import Marcus.Hard.AbelianZeta.Abelian
 import Marcus.Hard.AbelianZeta.ClassNumberFormulas
+import Marcus.Hard.AbelianZeta.CyclotomicUnitIndex
 import Marcus.Hard.AbelianZeta.GaussSign
 import Marcus.Hard.AbelianZeta.LValueOne
 import Marcus.Hard.AbelianZeta.Quadratic
+import Marcus.Hard.AbelianZeta.RelativeClassNumber
 import Marcus.Hard.AbelianZeta.ZetaFactor
 import Marcus.Hard.CaseIFermat.CaseI
 import Marcus.Hard.CaseIFermat.ClassNumberRatio
