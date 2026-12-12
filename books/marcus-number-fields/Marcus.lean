@@ -4,6 +4,8 @@ import Marcus.AppC.FiniteFields
 import Marcus.Ch1.Basic
 import Marcus.Ch1.CyclotomicCertificates
 import Marcus.Ch1.CyclotomicEleven
+import Marcus.Ch1.CyclotomicNineteen
+import Marcus.Ch1.CyclotomicNineteenCertificates
 import Marcus.Ch1.CyclotomicSeventeen
 import Marcus.Ch1.CyclotomicSeventeenCertificates
 import Marcus.Ch1.CyclotomicThirteen
