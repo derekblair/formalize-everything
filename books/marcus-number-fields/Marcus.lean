@@ -63,6 +63,7 @@ import Marcus.Ch8.ClassNumberDivisible
 import Marcus.Ch8.Defs
 import Marcus.Ch8.Density
 import Marcus.Ch8.Genus
+import Marcus.Ch8.NormIndex
 import Marcus.Ch8.PrimesXsqNYsq
 import Marcus.Ch8.PrincipalIdeal
 import Marcus.Ch8.RelativeRay

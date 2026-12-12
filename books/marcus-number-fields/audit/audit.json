@@ -65,6 +65,7 @@
   "Marcus.Ch8.Defs",
   "Marcus.Ch8.Density",
   "Marcus.Ch8.Genus",
+  "Marcus.Ch8.NormIndex",
   "Marcus.Ch8.PrimesXsqNYsq",
   "Marcus.Ch8.PrincipalIdeal",
   "Marcus.Ch8.RelativeRay",
@@ -6263,6 +6264,19 @@
    "exists": true,
    "name": "Marcus.X55",
    "signature": "Marcus.X55.{u_1, u_2} {K : Type u_1} {L : Type u_2} [Field K] [NumberField K] [Field L]\n  [NumberField L] [Algebra K L] [IsGalois K L] (hab : ∀ (σ τ : Gal(L/K)), Commute σ τ)\n  (𝔪 : TauCeti.GlobalNumberFields.Modulus K)\n  (hur :\n    ∀ v ∉ 𝔪.support,\n      ∀ (Q : Ideal (NumberField.RingOfIntegers L)) [inst : Q.IsPrime] [Q.LiesOver v.asIdeal],\n        Algebra.IsUnramifiedAt (NumberField.RingOfIntegers K) Q) :\n  Function.Surjective ⇑(TauCeti.NumberFieldArithmetic.artinHomAway hab 𝔪.support hur) ∧\n    (TauCeti.NumberFieldArithmetic.artinHomAway hab 𝔪.support hur).ker.index = Module.finrank K L",
+   "nodes": [
+    "X55"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X55.normIndex",
+   "signature": "Marcus.X55.normIndex {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]\n  [IsAbelianGalois K L] (𝔪 : TauCeti.GlobalNumberFields.Modulus K)\n  (h : TauCeti.ClassFieldTheory.IsAdmissibleModulus K L 𝔪) :\n  (∀ (I : ↥(nonZeroDivisors (Ideal (NumberField.RingOfIntegers L)))),\n      ↑((Marcus.Aux.ch8_x55.fractionalRelNorm K L) (Units.mk0 ↑↑I ⋯)) =\n        ↑((Ideal.relNorm (NumberField.RingOfIntegers K)) ↑I)) ∧\n    (∀ (w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers L)),\n        (Marcus.Aux.ch8_x55.fractionalRelNorm K L) (w.unitOfPrime L) =\n          (IsDedekindDomain.HeightOneSpectrum.under (NumberField.RingOfIntegers K) w).unitOfPrime\n              K ^\n            w.asIdeal.inertiaDeg (NumberField.RingOfIntegers K)) ∧\n      (TauCeti.NumberFieldArithmetic.artinHomAway ⋯ 𝔪.support ⋯).ker =\n          TauCeti.GlobalNumberFields.ray 𝔪 ⊔ Marcus.Aux.ch8_x55.normImagePrimeTo K L 𝔪 ∧\n        (TauCeti.GlobalNumberFields.ray 𝔪 ⊔ Marcus.Aux.ch8_x55.normImagePrimeTo K L 𝔪).index =\n            Module.finrank K L ∧\n          Nonempty\n            (↥(TauCeti.GlobalNumberFields.idealsPrimeTo 𝔪) ⧸\n                TauCeti.GlobalNumberFields.ray 𝔪 ⊔ Marcus.Aux.ch8_x55.normImagePrimeTo K L 𝔪 ≃*\n              Gal(L/K))",
    "nodes": [
     "X55"
    ]

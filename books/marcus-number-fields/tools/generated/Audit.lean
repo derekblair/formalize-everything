@@ -480,6 +480,7 @@ def auditNames : List String := [
   "Marcus.X53.all",
   "Marcus.X54",
   "Marcus.X55",
+  "Marcus.X55.normIndex",
   "Marcus.X56",
   "Marcus.X56.genusField",
   "Marcus.X57",
