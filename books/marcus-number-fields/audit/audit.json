@@ -65,14 +65,17 @@
   "Marcus.Ch8.Defs",
   "Marcus.Ch8.Density",
   "Marcus.Ch8.Genus",
+  "Marcus.Ch8.NormIndex",
   "Marcus.Ch8.PrimesXsqNYsq",
   "Marcus.Ch8.PrincipalIdeal",
   "Marcus.Ch8.RelativeRay",
   "Marcus.Hard.AbelianZeta.Abelian",
   "Marcus.Hard.AbelianZeta.ClassNumberFormulas",
+  "Marcus.Hard.AbelianZeta.CyclotomicUnitIndex",
   "Marcus.Hard.AbelianZeta.GaussSign",
   "Marcus.Hard.AbelianZeta.LValueOne",
   "Marcus.Hard.AbelianZeta.Quadratic",
+  "Marcus.Hard.AbelianZeta.RelativeClassNumber",
   "Marcus.Hard.AbelianZeta.ZetaFactor",
   "Marcus.Hard.CaseIFermat.CaseI",
   "Marcus.Hard.CaseIFermat.ClassNumberRatio",
@@ -443,19 +446,6 @@
    "signature": "Marcus.Aux.ch4.χ₈_nat_eq_neg_one_pow {n : ℕ} (hn : n % 2 = 1) :\n  ZMod.χ₈ ↑n = (-1) ^ ((n ^ 2 - 1) / 8)",
    "nodes": [
     "T30.C"
-   ]
-  },
-  {
-   "axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-   ],
-   "exists": true,
-   "name": "Marcus.Aux.ch8_x60.two_pow_dvd_classNumber",
-   "signature": "Marcus.Aux.ch8_x60.two_pow_dvd_classNumber {d : ℤ} (hd : d < 0) (hsf : Squarefree d) :\n  2 ^ (d.natAbs.primeFactors.card - 1) ∣ NumberField.classNumber (QuadraticAlgebra ℚ (↑d) 0)",
-   "nodes": [
-    "X60"
    ]
   },
   {
@@ -6064,6 +6054,32 @@
     "Quot.sound"
    ],
    "exists": true,
+   "name": "Marcus.X50.cyclotomicUnitIndex",
+   "signature": "Marcus.X50.cyclotomicUnitIndex (p : ℕ) [hp : Fact (Nat.Prime p)] (hodd : p ≠ 2) :\n  (Marcus.Aux.ch7.realCyclotomicUnits p hodd).index =\n      NumberField.classNumber ↥(NumberField.maximalRealSubfield (CyclotomicField p ℚ)) ∧\n    (Marcus.Aux.ch7.realCyclotomicUnits p hodd).FiniteIndex",
+   "nodes": [
+    "X50"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X50.relativeClassNumber",
+   "signature": "Marcus.X50.relativeClassNumber (p : ℕ) [hp : Fact (Nat.Prime p)] (hodd : p ≠ 2) (K : Type) [Field K]\n  [NumberField K] [IsCyclotomicExtension {p} ℚ K] :\n  NumberField.classNumber K =\n      NumberField.classNumber ↥(NumberField.maximalRealSubfield K) *\n        (NumberField.classNumber K / NumberField.classNumber ↥(NumberField.maximalRealSubfield K)) ∧\n    ↑(NumberField.classNumber K / NumberField.classNumber ↥(NumberField.maximalRealSubfield K)) =\n        ↑(NumberField.IsCMField.indexRealUnits K) * ↑(NumberField.Units.torsionOrder K) *\n          ∏ χ with χ.Odd, -(1 / 2) * χ.generalizedBernoulli 1 ∧\n      ↑(NumberField.classNumber K / NumberField.classNumber ↥(NumberField.maximalRealSubfield K)) =\n        2 * ↑p * ∏ χ with χ.Odd, -(1 / (2 * ↑p)) * ∑ x ∈ Finset.Icc 1 (p - 1), χ ↑x * ↑x",
+   "nodes": [
+    "X50"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
    "name": "Marcus.X50.unitIndex",
    "signature": "Marcus.X50.unitIndex.{u_1} (p : ℕ) [Fact (Nat.Prime p)] (hp : p ≠ 2) (K : Type u_1) [Field K]\n  [NumberField K] [IsCyclotomicExtension {p} ℚ K] :\n  ∃ (_ : NumberField.IsCMField K),\n    NumberField.IsCMField.realUnits K ⊔ NumberField.Units.torsion K = ⊤ ∧\n      NumberField.IsCMField.indexRealUnits K = 1 ∧\n        NumberField.Units.regulator K /\n            NumberField.Units.regulator ↥(NumberField.maximalRealSubfield K) =\n          2 ^ ((p - 3) / 2)",
    "nodes": [
@@ -6246,6 +6262,19 @@
     "Quot.sound"
    ],
    "exists": true,
+   "name": "Marcus.X55.normIndex",
+   "signature": "Marcus.X55.normIndex {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]\n  [IsAbelianGalois K L] (𝔪 : TauCeti.GlobalNumberFields.Modulus K)\n  (h : TauCeti.ClassFieldTheory.IsAdmissibleModulus K L 𝔪) :\n  (∀ (I : ↥(nonZeroDivisors (Ideal (NumberField.RingOfIntegers L)))),\n      ↑((Marcus.Aux.ch8_x55.fractionalRelNorm K L) (Units.mk0 ↑↑I ⋯)) =\n        ↑((Ideal.relNorm (NumberField.RingOfIntegers K)) ↑I)) ∧\n    (∀ (w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers L)),\n        (Marcus.Aux.ch8_x55.fractionalRelNorm K L) (w.unitOfPrime L) =\n          (IsDedekindDomain.HeightOneSpectrum.under (NumberField.RingOfIntegers K) w).unitOfPrime\n              K ^\n            w.asIdeal.inertiaDeg (NumberField.RingOfIntegers K)) ∧\n      (TauCeti.NumberFieldArithmetic.artinHomAway ⋯ 𝔪.support ⋯).ker =\n          TauCeti.GlobalNumberFields.ray 𝔪 ⊔ Marcus.Aux.ch8_x55.normImagePrimeTo K L 𝔪 ∧\n        (TauCeti.GlobalNumberFields.ray 𝔪 ⊔ Marcus.Aux.ch8_x55.normImagePrimeTo K L 𝔪).index =\n            Module.finrank K L ∧\n          Nonempty\n            (↥(TauCeti.GlobalNumberFields.idealsPrimeTo 𝔪) ⧸\n                TauCeti.GlobalNumberFields.ray 𝔪 ⊔ Marcus.Aux.ch8_x55.normImagePrimeTo K L 𝔪 ≃*\n              Gal(L/K))",
+   "nodes": [
+    "X55"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
    "name": "Marcus.X56",
    "signature": "Marcus.X56.{u_1} (K : Type u_1) [Field K] [NumberField K] (hK : Module.finrank ℚ K = 2) :\n  NumberField.NarrowClassGroup.twoRank K = (NumberField.discr K).natAbs.primeFactors.card - 1 ∧\n    Nat.card { C // C ^ 2 = 1 } = 2 ^ ((NumberField.discr K).natAbs.primeFactors.card - 1)",
    "nodes": [
@@ -6354,6 +6383,19 @@
    "signature": "Marcus.X6.b.{u_1} {p : ℕ} (hp : p ∈ {2, 3, 5, 7, 11, 13, 17, 19}) {K : Type u_1} [Field K]\n  [NumberField K] [IsCyclotomicExtension {p} ℚ K] {ζ : K} (hζ : IsPrimitiveRoot ζ p) :\n  UniqueFactorizationMonoid ↥ℤ[ζ]",
    "nodes": [
     "X6"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X60",
+   "signature": "Marcus.X60 (n : ℕ) (hn : 1 ≤ n) :\n  {d |\n      ∃ (hd : d < 0),\n        Squarefree d ∧ n ∣ NumberField.classNumber (QuadraticAlgebra ℚ (↑d) 0)}.Infinite",
+   "nodes": [
+    "X60"
    ]
   },
   {
