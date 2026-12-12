@@ -124,15 +124,15 @@ intermediate-field carriers are provided explicitly: synthesis loops on them oth
 private lemma isUnramifiedAtInfinitePlaces_cycloRange_of_le
     (hKL : cycloRange K ≤ hilbertClassField (RealSub K)) :
     IsUnramifiedAtInfinitePlaces (RealSub K) ↥(cycloRange K) := by
-  letI : Algebra ↥(cycloRange K) ↥(hilbertClassField (RealSub K)) :=
+  let : Algebra ↥(cycloRange K) ↥(hilbertClassField (RealSub K)) :=
     (IntermediateField.inclusion hKL).toRingHom.toAlgebra
-  letI : SMul ↥(cycloRange K) ↥(hilbertClassField (RealSub K)) := Algebra.toSMul
-  letI : Module ↥(cycloRange K) ↥(hilbertClassField (RealSub K)) := Algebra.toModule
-  letI : IsScalarTower (RealSub K) ↥(cycloRange K) ↥(hilbertClassField (RealSub K)) :=
+  let : SMul ↥(cycloRange K) ↥(hilbertClassField (RealSub K)) := Algebra.toSMul
+  let : Module ↥(cycloRange K) ↥(hilbertClassField (RealSub K)) := Algebra.toModule
+  let : IsScalarTower (RealSub K) ↥(cycloRange K) ↥(hilbertClassField (RealSub K)) :=
     IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
-  haveI : Module.Finite ↥(cycloRange K) ↥(hilbertClassField (RealSub K)) :=
+  have : Module.Finite ↥(cycloRange K) ↥(hilbertClassField (RealSub K)) :=
     Module.Finite.of_restrictScalars_finite (RealSub K) _ _
-  haveI : Algebra.IsAlgebraic ↥(cycloRange K) ↥(hilbertClassField (RealSub K)) :=
+  have : Algebra.IsAlgebraic ↥(cycloRange K) ↥(hilbertClassField (RealSub K)) :=
     Algebra.IsAlgebraic.of_finite _ _
   exact IsUnramifiedAtInfinitePlaces.bot (RealSub K) ↥(cycloRange K)
     ↥(hilbertClassField (RealSub K))
@@ -145,7 +145,7 @@ private lemma inter_eq_bot : hilbertClassField (RealSub K) ⊓ cycloRange K = �
   by_contra hne
   set L := hilbertClassField (RealSub K) ⊓ cycloRange K with hL
   have hle : L ≤ cycloRange K := inf_le_right
-  haveI : FiniteDimensional (RealSub K) ↥(cycloRange K) :=
+  have : FiniteDimensional (RealSub K) ↥(cycloRange K) :=
     (cycloEmb K).equivFieldRange.toLinearEquiv.finiteDimensional
   have hdvd : Module.finrank (RealSub K) ↥L ∣ 2 :=
     finrank_cycloRange K ▸ IntermediateField.finrank_dvd_of_le_right hle
@@ -204,7 +204,9 @@ noncomputable instance : NumberField ↥(cycloRange K) :=
 
 open scoped nonZeroDivisors
 
-set_option maxHeartbeats 800000 in
+-- Synthesizing the Chebotarev instances for the compositum `H·K'` exceeds the default
+-- heartbeat budget at `whnf`; 500000 suffices.
+set_option maxHeartbeats 500000 in
 set_option maxRecDepth 4000 in
 /-- **X50(i), key step**: the relative norm `Cl(K) → Cl(K⁺)` on class groups is surjective.
 
@@ -216,15 +218,15 @@ has residue degree `1` in `K'` (so `𝔭 = N(P)` for a prime `P` of `K`) and Art
 theorem classGroupNorm_surjective : Function.Surjective (classGroupNorm K) := by
   intro c
   -- Tower instances for the fibre-restriction lemmas.
-  letI : Algebra ↥(hilbertClassField (RealSub K)) ↥(bigComp K) :=
+  let : Algebra ↥(hilbertClassField (RealSub K)) ↥(bigComp K) :=
     (IntermediateField.inclusion le_sup_left).toAlgebra
-  letI : SMul ↥(hilbertClassField (RealSub K)) ↥(bigComp K) := Algebra.toSMul
-  letI : IsScalarTower (RealSub K) ↥(hilbertClassField (RealSub K)) ↥(bigComp K) :=
+  let : SMul ↥(hilbertClassField (RealSub K)) ↥(bigComp K) := Algebra.toSMul
+  let : IsScalarTower (RealSub K) ↥(hilbertClassField (RealSub K)) ↥(bigComp K) :=
     IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
-  letI : Algebra ↥(cycloRange K) ↥(bigComp K) :=
+  let : Algebra ↥(cycloRange K) ↥(bigComp K) :=
     (IntermediateField.inclusion le_sup_right).toAlgebra
-  letI : SMul ↥(cycloRange K) ↥(bigComp K) := Algebra.toSMul
-  letI : IsScalarTower (RealSub K) ↥(cycloRange K) ↥(bigComp K) :=
+  let : SMul ↥(cycloRange K) ↥(bigComp K) := Algebra.toSMul
+  let : IsScalarTower (RealSub K) ↥(cycloRange K) ↥(bigComp K) :=
     IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   -- The Artin automorphism of `c`, and its lift to the compositum acting trivially on `K'`.
   let σ := hilbertClassArtinEquiv (RealSub K) c
@@ -271,7 +273,7 @@ theorem classGroupNorm_surjective : Function.Surjective (classGroupNorm K) := by
     have hcc := rayClassArtinMap_idealClass (𝔪 := Modulus.one (RealSub K))
       (h := isAdmissibleModulus_rayClassField _) (L := ↥(hilbertClassField (RealSub K))) I hurH
     rw [hartH] at hcc
-    letI : CommGroup Gal(↥(rayClassField (Modulus.one (RealSub K)))/(RealSub K)) :=
+    let : CommGroup Gal(↥(rayClassField (Modulus.one (RealSub K)))/(RealSub K)) :=
       ⟨fun x y ↦ IsMulCommutative.is_comm.comm x y⟩
     exact isConj_iff_eq.mp (ConjClasses.mk_eq_mk_iff_isConj.mp hcc)
   have hcF : 𝔭.classGroupMk = c := by
@@ -297,7 +299,7 @@ theorem classGroupNorm_surjective : Function.Surjective (classGroupNorm K) := by
   have hf1 : Q'.inertiaDeg (𝓞 (RealSub K)) = 1 :=
     (NumberField.Chebotarev.mem_frobeniusPrimeSet_one_iff_inertiaDeg_eq_one hurK Q').mp h𝔭K
   -- Pull the prime back to `K` along the isomorphism; its relative norm is `𝔭`.
-  haveI : Module.Finite (𝓞 (RealSub K)) (𝓞 ↥(cycloRange K)) :=
+  have : Module.Finite (𝓞 (RealSub K)) (𝓞 ↥(cycloRange K)) :=
     Module.Finite.of_restrictScalars_finite ℤ _ _
   have hrel : Ideal.relNorm (𝓞 (RealSub K)) Q' = 𝔭.asIdeal := by
     have h := Ideal.relNorm_eq_pow_of_isMaximal (R := 𝓞 (RealSub K)) (S := 𝓞 ↥(cycloRange K))
