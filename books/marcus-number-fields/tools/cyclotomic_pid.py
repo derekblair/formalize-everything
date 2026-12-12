@@ -34,6 +34,13 @@ A certificate (Lean re-proves every line):
   `a = c₁ q + c₂ G` in `ℤ[X]`, `q = a(θ) c(θ)`, `G(θ) = a(θ) d(θ)`.
 In both cases `P = (q, G(θ))` contains `a(θ)` while its generators lie in `(a(θ))`, so `P` is
 principal.
+
+In the emitted Lean source every polynomial is a coefficient list (`polyOf l`) and every
+identity is an identity of lists, padded with zeros so that both sides have the same length,
+decided by the kernel: `G H + q R = Φ_p`, `a = c₁ q + c₂ G`, `a c = q + kq Φ_p` and
+`a d = G + kd Φ_p` in `ℤ[X]`, where `kq` and `kd` are the quotients `(a c - q) / Φ_p` and
+`(a d - G) / Φ_p`. (Written as sums of monomials and left to `ring`, each identity costs a
+proof term of several hundred kilobytes and seconds of elaboration.)
 """
 import argparse
 import json
@@ -547,7 +554,8 @@ WORDS = {11: "eleven", 13: "thirteen", 17: "seventeen", 19: "nineteen"}
 
 
 def poly_expr(v, var="X"):
-    """`v` as a Lean polynomial expression, e.g. `-1 - X ^ 2 + 3 * X ^ 5` (or with `θ`)."""
+    """`v` as a readable polynomial, e.g. `-1 - X ^ 2 + 3 * X ^ 5` (or with `θ`); for
+    docstrings only."""
     terms = []
     for i, c in enumerate(v):
         if c == 0:
@@ -565,35 +573,64 @@ def poly_expr(v, var="X"):
     return out
 
 
-def horner_expr(v, var="X"):
-    """`v` in Horner form `c₀ + X * (c₁ + X * (…))`. Powers `X ^ k` are slow to elaborate in
-    ℤ[X] at the pin; nested products are not."""
+# The certificate identities are decided by the kernel on coefficient lists, with the list
+# operations exactly as they are defined in `Marcus/Ch1/CyclotomicCertificates.lean`.
+
+
+def add_conv(u, v):
+    if not u:
+        return list(v)
+    if not v:
+        return list(u)
+    return [u[0] + v[0]] + add_conv(u[1:], v[1:])
+
+
+def smul_conv(a, v):
+    return [a * b for b in v]
+
+
+def mul_conv(u, v):
+    if not u:
+        return []
+    return add_conv(smul_conv(u[0], v), [0] + mul_conv(u[1:], v))
+
+
+def pad(v, n):
+    """`v` padded with zeros to length `n` (all certificate lists have length `p`, or `2p - 1`
+    for the two-fold products)."""
     v = list(v)
-    while len(v) > 1 and v[-1] == 0:
-        v.pop()
-    if v == [0]:
-        return "0"
-    h = str(v[-1])
-    for c in reversed(v[:-1]):
-        h = f"{c} + {var} * ({h})" if c else f"{var} * ({h})"
-    return h
+    assert len(v) <= n, (v, n)
+    return v + [0] * (n - len(v))
 
 
-def geom_sum_expr(p, var):
-    """`1 + θ + … + θ ^ (p - 1)` in Horner form."""
-    h = "1"
-    for _ in range(p - 1):
-        h = f"1 + {var} * ({h})"
-    return h
+def list_lit(v):
+    return "[" + ", ".join(str(x) for x in v) + "]"
 
 
-def g_expr(cert):
-    """`G` in the form its `Monic` proof expects, with that proof: `X - C r` (degree 1) or
-    `X ^ f + rest`."""
-    f, G = cert["f"], cert["G"]
-    if f == 1:
-        return f"X - C ({-G[0]} : ℤ)", f"monic_X_sub_C (x := ({-G[0]} : ℤ))"
-    return f"X ^ {f} + ({horner_expr(G[:-1])})", "monic_X_pow_add (by compute_degree!)"
+def padded(cert, p):
+    """The certificate as coefficient lists of length `p`, with every identity checked as a
+    literal identity between lists (so that `decide` proves it)."""
+    q, f = cert["q"], cert["f"]
+    G = pad(cert["G"], p)                      # G = lrest ++ [1] ++ 0…, lrest of length f
+    lrest = cert["G"][:-1]
+    assert cert["G"][-1] == 1 and len(lrest) == f
+    L = {k: pad(cert[k], p) for k in ("H", "R", "a", "c1", "c2", "c", "d", "kq", "kd")}
+    lq = [q] + [0] * (p - 1)                   # (q : ℤ) :: replicate (p-1) 0
+    phi = [1] * p
+    E = {
+        # G * H + q * R = Φ
+        "GH": (add_conv(mul_conv(G, L["H"]), mul_conv(lq, L["R"])), phi + [0] * (p - 1)),
+        # a = c1 * q + c2 * G
+        "ha": (add_conv(mul_conv(L["c1"], lq), mul_conv(L["c2"], G)), L["a"] + [0] * (p - 1)),
+        # a * c = q + kq * Φ
+        "hc": (mul_conv(L["a"], L["c"]), add_conv(lq, mul_conv(L["kq"], phi))),
+        # a * d = G + kd * Φ
+        "hd": (mul_conv(L["a"], L["d"]), add_conv(G, mul_conv(L["kd"], phi))),
+    }
+    for name, (u, v) in E.items():
+        assert u == v, f"list identity {name} fails for q = {q}"
+    L["G"], L["lrest"], L["lq"] = G, lrest, lq
+    return L
 
 
 def certificate_lemma(p, cert):
@@ -601,55 +638,110 @@ def certificate_lemma(p, cert):
     q, f = cert["q"], cert["f"]
     w = WORDS[p]
     name = f"{w}_certificate_{q}"
-    th = lambda v: horner_expr(v, "θ")     # noqa: E731
-    X = poly_expr
-    G, monic = g_expr(cert)
-    if f == 1:
-        hgh = [f"  · rw [show ({G} : ℤ[X]) = (X - ({-cert['G'][0]} : ℤ[X])) by simp]",
-               "    simp only [Finset.sum_range_succ]", "    ring"]
-    else:
-        hgh = ["  · simp only [Finset.sum_range_succ]", "    ring"]
-    expand = ["  · simp only [aeval_mul, map_add, map_sub, map_neg, map_mul, map_pow, map_one,",
-              "      map_ofNat, aeval_X, Polynomial.aeval_C, algebraMap_int_eq, eq_intCast]"]
-
-    def P(v):
-        return f"({horner_expr(v)} : ℤ[X])"
-
+    L = padded(cert, p)
+    Phi = f"polyOf (List.replicate {p} 1)"
+    R = lambda v: f"polyOf {list_lit(v)}"                # noqa: E731
+    P = lambda v: f"({R(v)} : ℤ[X])"                     # noqa: E731
+    G, lrest = P(L["G"]), list_lit(L["lrest"])
+    to_lists = "rw [polyOf_natCast_pad q (p - 1), ← polyOf_mulConv, ← polyOf_mulConv, ← polyOf_addConv]"
+    unpack_G = (f"have hG : {G} = polyOf ({lrest} ++ [1]) := polyOf_congr (by decide) |>.trans "
+                f"(polyOf_append_zeros ({lrest} ++ [1]) {p - f - 1})")
+    finish = ";\n      exact polyOf_congr (by decide)"
     lines = [
-        f"/-- `{q}`: the prime over `{q}` attached to `{X(cert['G'])}` is generated by",
-        f"`{X(cert['a'])}` at `θ`. -/",
+        f"/-- `{q}`: the prime over `{q}` attached to `{poly_expr(cert['G'])}` is generated by",
+        f"`{poly_expr(cert['a'])}` at `θ`. -/",
         f"theorem {name} (K : Type u) [Field K] [NumberField K] [IsCyclotomicExtension {{{p}}} ℚ K] :",
         f"    ∃ P ∈ Ideal.primesOver (Ideal.span {{({q} : ℤ)}}) (𝓞 K), Submodule.IsPrincipal P := by",
         f"  have : Fact (Nat.Prime {p}) := ⟨by norm_num⟩",
         f"  have : Fact (Nat.Prime {q}) := ⟨by norm_num⟩",
         f"  let θ := (zeta_spec {p} ℚ K).toInteger",
-        f"  have hsum : ({geom_sum_expr(p, 'θ')} : 𝓞 K) = 0 := by",
-        f"    have h := pow_sum_cyclotomic (p := {p}) K θ rfl",
-        "    simp only [Finset.sum_range_succ] at h",
-        "    linear_combination h",
+        f"  have hΦ : aeval θ ({Phi}) = ((0 : ℤ) : 𝓞 K) := aeval_polyOf_replicate K θ rfl",
+        f"  {unpack_G}",
         f"  refine exists_primesOver_isPrincipal_of_factor (p := {p}) (q := {q}) (by norm_num) K θ rfl",
-        f"    ({G} : ℤ[X]) {P(cert['H'])} {P(cert['R'])} ({monic}) ?_ ?_",
-        f"    {P(cert['a'])} {P(cert['c1'])} {P(cert['c2'])} {P(cert['c'])} {P(cert['d'])}",
-        f"    (by {'simp; ' if f == 1 else ''}ring) ?_ ?_",
-    ] + hgh + [
-        f"  · have h : orderOf (({q} : ℕ) : ZMod {p}) = {f} :=",
-        f"      (orderOf_eq_iff (n := {f}) (by norm_num)).mpr (by decide +revert)",
-        "    rw [h]",
-        "    compute_degree!",
-    ] + expand + [
-        f"    linear_combination ({th(cert['kq'])}) * hsum",
-    ] + expand + [
-        f"    linear_combination ({th(cert['kd'])}) * hsum",
+        f"    {G} {P(L['H'])} {P(L['R'])}",
+        f"    (by rw [hG]; exact monic_polyOf_append_one {lrest}) ?_ ?_",
+        f"    {P(L['a'])} {P(L['c1'])} {P(L['c2'])} {P(L['c'])} {P(L['d'])} ?_ ?_ ?_",
+        f"  · rw [polyOf_natCast_pad {q} {p - 1}, ← polyOf_mulConv, ← polyOf_mulConv, ← polyOf_addConv,",
+        f"      polyOf_geom_pad {p} {p - 1}]",
+        "    exact polyOf_congr (by decide)",
+        f"  · rw [hG, natDegree_polyOf_append_one,",
+        f"      (orderOf_eq_iff (n := {f}) (by norm_num)).mpr (by decide +revert)]",
+        "    decide",
+        f"  · rw [← polyOf_append_zeros {list_lit(L['a'])} {p - 1}, polyOf_natCast_pad {q} {p - 1},",
+        f"      ← polyOf_mulConv, ← polyOf_mulConv, ← polyOf_addConv]",
+        "    exact polyOf_congr (by decide)",
+        f"  · have hid : ({R(L['a'])} * {R(L['c'])} : ℤ[X]) =",
+        f"        (({q} : ℕ) : ℤ[X]) + {P(L['kq'])} * ({Phi} : ℤ[X]) := by",
+        f"      rw [polyOf_natCast_pad {q} {p - 1}, ← polyOf_mulConv, ← polyOf_mulConv, ← polyOf_addConv]",
+        "      exact polyOf_congr (by decide)",
+        "    rw [hid]",
+        "    simp only [aeval_add, aeval_mul, map_natCast, hΦ, Int.cast_zero, mul_zero, add_zero,",
+        "      algebraMap_int_eq]",
+        f"  · have hid : ({R(L['a'])} * {R(L['d'])} : ℤ[X]) = {G} + {P(L['kd'])} * ({Phi} : ℤ[X]) := by",
+        f"      rw [← polyOf_mulConv, ← polyOf_mulConv, ← polyOf_addConv]",
+        "      exact polyOf_congr (by decide)",
+        "    rw [hid]",
+        "    simp only [aeval_add, aeval_mul, hΦ, Int.cast_zero, mul_zero, add_zero]",
     ]
     return name, "\n".join(lines)
 
 
-def emit_certificates(p, certs):
-    """The Lean module with the certificates and the dispatching lemma."""
+def completeness(p, split):
+    """The Lean lines proving that the split-prime list is complete, as a kernel computation:
+    for every `k < K` (with `K` the least integer with `pK + 1 > ⌊M⌋`), either `pk + 1` has a
+    divisor among the primes at most `⌊√M⌋` other than `p`, or it is in the list. The divisor
+    test comes first, so that composites exit before the list is scanned."""
     w = WORDS[p]
+    floor, _ = certificate_table(p)
+    K = (floor - 1) // p + 1
+    small = [q for q in primes_upto(math.isqrt(floor)) if q != p]
+    assert all(k == 0 or (p * k + 1) in split or any((p * k + 1) % d == 0 for d in small)
+               for k in range(K)), "the split-prime list is not complete"
+    opts = (["set_option maxRecDepth 8000 in"] if K <= 1000 else
+            ["set_option maxHeartbeats 400000 in", "set_option maxRecDepth 64000 in"])
+    comment = ([f"-- `decide` over the {K} values of `k` exceeds the default recursion depth."]
+               if K <= 1000 else
+               ["-- About a minute of kernel time: the computation exceeds the default heartbeat",
+                "-- and recursion-depth budgets."])
+    return [
+        f"/-- The primes at most `{math.isqrt(floor)}` other than `{p}`: a composite `n ≤ {floor}`",
+        "has one of them as a divisor. -/",
+        f"def {w}_small_primes : Finset ℕ := {finset_expr(small)}",
+        "",
+    ] + comment + opts + [
+        f"/-- Completeness of `{w}_split_primes`, as a kernel computation: for `k < {K}`,",
+        f"either `{p}k + 1` has a divisor among `{w}_small_primes`, or it is in the list. -/",
+        f"theorem {w}_split_primes_table : ∀ k ∈ Finset.range {K}, k = 0 ∨",
+        f"    (∃ d ∈ {w}_small_primes, d ∣ ({p} * k + 1)) ∨ {p} * k + 1 ∈ {w}_split_primes := by",
+        "  decide",
+    ]
+
+
+def emit_certificates(p, certs):
+    """The Lean module with the certificates and the dispatching lemmas."""
+    w = WORDS[p]
+
+    def stmt(setname):
+        return (f"(K : Type u) [Field K] [NumberField K] [IsCyclotomicExtension {{{p}}} ℚ K] "
+                f"{{q : ℕ}} (hq : q ∈ {setname}) :\n"
+                "    ∃ P ∈ Ideal.primesOver (Ideal.span {(q : ℤ)}) (𝓞 K), Submodule.IsPrincipal P")
+
+    def dispatcher(name, setname, qs):
+        """A lemma dispatching `q ∈ setname` to the certificates of the primes `qs`."""
+        out = [
+            f"/-- For every prime of `{setname}`, some prime of `𝓞 K` over it is principal. -/",
+            f"theorem {name} {stmt(setname)} := by",
+            f"  simp only [{setname}, Finset.mem_insert, Finset.mem_singleton] at hq",
+            f"  rcases hq with {rcases_pattern(qs)}",
+        ]
+        for q in qs:
+            out.append(f"  · exact {w}_certificate_{q} K")
+        return out
+
     cs = sorted((c for c in certs if not c.get("failed")), key=lambda c: c["q"])
     split = [c["q"] for c in cs if c["f"] == 1]
     nonsplit = [c["q"] for c in cs if c["f"] != 1]
+    split_chunks = chunks(split)
     out = [
         "import Mathlib",
         "import Marcus.Ch1.CyclotomicCertificates",
@@ -658,11 +750,17 @@ def emit_certificates(p, certs):
         f"# Principal-prime certificates for the {w}th cyclotomic ring",
         "",
         "Generated by `tools/cyclotomic_pid.py`; do not edit. Every lemma here is an explicit",
-        "certificate, re-proved in Lean by `Marcus.Aux.ch1.exists_primesOver_isPrincipal_of_factor`.",
-        f"`{w}_split_primes` lists the primes below the Minkowski floor that split completely;",
-        f"`{w}_nonsplit_primes` lists those whose primes have smaller inertia degree but norm",
-        f"below the floor. For each of them `{w}_certificate_q` exhibits a principal prime, and",
-        f"`{w}_certificate` dispatches on `q`.",
+        "certificate, re-proved in Lean by `Marcus.Aux.ch1.exists_primesOver_isPrincipal_of_factor`:",
+        "the polynomials are coefficient lists (`polyOf`), and each identity between them is",
+        "decided by the kernel on the lists. Primality of the certified primes is proved by",
+        "`norm_num`, because kernel `decide` on `Nat.Prime` runs well-founded recursion past the",
+        "recursion-depth budget.",
+        "",
+        f"`{w}_split_primes` lists the primes below the Minkowski floor that split completely and",
+        f"`{w}_nonsplit_primes` those whose primes have smaller inertia degree but norm below the",
+        f"floor (`{w}_exceptional` is their union); all primes below the floor need a certificate.",
+        f"For each of them `{w}_certificate_q` exhibits a principal prime, and `{w}_certificate`",
+        "dispatches on `q`.",
         "-/",
         "",
         "namespace Marcus.Aux.ch1",
@@ -673,20 +771,29 @@ def emit_certificates(p, certs):
         "",
         "universe u",
         "",
-        "-- The certificates share one `simp only` set per goal. The unused-argument linter would",
-        "-- re-run each `simp only` once per lemma on a certificate-sized goal, which exceeds the",
-        "-- default heartbeat budget; the sets are fixed by the generator instead.",
-        "set_option linter.unusedSimpArgs false",
-        "",
-        "-- Primality of the certified primes is proved by `norm_num`: kernel `decide` on",
-        "-- `Nat.Prime` uses well-founded recursion and exhausts the recursion-depth budget. The",
-        "-- certificate checks (`simp only` + `linear_combination` on degree-`p - 1` Horner forms)",
-        "-- need more than the default 200000 heartbeats per lemma.",
-        "set_option maxHeartbeats 800000",
-        "",
-        f"/-- The split primes below the Minkowski floor. -/",
-        f"def {w}_split_primes : Finset ℕ := {finset_expr(split)}",
-        "",
+    ]
+    if len(split_chunks) == 1:
+        out += [
+            f"/-- The split primes below the Minkowski floor. -/",
+            f"def {w}_split_primes : Finset ℕ := {finset_expr(split)}",
+            "",
+        ]
+    else:
+        for i, c in enumerate(split_chunks, 1):
+            out += [
+                f"/-- The split primes below the Minkowski floor, chunk `{i}`. -/",
+                f"def {w}_split_chunk_{i} : Finset ℕ := {finset_expr(c)}",
+                "",
+            ]
+        union = f"{w}_split_chunk_{len(split_chunks)}"
+        for i in reversed(range(1, len(split_chunks))):
+            union = f"{w}_split_chunk_{i} ∪ ({union})"
+        out += [
+            "/-- The split primes below the Minkowski floor. -/",
+            f"def {w}_split_primes : Finset ℕ := {union}",
+            "",
+        ]
+    out += [
         f"/-- The primes of inertia degree `> 1` below the Minkowski floor. -/",
         f"def {w}_nonsplit_primes : Finset ℕ := {finset_expr(nonsplit)}",
         "",
@@ -697,29 +804,53 @@ def emit_certificates(p, certs):
     for c in cs:
         _, text = certificate_lemma(p, c)
         out += [text, ""]
-    # dispatch
-    def group(qs):
-        return " | ".join(["rfl"] * len(qs)) if qs else "-"
-    pattern = f"({group(nonsplit)}) | ({group(split)})"
+    out += completeness(p, split) + [""]
+    out += dispatcher(f"{w}_nonsplit_certificate", f"{w}_nonsplit_primes", nonsplit) + [""]
+    if len(split_chunks) == 1:
+        out += dispatcher(f"{w}_split_certificate", f"{w}_split_primes", split) + [""]
+    else:
+        for i, c in enumerate(split_chunks, 1):
+            out += dispatcher(f"{w}_split_chunk_certificate_{i}", f"{w}_split_chunk_{i}", c) + [""]
+        out += [
+            f"/-- For every split prime, some prime of `𝓞 K` over it is principal. -/",
+            f"theorem {w}_split_certificate {stmt(w + '_split_primes')} := by",
+            f"  simp only [{w}_split_primes, Finset.mem_union] at hq",
+            "  rcases hq with " + " | ".join(["h"] * len(split_chunks)),
+        ]
+        for i in range(1, len(split_chunks) + 1):
+            out.append(f"  · exact {w}_split_chunk_certificate_{i} K h")
+        out.append("")
     out += [
-        f"/-- For every exceptional prime `q`, some prime of `𝓞 K` over `q` is principal. -/",
-        f"theorem {w}_certificate (K : Type u) [Field K] [NumberField K] [IsCyclotomicExtension {{{p}}} ℚ K]",
-        f"    {{q : ℕ}} (hq : q ∈ {w}_exceptional) :",
-        f"    ∃ P ∈ Ideal.primesOver (Ideal.span {{(q : ℤ)}}) (𝓞 K), Submodule.IsPrincipal P := by",
-        f"  simp only [{w}_exceptional, {w}_nonsplit_primes, {w}_split_primes, Finset.mem_union,",
-        f"    Finset.mem_insert, Finset.mem_singleton, Finset.notMem_empty] at hq",
-        f"  rcases hq with {pattern}",
+        "/-- For every prime below the Minkowski floor, some prime of `𝓞 K` over it is",
+        "principal. -/",
+        f"theorem {w}_certificate {stmt(w + '_exceptional')} := by",
+        f"  simp only [{w}_exceptional, Finset.mem_union] at hq",
+        "  rcases hq with h | h",
+        f"  · exact {w}_nonsplit_certificate K h",
+        f"  · exact {w}_split_certificate K h",
+        "",
+        "end Marcus.Aux.ch1",
+        "",
     ]
-    for c in cs:
-        out.append(f"  · exact " + (f"{w}_certificate_{c['q']} K"))
-    out += ["", "end Marcus.Aux.ch1", ""]
     return "\n".join(out)
 
 
+def chunks(qs, chunk=100):
+    """`qs` cut into consecutive chunks of at most `chunk` elements: a longer insert-chain
+    exceeds the default recursion depth when elaborated, and a longer `rcases` pattern fails
+    the same way."""
+    return [qs[i:i + chunk] for i in range(0, len(qs), chunk)]
+
+
 def finset_expr(qs):
-    if not qs:
-        return "∅"
-    return "{" + ", ".join(str(q) for q in qs) + "}"
+    return "(∅ : Finset ℕ)" if not qs else "{" + ", ".join(str(q) for q in qs) + "}"
+
+
+def rcases_pattern(qs):
+    """The `rcases` pattern for a membership hypothesis in an insert-chain: one `rfl` per
+    element."""
+    return " | ".join(["rfl"] * len(qs)) if qs else "-"
+
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])

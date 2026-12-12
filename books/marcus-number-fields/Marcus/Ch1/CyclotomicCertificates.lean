@@ -23,6 +23,10 @@ factor of `Φ_p` modulo `q` has degree at least the order of `q` mod `p`
 (`natDegree_le_of_irreducible_cyclotomic_factor`), because a root of `Φ_p` in a field of
 `q ^ d` elements is an element of order `p`. So a monic factor of that exact degree is
 irreducible (`irreducible_of_natDegree_eq_orderOf_cyclotomic_factor`).
+
+In the certificates every polynomial is a coefficient list (`polyOf`), and every identity
+between polynomials is decided by the kernel as an identity between lists; the lemmas on
+lists below transport such decisions to `ℤ[X]`.
 -/
 
 namespace Marcus
@@ -155,6 +159,171 @@ theorem pow_sum_cyclotomic (K : Type u) [Field K] [NumberField K] [IsCyclotomicE
   subst θ
   simpa [Finset.sum_range_succ] using
     (zeta_spec p ℚ K).toInteger_isPrimitiveRoot.geom_sum_eq_zero (Fact.out : p.Prime).one_lt
+
+/-! ### Polynomials given by their coefficient lists
+
+A certificate is a handful of identities between explicit polynomials. Written as sums of
+monomials, each identity costs `ring` a proof term of several hundred kilobytes and seconds
+of elaboration; written as identities between coefficient lists they are decided by the
+kernel in milliseconds. `polyOf l` is the polynomial with coefficient list `l`, and `addConv`,
+`smulConv`, `mulConv` are addition, scalar multiplication and convolution on lists.
+-/
+
+/-- The polynomial with coefficient list `l`, in Horner form. -/
+noncomputable def polyOf : List ℤ → ℤ[X]
+  | [] => 0
+  | a :: l => C a + X * polyOf l
+
+theorem polyOf_nil : polyOf [] = 0 := rfl
+
+theorem polyOf_cons (a : ℤ) (l : List ℤ) : polyOf (a :: l) = C a + X * polyOf l := rfl
+
+/-- Transport of a decidable identity between coefficient lists; unification never has to
+evaluate `polyOf`. -/
+theorem polyOf_congr {u v : List ℤ} (h : u = v) : polyOf u = polyOf v := congrArg polyOf h
+
+/-- Coefficientwise addition, padded with zeros. -/
+def addConv : List ℤ → List ℤ → List ℤ
+  | [], v => v
+  | u, [] => u
+  | a :: u, b :: v => (a + b) :: addConv u v
+
+/-- Multiplication of every entry by `a`. -/
+def smulConv (a : ℤ) : List ℤ → List ℤ
+  | [] => []
+  | b :: v => (a * b) :: smulConv a v
+
+/-- The convolution product of two coefficient lists. -/
+def mulConv : List ℤ → List ℤ → List ℤ
+  | [], _ => []
+  | a :: u, v => addConv (smulConv a v) (0 :: mulConv u v)
+
+theorem polyOf_addConv (u v : List ℤ) : polyOf (addConv u v) = polyOf u + polyOf v := by
+  induction u generalizing v with
+  | nil => simp [addConv, polyOf_nil]
+  | cons a u ih =>
+    cases v with
+    | nil => simp [addConv, polyOf_nil]
+    | cons b v =>
+      simp only [addConv, polyOf_cons, ih, mul_add, map_add, add_left_comm, add_assoc]
+
+theorem polyOf_smulConv (a : ℤ) (v : List ℤ) : polyOf (smulConv a v) = C a * polyOf v := by
+  induction v with
+  | nil => simp [smulConv, polyOf_nil]
+  | cons b v ih => simp only [smulConv, polyOf_cons, ih, mul_add, map_mul, mul_left_comm]
+
+theorem polyOf_mulConv (u v : List ℤ) : polyOf (mulConv u v) = polyOf u * polyOf v := by
+  induction u with
+  | nil => simp [mulConv, polyOf_nil]
+  | cons a u ih =>
+    simp only [mulConv, polyOf_cons, polyOf_addConv, polyOf_smulConv, ih, add_mul, C_0,
+      zero_add, mul_assoc]
+
+theorem polyOf_natCast (q : ℕ) : ((q : ℕ) : ℤ[X]) = polyOf [(q : ℤ)] := by
+  simp [polyOf_cons, polyOf_nil]
+
+/-- `Φ_p = ∑ i < p, X ^ i` as a coefficient list: `p` ones. -/
+theorem polyOf_geom (p : ℕ) :
+    (∑ i ∈ Finset.range p, (X ^ i : ℤ[X])) = polyOf (List.replicate p 1) := by
+  induction p with
+  | zero => rfl
+  | succ p ih =>
+    rw [List.replicate_succ, polyOf_cons]
+    have hX : X * polyOf (List.replicate p 1) = ∑ i ∈ Finset.range p, X ^ (i + 1) := by
+      rw [← ih, Finset.mul_sum]
+      simp only [pow_succ, mul_comm]
+    rw [hX, Finset.sum_range_succ', add_comm]
+    simp
+
+/-- The degree of `polyOf l` is below the length of a nonempty `l`. -/
+theorem natDegree_polyOf_lt (a : ℤ) (l : List ℤ) :
+    (polyOf (a :: l)).natDegree < l.length + 1 := by
+  induction l generalizing a with
+  | nil => simp [polyOf_cons, polyOf_nil]
+  | cons b l ih =>
+    have h1 := natDegree_add_le (C a) (X * polyOf (b :: l))
+    have h2 : (X * polyOf (b :: l)).natDegree ≤ (X : ℤ[X]).natDegree + (polyOf (b :: l)).natDegree :=
+      natDegree_mul_le
+    have h3 := ih b
+    simp only [natDegree_C, natDegree_X, List.length_cons] at h1 h2 h3 ⊢
+    rw [polyOf_cons]
+    omega
+
+theorem natDegree_polyOf_lt' {f : ℕ} (l : List ℤ) (hl : l.length ≤ f) (hf : 0 < f) :
+    (polyOf l).natDegree < f := by
+  cases l with
+  | nil =>
+    rw [polyOf_nil, natDegree_zero]
+    exact hf
+  | cons a l => exact lt_of_lt_of_le (natDegree_polyOf_lt a l) (by simpa using hl)
+
+/-- `polyOf l` has degree below `f` whenever `l` has at most `f` entries and `f ≠ 0`. -/
+theorem degree_polyOf_lt' {f : ℕ} (l : List ℤ) (hl : l.length ≤ f) (hf : 0 < f) :
+    (polyOf l).degree < (f : WithBot ℕ) := by
+  have h1 : (polyOf l).degree ≤ ((polyOf l).natDegree : WithBot ℕ) := degree_le_natDegree
+  have h2 : ((polyOf l).natDegree : WithBot ℕ) < (f : WithBot ℕ) :=
+    WithBot.coe_lt_coe.mpr (natDegree_polyOf_lt' l hl hf)
+  exact h1.trans_lt h2
+
+theorem polyOf_replicate_zero (k : ℕ) : polyOf (List.replicate k 0) = 0 := by
+  induction k with
+  | zero => rfl
+  | succ k ih => rw [List.replicate_succ, polyOf_cons, ih]; simp
+
+/-- Appending zeros does not change the polynomial. -/
+theorem polyOf_append_zeros (l : List ℤ) (k : ℕ) :
+    polyOf (l ++ List.replicate k 0) = polyOf l := by
+  cases l with
+  | nil => rw [List.nil_append, polyOf_replicate_zero, polyOf_nil]
+  | cons a l => rw [List.cons_append, polyOf_cons, polyOf_cons, polyOf_append_zeros l k]
+
+/-- Appending `1` adds a leading monomial `X ^ (length l)`. -/
+theorem polyOf_append_one (l : List ℤ) : polyOf (l ++ [1]) = polyOf l + X ^ l.length := by
+  cases l with
+  | nil => simp [polyOf_cons, polyOf_nil]
+  | cons a l =>
+    rw [List.cons_append, polyOf_cons, polyOf_cons, polyOf_append_one l, List.length_cons,
+      _root_.pow_succ']
+    simp only [mul_add, add_assoc]
+
+theorem monic_polyOf_append_one (l : List ℤ) : (polyOf (l ++ [1])).Monic := by
+  rw [polyOf_append_one, add_comm]
+  cases l with
+  | nil => rw [polyOf_nil, add_zero]; exact monic_one
+  | cons a l =>
+    exact monic_X_pow_add (R := ℤ) (n := (a :: l).length) (p := polyOf (a :: l))
+      (degree_polyOf_lt' _ (le_refl _) (by simp))
+
+theorem natDegree_polyOf_append_one (l : List ℤ) : (polyOf (l ++ [1])).natDegree = l.length := by
+  rw [polyOf_append_one, add_comm]
+  cases l with
+  | nil => rw [List.length_nil, polyOf_nil, add_zero, natDegree_X_pow]
+  | cons a l =>
+    have h : (polyOf (a :: l)).degree < degree ((X : ℤ[X]) ^ (a :: l).length) := by
+      rw [degree_X_pow (R := ℤ)]
+      exact degree_polyOf_lt' _ (le_refl _) (by simp)
+    rw [natDegree_add_eq_left_of_degree_lt (R := ℤ) (p := (X : ℤ[X]) ^ (a :: l).length)
+      (q := polyOf (a :: l)) h, natDegree_X_pow]
+
+/-- A nonnegative constant as a padded coefficient list. -/
+theorem polyOf_natCast_pad (q : ℕ) (k : ℕ) :
+    ((q : ℕ) : ℤ[X]) = polyOf ((q : ℤ) :: List.replicate k 0) := by
+  rw [polyOf_natCast]
+  exact (polyOf_append_zeros [(q : ℤ)] k).symm
+
+/-- `Φ_p` as a padded coefficient list. -/
+theorem polyOf_geom_pad (p k : ℕ) :
+    (∑ i ∈ Finset.range p, (X ^ i : ℤ[X])) = polyOf (List.replicate p 1 ++ List.replicate k 0) := by
+  rw [polyOf_geom]
+  exact (polyOf_append_zeros _ k).symm
+
+/-- `Φ_p` vanishes at the image of `ζ_p` in `𝓞 K`. -/
+theorem aeval_polyOf_replicate (K : Type u) [Field K] [NumberField K]
+    [IsCyclotomicExtension {p} ℚ K] (θ : 𝓞 K) (hθ : θ = (zeta_spec p ℚ K).toInteger) :
+    aeval θ (polyOf (List.replicate p 1)) = ((0 : ℤ) : 𝓞 K) := by
+  rw [← polyOf_geom, map_sum]
+  simp only [aeval_X_pow, Int.cast_zero]
+  exact pow_sum_cyclotomic K θ hθ
 
 section Certificate
 

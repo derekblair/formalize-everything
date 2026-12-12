@@ -54,28 +54,26 @@ theorem floor_minkowskiNormBound_seventeen (K : Type u) [Field K] [NumberField K
     norm_num
 
 /-- A prime `q ≤ 13254` with `q ≡ 1 (mod 17)` is in the list `seventeen_split_primes`: a
-kernel computation over `q = 17k + 1`, `k < 780`. Kernel `decide` cannot evaluate
-`Nat.Prime` for numbers this size (its well-founded recursion exhausts the recursion-depth
-budget), so the computation checks list membership or exhibits a divisor in `Icc 2 115`
-(a composite `n ≤ 13254` has a divisor at most `√13254 < 116`). -/
+kernel computation over `q = 17k + 1`, `k < 780` (`seventeen_split_primes_table`). Kernel `decide`
+cannot evaluate `Nat.Prime` for numbers this size (its well-founded recursion exhausts the
+recursion-depth budget), so the computation exhibits a divisor instead: a composite
+`n ≤ 13254` has one at most `√13254 ≤ 115`. -/
 theorem seventeen_split_primes_complete {q : ℕ} (hq : q.Prime)
     (h1 : orderOf (q : ZMod 17) = 1) (hle : q ≤ 13254) : q ∈ seventeen_split_primes := by
-  have key : ∀ k ∈ Finset.range 780, k = 0 ∨ (17 * k + 1) ∈ seventeen_split_primes ∨
-      ∃ d ∈ Finset.Icc 2 115, d ∣ (17 * k + 1) := by
-    set_option maxRecDepth 8000 in decide
-  replace key : ∀ k ∈ Finset.range 780,
+  have hsub : seventeen_small_primes ⊆ Finset.Icc 2 115 := by decide
+  have key : ∀ k ∈ Finset.range 780,
       (17 * k + 1).Prime → 17 * k + 1 ∈ seventeen_split_primes := by
     intro k hk hpr
-    rcases key k hk with rfl | h | ⟨d, hd, hdvd⟩
+    rcases seventeen_split_primes_table k hk with rfl | ⟨d, hd, hdvd⟩ | h
     · exact absurd hpr (by norm_num)
-    · exact h
-    · obtain ⟨h2, h115⟩ := Finset.mem_Icc.mp hd
+    · obtain ⟨h2, h115⟩ := Finset.mem_Icc.mp (hsub hd)
       rcases hpr.eq_one_or_self_of_dvd d hdvd with rfl | hdn
       · omega
       · have hk6 : k ≤ 6 := by omega
         interval_cases k <;> first
           | exact absurd hpr (by decide)
-          | (exact Finset.mem_insert_self _ _)
+          | set_option maxRecDepth 8000 in decide
+    · exact h
   have hq1 : q % 17 = 1 := by
     have h : (q : ZMod 17) = 1 := orderOf_eq_one_iff.mp h1
     have h' := (ZMod.natCast_eq_natCast_iff q 1 17).mp h
@@ -101,12 +99,12 @@ theorem lt_pow_orderOf_seventeen {q : ℕ} (hq : q.Prime) (h17 : q ≠ 17) (hle 
       _ ≤ q ^ orderOf (q : ZMod 17) := Nat.pow_le_pow_right hq.pos hf2
   · interval_cases q <;> first
       | exact absurd hq (by decide)
-      | exact absurd (by decide) h17
-      | rw [(orderOf_eq_iff (n := 2) (by norm_num)).mpr (by decide)]; decide
+      | exact absurd h17 (by decide)
+      | exact absurd ((orderOf_eq_iff (n := 1) (by norm_num)).mpr (by decide)) h1
       | rw [(orderOf_eq_iff (n := 4) (by norm_num)).mpr (by decide)]; decide
       | rw [(orderOf_eq_iff (n := 8) (by norm_num)).mpr (by decide)]; decide
       | rw [(orderOf_eq_iff (n := 16) (by norm_num)).mpr (by decide)]; decide
-      | exact absurd hs (by set_option maxRecDepth 8000 in decide)
+      | exact absurd hs (by simp)
 
 variable (K : Type u) [Field K] [NumberField K] [IsCyclotomicExtension {17} ℚ K]
 
