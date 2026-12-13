@@ -62,8 +62,12 @@
   "Marcus.Ch8.ClassFieldTower",
   "Marcus.Ch8.ClassFields",
   "Marcus.Ch8.ClassNumberDivisible",
+  "Marcus.Ch8.Conductors",
   "Marcus.Ch8.Defs",
   "Marcus.Ch8.Density",
+  "Marcus.Ch8.DihedralCbrt2",
+  "Marcus.Ch8.DihedralCubic23",
+  "Marcus.Ch8.DihedralFourthrt2",
   "Marcus.Ch8.Genus",
   "Marcus.Ch8.NormIndex",
   "Marcus.Ch8.PrimesXsqNYsq",
@@ -6420,6 +6424,84 @@
    "exists": true,
    "name": "Marcus.X61",
    "signature": "Marcus.X61 (n : ℕ) [NeZero n] (F : Type) [Field F] [NumberField F] [IsCyclotomicExtension {n} ℚ F]\n  (ι : F →ₐ[ℚ] SeparableClosure ℚ) :\n  Nonempty\n      (TauCeti.GlobalNumberFields.RayClassGroup (TauCeti.GlobalNumberFields.ratModulus n ⋯) ≃*\n        (ZMod n)ˣ) ∧\n    ι.fieldRange =\n        TauCeti.ClassFieldTheory.rayClassField (TauCeti.GlobalNumberFields.ratModulus n ⋯) ∧\n      (2 < n →\n        n % 4 ≠ 2 →\n          TauCeti.ClassFieldTheory.abelianConductor ℚ F = TauCeti.GlobalNumberFields.ratModulus n ⋯)",
+   "nodes": [
+    "X61"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X61.dihedral_cbrt2",
+   "signature": "Marcus.X61.dihedral_cbrt2 (K E L : Type) [Field K] [NumberField K] [Field E] [NumberField E]\n  [Field L] [NumberField L] [Algebra K L] [IsScalarTower ℚ K L]\n  [Polynomial.IsSplittingField ℚ L (Polynomial.X ^ 3 - 2)] (hKdeg : Module.finrank ℚ K = 2)\n  (θ : NumberField.RingOfIntegers E) (hmin : minpoly ℤ θ = Polynomial.X ^ 3 - 2)\n  (hgen : ℚ[↑θ] = ⊤) :\n  have 𝔪₆ := { finitePart := Ideal.span {↑6}, finitePart_ne_bot := ⋯, infinitePart := ∅ };\n  ¬IsGalois ℚ E ∧\n    NumberField.discr E = -108 ∧\n      Nonempty (Gal(L/ℚ) ≃* DihedralGroup 3) ∧\n        (↑(TauCeti.GlobalNumberFields.ideleClassNormMap ℚ E)).range = ⊤ ∧\n          TauCeti.ClassFieldTheory.abelianConductor ℚ E = TauCeti.GlobalNumberFields.Modulus.one ℚ ∧\n            TauCeti.ClassFieldTheory.abelianConductor ℚ L =\n                TauCeti.GlobalNumberFields.ratModulus 3 ⋯ ∧\n              NumberField.discr K = -3 ∧\n                NumberField.classNumber K = 1 ∧\n                  Module.finrank K L = 3 ∧\n                    IsAbelianGalois K L ∧\n                      TauCeti.ClassFieldTheory.abelianConductor K L = 𝔪₆ ∧\n                        Nat.card (TauCeti.GlobalNumberFields.RayClassGroup 𝔪₆) = 3 ∧\n                          ∀ (ι : L →ₐ[K] SeparableClosure K),\n                            ι.fieldRange = TauCeti.ClassFieldTheory.rayClassField 𝔪₆ ∧\n                              ι.fieldRange =\n                                TauCeti.ClassFieldTheory.ringClassField\n                                  (TauCeti.GlobalNumberFields.intAddMulOrder K 6)",
+   "nodes": [
+    "X61"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X61.dihedral_cubic23",
+   "signature": "Marcus.X61.dihedral_cubic23 (K E L : Type) [Field K] [NumberField K] [Field E] [NumberField E]\n  [Field L] [NumberField L] [Algebra K L] [IsScalarTower ℚ K L]\n  [Polynomial.IsSplittingField ℚ L (Polynomial.X ^ 3 - Polynomial.X ^ 2 + 1)]\n  (hKdeg : Module.finrank ℚ K = 2) (θ : NumberField.RingOfIntegers E)\n  (hmin : minpoly ℤ θ = Polynomial.X ^ 3 - Polynomial.X ^ 2 + 1) (hgen : ℚ[↑θ] = ⊤) :\n  ¬IsGalois ℚ E ∧\n    NumberField.discr E = -23 ∧\n      Nonempty (Gal(L/ℚ) ≃* DihedralGroup 3) ∧\n        (↑(TauCeti.GlobalNumberFields.ideleClassNormMap ℚ E)).range = ⊤ ∧\n          TauCeti.ClassFieldTheory.abelianConductor ℚ E = TauCeti.GlobalNumberFields.Modulus.one ℚ ∧\n            TauCeti.ClassFieldTheory.abelianConductor ℚ L =\n                TauCeti.GlobalNumberFields.ratModulus 23 ⋯ ∧\n              NumberField.discr K = -23 ∧\n                NumberField.classNumber K = 3 ∧\n                  Module.finrank K L = 3 ∧\n                    IsAbelianGalois K L ∧\n                      TauCeti.ClassFieldTheory.abelianConductor K L =\n                          TauCeti.GlobalNumberFields.Modulus.one K ∧\n                        ∀ (ι : L →ₐ[K] SeparableClosure K),\n                          ι.fieldRange = TauCeti.ClassFieldTheory.hilbertClassField K",
+   "nodes": [
+    "X61"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X61.dihedral_fourthrt2",
+   "signature": "Marcus.X61.dihedral_fourthrt2 (K M E L : Type) [Field K] [NumberField K] [Field M] [NumberField M]\n  [Field E] [NumberField E] [Field L] [NumberField L] [Algebra K M] [Algebra M L] [Algebra K L]\n  [IsScalarTower ℚ K M] [IsScalarTower ℚ M L] [IsScalarTower ℚ K L] [IsScalarTower K M L]\n  [IsCyclotomicExtension {8} ℚ M] [Polynomial.IsSplittingField ℚ L (Polynomial.X ^ 4 - 2)]\n  (iK : NumberField.RingOfIntegers K) (hminK : minpoly ℤ iK = Polynomial.X ^ 2 + 1)\n  (hgenK : ℚ[↑iK] = ⊤) (θ : NumberField.RingOfIntegers E)\n  (hminE : minpoly ℤ θ = Polynomial.X ^ 4 - 2) (hgenE : ℚ[↑θ] = ⊤) :\n  have 𝔪₄ := { finitePart := Ideal.span {↑4}, finitePart_ne_bot := ⋯, infinitePart := ∅ };\n  have 𝔪₈ := { finitePart := Ideal.span {↑8}, finitePart_ne_bot := ⋯, infinitePart := ∅ };\n  ¬IsGalois ℚ E ∧\n    NumberField.discr E = -2048 ∧\n      Nonempty (Gal(L/ℚ) ≃* DihedralGroup 4) ∧\n        (↑(TauCeti.GlobalNumberFields.ideleClassNormMap ℚ L)).range =\n            TauCeti.GlobalNumberFields.raySubgroup (TauCeti.GlobalNumberFields.ratModulus 8 ⋯) ∧\n          TauCeti.ClassFieldTheory.abelianConductor ℚ L =\n              TauCeti.GlobalNumberFields.ratModulus 8 ⋯ ∧\n            NumberField.discr K = -4 ∧\n              NumberField.classNumber K = 1 ∧\n                Module.finrank K M = 2 ∧\n                  IsAbelianGalois K M ∧\n                    TauCeti.ClassFieldTheory.abelianConductor K M = 𝔪₄ ∧\n                      Nat.card (TauCeti.GlobalNumberFields.RayClassGroup 𝔪₄) = 2 ∧\n                        (∀ (ι : M →ₐ[K] SeparableClosure K),\n                            ι.fieldRange = TauCeti.ClassFieldTheory.rayClassField 𝔪₄) ∧\n                          Module.finrank K L = 4 ∧\n                            IsAbelianGalois K L ∧\n                              IsCyclic Gal(L/K) ∧\n                                TauCeti.ClassFieldTheory.abelianConductor K L = 𝔪₈ ∧\n                                  Nat.card (TauCeti.GlobalNumberFields.RayClassGroup 𝔪₈) = 8 ∧\n                                    ∀ (ι : L →ₐ[K] SeparableClosure K),\n                                      ι.fieldRange < TauCeti.ClassFieldTheory.rayClassField 𝔪₈ ∧\n                                        Module.finrank K\n                                            ↥(TauCeti.ClassFieldTheory.rayClassField 𝔪₈) =\n                                          2 * Module.finrank K ↥ι.fieldRange",
+   "nodes": [
+    "X61"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X61.prime_degree_conductor",
+   "signature": "Marcus.X61.prime_degree_conductor (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L]\n  [Algebra K L] [IsAbelianGalois K L] {p : ℕ} (hp : Nat.Prime p) (hdeg : Module.finrank K L = p) :\n  TauCeti.relDiscr (NumberField.RingOfIntegers K) (NumberField.RingOfIntegers L) =\n    (TauCeti.ClassFieldTheory.abelianConductor K L).finitePart ^ (p - 1)",
+   "nodes": [
+    "X61"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X61.quadratic_conductor",
+   "signature": "Marcus.X61.quadratic_conductor (K : Type) [Field K] [NumberField K] (hK : Module.finrank ℚ K = 2) :\n  (0 < NumberField.discr K →\n      TauCeti.ClassFieldTheory.abelianConductor ℚ K =\n        TauCeti.GlobalNumberFields.ratFiniteModulus (NumberField.discr K).natAbs ⋯) ∧\n    (NumberField.discr K < 0 →\n        TauCeti.ClassFieldTheory.abelianConductor ℚ K =\n          TauCeti.GlobalNumberFields.ratModulus (NumberField.discr K).natAbs ⋯) ∧\n      IsLeast {n | n ≠ 0 ∧ Nonempty (K →ₐ[ℚ] CyclotomicField n ℚ)} (NumberField.discr K).natAbs",
+   "nodes": [
+    "X61"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X61.real_cyclotomic",
+   "signature": "Marcus.X61.real_cyclotomic (n : ℕ) (h2 : 2 < n) (F : Type) [Field F] [NumberField F]\n  [IsCyclotomicExtension {n} ℚ F]\n  (ι : ↥(NumberField.maximalRealSubfield F) →ₐ[ℚ] SeparableClosure ℚ) :\n  have hn := ⋯;\n  Nonempty\n      (TauCeti.GlobalNumberFields.RayClassGroup\n          (TauCeti.GlobalNumberFields.ratFiniteModulus n hn) ≃*\n        (ZMod n)ˣ ⧸ Subgroup.zpowers (-1)) ∧\n    2 *\n          Nat.card\n            (TauCeti.GlobalNumberFields.RayClassGroup\n              (TauCeti.GlobalNumberFields.ratFiniteModulus n hn)) =\n        n.totient ∧\n      ι.fieldRange =\n          TauCeti.ClassFieldTheory.rayClassField\n            (TauCeti.GlobalNumberFields.ratFiniteModulus n hn) ∧\n        (4 < n →\n          n % 4 ≠ 2 →\n            TauCeti.ClassFieldTheory.abelianConductor ℚ ↥(NumberField.maximalRealSubfield F) =\n              TauCeti.GlobalNumberFields.ratFiniteModulus n hn)",
    "nodes": [
     "X61"
    ]

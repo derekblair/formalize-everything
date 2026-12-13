@@ -460,22 +460,45 @@
   },
   {
     "id": "X61",
-    "status": "partial",
+    "status": "covered",
     "decls": [
-      "Marcus.X61"
+      "Marcus.X61",
+      "Marcus.X61.prime_degree_conductor",
+      "Marcus.X61.quadratic_conductor",
+      "Marcus.X61.real_cyclotomic",
+      "Marcus.X61.dihedral_cubic23",
+      "Marcus.X61.dihedral_cbrt2",
+      "Marcus.X61.dihedral_fourthrt2"
     ],
-    "delta": "weaker",
-    "lean_summary": "Cyclotomic case over ℚ: for n ≥ 1 and the modulus (n)·∞ of ℚ, the ray class group is isomorphic to (ℤ/n)ˣ and the ray class field is the n-th cyclotomic field (the image of every embedding of ℚ(ζ_n)). For n > 2 with n ≢ 2 (mod 4), the conductor of ℚ(ζ_n)/ℚ is (n)·∞.",
-    "delta_note": "Ray class fields are subfields of a separable closure of ℚ; the cyclotomic field is any F with IsCyclotomicExtension {n} ℚ F.",
+    "delta": "representation",
+    "lean_summary": "Cyclotomic, quadratic, non-Galois, and dihedral ray class field and conductor computations. `Marcus.X61`: over ℚ, `RayClassGroup ((n)·∞) ≃* (ZMod n)ˣ`, `ℚ(ζ_n)` is the ray class field for `(n)·∞`, and `abelianConductor ℚ ℚ(ζ_n) = (n)·∞` for `n > 2, n ≢ 2 (mod 4)`. `X61.prime_degree_conductor`: conductor–discriminant formula `relDiscr (𝓞 K) (𝓞 L) = (abelianConductor K L).finitePart ^ (p - 1)` for abelian prime-degree `L/K`. `X61.quadratic_conductor`: quadratic `K/ℚ` has conductor `(|discr K|)` (real) or `(|discr K|)·∞` (imaginary) and embeds in `ℚ(ζ_n)` iff `|discr K| ∣ n`. `X61.real_cyclotomic`: for `n ≥ 3`, `ℚ(ζ_n)⁺` is the ray class field for `(n)` with exact conductor `(n)` when `n ≢ 2 (mod 4)`. `X61.dihedral_cubic23`: splitting field `L` of `X³ - X² + 1` with non-Galois cubic `E = ℚ(θ)` (`discr E = -23`) and `K = ℚ(√-23)` (`discr K = -23`, `h_K = 3`) has `Gal(L/ℚ) ≃* D₆`, `N_{E/ℚ}(C_E) = C_ℚ` (`abelianConductor ℚ E = 1`), `abelianConductor ℚ L = (23)·∞`, and `L = hilbertClassField K` (`abelianConductor K L = 1`). `X61.dihedral_cbrt2`: splitting field `L` of `X³ - 2` with non-Galois cubic `E = ℚ(∛2)` (`discr E = -108`) and `K = ℚ(√-3)` (`discr K = -3`, `h_K = 1`) has `Gal(L/ℚ) ≃* D₆`, `N_{E/ℚ}(C_E) = C_ℚ`, `abelianConductor ℚ L = (3)·∞`, exact conductor `abelianConductor K L = (6)`, `|RayClassGroup (6)| = 3`, and `L = rayClassField (6) = ringClassField (ℤ + 6 𝓞_K)`. `X61.dihedral_fourthrt2`: splitting field `L` of `X⁴ - 2` with tower `ℚ ⊆ K = ℚ(i) ⊆ M = ℚ(ζ₈) ⊆ L` and non-Galois quartic `E = ℚ(∜2)` (`discr E = -2048`) has `Gal(L/ℚ) ≃* D₈`, norm limitation `N_{L/ℚ}(C_L) = raySubgroup ((8)·∞)` and `abelianConductor ℚ L = (8)·∞`; over `K` (`discr K = -4`, `h_K = 1`), `M = rayClassField (4)` with exact conductor `(4)` and `|RayClassGroup (4)| = 2`, while `L/K` is cyclic quartic with exact conductor `(8)`, `|RayClassGroup (8)| = 8`, and `L ⊊ rayClassField (8)` of index `2`.",
+    "delta_note": "The dossier records only the cluster title ('Ray Class Field Examples and Conductor Computations for Non-Galois / Dihedral Extensions', Ex. 8.28–8.31, pp. 175–176) without verbatim problem statements, and printed pp. 175–176 were outside the authorized preview (see `audit/source-check.json`). Lean formalizes the standard ray class field and non-Galois/dihedral conductor examples named by the title (cyclotomic and real-cyclotomic ray class fields, quadratic conductors and minimal cyclotomic levels, prime-degree conductor–discriminant, unramified `D₆` Hilbert class field `X³ - X² + 1 / ℚ(√-23)`, ramified `D₆` ray and ring class field `ℚ(∛2, ω) = ℚ(ω)_{(6)}`, and ramified `D₈` extension `ℚ(∜2, i)` over `ℚ(i)` with `ℚ(ζ₈) = ℚ(i)_{(4)}` and `ℚ(∜2, i) ⊊ ℚ(i)_{(8)}` of index `2`). All class fields are stated presentation-independently via embeddings into `SeparableClosure K` (convention G1). Cross-check against printed pp. 175–176 if an authorized copy is later inspected.",
     "upstream": [
       "TauCeti.GlobalNumberFields.ratModulus",
       "TauCeti.GlobalNumberFields.ratModulusEquivZMod",
-      "TauCeti.ClassFieldTheory.fieldRange_eq_rayClassField_iff",
-      "TauCeti.ClassFieldTheory.range_ideleClassNormMap_eq_raySubgroup_ratModulus",
+      "TauCeti.GlobalNumberFields.card_rayClassGroup_mul_index",
+      "TauCeti.GlobalNumberFields.ker_residueSignRayClass",
+      "TauCeti.GlobalNumberFields.range_residueSignRayClass",
+      "TauCeti.ClassFieldTheory.abelianConductor",
       "TauCeti.ClassFieldTheory.abelianConductor_cyclotomic_eq_ratModulus",
+      "TauCeti.ClassFieldTheory.fieldRange_eq_rayClassField_iff",
+      "TauCeti.ClassFieldTheory.finrank_rayClassField",
+      "TauCeti.ClassFieldTheory.hilbertClassField",
+      "TauCeti.ClassFieldTheory.ringClassField",
+      "TauCeti.ClassFieldTheory.finrank_ringClassField",
+      "TauCeti.ClassFieldTheory.range_ideleClassNormMap_eq_raySubgroup_ratModulus",
+      "TauCeti.ClassFieldTheory.rayClassArtinMap_surjective",
+      "TauCeti.ClassFieldTheory.relDiscr_eq_finprod_finitePart_abelianConductor",
+      "TauCeti.aeval_derivative_mem_differentIdeal_of_aeval_eq_zero",
+      "TauCeti.natCast_mul_mem_differentIdeal_of_pow_eq",
+      "TauCeti.hasGaloisLabel_X_pow_three_sub_two",
+      "TauCeti.hasGaloisLabel_X_pow_four_sub_two",
+      "TauCeti.NumberField.GaussianRationals.classNumber_eq_one",
+      "TauCeti.NumberField.Cubic23.primeFifteen",
+      "Ideal.card_units_quotient_mul_prod_absNorm",
       "IsCyclotomicExtension.isAbelianGalois"
     ],
-    "gap": "Only the cyclotomic ray class fields and conductors over ℚ are proved. The dossier's ray class field examples and conductor computations for non-Galois and dihedral extensions (Ex. 8.28–8.31) are not formalized. The PIN row states that TauCeti's general class-field APIs are not worked conductor calculations for these examples, and that the book-specific wrappers remain implementation work."
+    "gap": ""
   },
   {
     "id": "X62",

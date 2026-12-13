@@ -60,8 +60,12 @@ import Marcus.Ch8.Chebotarev
 import Marcus.Ch8.ClassFieldTower
 import Marcus.Ch8.ClassFields
 import Marcus.Ch8.ClassNumberDivisible
+import Marcus.Ch8.Conductors
 import Marcus.Ch8.Defs
 import Marcus.Ch8.Density
+import Marcus.Ch8.DihedralCbrt2
+import Marcus.Ch8.DihedralCubic23
+import Marcus.Ch8.DihedralFourthrt2
 import Marcus.Ch8.Genus
 import Marcus.Ch8.NormIndex
 import Marcus.Ch8.PrimesXsqNYsq
