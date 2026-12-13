@@ -382,12 +382,21 @@
   },
   {
     "id": "D.D1",
-    "status": "open",
-    "decls": [],
-    "delta": "none",
-    "lean_summary": "",
-    "delta_note": "",
-    "upstream": [],
-    "gap": "Not formalized. The dossier records only the title (Two Pages of Primes, pp. 195–196, a printed table of primes); it does not transcribe the table's range or entries, and no legitimately obtained printed copy is available to check them (audit/source-check.json). A Lean table could be certified without native_decide (a sieve proved correct once, then evaluated by the kernel), but its statement would have to be the printed table, which cannot be reproduced here."
+    "status": "covered",
+    "decls": [
+      "Marcus.D.D1.dd1Columns",
+      "Marcus.D.D1.dd1ColumnLengths",
+      "Marcus.D.D1.dd1Length",
+      "Marcus.D.D1.dd1_mem_iff"
+    ],
+    "delta": "representation",
+    "lean_summary": "The 797 entries in the printed Appendix D columns are exactly the primes at most 6113. The encoded column layout and count are checked by Lean.",
+    "delta_note": "The numerical cells of the three panels are represented as successive lists of columns; the second panel crosses the page break and the last column omits four blank cells. Verified against the publisher's 2018 second-edition back matter, printed pp. 195–196. The table is not a new theorem of number theory.",
+    "upstream": [
+      "Nat.prime_def_le_sqrt",
+      "Nat.le_sqrt",
+      "Nat.sqrt_lt"
+    ],
+    "gap": ""
   }
 ]
