@@ -13,7 +13,7 @@
 |---|---|---|---|---|---|---|
 | Ch. I — Basic Concepts (pp. 1–14) | §§1–3 | 8 / 0 / 0 / 8 (14 / 14 lettered parts) | 34 / 0 / 0 / 34 | 42 / 0 / 0 / 42 (48 / 0 / 0 / 48 lettered items) | `Humphreys/Ch1/Definitions1.lean`, `Humphreys/Ch1/Exercises1.lean`, `Humphreys/Ch1/IdealsAndHomomorphisms2.lean`, `Humphreys/Ch1/SolvableNilpotent3.lean` | Merged in PR #165 (`65f4fcdc`); 5 fidelity holds closed by coordinator ruling 2026-12-12 |
 | Ch. II — Semisimple Lie Algebras (pp. 15–41) | §§4–8 | 33 / 0 / 0 / 33 (54 / 54 lettered parts) | 43 / 0 / 0 / 43 | 76 / 0 / 0 / 76 (97 / 0 / 0 / 97 lettered items) | `Humphreys/Ch2/LieAndCartan4.lean`, `Humphreys/Ch2/KillingForm5.lean`, `Humphreys/Ch2/CompleteReducibility6.lean`, `Humphreys/Ch2/Sl2Representations7.lean`, `Humphreys/Ch2/RootSpaceDecomposition8.lean`, `Humphreys/Ch2/Exercises8.lean` | Merged in PR #166 (`c01ddd95`); 4 fidelity holds closed by coordinator ruling 2026-12-13 |
-| Ch. III — Root Systems (pp. 42–72) | §§9–13 | 3 / 0 / 27 / 30 (3 / 34 lettered parts) | 11 / 0 / 40 / 51 | 14 / 0 / 67 / 81 (14 / 0 / 71 / 85 lettered items) | `Humphreys/Ch3/Axiomatics9.lean`, `Humphreys/Ch3/Exercises9.lean` (§§10–13 in progress) | §9 complete (14/14); §§10–13 in progress on `humphreys-ch3-neon` |
+| Ch. III — Root Systems (pp. 42–72) | §§9–13 | 23 / 0 / 7 / 30 (27 / 34 lettered parts) | 38 / 0 / 13 / 51 | 61 / 0 / 20 / 81 (65 / 0 / 20 / 85 lettered items) | `Humphreys/Ch3/Axiomatics9.lean`, `Humphreys/Ch3/Exercises9.lean`, `Humphreys/Ch3/SimpleRootsWeyl10.lean`, `Humphreys/Ch3/Exercises10.lean`, `Humphreys/Ch3/Classification11.lean`, `Humphreys/Ch3/Classical12.lean`, `Humphreys/Ch3/Constructions12.lean`, `Humphreys/Ch3/Automorphisms12.lean`, `Humphreys/Ch3/Exercises12.lean` (§13 in progress) | §§9–12 complete (61/81); §13 in progress on `humphreys-ch3-neon` |
 
 ## Chapter I — Basic Concepts (§§1–3, pp. 1–14)
 
@@ -263,9 +263,9 @@
 
 - **Standing conventions in Chapter III:** Printed p. 42 declares *"Throughout this chapter we are concerned with a fixed euclidean space $\mathsf{E}$, i.e., a finite dimensional vector space over $\mathbf{R}$ endowed with a positive definite symmetric bilinear form $(\alpha, \beta)$."* A root system $\Phi \subset \mathsf{E}$ satisfies `(R1)–(R4)` (§9.2, p. 42), with rank $\ell = \dim \mathsf{E}$ and Weyl group $\mathcal{W} \le GL(\mathsf{E})$. Throughout §§10–13, $\Phi$ denotes a root system in $\mathsf{E}$ with Weyl group $\mathcal{W}$ and (where fixed) a base $\Delta$ inducing the partial order $\beta \prec \alpha$ iff $\alpha - \beta$ is a sum of positive roots or $\beta = \alpha$ (§10.1, p. 47).
 - **Node counts (enumerated against `humphreys-uci.pdf`, 3rd printing revised 1980, PDF pp. 54–84 = printed pp. 42–72):**
-  - **Main-text headed results:** **30 blocks** (**34 lettered parts**: `3` / `3` in §9, `16` / `20` in §10, `3` / `3` in §11, `1` / `1` in §12, `7` / `7` in §13) — `22` done (`26` lettered), `0` held, `8` open (`8` lettered).
-  - **Exercises:** **51 total** (`11` in §9, `14` in §10, `6` in §11, `7` in §12, `13` in §13) — `31` done, `0` held, `20` open.
-  - **Combined:** **53 `done` / 0 `held` / 28 `open`** out of **81** blocks (**57 `done` / 0 `held` / 28 `open`** out of **85** lettered items).
+  - **Main-text headed results:** **30 blocks** (**34 lettered parts**: `3` / `3` in §9, `16` / `20` in §10, `3` / `3` in §11, `1` / `1` in §12, `7` / `7` in §13) — `23` done (`27` lettered), `0` held, `7` open (`7` lettered).
+  - **Exercises:** **51 total** (`11` in §9, `14` in §10, `6` in §11, `7` in §12, `13` in §13) — `38` done, `0` held, `13` open.
+  - **Combined:** **61 `done` / 0 `held` / 20 `open`** out of **81** blocks (**65 `done` / 0 `held` / 20 `open`** out of **85** lettered items).
 
 ### §9 Axiomatics (pp. 42–47)
 
@@ -358,23 +358,23 @@
 
 ### §12 Construction of Root Systems and Automorphisms (pp. 63–67)
 
-#### §12 Main-Text Headed Results & Constructions (`Humphreys/Ch3/Constructions12.lean`)
+#### §12 Main-Text Headed Results & Constructions (`Humphreys/Ch3/Classical12.lean`, `Humphreys/Ch3/Constructions12.lean`, `Humphreys/Ch3/Automorphisms12.lean`)
 
 | Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
 |---|---|---|---|---|
-| **Theorem 12.1** | §12.1–12.2, pp. 63–66 | *(open)* | `open` | Existence of irreducible root systems realizing every Dynkin diagram / Cartan matrix of types $A_\ell (\ell \ge 1)$, $B_\ell (\ell \ge 2)$, $C_\ell (\ell \ge 3)$, $D_\ell (\ell \ge 4)$, $E_6, E_7, E_8, F_4, G_2$; plus §12.2 $\operatorname{Aut} \Phi = \Gamma \ltimes \mathcal{W}$, $\Gamma \cong \operatorname{Aut}(\text{Dynkin diagram})$, and Table 1 ($|\Phi^+|$, $|\mathcal{W}|$, structure of $\mathcal{W}$, $\Gamma$). |
+| **Theorem 12.1** | §12.1–12.2, pp. 63–66 | `HumphreysCh3.rootSystemA`, `HumphreysCh3.rootSystemB`, `HumphreysCh3.rootSystemC`, `HumphreysCh3.rootSystemD`, `HumphreysCh3.rootSystemE8`, `HumphreysCh3.rootSystemE7`, `HumphreysCh3.rootSystemE6`, `HumphreysCh3.rootSystemF4`, `HumphreysCh3.rootSystemG2_R3`, `HumphreysCh3.theorem_12_1`, `HumphreysCh3.HumphreysRootSystem.diagramAutGroup`, `HumphreysCh3.HumphreysRootSystem.autGroup_semidirect_weylGroup`, `HumphreysCh3.HumphreysRootSystem.table_12_2` | `done` | Literal: explicit Euclidean realizations for all 9 irreducible Dynkin types (`A_ℓ (ℓ ≥ 1)`, `B_ℓ (ℓ ≥ 2)`, `C_ℓ (ℓ ≥ 3)`, `D_ℓ (ℓ ≥ 4)`, `E₆, E₇, E₈, F₄, G₂`), plus §12.2 `Aut Φ = W ⋊ Γ`, `Γ ≃* Aut(Dynkin diagram)`, and Table 1 (`|Φ⁺|`, `|W|`, `Γ`, Weyl group structure). **Prose-level erratum note (§12.1, p. 65):** in the `E₈` construction, printed p. 65 writes `I'' = {∑ c_i ε_i ∈ I' | c + ∑ c_i ∈ 2ℤ}` with an extraneous `c`, contradicting the next two sentences and `α₁ = ½(ε₁ + ε₈) - ½(ε₂ + … + ε₇)`; Theorem 12.1 itself holds literally with the intended even-coordinate-sum lattice `{v ∈ I' | ∃ k : ℤ, ∑ v_i = 2k}`. |
 
-#### §12 Exercises (`Humphreys/Ch3/Constructions12.lean`, pp. 66–67)
+#### §12 Exercises (`Humphreys/Ch3/Constructions12.lean`, `Humphreys/Ch3/Exercises12.lean`, pp. 66–67)
 
 | Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
 |---|---|---|---|---|
-| `Ex. 12.1` | §12, p. 66 | *(open)* | `open` | Verification of all details of the §12.1 constructions $A$–$G$ (lattices, integrality, bases, Cartan matrices, Weyl groups). |
-| `Ex. 12.2` | §12, p. 66 | *(open)* | `open` | Verification of Table 2 (highest long and short roots for all types $A_\ell$–$G_2$). |
-| `Ex. 12.3` | §12, p. 66 | *(open)* | `open` | Irreducible non-reduced `(R1), (R3), (R4)` root systems (`BC_n`): union of $B_n$ and $C_n$ (with long($B_n$) = short($C_n$) for $n \ge 2$, and $BC_1 = \{\pm \varepsilon_1, \pm 2\varepsilon_1\}$). |
-| `Ex. 12.4` | §12, p. 67 | *(open)* | `open` | Long roots of $G_2$ form a root system of type $A_2$. |
-| `Ex. 12.5` | §12, p. 67 | *(open)* | `open` | Whether $C_\ell$ equals vectors in $I$ of squared length $2$ or $4$: true for $\ell = 2, 3$, false for $\ell \ge 4$ (witness $\varepsilon_1 + \varepsilon_2 + \varepsilon_3 + \varepsilon_4$). |
-| `Ex. 12.6` | §12, p. 67 | *(open)* | `open` | $-1 \in \operatorname{Aut} \Phi$, and exact determination of irreducible types with $-1 \in \mathcal{W}$ ($A_1, B_\ell, C_\ell, D_\ell$ for even $\ell$, $E_7, E_8, F_4, G_2$). |
-| `Ex. 12.7` | §12, p. 67 | *(open)* | `open` | Description of $\operatorname{Aut} \Phi$ for reducible $\Phi$ (semidirect product of componentwise automorphisms and permutations of isomorphic components). |
+| `Ex. 12.1` | §12, p. 66 | `HumphreysCh3.exercise_12_1` | `done` | Literal: verifies all §12.1 constructions `A–G` (lattices, integrality, bases, Table 1 Cartan matrices, irreducibility, and exact root counts). |
+| `Ex. 12.2` | §12, p. 66 | `HumphreysCh3.exercise_12_2` | `done` | Literal: verifies Table 2 (unique highest long root `β` and, for two-length systems `B_ℓ, C_ℓ, F₄, G₂`, unique highest short root `β_s`) for all 9 irreducible types `A_ℓ–G₂`. |
+| `Ex. 12.3` | §12, p. 66 | `HumphreysCh3.nonReducedBC`, `HumphreysCh3.exercise_12_3` | `done` | Literal: every irreducible non-reduced `(R1), (R3), (R4)` root system is isomorphic to `BC_n` (`n ≥ 1`), the union of `B_n` and `C_n` (with `BC_1 = {±ε₁, ±2ε₁}`). |
+| `Ex. 12.4` | §12, p. 67 | `HumphreysCh3.exercise_12_4` | `done` | Literal: long roots of `G₂` form an irreducible root system of type `A₂` in `E`. |
+| `Ex. 12.5` | §12, p. 67 | `HumphreysCh3.exercise_12_5` | `done` | Literal: `{v ∈ ℤ^ℓ | ‖v‖² ∈ {2, 4}}` equals `C_ℓ` for `ℓ = 2, 3` and strictly contains `C_ℓ` for `ℓ ≥ 4` (witness `ε₁ + ε₂ + ε₃ + ε₄`). |
+| `Ex. 12.6` | §12, p. 67 | `HumphreysCh3.negEquiv`, `HumphreysCh3.HumphreysRootSystem.exercise_12_6` | `done` | Literal: `-1 ∈ Aut Φ` for every root system, and for irreducible `Φ`, `-1 ∈ W` iff `Φ` has type `A₁, B_ℓ, C_ℓ, D_ℓ (ℓ even), E₇, E₈, F₄, G₂`. |
+| `Ex. 12.7` | §12, p. 67 | `HumphreysCh3.HumphreysRootSystem.componentPermHom`, `HumphreysCh3.HumphreysRootSystem.exercise_12_7` | `done` | Literal: for arbitrary (possibly reducible) `Φ`, `Aut Φ ≃* W ⋊ Γ`, `W ≃* Π_c W_c`, `Γ` permutes isomorphic components surjectively onto isomorphism-preserving permutations of `C`, with kernel `≃* Π_c Γ_c`. |
 
 ### §13 Abstract Theory of Weights (pp. 67–72)
 
