@@ -9,7 +9,7 @@ Ticket: `derekblair/formalize-everything#69`.
 - **Proved, landed (merged in FE PR #150, `665faebc`):** Ch. VII, §26.3 Lemma B (`Humphreys/Ch7/ClosedSubsetBasis26_3B.lean`) — PBW `K`-linear independence of ordered `Ψ`-monomials, spanning and unique `ℤ`-expansion of `closedSubsetSubring H Ψ x` for arbitrary closed asymmetric root subsets `Ψ ⊆ Φ` and arbitrary orderings `ψOrd : Fin s ≃ ↥Ψ`, bundled `Module.Basis (Fin s → ℕ) ℤ (closedSubsetSubring H Ψ x)`, and Humphreys's canonical `Φ⁺` / two-root-cone examples (5 defs + 4 public theorems + 1 frozen private theorem, 0 `sorry`).
 - **Proved, landed (merged in FE PR #148, `a138dbbc`):** Ch. VII, §25.1(c) & §25.2(c) (`Humphreys/Ch7/SquareIdentity25_2c.lean`) — Proposition 25.1(c) (abstract `RootPairing.InvariantForm` & Killing-form `(L, H)` squared-length ratio), universal Proposition 25.2(c) (under `IsSl2System` + scalar `(b)`), `(r + 1)²` reduction, `IsChevalleySystem` specialization, and unconditional Proposition 25.2(a)–(b)–(c) (6 theorems, 0 `sorry`).
 - **Landed Ch. VII foundations:** Ch. VII, §25.2(a)–(b) (`Humphreys/Ch7/ChevalleyBasis25_2.lean`, PR #122), §25.1(c) & §25.2(c) (`Humphreys/Ch7/SquareIdentity25_2c.lean`, PR #148, `a138dbbc`), §25.4–25.5 (`Humphreys/Ch7/ChevalleyGroup25_5.lean`, PR #151, `a38edfc7`), §26.1 Lemma 26.1 (`Humphreys/Ch7/BinomialBasis26_1.lean`, PR #149, `086fc61`), §26.3 Lemma B (`Humphreys/Ch7/ClosedSubsetBasis26_3B.lean`, PR #150, `665faebc`), §26.4 (`Humphreys/Ch7/KostantTheorem26_4.lean`, PR #124), §27.1 (`Humphreys/Ch7/AdmissibleLattice27_1.lean`, PR #129, `a790602f`), §27.2 (`Humphreys/Ch7/StabilizerLattice27_2.lean`, PR #131, `b9b927dd`), and §27.3 (`Humphreys/Ch7/LatticeVariation27_3.lean`, PR #132).
-- **Fidelity holds:** `0` open in Chapter I (all 5 Ch. I holds closed by coordinator ruling 2026-12-12; plus 1 prose-level `char F = 2` caveat on §1.2 `B_ℓ`); **`4` open in Chapter II** (`Ex. 6.5`, `Ex. 7.1`, `Ex. 7.7`, `Ex. 8.11`, pending coordinator ruling; plus 2 prose-level slips noted on §4.2 p. 17 citation and §7.2 pp. 33–34 `τ` sign); `0` in landed Pin Milestones.
+- **Fidelity holds:** `0` open in Chapter I (all 5 Ch. I holds closed by coordinator ruling 2026-12-12; plus 1 prose-level `char F = 2` caveat on §1.2 `B_ℓ`); **`0` open in Chapter II** (all 4 Ch. II holds `Ex. 6.5(b)`, `Ex. 7.1`, `Ex. 7.7(b)`, `Ex. 8.11` closed by coordinator ruling 2026-12-13; plus 2 prose-level slips noted on §4.2 p. 17 citation and §7.2 pp. 33–34 `τ` sign); Chapter III (§§9–13) in progress on `humphreys-ch3-neon`; `0` in landed Pin Milestones.
 
 ---
 
@@ -79,9 +79,9 @@ All **8 / 8** main-text headed theorem/proposition/lemma/corollary blocks (**14 
 
 ---
 
-# Chapter II — Fidelity Holds (Printed pp. 15–41 / PDF pp. 27–53; 4 Open Pending Coordinator Ruling)
+# Chapter II — Fidelity Holds (Printed pp. 15–41 / PDF pp. 27–53; All 4 Closed by Coordinator Ruling 2026-12-13)
 
-All **33 / 33** main-text headed theorem/proposition/lemma/corollary blocks (**54 / 54** lettered parts: `Thm. 4.1`, `Cor. 4.1A/B/C`, `Prop. 4.2(a)–(c)`, `Lem. 4.2A/B`, `Lem. 4.3`, `Thm. 4.3`, `Cor. 4.3`, `Lem. 5.1`, `Thm. 5.1`, `Thm. 5.2`, `Cor. 5.2`, `Thm. 5.3`, `Schur's Lemma (§6.1)`, `Lem. 6.3`, `Thm. 6.3`, `Thm. 6.4`, `Cor. 6.4`, `Lem. 7.1`, `Lem. 7.2(a)–(c)`, `Thm. 7.2(a)–(c)`, `Cor. 7.2`, `Lem. 8.1`, `Prop. 8.1`, `Cor. 8.1`, `Lem. 8.2`, `Prop. 8.2`, `Cor. 8.2`, `Prop. 8.3(a)–(g)`, `Prop. 8.4(a)–(f)`, `Thm. 8.5(a)–(d)`) in Chapter II are proved literally as printed with zero holds. Among the **43** numbered Chapter II exercises (`4.1`–`4.8`, `5.1`–`5.8`, `6.1`–`6.9`, `7.1`–`7.7`, `8.1`–`8.11`), **39 / 43** are proved literally as printed and **4** are **fidelity holds pending coordinator ruling** (`Ex. 6.5`, `Ex. 7.1`, `Ex. 7.7`, `Ex. 8.11`), each backed by a kernel-proved counterexample to the literal printed statement and a kernel-proved repaired theorem with explicit guard, bringing Chapter II to **72 `done` / 4 `held` / 0 `open`** out of **76** blocks (**93 `done` / 4 `held` / 0 `open`** out of **97** lettered items).
+All **33 / 33** main-text headed theorem/proposition/lemma/corollary blocks (**54 / 54** lettered parts: `Thm. 4.1`, `Cor. 4.1A/B/C`, `Prop. 4.2(a)–(c)`, `Lem. 4.2A/B`, `Lem. 4.3`, `Thm. 4.3`, `Cor. 4.3`, `Lem. 5.1`, `Thm. 5.1`, `Thm. 5.2`, `Cor. 5.2`, `Thm. 5.3`, `Schur's Lemma (§6.1)`, `Lem. 6.3`, `Thm. 6.3`, `Thm. 6.4`, `Cor. 6.4`, `Lem. 7.1`, `Lem. 7.2(a)–(c)`, `Thm. 7.2(a)–(c)`, `Cor. 7.2`, `Lem. 8.1`, `Prop. 8.1`, `Cor. 8.1`, `Lem. 8.2`, `Prop. 8.2`, `Cor. 8.2`, `Prop. 8.3(a)–(g)`, `Prop. 8.4(a)–(f)`, `Thm. 8.5(a)–(d)`) in Chapter II are proved literally as printed with zero holds. Among the **43** numbered Chapter II exercises (`4.1`–`4.8`, `5.1`–`5.8`, `6.1`–`6.9`, `7.1`–`7.7`, `8.1`–`8.11`), **39 / 43** are proved literally as printed and the **4** source-fidelity holds (`Ex. 6.5(b)`, `Ex. 7.1`, `Ex. 7.7(b)`, `Ex. 8.11`) — each backed by a kernel-proved counterexample to the literal printed statement and a kernel-proved repaired theorem with explicit guard — were **accepted as closed by coordinator ruling 2026-12-13**, bringing Chapter II to **76 `done` / 0 `held` / 0 `open`** out of **76** blocks (**97 `done` / 0 `held` / 0 `open`** out of **97** lettered items).
 
 > **Prose-level notes in Chapter II (non-holds):**
 > 1. **§4.2, printed p. 17 (simultaneous diagonalization citation):** Printed prose cites *"(Exercise 2)"* for simultaneous diagonalization of commuting semisimple endomorphisms, when the actual exercise is Exercise 5 (p. 21). Both the §4.2 prose claim (`HumphreysCh2.exists_basis_simultaneous_diag_of_commute`) and Exercise 4.5 (`HumphreysCh2.exercise_4_5_commute`) are kernel-proved in `Humphreys/Ch2/LieAndCartan4.lean`.
@@ -97,7 +97,7 @@ All **33 / 33** main-text headed theorem/proposition/lemma/corollary blocks (**5
   - `HumphreysCh2.exercise_6_5_b_counterexample`: proves for every field `F` with `(2 : F) ≠ 0` that `Module.finrank F (typeD (Fin 1) F) = 1 ∧ IsLieAbelian (typeD (Fin 1) F) ∧ ¬ LieAlgebra.HasTrivialRadical F (typeD (Fin 1) F)`.
   - `HumphreysCh2.exercise_6_5_b_repaired`: proves `LieAlgebra.HasTrivialRadical F` for `A_ℓ` (`ℓ ≥ 1`), `B_ℓ` (`ℓ ≥ 1`), `C_ℓ` (`ℓ ≥ 1`), and `D_ℓ` (`ℓ ≥ 2`) under `[CharZero F] [IsAlgClosed F]`.
   - `HumphreysCh2.exercise_6_5_examples`, `HumphreysCh2.exercise_6_5_a`, `HumphreysCh2.exercise_6_5_c`, `HumphreysCh2.exercise_6_5_d`: prove the remaining parts of Exercise 6.5 literally.
-- **Status:** Open (pending coordinator ruling; proposed closing form: counterexample at `D₁ = o(2, F)` + repaired theorem with explicit rank guard `2 ≤ ℓ` for `D_ℓ` and `1 ≤ ℓ` for `A_ℓ, B_ℓ, C_ℓ`).
+- **Status:** Closed by coordinator ruling 2026-12-13 (counterexample at `D₁ = o(2, F)` + repaired theorem with explicit rank guard `2 ≤ ℓ` for `D_ℓ` and `1 ≤ ℓ` for `A_ℓ, B_ℓ, C_ℓ`).
 
 ---
 
@@ -108,7 +108,7 @@ All **33 / 33** main-text headed theorem/proposition/lemma/corollary blocks (**5
 - **Kernel-proved declarations in `Humphreys/Ch2/Sl2Representations7.lean`:**
   - `HumphreysCh2.exercise_7_1_counterexample`: proves that the zero `sl(2, F)`-module `PUnit` satisfies `¬ ∃ (v : PUnit) (lam : F), IsMaximalVector v lam`.
   - `HumphreysCh2.exercise_7_1_repaired`: proves `∃ (v : V) (lam : F), IsMaximalVector v lam` for every nonzero finite-dimensional `sl(2, F)`-module (`[Nontrivial V]`), directly via Lie's Theorem applied to the 2-dimensional solvable Borel subalgebra `B = span{h, x}`.
-- **Status:** Open (pending coordinator ruling; proposed closing form: counterexample at `V = 0` + repaired theorem with explicit guard `[Nontrivial V]`).
+- **Status:** Closed by coordinator ruling 2026-12-13 (counterexample at `V = 0` + repaired theorem with explicit guard `[Nontrivial V]`).
 
 ---
 
@@ -120,7 +120,7 @@ All **33 / 33** main-text headed theorem/proposition/lemma/corollary blocks (**5
   - `HumphreysCh2.exercise_7_7_b_counterexample`: proves at `i = 0` (`λ = -1`) that `φ = VermaSl2.vermaEmbed F 0` has `φ.range = ⊤`, `Subsingleton (VermaSl2 F (-1) ⧸ φ.range)`, and `¬ LieModule.IsIrreducible F (Sl2 F) (VermaSl2 F (-1) ⧸ φ.range)`.
   - `HumphreysCh2.exercise_7_7_b_repaired`: proves for every `i : ℕ` (`λ = i - 1`) that `v_i` is maximal, `φ(v_0) = v_i`, `φ` is injective, and `φ.range` is irreducible; and under the explicit guard `0 < i`, proves that `Z(λ) ⧸ φ.range` is irreducible (of dimension `i`) and `φ.range` has no complementary `sl(2, F)`-submodule in `Z(λ)`.
   - `HumphreysCh2.exercise_7_7_a`, `HumphreysCh2.exercise_7_7_c`: prove parts `(a)` and `(c)` literally.
-- **Status:** Open (pending coordinator ruling; proposed closing form: counterexample at `i = 0, λ = -1` + repaired theorem with explicit guard `0 < i` for irreducibility of `Z(λ) / Im φ` and non-complete-reducibility).
+- **Status:** Closed by coordinator ruling 2026-12-13 (counterexample at `i = 0, λ = -1` + repaired theorem with explicit guard `0 < i` for irreducibility of `Z(λ) / Im φ` and non-complete-reducibility).
 
 ---
 
@@ -132,12 +132,13 @@ All **33 / 33** main-text headed theorem/proposition/lemma/corollary blocks (**5
   - `HumphreysCh2.exercise_8_11_counterexample`: proves for every nonzero semisimple `L` and maximal toral `H` that there exists `α : H.root` with `0 < realInvForm H (rootToReal H α) (rootToReal H α)` and `rootToReal H α - rootToReal H α ∉ Set.range (rootToReal H)`.
   - `HumphreysCh2.exercise_8_11_repaired`: proves for every `α β : H.root` with explicit guard `α ≠ β` and `0 < realInvForm H (rootToReal H α) (rootToReal H β)` that `rootToReal H α - rootToReal H β ∈ Set.range (rootToReal H)` (and `LieAlgebra.rootSpace H (α - β) ≠ ⊥`).
   - `HumphreysCh2.exercise_8_11_converse_false`: proves in `B_2 = humphreysTypeB 2 F` that `α = ε_0` and `β = -ε_1` satisfy `α ≠ β`, `α - β ∈ Φ(B_2)`, and `realInvForm (diagB 2 F) (rootToReal α) (rootToReal β) = 0`.
-- **Status:** Open (pending coordinator ruling; proposed closing form: counterexample at `α = β` + repaired theorem with explicit guard `α ≠ β` + `B_2` counterexample settling the converse question).
+- **Status:** Closed by coordinator ruling 2026-12-13 (counterexample at `α = β` + repaired theorem with explicit guard `α ≠ β` + `B_2` counterexample settling the converse question).
 
 ---
 
 ## Remaining Chapters / Nodes of GTM 9
 
 - **Chapter I (§§1–3, pp. 1–14):** Complete (`Humphreys/Ch1/`, merged in FE PR #165, `65f4fcdc`; 5 fidelity holds closed by coordinator ruling 2026-12-12) — **42 / 42 blocks `done` / 0 `held` / 0 `open`** (**8 / 8** main-text blocks = **14 / 14** lettered parts `done`; **34 / 34** exercises `done`, with `Ex. 1.8`, `1.9`, `1.10`, `3.8`, `3.9` closed via counterexample + guarded repair per ruling).
-- **Chapter II (§§4–8, pp. 15–41):** Complete on branch `humphreys-ch2-neon` (Draft PR #166; `Humphreys/Ch2/`) — **72 `done` / 4 `held` / 0 `open`** out of **76** blocks (**33 / 33** main-text blocks = **54 / 54** lettered parts `done`; **39 `done` / 4 `held` / 0 `open`** of **43** exercises; **93 `done` / 4 `held` / 0 `open`** out of **97** lettered items), with 4 fidelity holds (`Ex. 6.5`, `7.1`, `7.7`, `8.11`) open pending coordinator ruling.
-- **Remaining chapters/nodes of GTM 9 (Ch. III–VII outside landed Ch. IV §14.3 / Ch. VII §§25.1–27.3 pin milestones):** Open; tracked on `derekblair/formalize-everything#69`.
+- **Chapter II (§§4–8, pp. 15–41):** Complete (`Humphreys/Ch2/`, merged in FE PR #166, `c01ddd95`; 4 fidelity holds closed by coordinator ruling 2026-12-13) — **76 / 76 blocks `done` / 0 `held` / 0 `open`** (**33 / 33** main-text blocks = **54 / 54** lettered parts `done`; **43 / 43** exercises `done`, with `Ex. 6.5(b)`, `7.1`, `7.7(b)`, `8.11` closed via counterexample + guarded repair per ruling; **97 / 97** lettered items `done`).
+- **Chapter III (§§9–13, pp. 42–72):** In progress on branch `humphreys-ch3-neon` (`Humphreys/Ch3/`) — **81 blocks** (**30** main-text headed blocks = **34** lettered parts; **51** exercises; **85** combined lettered items) enumerated from source; formalization underway.
+- **Remaining chapters/nodes of GTM 9 (Ch. IV–VII outside landed Ch. IV §14.3 / Ch. VII §§25.1–27.3 pin milestones):** Open; tracked on `derekblair/formalize-everything#69`.

@@ -12,7 +12,8 @@
 | Chapter | Sections | Main-Text Headed Results (`done` / `held` / `open` / total) | Exercises (`done` / `held` / `open` / total) | Combined Blocks (`done` / `held` / `open` / total) | Modules | Status |
 |---|---|---|---|---|---|---|
 | Ch. I — Basic Concepts (pp. 1–14) | §§1–3 | 8 / 0 / 0 / 8 (14 / 14 lettered parts) | 34 / 0 / 0 / 34 | 42 / 0 / 0 / 42 (48 / 0 / 0 / 48 lettered items) | `Humphreys/Ch1/Definitions1.lean`, `Humphreys/Ch1/Exercises1.lean`, `Humphreys/Ch1/IdealsAndHomomorphisms2.lean`, `Humphreys/Ch1/SolvableNilpotent3.lean` | Merged in PR #165 (`65f4fcdc`); 5 fidelity holds closed by coordinator ruling 2026-12-12 |
-| Ch. II — Semisimple Lie Algebras (pp. 15–41) | §§4–8 | 33 / 0 / 0 / 33 (54 / 54 lettered parts) | 39 / 4 / 0 / 43 | 72 / 4 / 0 / 76 (93 / 4 / 0 / 97 lettered items) | `Humphreys/Ch2/LieAndCartan4.lean`, `Humphreys/Ch2/KillingForm5.lean`, `Humphreys/Ch2/CompleteReducibility6.lean`, `Humphreys/Ch2/Sl2Representations7.lean`, `Humphreys/Ch2/RootSpaceDecomposition8.lean`, `Humphreys/Ch2/Exercises8.lean` | Complete on `humphreys-ch2-neon` (Draft PR #166); 4 fidelity holds open pending coordinator ruling (`Ex. 6.5`, `7.1`, `7.7`, `8.11`) |
+| Ch. II — Semisimple Lie Algebras (pp. 15–41) | §§4–8 | 33 / 0 / 0 / 33 (54 / 54 lettered parts) | 43 / 0 / 0 / 43 | 76 / 0 / 0 / 76 (97 / 0 / 0 / 97 lettered items) | `Humphreys/Ch2/LieAndCartan4.lean`, `Humphreys/Ch2/KillingForm5.lean`, `Humphreys/Ch2/CompleteReducibility6.lean`, `Humphreys/Ch2/Sl2Representations7.lean`, `Humphreys/Ch2/RootSpaceDecomposition8.lean`, `Humphreys/Ch2/Exercises8.lean` | Merged in PR #166 (`c01ddd95`); 4 fidelity holds closed by coordinator ruling 2026-12-13 |
+| Ch. III — Root Systems (pp. 42–72) | §§9–13 | 0 / 0 / 30 / 30 (0 / 34 lettered parts) | 0 / 0 / 51 / 51 | 0 / 0 / 81 / 81 (0 / 0 / 85 / 85 lettered items) | `Humphreys/Ch3/` (planned) | Enumerated from source on `humphreys-ch3-neon`; formalization in progress |
 
 ## Chapter I — Basic Concepts (§§1–3, pp. 1–14)
 
@@ -119,8 +120,8 @@
 - **Standing conventions in Chapter II:** Printed p. 15 declares that $\mathsf{F}$ is an **algebraically closed field of characteristic $0$**, *except where otherwise specified* (§4.2 explicitly permits arbitrary characteristic; `Ex. 4.2`, `4.3`, `4.4`, `5.6`, `7.5` assume prime characteristic $p$). Finite-dimensionality of Lie algebras $L$ carries over from Ch. I p. 1; §6 (p. 25) and §7 (p. 31) assume finite-dimensional modules unless otherwise noted (`Ex. 7.7` constructs infinite-dimensional $Z(\lambda)$); §8 (p. 35) assumes $L$ is a *(nonzero) semisimple* Lie algebra.
 - **Node counts (enumerated against `humphreys-uci.pdf`, 3rd printing revised 1980, PDF pp. 27–53 = printed pp. 15–41):**
   - **Main-text headed results:** **33 / 33 blocks `done` / 0 `held` / 0 `open`** (**54 / 54 lettered parts `done`**: `10` / `12` in §4, `5` / `5` in §5, `5` / `5` in §6, `4` / `9` in §7, `9` / `23` in §8).
-  - **Exercises:** **43 total** (`8` in §4, `8` in §5, `9` in §6, `7` in §7, `11` in §8) — **39 `done` / 4 `held` / 0 `open`** (4 fidelity holds pending coordinator ruling, each with kernel-proved counterexample + guarded repair in `QUEUE.md`: `Ex. 6.5`, `Ex. 7.1`, `Ex. 7.7`, `Ex. 8.11`).
-  - **Combined:** **72 `done` / 4 `held` / 0 `open`** out of **76** blocks (**93 `done` / 4 `held` / 0 `open`** out of **97** lettered items).
+  - **Exercises:** **43 total** (`8` in §4, `8` in §5, `9` in §6, `7` in §7, `11` in §8) — **43 `done`** (**39** literal + **4** closed by coordinator ruling 2026-12-13 via counterexample + guarded repair: `Ex. 6.5(b)`, `Ex. 7.1`, `Ex. 7.7(b)`, `Ex. 8.11`, see `QUEUE.md`), **0 `held`**, **0 `open`**.
+  - **Combined:** **76 `done` / 0 `held` / 0 `open`** out of **76** blocks (**97 `done` / 0 `held` / 0 `open`** out of **97** lettered items).
 
 ### §4 Theorems of Lie and Cartan (pp. 15–21)
 
@@ -197,7 +198,7 @@
 | `Ex. 6.2` | §6, p. 30 | `HumphreysCh2.exercise_6_2` | `done` | Literal: finite-dim `L`-module `V` is a direct sum of irreducible submodules iff every `L`-submodule has a complementary `L`-submodule. |
 | `Ex. 6.3` | §6, p. 30 | `HumphreysCh2.exercise_6_3` | `done` | Literal: every finite-dim irreducible representation of a solvable Lie algebra `L` is 1-dimensional. |
 | `Ex. 6.4` | §6, p. 30 | `HumphreysCh2.exercise_6_4` | `done` | Literal: second proof of `ad L = Der L` for semisimple `L` via Weyl's Theorem on `F + L` (following Humphreys's `M = F δ ⊕ L` hint). |
-| `Ex. 6.5` | §6, pp. 30–31 | `HumphreysCh2.IsReductive`, `HumphreysCh2.exercise_6_5_examples`, `HumphreysCh2.exercise_6_5_a`, `HumphreysCh2.exercise_6_5_b_counterexample`, `HumphreysCh2.exercise_6_5_b_repaired`, `HumphreysCh2.exercise_6_5_c`, `HumphreysCh2.exercise_6_5_d` | `held` | **Fidelity hold (pending coordinator ruling; see `QUEUE.md`):** Parts `(a)`, `(c)`, `(d)` and reductive examples (`abelian`, `semisimple`, `gl(n, F)`) hold literally; part `(b)` asserts without rank restriction that every §1.2 classical algebra is semisimple, which fails at `D_1 = o(2, F)` (1-dim abelian, `Rad ≠ 0`, `exercise_6_5_b_counterexample`). Repaired (`exercise_6_5_b_repaired`) with explicit rank guard `2 ≤ ℓ` for `D_ℓ` (`1 ≤ ℓ` for `A_ℓ, B_ℓ, C_ℓ`). |
+| `Ex. 6.5` | §6, pp. 30–31 | `HumphreysCh2.IsReductive`, `HumphreysCh2.exercise_6_5_examples`, `HumphreysCh2.exercise_6_5_a`, `HumphreysCh2.exercise_6_5_b_counterexample`, `HumphreysCh2.exercise_6_5_b_repaired`, `HumphreysCh2.exercise_6_5_c`, `HumphreysCh2.exercise_6_5_d` | `done` | **Closed by coordinator ruling 2026-12-13 (`QUEUE.md`):** Parts `(a)`, `(c)`, `(d)` and reductive examples (`abelian`, `semisimple`, `gl(n, F)`) hold literally; part `(b)` fails at `D_1 = o(2, F)` (1-dim abelian, `Rad ≠ 0`, `exercise_6_5_b_counterexample`), repaired (`exercise_6_5_b_repaired`) with explicit rank guard `2 ≤ ℓ` for `D_ℓ` (`1 ≤ ℓ` for `A_ℓ, B_ℓ, C_ℓ`). |
 | `Ex. 6.6` | §6, p. 31 | `HumphreysCh2.exercise_6_6` | `done` | Literal: on simple `L`, any two nondegenerate symmetric associative bilinear forms are scalar multiples of each other. |
 | `Ex. 6.7` | §6, p. 31 | `HumphreysCh2.exercise_6_7_from_simple` | `done` | Literal: Killing form of `sl(n, F)` (`n ≥ 2`) satisfies `κ(x, y) = 2n Tr(xy)` deduced via Ex. 6.6 and evaluation on `h = diag(1, -1, 0, …)`. |
 | `Ex. 6.8` | §6, p. 31 | `HumphreysCh2.exercise_6_8` | `done` | Literal: under the `ad`-action on `(L ⊗ L)*`, a bilinear form `β` is associative iff `L · β = 0`. |
@@ -218,13 +219,13 @@
 
 | Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
 |---|---|---|---|---|
-| `Ex. 7.1` | §7, p. 34 | `HumphreysCh2.exercise_7_1_counterexample`, `HumphreysCh2.exercise_7_1_repaired` | `held` | **Fidelity hold (pending coordinator ruling; see `QUEUE.md`):** Printed statement omits `V ≠ 0`, failing at `V = 0` (`PUnit`, which has no nonzero maximal vector; `exercise_7_1_counterexample`). Repaired (`exercise_7_1_repaired`) with explicit guard `[Nontrivial V]`, proved via Lie's Theorem on the Borel subalgebra `B = span{h, x}`. |
+| `Ex. 7.1` | §7, p. 34 | `HumphreysCh2.exercise_7_1_counterexample`, `HumphreysCh2.exercise_7_1_repaired` | `done` | **Closed by coordinator ruling 2026-12-13 (`QUEUE.md`):** Printed statement omits `V ≠ 0`, failing at `V = 0` (`PUnit`, which has no nonzero maximal vector; `exercise_7_1_counterexample`); repaired (`exercise_7_1_repaired`) with explicit guard `[Nontrivial V]`, proved via Lie's Theorem on `B = span{h, x}`. |
 | `Ex. 7.2` | §7, p. 34 | `HumphreysCh2.sl2IntoSl3`, `HumphreysCh2.exercise_7_2` | `done` | Literal: embedding `sl(2, F) ↪ sl(3, F)` in the upper-left `2 × 2` block decomposes `sl(3, F)` into irreducible `sl(2, F)`-submodules `V(0) ⊕ V(1) ⊕ V(1) ⊕ V(2)` (`1 + 2 + 2 + 3 = 8`). |
 | `Ex. 7.3` | §7, p. 34 | `HumphreysCh2.HumphreysVm`, `HumphreysCh2.HumphreysVm.rep`, `HumphreysCh2.HumphreysVm.isIrreducible_of_natCast_ne_zero`, `HumphreysCh2.exercise_7_3` | `done` | Literal: Lemma 7.2 formulas define an `(m + 1)`-dim irreducible `sl(2, F)`-module `V(m)` for every `m ≥ 0` (under `CharZero F`). |
 | `Ex. 7.4` | §7, p. 34 | `HumphreysCh2.polyXOp`, `HumphreysCh2.polyYOp`, `HumphreysCh2.polyHOp`, `HumphreysCh2.poly_ops_leibniz`, `HumphreysCh2.polySl2Rep`, `HumphreysCh2.polyHomogSubmodule`, `HumphreysCh2.exercise_7_4` | `done` | Literal: derivation action `x = X ∂_Y`, `y = Y ∂_X`, `h = X ∂_X - Y ∂_Y` on `F[X, Y]` stabilizes homogeneous degree-`m` polynomials and realizes `V(m)` (irreducible, isomorphic to `HumphreysVm F m`). |
 | `Ex. 7.5` | §7, p. 34 | `HumphreysCh2.exercise_7_5` | `done` | Literal: in prime char `p > 0`, both `V(m)` (Ex. 7.3) and degree-`m` polynomials (Ex. 7.4) are irreducible for `0 ≤ m < p` and reducible for `m = p`. |
 | `Ex. 7.6` | §7, p. 34 | `HumphreysCh2.exercise_7_6_general`, `HumphreysCh2.exercise_7_6_3_7` | `done` | Literal: general Clebsch–Gordan decomposition `V(m) ⊗ V(n) ≃ ⨁_{k=0}^{min(m, n)} V(m + n - 2k)` and specialization `V(3) ⊗ V(7) ≃ V(4) ⊕ V(6) ⊕ V(8) ⊕ V(10)`. |
-| `Ex. 7.7` | §7, p. 34 | `HumphreysCh2.VermaSl2`, `HumphreysCh2.VermaSl2.rep`, `HumphreysCh2.VermaSl2.vermaEmbed`, `HumphreysCh2.exercise_7_7_a`, `HumphreysCh2.exercise_7_7_b_counterexample`, `HumphreysCh2.exercise_7_7_b_repaired`, `HumphreysCh2.exercise_7_7_c` | `held` | **Fidelity hold (pending coordinator ruling; see `QUEUE.md`):** Parts `(a)` and `(c)` hold literally; part `(b)` asserts `Z(λ) / Im φ` is irreducible for every nonnegative integer `i = λ + 1` (explicitly citing `λ = -1, i = 0`), which fails at `i = 0, λ = -1` since `φ = id` makes `Z(-1) / Im φ = 0` (not irreducible per §6.1 p. 25; `exercise_7_7_b_counterexample`). Repaired (`exercise_7_7_b_repaired`) with explicit guard `0 < i` for irreducibility of `Z(λ) / Im φ` and non-complete-reducibility of `Z(λ)`. |
+| `Ex. 7.7` | §7, p. 34 | `HumphreysCh2.VermaSl2`, `HumphreysCh2.VermaSl2.rep`, `HumphreysCh2.VermaSl2.vermaEmbed`, `HumphreysCh2.exercise_7_7_a`, `HumphreysCh2.exercise_7_7_b_counterexample`, `HumphreysCh2.exercise_7_7_b_repaired`, `HumphreysCh2.exercise_7_7_c` | `done` | **Closed by coordinator ruling 2026-12-13 (`QUEUE.md`):** Parts `(a)` and `(c)` hold literally; part `(b)` fails at `i = 0, λ = -1` (`φ = id`, `Z(-1) / Im φ = 0` not irreducible per §6.1 p. 25; `exercise_7_7_b_counterexample`); repaired (`exercise_7_7_b_repaired`) with explicit guard `0 < i` for irreducibility of `Z(λ) / Im φ` and non-complete-reducibility of `Z(λ)`. |
 
 ### §8 Root Space Decomposition (pp. 35–41)
 
@@ -256,7 +257,156 @@
 | `Ex. 8.8` | §8, p. 41 | `HumphreysCh2.exercise_8_8` | `done` | Literal: explicit Cartan integers and root strings for `sl(ℓ + 1, F)` (all `∈ {-1, 0, 1}` for `α ≠ ±β`, strings of length `≤ 2`) and explicit length-3 strings / Cartan integer `2` in `B_ℓ, C_ℓ` (`ℓ ≥ 2`). |
 | `Ex. 8.9` | §8, p. 41 | `HumphreysCh2.exercise_8_9` | `done` | Literal: every 3-dimensional semisimple Lie algebra has rank 1, 2 roots `±α`, and is isomorphic to `sl(2, F)`. |
 | `Ex. 8.10` | §8, p. 41 | `HumphreysCh2.finrank_eq_finrank_cartan_add_card_roots`, `HumphreysCh2.exercise_8_10` | `done` | Literal: no semisimple Lie algebra has dimension `4`, `5`, or `7` (proved via `dim L = dim H + |Φ|`, even `|Φ|`, and `2 dim H ≤ |Φ| ≤ dim H · ...`). |
-| `Ex. 8.11` | §8, p. 41 | `HumphreysCh2.exercise_8_11_counterexample`, `HumphreysCh2.exercise_8_11_repaired`, `HumphreysCh2.exercise_8_11_converse_false` | `held` | **Fidelity hold (pending coordinator ruling; see `QUEUE.md`):** Printed statement asserts `(α, β) > 0 ⟹ α - β ∈ Φ` for arbitrary roots `α, β ∈ Φ` without `α ≠ β`, which fails at `α = β` (`(α, α) > 0` yet `α - α = 0 ∉ Φ`; `exercise_8_11_counterexample`). Repaired (`exercise_8_11_repaired`) with explicit guard `α ≠ β`; converse disproved in `B_2` via `α = ε_0, β = -ε_1` (`(α, β) = 0`, `α - β = ε_0 + ε_1 ∈ Φ`; `exercise_8_11_converse_false`). |
+| `Ex. 8.11` | §8, p. 41 | `HumphreysCh2.exercise_8_11_counterexample`, `HumphreysCh2.exercise_8_11_repaired`, `HumphreysCh2.exercise_8_11_converse_false` | `done` | **Closed by coordinator ruling 2026-12-13 (`QUEUE.md`):** Printed statement omits `α ≠ β`, failing at `α = β` (`(α, α) > 0` yet `α - α = 0 ∉ Φ`; `exercise_8_11_counterexample`); repaired (`exercise_8_11_repaired`) with explicit guard `α ≠ β`, and converse disproved in `B_2` (`exercise_8_11_converse_false`). |
+
+## Chapter III — Root Systems (§§9–13, pp. 42–72)
+
+- **Standing conventions in Chapter III:** Printed p. 42 declares *"Throughout this chapter we are concerned with a fixed euclidean space $\mathsf{E}$, i.e., a finite dimensional vector space over $\mathbf{R}$ endowed with a positive definite symmetric bilinear form $(\alpha, \beta)$."* A root system $\Phi \subset \mathsf{E}$ satisfies `(R1)–(R4)` (§9.2, p. 42), with rank $\ell = \dim \mathsf{E}$ and Weyl group $\mathcal{W} \le GL(\mathsf{E})$. Throughout §§10–13, $\Phi$ denotes a root system in $\mathsf{E}$ with Weyl group $\mathcal{W}$ and (where fixed) a base $\Delta$ inducing the partial order $\beta \prec \alpha$ iff $\alpha - \beta$ is a sum of positive roots or $\beta = \alpha$ (§10.1, p. 47).
+- **Node counts (enumerated against `humphreys-uci.pdf`, 3rd printing revised 1980, PDF pp. 54–84 = printed pp. 42–72):**
+  - **Main-text headed results:** **30 blocks** (**34 lettered parts**: `3` / `3` in §9, `16` / `20` in §10, `3` / `3` in §11, `1` / `1` in §12, `7` / `7` in §13) — `0` done, `0` held, `30` open.
+  - **Exercises:** **51 total** (`11` in §9, `14` in §10, `6` in §11, `7` in §12, `13` in §13) — `0` done, `0` held, `51` open.
+  - **Combined:** **0 `done` / 0 `held` / 81 `open`** out of **81** blocks (**0 `done` / 0 `held` / 85 `open`** out of **85** lettered items).
+
+### §9 Axiomatics (pp. 42–47)
+
+#### §9 Main-Text Headed Results & Constructions (`Humphreys/Ch3/Axiomatics9.lean`)
+
+| Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
+|---|---|---|---|---|
+| **Lemma 9.1** | §9.1, p. 42 | *(open)* | `open` | Uniqueness of reflection $\sigma = \sigma_\alpha$ (and $P = P_\alpha$) leaving finite spanning $\Phi$ invariant, fixing hyperplane $P$, and sending nonzero $\alpha \in \Phi$ to $-\alpha$. |
+| **Lemma 9.2** | §9.2, p. 43 | *(open)* | `open` | For $\sigma \in GL(E)$ preserving $\Phi$: $\sigma \sigma_\alpha \sigma^{-1} = \sigma_{\sigma(\alpha)}$ and $\langle \beta, \alpha \rangle = \langle \sigma(\beta), \sigma(\alpha) \rangle$. (Plus §9.1–9.3 reflections, `(R1)–(R4)`, Weyl group $\mathcal{W}$, root system isomorphisms, dual $\Phi^\vee$, rank $\le 2$ examples `A₁`, `A₁×A₁`, `A₂`, `B₂`, `G₂`.) |
+| **Lemma 9.4** | §9.4, p. 45 | *(open)* | `open` | Nonproportional roots $\alpha, \beta$: $(\alpha, \beta) > 0 \implies \alpha - \beta \in \Phi$ and $(\alpha, \beta) < 0 \implies \alpha + \beta \in \Phi$. (Plus Table 1 angle/ratio classification, unbroken $\alpha$-string through $\beta$, $r - q = \langle \beta, \alpha \rangle$, length $\le 4$.) |
+
+#### §9 Exercises (`Humphreys/Ch3/Axiomatics9.lean`, pp. 45–47)
+
+| Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
+|---|---|---|---|---|
+| `Ex. 9.1` | §9, p. 45 | *(open)* | `open` | Reflection $\sigma_\alpha$ leaving subspace $E' \le E$ invariant implies $\alpha \in E'$ or $E' \subset P_\alpha$. |
+| `Ex. 9.2` | §9, p. 46 | *(open)* | `open` | $\Phi^\vee$ is a root system with Weyl group naturally isomorphic to $\mathcal{W}$, $\langle \alpha^\vee, \beta^\vee \rangle = \langle \beta, \alpha \rangle$, and explicit $\Phi^\vee$ for $A_1, A_2, B_2, G_2$. |
+| `Ex. 9.3` | §9, p. 46 | *(open)* | `open` | Order of $\sigma_\alpha \sigma_\beta \in \mathcal{W}$ is $2, 3, 4, 6$ across Table 1 angles $\theta = \pi/2$, $\pi/3$ or $2\pi/3$, $\pi/4$ or $3\pi/4$, $\pi/6$ or $5\pi/6$. |
+| `Ex. 9.4` | §9, p. 46 | *(open)* | `open` | Weyl groups of $A_1 \times A_1, A_2, B_2, G_2$ are dihedral of orders $4, 6, 8, 12$; any rank-2 root system has one of these Weyl groups. |
+| `Ex. 9.5` | §9, p. 46 | *(open)* | `open` | Example where $\alpha - \beta \in \Phi$ despite $(\alpha, \beta) \le 0$. |
+| `Ex. 9.6` | §9, p. 46 | *(open)* | `open` | $\mathcal{W} \trianglelefteq \operatorname{Aut} \Phi$. |
+| `Ex. 9.7` | §9, p. 46 | *(open)* | `open` | $E' \cap \Phi$ and $\Phi \cap (\mathbb{Z}\alpha + \mathbb{Z}\beta)$ are root systems in $E' = \operatorname{span}\{\alpha, \beta\}$ (not necessarily equal); general closed symmetric nonempty $\Phi' \subseteq \Phi$ is a root system in $\operatorname{span}(\Phi')$. |
+| `Ex. 9.8` | §9, p. 46 | *(open)* | `open` | Compute root strings in $G_2$ verifying $r - q = \langle \beta, \alpha \rangle$. |
+| `Ex. 9.9` | §9, p. 46 | *(open)* | `open` | Non-reduced `(R1), (R3), (R4)` sets: only multiples $\pm\frac{1}{2}\alpha, \pm\alpha, \pm 2\alpha$ can occur; $\{\alpha \in \Phi \mid 2\alpha \notin \Phi\}$ is a root system; Figure 2 (`BC₂`) example. |
+| `Ex. 9.10` | §9, p. 47 | *(open)* | `open` | String symmetry identity $q(r+1)/(\beta, \beta) = q'(r'+1)/(\alpha, \alpha)$. |
+| `Ex. 9.11` | §9, p. 47 | *(open)* | `open` | Roots of fixed squared length $c > 0$ form a root system in their span; describe possibilities in Figure 1. |
+
+### §10 Simple Roots and Weyl Group (pp. 47–55)
+
+#### §10 Main-Text Headed Results & Constructions (`Humphreys/Ch3/SimpleRootsWeyl10.lean`)
+
+| Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
+|---|---|---|---|---|
+| **Lemma 10.1** | §10.1, p. 47 | *(open)* | `open` | For base $\Delta$ and distinct $\alpha, \beta \in \Delta$, $(\alpha, \beta) \le 0$ and $\alpha - \beta \notin \Phi$. |
+| **Theorem 10.1** | §10.1, p. 48 | *(open)* | `open` | $\Phi$ has a base. |
+| **Theorem' 10.1** | §10.1, p. 48 | *(open)* | `open` | For regular $\gamma \in E$, the indecomposable roots $\Delta(\gamma)$ in $\Phi^+(\gamma)$ form a base, and every base has the form $\Delta(\gamma)$ (plus Weyl chamber bijection & $\mathcal{W}$-equivariance). |
+| **Lemma 10.2A** | §10.2, p. 50 | *(open)* | `open` | If $\alpha \in \Phi^+ \setminus \Delta$, then $\alpha - \beta \in \Phi^+$ for some $\beta \in \Delta$. |
+| **Corollary 10.2A** | §10.2, p. 50 | *(open)* | `open` | Each $\beta \in \Phi^+$ is a sum $\alpha_1 + \dots + \alpha_k$ ($\alpha_i \in \Delta$) with every partial sum a root. |
+| **Lemma 10.2B** | §10.2, p. 50 | *(open)* | `open` | For $\alpha \in \Delta$, $\sigma_\alpha$ permutes $\Phi^+ \setminus \{\alpha\}$. |
+| **Corollary 10.2B** | §10.2, p. 50 | *(open)* | `open` | For $\delta = \frac{1}{2}\sum_{\beta > 0} \beta$ and $\alpha \in \Delta$, $\sigma_\alpha(\delta) = \delta - \alpha$. |
+| **Lemma 10.2C** | §10.2, p. 50 | *(open)* | `open` | Exchange condition: $\sigma_1 \dots \sigma_{t-1}(\alpha_t) \prec 0 \implies \exists 1 \le s < t$, $\sigma_1 \dots \sigma_t = \sigma_1 \dots \widehat{\sigma_s} \dots \sigma_{t-1}$. |
+| **Corollary 10.2C** | §10.2, p. 50 | *(open)* | `open` | Minimal expression $\sigma = \sigma_1 \dots \sigma_t$ ($t \ge 1$) satisfies $\sigma(\alpha_t) \prec 0$. |
+| **Theorem 10.3(a)–(e)** | §10.3, p. 51 | *(open)* | `open` | `(a)` $\mathcal{W}$ transitive on Weyl chambers, `(b)` transitive on bases, `(c)` every root $\mathcal{W}$-conjugate to a simple root, `(d)` $\mathcal{W}$ generated by $\{\sigma_\alpha \mid \alpha \in \Delta\}$, `(e)` simply transitive on bases ($\sigma(\Delta) = \Delta \implies \sigma = 1$). |
+| **Lemma 10.3A** | §10.3, p. 52 | *(open)* | `open` | $\ell(\sigma) = n(\sigma)$ for all $\sigma \in \mathcal{W}$. |
+| **Lemma 10.3B** | §10.3, p. 52 | *(open)* | `open` | If $\lambda, \mu \in \overline{\mathfrak{C}(\Delta)}$ and $\sigma\lambda = \mu$, then $\sigma$ is a product of simple reflections fixing $\lambda$ (in particular $\lambda = \mu$). |
+| **Lemma 10.4A** | §10.4, p. 52 | *(open)* | `open` | Irreducible $\Phi$ has a unique maximal root $\beta$ (strictly largest height, $(\beta, \alpha) \ge 0$, all simple coefficients $k_\alpha > 0$). |
+| **Lemma 10.4B** | §10.4, p. 53 | *(open)* | `open` | Irreducible $\Phi \implies \mathcal{W}$ acts irreducibly on $E$ (and $\mathcal{W} \cdot \alpha$ spans $E$). |
+| **Lemma 10.4C** | §10.4, p. 53 | *(open)* | `open` | Irreducible $\Phi$ has at most two root lengths, and all roots of equal length are $\mathcal{W}$-conjugate. |
+| **Lemma 10.4D** | §10.4, p. 53 | *(open)* | `open` | Irreducible $\Phi$ with two root lengths: the unique maximal root $\beta$ of Lemma 10.4A is long. |
+
+#### §10 Exercises (`Humphreys/Ch3/SimpleRootsWeyl10.lean`, pp. 54–55)
+
+| Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
+|---|---|---|---|---|
+| `Ex. 10.1` | §10, p. 54 | *(open)* | `open` | $\Delta^\vee = \{\alpha^\vee \mid \alpha \in \Delta\}$ is a base of $\Phi^\vee$. |
+| `Ex. 10.2` | §10, p. 54 | *(open)* | `open` | $(\mathbb{Z}\alpha + \mathbb{Z}\beta) \cap \Phi$ is a rank-2 root system for $\alpha \ne \beta \in \Delta$; generalization to arbitrary $\Delta' \subseteq \Delta$. |
+| `Ex. 10.3` | §10, p. 54 | *(open)* | `open` | Every rank-2 root system is isomorphic to one of $A_1 \times A_1, A_2, B_2, G_2$. |
+| `Ex. 10.4` | §10, p. 54 | *(open)* | `open` | Direct verification of Corollary 10.2A for $G_2$. |
+| `Ex. 10.5` | §10, p. 54 | *(open)* | `open` | Length parity: $\sigma = \sigma_{i_1} \dots \sigma_{i_t} \implies t \equiv \ell(\sigma) \pmod 2$. |
+| `Ex. 10.6` | §10, p. 54 | *(open)* | `open` | $\operatorname{sn}(\sigma) = (-1)^{\ell(\sigma)}$ is a homomorphism $\mathcal{W} \to \{\pm 1\}$ (and $\mathcal{W}(A_2) \cong S_3$). |
+| `Ex. 10.7` | §10, p. 54 | *(open)* | `open` | Intersection of positive open half-spaces of any basis $\gamma_1, \dots, \gamma_\ell$ of $E$ is nonempty. |
+| `Ex. 10.8` | §10, p. 54 | *(open)* | `open` | Length in rank-2 parabolic subgroup $\mathcal{W}_{\alpha\beta} \le \mathcal{W}$ coincides with length in $\mathcal{W}$. |
+| `Ex. 10.9` | §10, p. 54 | *(open)* | `open` | Unique longest element $w_0 \in \mathcal{W}$ sending $\Phi^+$ to $\Phi^-$; every reduced expression uses all $\sigma_\alpha$ ($\alpha \in \Delta$); $\ell(w_0) = |\Phi^+|$. |
+| `Ex. 10.10` | §10, p. 54 | *(open)* | `open` | $\lambda = \sum k_i \alpha_i$ (all $k_i \ge 0$ or all $k_i \le 0$): either $\lambda$ is a multiple of a root or $\exists \sigma \in \mathcal{W}$ with mixed-sign simple coordinates for $\sigma\lambda$. |
+| `Ex. 10.11` | §10, p. 55 | *(open)* | `open` | Irreducible $\Phi \implies \Phi^\vee$ irreducible, equal/two-length duality swapping long/short, and existence/uniqueness of maximal short root. |
+| `Ex. 10.12` | §10, p. 55 | *(open)* | `open` | $\lambda \in \mathfrak{C}(\Delta)$ and $\sigma\lambda = \lambda \implies \sigma = 1$. |
+| `Ex. 10.13` | §10, p. 55 | *(open)* | `open` | The only reflections in $\mathcal{W}$ are $\sigma_\alpha$ ($\alpha \in \Phi$). |
+| `Ex. 10.14` | §10, p. 55 | *(open)* | `open` | Every point of $E$ is $\mathcal{W}$-conjugate to a point in $\overline{\mathfrak{C}(\Delta)}$. |
+
+### §11 Classification (pp. 55–63)
+
+#### §11 Main-Text Headed Results & Constructions (`Humphreys/Ch3/Classification11.lean`)
+
+| Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
+|---|---|---|---|---|
+| **Proposition 11.1** | §11.1, p. 55 | *(open)* | `open` | Matching Cartan matrices $\langle \alpha_i, \alpha_j \rangle = \langle \alpha_i', \alpha_j' \rangle$ extend uniquely to a root system isomorphism $\phi : \Phi \xrightarrow{\sim} \Phi'$. |
+| **Proposition 11.3** | §11.3, p. 57 | *(open)* | `open` | Unique decomposition of $\Phi$ into irreducible root systems $\Phi_1 \cup \dots \cup \Phi_t$ in orthogonal direct sum $E = E_1 \oplus \dots \oplus E_t$ (matching connected components of Coxeter graph). |
+| **Theorem 11.4** | §11.4, pp. 57–63 | *(open)* | `open` | Classification Theorem: every irreducible root system has Dynkin diagram $A_\ell (\ell \ge 1)$, $B_\ell (\ell \ge 2)$, $C_\ell (\ell \ge 3)$, $D_\ell (\ell \ge 4)$, $E_6$, $E_7$, $E_8$, $F_4$, or $G_2$ (via admissible unit-vector sets steps `(1)–(10)` + Table 1 Cartan matrices). |
+
+#### §11 Exercises (`Humphreys/Ch3/Classification11.lean`, p. 63)
+
+| Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
+|---|---|---|---|---|
+| `Ex. 11.1` | §11, p. 63 | *(open)* | `open` | Verify the Cartan matrices in Table 1 match the §11.4 Dynkin diagrams. |
+| `Ex. 11.2` | §11, p. 63 | *(open)* | `open` | Cartan matrix determinants: $A_\ell: \ell+1$; $B_\ell, C_\ell, E_7: 2$; $D_\ell: 4$; $E_6: 3$; $E_8, F_4, G_2: 1$. |
+| `Ex. 11.3` | §11, p. 63 | *(open)* | `open` | Root-string algorithm of §11.1 enumerating all roots of $G_2$ (12 roots) and $C_3$ (18 roots). |
+| `Ex. 11.4` | §11, p. 63 | *(open)* | `open` | Weyl group of $\Phi$ is isomorphic to direct product of Weyl groups of its irreducible components. |
+| `Ex. 11.5` | §11, p. 63 | *(open)* | `open` | Self-duality of $A_\ell, B_2, D_\ell, E_6, E_7, E_8, F_4, G_2$ and mutual duality $B_\ell^\vee \cong C_\ell$ ($\ell \ge 2$, non-isomorphic for $\ell \ge 3$). |
+| `Ex. 11.6` | §11, p. 63 | *(open)* | `open` | Inclusion of Dynkin diagrams (e.g. $E_6 \hookrightarrow E_7 \hookrightarrow E_8$) induces inclusion of root systems. |
+
+### §12 Construction of Root Systems and Automorphisms (pp. 63–67)
+
+#### §12 Main-Text Headed Results & Constructions (`Humphreys/Ch3/Constructions12.lean`)
+
+| Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
+|---|---|---|---|---|
+| **Theorem 12.1** | §12.1–12.2, pp. 63–66 | *(open)* | `open` | Existence of irreducible root systems realizing every Dynkin diagram / Cartan matrix of types $A_\ell (\ell \ge 1)$, $B_\ell (\ell \ge 2)$, $C_\ell (\ell \ge 3)$, $D_\ell (\ell \ge 4)$, $E_6, E_7, E_8, F_4, G_2$; plus §12.2 $\operatorname{Aut} \Phi = \Gamma \ltimes \mathcal{W}$, $\Gamma \cong \operatorname{Aut}(\text{Dynkin diagram})$, and Table 1 ($|\Phi^+|$, $|\mathcal{W}|$, structure of $\mathcal{W}$, $\Gamma$). |
+
+#### §12 Exercises (`Humphreys/Ch3/Constructions12.lean`, pp. 66–67)
+
+| Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
+|---|---|---|---|---|
+| `Ex. 12.1` | §12, p. 66 | *(open)* | `open` | Verification of all details of the §12.1 constructions $A$–$G$ (lattices, integrality, bases, Cartan matrices, Weyl groups). |
+| `Ex. 12.2` | §12, p. 66 | *(open)* | `open` | Verification of Table 2 (highest long and short roots for all types $A_\ell$–$G_2$). |
+| `Ex. 12.3` | §12, p. 66 | *(open)* | `open` | Irreducible non-reduced `(R1), (R3), (R4)` root systems (`BC_n`): union of $B_n$ and $C_n$ (with long($B_n$) = short($C_n$) for $n \ge 2$, and $BC_1 = \{\pm \varepsilon_1, \pm 2\varepsilon_1\}$). |
+| `Ex. 12.4` | §12, p. 67 | *(open)* | `open` | Long roots of $G_2$ form a root system of type $A_2$. |
+| `Ex. 12.5` | §12, p. 67 | *(open)* | `open` | Whether $C_\ell$ equals vectors in $I$ of squared length $2$ or $4$: true for $\ell = 2, 3$, false for $\ell \ge 4$ (witness $\varepsilon_1 + \varepsilon_2 + \varepsilon_3 + \varepsilon_4$). |
+| `Ex. 12.6` | §12, p. 67 | *(open)* | `open` | $-1 \in \operatorname{Aut} \Phi$, and exact determination of irreducible types with $-1 \in \mathcal{W}$ ($A_1, B_\ell, C_\ell, D_\ell$ for even $\ell$, $E_7, E_8, F_4, G_2$). |
+| `Ex. 12.7` | §12, p. 67 | *(open)* | `open` | Description of $\operatorname{Aut} \Phi$ for reducible $\Phi$ (semidirect product of componentwise automorphisms and permutations of isomorphic components). |
+
+### §13 Abstract Theory of Weights (pp. 67–72)
+
+#### §13 Main-Text Headed Results & Constructions (`Humphreys/Ch3/Weights13.lean`)
+
+| Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
+|---|---|---|---|---|
+| **Lemma 13.2A** | §13.1–13.2, pp. 67–68 | *(open)* | `open` | Each weight is $\mathcal{W}$-conjugate to a unique dominant weight; dominant $\lambda \implies \sigma\lambda \prec \lambda$; strongly dominant $\lambda \implies \sigma\lambda = \lambda \iff \sigma = 1$. (Plus §13.1 $\Lambda$, $\Lambda_r$, $\Lambda^+$, fundamental dominant weights $\lambda_i$, $\Lambda/\Lambda_r$ orders, and §13.2 Table 1.) |
+| **Lemma 13.2B** | §13.2, p. 70 | *(open)* | `open` | For $\lambda \in \Lambda^+$, $\{\mu \in \Lambda^+ \mid \mu \prec \lambda\}$ is finite. |
+| **Lemma 13.3A** | §13.3, p. 70 | *(open)* | `open` | $\delta = \sum_{j=1}^\ell \lambda_j$ is strongly dominant. |
+| **Lemma 13.3B** | §13.3, p. 70 | *(open)* | `open` | For $\mu \in \Lambda^+$ and $\nu = \sigma^{-1}\mu$, $(\nu + \delta, \nu + \delta) \le (\mu + \delta, \mu + \delta)$ with equality iff $\nu = \mu$. |
+| **Lemma 13.4A** | §13.4, p. 70 | *(open)* | `open` | A saturated set of weights with highest weight $\lambda$ is finite. |
+| **Lemma 13.4B** | §13.4, p. 70 | *(open)* | `open` | Saturated $\Pi$ with highest weight $\lambda$ contains every $\mu \in \Lambda^+$ with $\mu \prec \lambda$. |
+| **Lemma 13.4C** | §13.4, p. 71 | *(open)* | `open` | Saturated $\Pi$ with highest weight $\lambda$: $\mu \in \Pi \implies (\mu + \delta, \mu + \delta) \le (\lambda + \delta, \lambda + \delta)$ with equality iff $\mu = \lambda$. |
+
+#### §13 Exercises (`Humphreys/Ch3/Weights13.lean`, pp. 71–72)
+
+| Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
+|---|---|---|---|---|
+| `Ex. 13.1` | §13, p. 71 | *(open)* | `open` | Component decomposition $\Lambda = \Lambda_1 \oplus \dots \oplus \Lambda_t$ and $\Lambda^+ = \Lambda_1^+ \oplus \dots \oplus \Lambda_t^+$. |
+| `Ex. 13.2` | §13, p. 71 | *(open)* | `open` | Example ($A_2$) where $\lambda \notin \Lambda^+$, $\alpha \in \Delta$, yet $\lambda - \alpha \in \Lambda^+$. |
+| `Ex. 13.3` | §13, p. 71 | *(open)* | `open` | Verification of Table 1 (all types $A_\ell$–$G_2$, including $F_4$). |
+| `Ex. 13.4` | §13, p. 71 | *(open)* | `open` | Fundamental groups: $\Lambda/\Lambda_r(A_\ell) \cong \mathbb{Z}/(\ell+1)\mathbb{Z}$; $\Lambda/\Lambda_r(D_\ell) \cong \mathbb{Z}/4\mathbb{Z}$ ($\ell$ odd) or $\mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}$ ($\ell$ even). |
+| `Ex. 13.5` | §13, p. 71 | *(open)* | `open` | $\Lambda_r \le \Lambda' \le \Lambda \implies \mathcal{W}$-invariant; $\phi : \operatorname{Aut}\Phi / \mathcal{W} \to \operatorname{Aut}(\Lambda/\Lambda_r)$; `-1 ∈ W ↔ 2Λ ⊆ Λ_r`; classification of irreducible types with `-1 ∈ W` *(flagged for fidelity check: injectivity of $\phi$ fails for reducible $G_2 \times G_2$)*. |
+| `Ex. 13.6` | §13, p. 72 | *(open)* | `open` | Dominant roots of irreducible $\Phi$ are precisely the highest long root and (if two lengths) highest short root. |
+| `Ex. 13.7` | §13, p. 72 | *(open)* | `open` | Dual of an obtuse basis of Euclidean $E$ is acute. |
+| `Ex. 13.8` | §13, p. 72 | *(open)* | `open` | Irreducible $\Phi$: $\lambda_i = \sum q_{ij}\alpha_j$ with strictly positive $q_{ij} \in \mathbb{Q}_{>0}$ (without Table 1). |
+| `Ex. 13.9` | §13, p. 72 | *(open)* | `open` | $\lambda \in \Lambda^+ \implies \sigma(\lambda + \delta) - \delta \in \Lambda^+$ only for $\sigma = 1$. |
+| `Ex. 13.10` | §13, p. 72 | *(open)* | `open` | For $\lambda \in \Lambda^+$, $\bigcup_{\mu \in \Lambda^+, \mu \prec \lambda} \mathcal{W}\cdot\mu$ is saturated. |
+| `Ex. 13.11` | §13, p. 72 | *(open)* | `open` | Every subset of $\Lambda$ has a unique smallest saturated superset, finite whenever the subset is finite. |
+| `Ex. 13.12` | §13, p. 72 | *(open)* | `open` | $\mathcal{W}$-action on $\lambda_1, \lambda_2$ and saturated sets for $A_2$ ($\lambda_1 + 3\lambda_2$) and $G_2$ ($\lambda_1 + 2\lambda_2$). |
+| `Ex. 13.13` | §13, p. 72 | *(open)* | `open` | Minimal (minuscule) dominant weights: unique per $\Lambda_r$-coset; equivalent to saturated $\mathcal{W}$-orbit and $|\langle \lambda, \alpha \rangle| \le 1$; complete list for irreducible types $A$–$G$. |
 
 ## Formalized Pin Milestones
 
