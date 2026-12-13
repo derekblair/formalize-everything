@@ -21,7 +21,8 @@ Complete formalization of all 7 exercises of §14 of J. E. Humphreys,
   `x ∈ L_β` (maximal root `β`) and `x' = π x ∈ L'_{β'}` gives `M = D`.
 - **Exercise 14.4** (`exercise_14_4`): For the Chevalley involution `σ` of Proposition 14.3,
   `σ(x_α) = -y_α` is **not** necessarily true for nonsimple `α` with `[x_α, y_α] = h_α`
-  (disproof in general and concrete witness for `α₁ + α₂` in `sl(3, F)`), though a normalized
+  (for every involution `σ` with `σ|_H = -1`, in particular the Chevalley involution, and every
+  root `α`, some pair `x_α, y_α` with `[x_α, y_α] = h_α` has `σ(x_α) ≠ -y_α`), though a normalized
   choice satisfying `σ(x_α) = -y_α` always exists.
 - **Exercise 14.5** (`exercise_14_5`): In `sl(3, F)` (type `A₂`), explicit computation of
   `τ_{α₁}² = conj(diag(-1, -1, 1))` and `τ_{α₂}² = conj(diag(1, -1, -1))`, showing that the
@@ -525,9 +526,7 @@ theorem exercise_14_3 {L L' : Type*} [LieRing L] [LieAlgebra F L] [FiniteDimensi
 Is it necessarily true that `σ(x_α) = -y_α` for nonsimple `α`, where `[x_α, y_α] = h_α`?
 1. **No** (general disproof): for *every* root `α ∈ Φ` (in particular any nonsimple root), there
    exist `x_α ∈ L_α, y_α ∈ L_{-α}` with `[x_α, y_α] = h_α` such that `σ(x_α) ≠ -y_α`.
-2. **Concrete witness**: in `sl(3, F)` with `H = diagA 2 F` and base `Δ = {ε₀ - ε₁, ε₁ - ε₂}`,
-   the nonsimple root `α = ε₀ - ε₂` admits `x_α, y_α` with `[x_α, y_α] = h_α` and `σ(x_α) ≠ -y_α`.
-3. **Existence of normalized choice**: for every root `α ∈ Φ`, there *does* exist a normalized
+2. **Existence of normalized choice**: for every root `α ∈ Φ`, there *does* exist a normalized
    pair `(x_α, y_α)` with `[x_α, y_α] = h_α` satisfying `σ(x_α) = -y_α` and `σ(y_α) = -x_α`. -/
 theorem exercise_14_4 {L : Type*} [LieRing L] [LieAlgebra F L] [FiniteDimensional F L]
     [LieAlgebra.HasTrivialRadical F L]

@@ -145,7 +145,7 @@ All **30 / 30** main-text headed theorem/proposition/lemma/corollary blocks (**3
 
 ---
 
-## Ch. III, Exercise 13.5 (§13, printed p. 71) — omitted irreducibility hypothesis for injectivity of `φ : Aut Φ / W → Aut(Λ / Λ_r)` (fidelity hold)
+## Ch. III, Exercise 13.5 (§13, printed p. 71) — omitted irreducibility hypothesis for injectivity of `φ : Aut Φ / W → Aut(Λ / Λ_r)` (fidelity hold — closed by coordinator ruling 2026-12-13)
 
 - **Printed statement (p. 71):** *"Prove that any subgroup $\Lambda'$ of $\Lambda$ containing $\Lambda_r$ is $\mathcal{W}$-invariant. Show that $\operatorname{Aut} \Phi / \mathcal{W}$ acts naturally on $\Lambda / \Lambda_r$, and that the resulting homomorphism $\phi : \operatorname{Aut} \Phi / \mathcal{W} \to \operatorname{Aut}(\Lambda / \Lambda_r)$ is injective. Deduce that $-1 \in \mathcal{W}$ if and only if $2\Lambda \subset \Lambda_r$ (which happens for which irreducible $\Phi$?)."*
 - **Exact blocker:** The exercise does not assume $\Phi$ is irreducible until the parenthetical question at the very end. For reducible $\Phi$, $\phi : \operatorname{Aut} \Phi / \mathcal{W} \to \operatorname{Aut}(\Lambda / \Lambda_r)$ need **not** be injective: take $\Phi = \mathsf{G}_2 \times \mathsf{G}_2$ (`HumphreysCh3.rootSystemG2xG2` in $\mathbb{R}^4$). Because $\Lambda(\mathsf{G}_2) = \Lambda_r(\mathsf{G}_2)$, the fundamental group $\Lambda / \Lambda_r(\mathsf{G}_2 \times \mathsf{G}_2)$ is trivial (`Nat.card rootSystemG2xG2.fundamentalGroup = 1`), so $\operatorname{Aut}(\Lambda / \Lambda_r)$ is trivial; yet the orthogonal swap $(x, y) \mapsto (y, x)$ exchanging the two $\mathsf{G}_2$ factors lies in $\operatorname{Aut} \Phi \setminus \mathcal{W}$ (since every element of $\mathcal{W}(\mathsf{G}_2 \times \mathsf{G}_2) = \mathcal{W}(\mathsf{G}_2) \times \mathcal{W}(\mathsf{G}_2)$ preserves each factor). Hence $\ker \phi \ne 1$ and $\phi$ is not injective. (The same phenomenon occurs for $\mathsf{E}_8 \times \mathsf{E}_8$, $\mathsf{F}_4 \times \mathsf{F}_4$, and indeed $\mathsf{A}_1 \times \mathsf{A}_1$ / any repeated-factor system with nontrivial swap.)
@@ -156,6 +156,19 @@ All **30 / 30** main-text headed theorem/proposition/lemma/corollary blocks (**3
   - `HumphreysCh3.HumphreysRootSystem.exercise_13_5_injective_repaired`: proves under the explicit guard `hirr : R.IsIrreducible` that `Function.Injective R.autQuotToFundamentalGroupAut` (checking all 9 irreducible Dynkin types via `Ex. 13.4` and `table_13_1` for `E₆`).
   - `HumphreysCh3.HumphreysRootSystem.exercise_13_5_neg_one_iff`: deduces from `exercise_13_5_injective_repaired` that for every irreducible `Φ`, `-1 ∈ W ↔ ∀ lam ∈ Λ, 2 • lam ∈ Λ_r`, and recovers the exact list of irreducible types with `-1 ∈ W` (`A₁, B_ℓ, C_ℓ, D_ℓ (ℓ even), E₇, E₈, F₄, G₂`).
 - **Status:** Closed by coordinator ruling 2026-12-13 (counterexample on `G₂ × G₂` + repaired injectivity under explicit guard `R.IsIrreducible` + literal `W`-invariance and deduction of `-1 ∈ W ↔ 2 • Λ ≤ Λ_r`).
+
+---
+
+## Ch. IV, Exercise 15.1 (§15, printed p. 81) — fails in characteristic 2 for `n = 2` under §15's arbitrary-characteristic convention (fidelity hold, pending coordinator ruling)
+
+- **Printed statement (p. 81):** *"A semisimple element of $\mathfrak{sl}(n, \mathsf{F})$ is regular if and only if its eigenvalues are all distinct (i.e., if and only if its minimal and characteristic polynomials coincide)."* §15 (p. 78) declares *"here $\mathsf{F}$ may be of arbitrary characteristic, except where otherwise specified"*; Ex. 15.2, 15.3, 15.6 specify `char F = 0`, Ex. 15.1 does not.
+- **Exact blocker:** For `F` algebraically closed of characteristic `2` and `n = 2`, `sl(2, F)` is nilpotent (`[h, x] = 2x = 0`, `[h, y] = 0`, `[x, y] = h` central), so for the semisimple element `s = 0`, `L_0(ad s) = L` is nilpotent and self-normalizing, i.e. a CSA: `s` is regular, yet its eigenvalues `0, 0` are not distinct and `minpoly s = X ≠ X² = charpoly s`.
+- **Definition caveat (named):** Humphreys defines "regular semisimple" only for semisimple `L` in characteristic `0` (p. 80: `C_L(s)` maximal toral). The formalization uses `HumphreysCh4.IsRegularElem s := L_0(ad s)` is a CSA, which for semisimple `s` (`L_0(ad s) = C_L(s)`) is exactly that notion in characteristic `0` (`corollary_15_3`), and is the only reading available in characteristic `p` where `sl(n, F)` need not be semisimple.
+- **Kernel-proved declarations in `Humphreys/Ch4/CartanSubalgebras15.lean`:**
+  - `HumphreysCh4.exercise_15_1_counterexample_charTwo`: over `AlgebraicClosure (ZMod 2)`, `s = 0 ∈ sl(2, F)` has `ad s` semisimple, `IsRegularElem F s`, `minpoly F s ≠ charpoly s`, and `charpoly s` not separable.
+  - `HumphreysCh4.exercise_15_1_repaired`: for algebraically closed `F` and any `n` with the explicit guard `¬ (ringChar F = 2 ∧ n = 2)`, a diagonalizable `s = P⁻¹ diag(d) P ∈ sl(n, F)` satisfies `IsRegularElem F s ↔ d injective ↔ charpoly s separable ↔ minpoly F s = charpoly s`.
+  - `HumphreysCh4.exercise_15_1_charZero`: the same three equivalences under `[CharZero F]` (the literal reading if the exercise is taken in characteristic `0`).
+- **Status:** `held` pending coordinator ruling (proposed closing form: counterexample + guarded repair + `CharZero` specialization).
 
 ---
 
