@@ -1790,4 +1790,16 @@ theorem dim_two_classification {L : Type*} [LieRing L] [LieAlgebra F L]
 
 end Sec1_4
 
+/-! Scoped associative-ring `LieRing` instances for `Matrix` and `Module.End` only, avoiding the
+blanket `LieRing.ofAssociativeRing` diamond on `Prod` (which would hijack `nonabelianDim2`). -/
+namespace AssocLie
+
+scoped instance instLieRingMatrix {n : Type*} [Fintype n] [DecidableEq n] {R : Type*} [Ring R] :
+    LieRing (Matrix n n R) := LieRing.ofAssociativeRing
+
+scoped instance instLieRingEnd {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] :
+    LieRing (Module.End R M) := LieRing.ofAssociativeRing
+
+end AssocLie
+
 end HumphreysCh1

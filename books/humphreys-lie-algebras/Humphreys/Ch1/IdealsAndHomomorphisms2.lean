@@ -43,11 +43,7 @@ open Matrix LieAlgebra LieSubmodule
 
 namespace HumphreysCh1
 
-local instance {n : Type*} [Fintype n] [DecidableEq n] {R : Type*} [Ring R] :
-    LieRing (Matrix n n R) := LieRing.ofAssociativeRing
-
-local instance {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] :
-    LieRing (Module.End R M) := LieRing.ofAssociativeRing
+open scoped HumphreysCh1.AssocLie
 
 /-! ## §2.1 Ideals (pp. 6–7) -/
 

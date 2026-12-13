@@ -46,11 +46,7 @@ open scoped Matrix
 
 namespace HumphreysCh1
 
-local instance {n : Type*} [Fintype n] [DecidableEq n] {R : Type*} [Ring R] :
-    LieRing (Matrix n n R) := LieRing.ofAssociativeRing
-
-local instance {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] :
-    LieRing (Module.End R M) := LieRing.ofAssociativeRing
+open scoped HumphreysCh1.AssocLie
 
 /-! ## Exercise 1.1 (p. 5): `ℝ³` with cross product and structure constants -/
 
