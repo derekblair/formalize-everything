@@ -63,12 +63,14 @@
   "Marcus.Ch8.ClassFields",
   "Marcus.Ch8.ClassNumberDivisible",
   "Marcus.Ch8.Conductors",
+  "Marcus.Ch8.CubicCriteria",
   "Marcus.Ch8.Defs",
   "Marcus.Ch8.Density",
   "Marcus.Ch8.DihedralCbrt2",
   "Marcus.Ch8.DihedralCubic23",
   "Marcus.Ch8.DihedralFourthrt2",
   "Marcus.Ch8.Genus",
+  "Marcus.Ch8.HilbertCubic31",
   "Marcus.Ch8.NormIndex",
   "Marcus.Ch8.PrimesXsqNYsq",
   "Marcus.Ch8.PrincipalIdeal",
@@ -6348,6 +6350,84 @@
    "signature": "Marcus.X58 (n : ℕ) [NeZero n] (hsf : Squarefree n) (h3 : n % 4 ≠ 3) (p : ℕ)\n  [hp : Fact (Nat.Prime p)] (hp2 : p ≠ 2) (hpn : ¬p ∣ n) :\n  (∃ x y, ↑p = x ^ 2 + ↑n * y ^ 2) ↔\n    ((Ideal.span {↑p}).primesOver\n          (NumberField.RingOfIntegers\n            ↥(TauCeti.ClassFieldTheory.hilbertClassField (QuadraticAlgebra ℚ (↑(-↑n)) 0)))).ncard =\n      Module.finrank ℚ ↥(TauCeti.ClassFieldTheory.hilbertClassField (QuadraticAlgebra ℚ (↑(-↑n)) 0))",
    "nodes": [
     "X58"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X59",
+   "signature": "Marcus.X59 :\n  (∀ (p : ℕ) [inst : Fact (Nat.Prime p)],\n      (∃ x y, ↑p = x ^ 2 + 27 * y ^ 2) ↔ p % 3 = 1 ∧ ∃ c, c ^ 3 = 2) ∧\n    (∀ (p : ℕ) [inst : Fact (Nat.Prime p)],\n        p ≠ 31 → ((∃ x y, ↑p = x ^ 2 + 31 * y ^ 2) ↔ IsSquare (-31) ∧ ∃ c, c ^ 3 + c + 1 = 0)) ∧\n      ∀ (p : ℕ) [inst : Fact (Nat.Prime p)],\n        p ≠ 2 →\n          p ≠ 31 →\n            ((∃ x y, ↑p = x ^ 2 + 31 * y ^ 2) ↔ legendreSym p (-31) = 1 ∧ ∃ c, c ^ 3 + c + 1 = 0)",
+   "nodes": [
+    "X59"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X59.hilbert_cubic31",
+   "signature": "Marcus.X59.hilbert_cubic31 (K E L : Type) [Field K] [NumberField K] [Field E] [NumberField E]\n  [Field L] [NumberField L] [Algebra K L] [IsScalarTower ℚ K L]\n  [Polynomial.IsSplittingField ℚ L (Polynomial.X ^ 3 + Polynomial.X + 1)]\n  (hKdeg : Module.finrank ℚ K = 2) (θ : NumberField.RingOfIntegers E)\n  (hmin : minpoly ℤ θ = Polynomial.X ^ 3 + Polynomial.X + 1) (hgen : ℚ[↑θ] = ⊤) :\n  ¬IsGalois ℚ E ∧\n    NumberField.discr E = -31 ∧\n      Nonempty (Gal(L/ℚ) ≃* DihedralGroup 3) ∧\n        NumberField.discr K = -31 ∧\n          NumberField.classNumber K = 3 ∧\n            Module.finrank K L = 3 ∧\n              IsAbelianGalois K L ∧\n                TauCeti.ClassFieldTheory.abelianConductor K L =\n                    TauCeti.GlobalNumberFields.Modulus.one K ∧\n                  ∀ (ι : L →ₐ[K] SeparableClosure K),\n                    ι.fieldRange = TauCeti.ClassFieldTheory.hilbertClassField K",
+   "nodes": [
+    "X59"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X59.thirty_one",
+   "signature": "Marcus.X59.thirty_one (p : ℕ) [hp : Fact (Nat.Prime p)] (hp31 : p ≠ 31) :\n  (∃ x y, ↑p = x ^ 2 + 31 * y ^ 2) ↔ IsSquare (-31) ∧ ∃ c, c ^ 3 + c + 1 = 0",
+   "nodes": [
+    "X59"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X59.thirty_one_splitting",
+   "signature": "Marcus.X59.thirty_one_splitting (K E L : Type) [Field K] [NumberField K] [Field E] [NumberField E]\n  [Field L] [NumberField L] [Algebra K L] [IsScalarTower ℚ K L]\n  [Polynomial.IsSplittingField ℚ L (Polynomial.X ^ 3 + Polynomial.X + 1)]\n  (hKdeg : Module.finrank ℚ K = 2) (θ : NumberField.RingOfIntegers E)\n  (hminE : minpoly ℤ θ = Polynomial.X ^ 3 + Polynomial.X + 1) (hgenE : ℚ[↑θ] = ⊤) (p : ℕ)\n  [hp : Fact (Nat.Prime p)] (hp31 : p ≠ 31) :\n  ((∃ x y, ↑p = x ^ 2 + 31 * y ^ 2) ↔\n      ((Ideal.span {↑p}).primesOver (NumberField.RingOfIntegers L)).ncard = 6) ∧\n    (((Ideal.span {↑p}).primesOver (NumberField.RingOfIntegers L)).ncard = 6 ↔\n        IsSquare (-31) ∧ ∃ c, c ^ 3 + c + 1 = 0) ∧\n      ((∃ x y, ↑p = x ^ 2 + 31 * y ^ 2) ↔ IsSquare (-31) ∧ ∃ c, c ^ 3 + c + 1 = 0)",
+   "nodes": [
+    "X59"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X59.twenty_seven",
+   "signature": "Marcus.X59.twenty_seven (p : ℕ) [hp : Fact (Nat.Prime p)] :\n  (∃ x y, ↑p = x ^ 2 + 27 * y ^ 2) ↔ p % 3 = 1 ∧ ∃ c, c ^ 3 = 2",
+   "nodes": [
+    "X59"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.X59.twenty_seven_splitting",
+   "signature": "Marcus.X59.twenty_seven_splitting (K E L : Type) [Field K] [NumberField K] [Field E] [NumberField E]\n  [Field L] [NumberField L] [Algebra K L] [IsScalarTower ℚ K L]\n  [Polynomial.IsSplittingField ℚ L (Polynomial.X ^ 3 - 2)] (ω : NumberField.RingOfIntegers K)\n  (hminK : minpoly ℤ ω = Polynomial.X ^ 2 + Polynomial.X + 1) (hgenK : ℚ[↑ω] = ⊤)\n  (θ : NumberField.RingOfIntegers E) (hminE : minpoly ℤ θ = Polynomial.X ^ 3 - 2)\n  (hgenE : ℚ[↑θ] = ⊤) (p : ℕ) [hp : Fact (Nat.Prime p)] :\n  ((∃ x y, ↑p = x ^ 2 + 27 * y ^ 2) ↔\n      ((Ideal.span {↑p}).primesOver (NumberField.RingOfIntegers L)).ncard = 6) ∧\n    (((Ideal.span {↑p}).primesOver (NumberField.RingOfIntegers L)).ncard = 6 ↔\n        p % 3 = 1 ∧ ∃ c, c ^ 3 = 2) ∧\n      ((∃ x y, ↑p = x ^ 2 + 27 * y ^ 2) ↔ p % 3 = 1 ∧ ∃ c, c ^ 3 = 2)",
+   "nodes": [
+    "X59"
    ]
   },
   {

@@ -1,105 +1,113 @@
 {
- "commit": "212a00d5bf6d4fa47bb4c8b6bd2684237ba3b518",
+ "commit": "6c2eff24ec29bbbc1aabaea57455c338b91a0971",
  "on_origin": true,
  "fresh_checkout": true,
  "seeded_from_local_sources": true,
- "date": "2026-12-12 02:16 UTC",
+ "date": "2026-12-13 02:56 UTC",
  "steps": {
   "mathlib_cache_get": {
    "exit_code": 0,
-   "seconds": 23.0
+   "seconds": 35.7
   },
   "tauceti_cache_mapping": {
    "exit_code": 0,
-   "seconds": 5.9
+   "seconds": 6.7
   },
   "batch_00": {
    "exit_code": 0,
-   "seconds": 17.4
+   "seconds": 22.6
   },
   "batch_01": {
    "exit_code": 0,
-   "seconds": 454.5
+   "seconds": 646.3
   },
   "batch_02": {
    "exit_code": 0,
-   "seconds": 77.3
+   "seconds": 106.3
   },
   "batch_03": {
    "exit_code": 0,
-   "seconds": 23.3
+   "seconds": 25.4
   },
   "batch_04": {
    "exit_code": 0,
-   "seconds": 8.7
+   "seconds": 10.9
   },
   "batch_05": {
    "exit_code": 0,
-   "seconds": 11.1
+   "seconds": 13.1
   },
   "batch_06": {
    "exit_code": 0,
-   "seconds": 37.8
+   "seconds": 25.5
   },
   "batch_07": {
    "exit_code": 0,
-   "seconds": 11.6
+   "seconds": 13.8
   },
   "batch_08": {
    "exit_code": 0,
-   "seconds": 18.3
+   "seconds": 21.4
   },
   "batch_09": {
    "exit_code": 0,
-   "seconds": 63.9
+   "seconds": 34.7
   },
   "batch_10": {
    "exit_code": 0,
-   "seconds": 21.7
+   "seconds": 17.4
   },
   "batch_11": {
    "exit_code": 0,
-   "seconds": 11.0
+   "seconds": 11.6
   },
   "batch_12": {
    "exit_code": 0,
-   "seconds": 14.4
+   "seconds": 18.0
   },
   "batch_13": {
    "exit_code": 0,
-   "seconds": 19.5
+   "seconds": 20.4
   },
   "batch_14": {
    "exit_code": 0,
-   "seconds": 17.2
+   "seconds": 17.1
   },
   "batch_15": {
    "exit_code": 0,
-   "seconds": 11.2
+   "seconds": 77.7
   },
   "batch_16": {
    "exit_code": 0,
-   "seconds": 34.3
+   "seconds": 5.5
   },
   "batch_17": {
    "exit_code": 0,
-   "seconds": 16.4
+   "seconds": 27.8
   },
   "batch_18": {
    "exit_code": 0,
-   "seconds": 54.5
+   "seconds": 36.5
   },
   "batch_19": {
    "exit_code": 0,
-   "seconds": 10.7
+   "seconds": 93.2
   },
   "batch_20": {
    "exit_code": 0,
-   "seconds": 17.7
+   "seconds": 11.1
+  },
+  "batch_21": {
+   "exit_code": 0,
+   "seconds": 5.1
+  },
+  "batch_22": {
+   "exit_code": 0,
+   "seconds": 30.7
   },
   "build": {
    "exit_code": 0,
-   "seconds": 6.7
+   "seconds": 8.8
   }
  },
  "toolchain": "leanprover/lean4:v4.36.0-rc2",
@@ -108,11 +116,11 @@
   "mathlib": "1b1ccf4b088b32fa3f23f2de1127433254a81e1e"
  },
  "exit_code": 0,
- "jobs": 21947,
- "compiled_marcus_modules": 83,
+ "jobs": 22097,
+ "compiled_marcus_modules": 92,
  "build_errors": 0,
  "forbidden_token_hits": [],
- "lean_files": 83,
- "logs": "/tmp/fh-formalize-everything-run-qo81_5t2/marcus-cleanlogs",
+ "lean_files": 92,
+ "logs": "/root/.gemini/antigravity-cli/brain/a08ef9ac-6e0b-4260-a80b-084a18008672/scratch/clean-marcus-x59-20261213-logs",
  "checkout_removed": true
 }
