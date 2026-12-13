@@ -1,6 +1,7 @@
 import Marcus.AppA.Basic
 import Marcus.AppB.Galois
 import Marcus.AppC.FiniteFields
+import Marcus.AppD.Primes
 import Marcus.Ch1.Basic
 import Marcus.Ch1.CyclotomicCertificates
 import Marcus.Ch1.CyclotomicEleven
