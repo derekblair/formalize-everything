@@ -12,7 +12,7 @@
 | Chapter | Sections | Main-Text Headed Results (`done` / `held` / `open` / total) | Exercises (`done` / `held` / `open` / total) | Combined Blocks (`done` / `held` / `open` / total) | Modules | Status |
 |---|---|---|---|---|---|---|
 | Ch. I — Basic Concepts (pp. 1–14) | §§1–3 | 8 / 0 / 0 / 8 (14 / 14 lettered parts) | 34 / 0 / 0 / 34 | 42 / 0 / 0 / 42 (48 / 0 / 0 / 48 lettered items) | `Humphreys/Ch1/Definitions1.lean`, `Humphreys/Ch1/Exercises1.lean`, `Humphreys/Ch1/IdealsAndHomomorphisms2.lean`, `Humphreys/Ch1/SolvableNilpotent3.lean` | Merged in PR #165 (`65f4fcdc`); 5 fidelity holds closed by coordinator ruling 2026-12-12 |
-| Ch. II — Semisimple Lie Algebras (pp. 15–41) | §§4–8 | 0 / 0 / 33 / 33 (0 / 0 / 54 / 54 lettered parts) | 0 / 0 / 43 / 43 | 0 / 0 / 76 / 76 (0 / 0 / 97 / 97 lettered items) | `Humphreys/Ch2/` (in progress) | Enumerated from source; formalization in progress on `humphreys-ch2-neon` |
+| Ch. II — Semisimple Lie Algebras (pp. 15–41) | §§4–8 | 33 / 0 / 0 / 33 (54 / 54 lettered parts) | 39 / 4 / 0 / 43 | 72 / 4 / 0 / 76 (93 / 4 / 0 / 97 lettered items) | `Humphreys/Ch2/LieAndCartan4.lean`, `Humphreys/Ch2/KillingForm5.lean`, `Humphreys/Ch2/CompleteReducibility6.lean`, `Humphreys/Ch2/Sl2Representations7.lean`, `Humphreys/Ch2/RootSpaceDecomposition8.lean`, `Humphreys/Ch2/Exercises8.lean` | Complete on `humphreys-ch2-neon` (Draft PR #166); 4 fidelity holds open pending coordinator ruling (`Ex. 6.5`, `7.1`, `7.7`, `8.11`) |
 
 ## Chapter I — Basic Concepts (§§1–3, pp. 1–14)
 
@@ -118,9 +118,9 @@
 
 - **Standing conventions in Chapter II:** Printed p. 15 declares that $\mathsf{F}$ is an **algebraically closed field of characteristic $0$**, *except where otherwise specified* (§4.2 explicitly permits arbitrary characteristic; `Ex. 4.2`, `4.3`, `4.4`, `5.6`, `7.5` assume prime characteristic $p$). Finite-dimensionality of Lie algebras $L$ carries over from Ch. I p. 1; §6 (p. 25) and §7 (p. 31) assume finite-dimensional modules unless otherwise noted (`Ex. 7.7` constructs infinite-dimensional $Z(\lambda)$); §8 (p. 35) assumes $L$ is a *(nonzero) semisimple* Lie algebra.
 - **Node counts (enumerated against `humphreys-uci.pdf`, 3rd printing revised 1980, PDF pp. 27–53 = printed pp. 15–41):**
-  - **Main-text headed results:** **33 blocks** (**54 lettered parts**: `10` / `12` in §4, `5` / `5` in §5, `5` / `5` in §6, `4` / `9` in §7, `9` / `23` in §8) — currently **10 `done` / 0 `held` / 23 `open`** (**12 / 0 / 42** lettered parts).
-  - **Exercises:** **43 total** (`8` in §4, `8` in §5, `9` in §6, `7` in §7, `11` in §8) — currently **8 `done` / 0 `held` / 35 `open`**.
-  - **Combined:** **18 `done` / 0 `held` / 58 `open`** out of **76** blocks (**20 `done` / 0 `held` / 77 `open`** out of **97** lettered items).
+  - **Main-text headed results:** **33 / 33 blocks `done` / 0 `held` / 0 `open`** (**54 / 54 lettered parts `done`**: `10` / `12` in §4, `5` / `5` in §5, `5` / `5` in §6, `4` / `9` in §7, `9` / `23` in §8).
+  - **Exercises:** **43 total** (`8` in §4, `8` in §5, `9` in §6, `7` in §7, `11` in §8) — **39 `done` / 4 `held` / 0 `open`** (4 fidelity holds pending coordinator ruling, each with kernel-proved counterexample + guarded repair in `QUEUE.md`: `Ex. 6.5`, `Ex. 7.1`, `Ex. 7.7`, `Ex. 8.11`).
+  - **Combined:** **72 `done` / 4 `held` / 0 `open`** out of **76** blocks (**93 `done` / 4 `held` / 0 `open`** out of **97** lettered items).
 
 ### §4 Theorems of Lie and Cartan (pp. 15–21)
 
@@ -158,24 +158,24 @@
 
 | Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
 |---|---|---|---|---|
-| **Lemma 5.1** | §5.1, p. 21 | *(pending)* | `open` | For ideal `I ◁ L`, Killing form `κ_I = κ|_{I × I}`. |
-| **Theorem 5.1** | §5.1, p. 22 | *(pending)* | `open` | `L` is semisimple iff its Killing form `κ` is nondegenerate (plus §5.1 prose: `sl(2, F)` Killing matrix, `Rad L = 0 ↔` no nonzero abelian ideals, `rad(κ) ≤ Rad L`). |
-| **Theorem 5.2** | §5.2, p. 23 | *(pending)* | `open` | Semisimple `L` decomposes uniquely as a direct sum of simple ideals `L = L_1 ⊕ … ⊕ L_t`, with `κ_{L_i} = κ|_{L_i × L_i}`. |
-| **Corollary 5.2** | §5.2, p. 23 | *(pending)* | `open` | Semisimple `L` satisfies `L = [LL]`; ideals and homomorphic images are semisimple; each ideal is a sum of simple ideals. |
-| **Theorem 5.3** | §5.3, p. 23 | *(pending)* | `open` | Semisimple `L` satisfies `ad L = Der L` (every derivation is inner); plus §5.4 abstract Jordan decomposition & `sl(V)` agreement. |
+| **Lemma 5.1** | §5.1, p. 21 | `HumphreysCh2.killingForm_isSymm_and_associative`, `HumphreysCh2.lemma_5_1`, `HumphreysCh2.bilinForm_nondegenerate_iff_det_ne_zero` | `done` | Literal: symmetry & associativity of `κ`, determinant nondegeneracy criterion, and `κ_I = κ|_{I × I}` for any ideal `I ◁ L`. |
+| **Theorem 5.1** | §5.1, p. 22 | `HumphreysCh2.slAsIdeal`, `HumphreysCh2.killingForm_sl_apply`, `HumphreysCh2.killingForm_sl2_matrix`, `HumphreysCh2.hasTrivialRadical_iff_no_nonzero_abelian_ideals`, `HumphreysCh2.killingForm_radical_le_radical`, `HumphreysCh2.theorem_5_1` | `done` | Literal: `L` is semisimple (`HasTrivialRadical F L`) iff `κ` is nondegenerate (`killingForm.Nondegenerate`), plus §5.1 `sl(2, F)` Killing matrix, `Rad L = 0 ↔` no nonzero abelian ideals, and `rad(κ) ≤ Rad L`. |
+| **Theorem 5.2** | §5.2, p. 23 | `HumphreysCh2.hasTrivialRadical_of_lieIdeal`, `HumphreysCh2.theorem_5_2` | `done` | Literal: every finite-dim semisimple `L` decomposes uniquely (up to permutation) as an internal direct sum of simple ideals `L = L_1 ⊕ … ⊕ L_t`, with `κ_{L_i} = κ|_{L_i × L_i}`. |
+| **Corollary 5.2** | §5.2, p. 23 | `HumphreysCh2.corollary_5_2` | `done` | Literal: semisimple `L` satisfies `L = [LL]`; every ideal and homomorphic image of `L` is semisimple; every ideal of `L` is a sum of simple ideals of `L`. |
+| **Theorem 5.3** | §5.3–5.4, pp. 23–24 | `HumphreysCh2.derivation_ad_bracket`, `HumphreysCh2.theorem_5_3`, `HumphreysCh2.isSemisimple_iff_iSup_eigenspace_eq_top`, `HumphreysCh2.abstractJordan_existsUnique`, `HumphreysCh2.abstractJordan_sl_eq_usual` | `done` | Literal: semisimple `L` satisfies `ad L = Der L` (every derivation is inner); plus §5.4 existence/uniqueness of abstract Jordan decomposition `x = s + n` and agreement with the usual Jordan decomposition in `sl(V)`. |
 
 #### §5 Exercises (`Humphreys/Ch2/KillingForm5.lean`, p. 24)
 
 | Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
 |---|---|---|---|---|
-| `Ex. 5.1` | §5, p. 24 | *(pending)* | `open` | Nilpotent `L` has identically zero Killing form. |
-| `Ex. 5.2` | §5, p. 24 | *(pending)* | `open` | `L` is solvable iff `[LL] ≤ rad(κ)`. |
-| `Ex. 5.3` | §5, p. 24 | *(pending)* | `open` | The 2-dim nonabelian solvable Lie algebra (§1.4) has nontrivial Killing form. |
-| `Ex. 5.4` | §5, p. 24 | *(pending)* | `open` | Compute `rad(κ)` for the 3-dim solvable algebra of Ex. 1.2 (`span{y, z}`). |
-| `Ex. 5.5` | §5, p. 24 | *(pending)* | `open` | Compute basis of `sl(2, F)` dual to standard basis relative to `κ`. |
-| `Ex. 5.6` | §5, p. 24 | *(pending)* | `open` | In prime char `p > 0`: nondegenerate `κ ⟹` semisimple; converse fails (`psl(3, F)` in char 3, plus general prime `p` counterexample). |
-| `Ex. 5.7` | §5, p. 24 | *(pending)* | `open` | Compute `det(κ)` in standard basis of `sl(3, F)` (`-2^8 · 3^9`) and dividing primes (`2, 3`). |
-| `Ex. 5.8` | §5, p. 24 | *(pending)* | `open` | Semisimple and nilpotent parts of `x ∈ L = L_1 ⊕ … ⊕ L_t` are sums of those of its `L_i`-components. |
+| `Ex. 5.1` | §5, p. 24 | `HumphreysCh2.exercise_5_1` | `done` | Literal: nilpotent `L` has identically zero Killing form (over an arbitrary field `F`). |
+| `Ex. 5.2` | §5, p. 24 | `HumphreysCh2.exercise_5_2` | `done` | Literal: `L` is solvable iff `[LL] ≤ rad(κ)`. |
+| `Ex. 5.3` | §5, p. 24 | `HumphreysCh2.exercise_5_3` | `done` | Literal: the 2-dim nonabelian solvable Lie algebra (§1.4) has `κ(y, y) = 1 ≠ 0` (nontrivial Killing form over every field `F`). |
+| `Ex. 5.4` | §5, p. 24 | `HumphreysCh2.exercise_5_4` | `done` | Literal: `rad(κ) = span{y, z}` for the 3-dim solvable algebra of Ex. 1.2 (for `(2 : F) ≠ 0`). |
+| `Ex. 5.5` | §5, p. 24 | `HumphreysCh2.sl2KillingDualVec`, `HumphreysCh2.exercise_5_5` | `done` | Literal: explicit Killing-dual basis `(¼ y, ¼ x, ⅛ h)` of `sl(2, F)` relative to the standard basis `(x, y, h)` (for `(2 : F) ≠ 0`). |
+| `Ex. 5.6` | §5, p. 24 | `HumphreysCh2.exercise_5_6_nondegenerate_imp_semisimple`, `HumphreysCh2.exercise_5_6_psl_odd_prime`, `HumphreysCh2.exercise_5_6_charThree_psl3`, `HumphreysCh2.exercise_5_6_all_primes` | `done` | Literal: in prime char `p > 0`, nondegenerate `κ ⟹` semisimple; converse fails (proved for `psl(3, F)` in char `3`, `psl(p, F)` for all odd primes `p`, and every prime `p` including `p = 2` via `sl(3, F)`). |
+| `Ex. 5.7` | §5, p. 24 | `HumphreysCh2.exercise_5_7` | `done` | Literal: `det(κ) = -2^8 · 3^9 = -5038848` in the standard basis of `sl(3, F)` over every field `F`, with prime divisors exactly `{2, 3}`. |
+| `Ex. 5.8` | §5, p. 24 | `HumphreysCh2.exercise_5_8` | `done` | Literal: for semisimple `L = L_1 ⊕ … ⊕ L_t`, the abstract Jordan parts `x_s, x_n` of `x = ∑ x_i` equal `∑ (x_i)_s` and `∑ (x_i)_n`. |
 
 ### §6 Complete Reducibility of Representations (pp. 25–31)
 
@@ -183,25 +183,25 @@
 
 | Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
 |---|---|---|---|---|
-| **Schur's Lemma (§6.1)** | §6.1, p. 26 | *(pending)* | `open` | Irreducible `φ : L → gl(V)` has `End_L(V) = F · 1_V` (plus §6.1 module ops: `V*`, `V ⊗ W`, `Hom(V, W) ≃ V* ⊗ W`, §6.2 Casimir element `c_φ`). |
-| **Lemma 6.3** | §6.3, p. 28 | *(pending)* | `open` | Semisimple `L`, `φ : L → gl(V)` ⟹ `φ(L) ⊂ sl(V)`; trivial action on any 1-dim `L`-module. |
-| **Theorem 6.3 (Weyl)** | §6.3, p. 28 | *(pending)* | `open` | Every finite-dimensional representation of a semisimple Lie algebra is completely reducible. |
-| **Theorem 6.4** | §6.4, p. 29 | *(pending)* | `open` | Semisimple linear `L ≤ gl(V)` contains `x_s, x_n ∈ gl(V)` for all `x ∈ L`; abstract and usual Jordan decompositions coincide. |
-| **Corollary 6.4** | §6.4, p. 30 | *(pending)* | `open` | Any finite-dim representation `φ` of semisimple `L` preserves Jordan decomposition (`φ(x) = φ(s) + φ(n)`). |
+| **Schur's Lemma (§6.1)** | §6.1–6.2, pp. 25–28 | `HumphreysCh2.IsCompletelyReducible`, `HumphreysCh2.not_isIrreducible_of_subsingleton`, `HumphreysCh2.schurs_lemma`, `HumphreysCh2.schurs_lemma_bijective`, `HumphreysCh2.dualTensorHomLieEquiv`, `HumphreysCh2.isIrreducible_ad_of_isSimple`, `HumphreysCh2.isCompletelyReducible_ad_of_hasTrivialRadical`, `HumphreysCh2.repTraceForm`, `HumphreysCh2.repTraceForm_nondegenerate`, `HumphreysCh2.casimirOfForm`, `HumphreysCh2.casimirOfForm_basis_independent`, `HumphreysCh2.casimirOfForm_commutes`, `HumphreysCh2.trace_casimirOfRep`, `HumphreysCh2.casimirOfRep_eq_smul_of_isIrreducible`, `HumphreysCh2.casimir_sl2_standard_example` | `done` | Literal: Schur's Lemma (`End_L(V) = F · 1_V` for irreducible finite-dim `V` over alg. closed `F`), plus §6.1 module operations (`V* ⊗ W ≃ Hom(V, W)`) and §6.2 trace form `β`, Casimir element `c_φ`, basis independence, centrality, trace `dim L`, scalar action on irreducibles, and `sl(2, F)` standard example (`c_φ = (3/2) · 1`). |
+| **Lemma 6.3** | §6.3, p. 28 | `HumphreysCh2.lemma_6_3` | `done` | Literal: for semisimple `L` and finite-dim rep `φ : L → gl(V)`, `φ(L) ⊂ sl(V)` (`Tr(φ(x)) = 0`), and `L` acts trivially on every 1-dim `L`-module. |
+| **Theorem 6.3 (Weyl)** | §6.3, p. 28 | `HumphreysCh2.theorem_6_3_weyl` | `done` | Literal: every finite-dimensional representation of a semisimple Lie algebra (`CharZero F`, `IsAlgClosed F`) is completely reducible (reusing `TauCeti.exists_isInternal_isIrreducible`). |
+| **Theorem 6.4** | §6.4, p. 29 | `HumphreysCh2.theorem_6_4` | `done` | Literal: semisimple linear `L ≤ gl(V)` contains the usual Jordan parts `x_s, x_n ∈ gl(V)` for all `x ∈ L`, and abstract and usual Jordan decompositions coincide. |
+| **Corollary 6.4** | §6.4, p. 30 | `HumphreysCh2.corollary_6_4` | `done` | Literal: any finite-dim representation `φ : L → gl(V)` of semisimple `L` preserves Jordan decomposition (`φ(x) = φ(x_s) + φ(x_n)` is the usual Jordan decomposition in `gl(V)`). |
 
 #### §6 Exercises (`Humphreys/Ch2/CompleteReducibility6.lean`, pp. 30–31)
 
 | Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
 |---|---|---|---|---|
-| `Ex. 6.1` | §6, p. 30 | *(pending)* | `open` | Casimir element of `ad` on `sl(2, F)` and of standard 3-dim rep of `sl(3, F)` with trace-form dual basis. |
-| `Ex. 6.2` | §6, p. 30 | *(pending)* | `open` | `V` is a direct sum of irreducible submodules iff every `L`-submodule has a complement. |
-| `Ex. 6.3` | §6, p. 30 | *(pending)* | `open` | Every irreducible representation of a solvable `L` is 1-dimensional. |
-| `Ex. 6.4` | §6, p. 30 | *(pending)* | `open` | Second proof of `ad L = Der L` for semisimple `L` via Weyl's Theorem on `F + L`. |
-| `Ex. 6.5` | §6, pp. 30–31 | *(pending)* | `open` | Reductive Lie algebras `(a)–(d)`; check part `(b)` for `D_1 = o(2, F)` fidelity hold. |
-| `Ex. 6.6` | §6, p. 31 | *(pending)* | `open` | Simple `L`: two nondegenerate symmetric associative bilinear forms are proportional. |
-| `Ex. 6.7` | §6, p. 31 | *(pending)* | `open` | Killing form of `sl(n, F)` satisfies `κ(x, y) = 2n Tr(xy)`. |
-| `Ex. 6.8` | §6, p. 31 | *(pending)* | `open` | Under `ad`-action on `(L ⊗ L)*`, a bilinear form `β` is associative iff `L · β = 0`. |
-| `Ex. 6.9` | §6, p. 31 | *(pending)* | `open` | Semisimple subalgebra `L' ≤ L` (both semisimple) preserves abstract Jordan decomposition. |
+| `Ex. 6.1` | §6, p. 30 | `HumphreysCh2.exercise_6_1_sl2_ad`, `HumphreysCh2.sl3TraceDualVec`, `HumphreysCh2.exercise_6_1_sl3_std` | `done` | Literal: Casimir element of `ad` on `sl(2, F)` (`= 1`) and of standard 3-dim rep of `sl(3, F)` with explicit trace-form dual basis (`= (8/3) · 1`). |
+| `Ex. 6.2` | §6, p. 30 | `HumphreysCh2.exercise_6_2` | `done` | Literal: finite-dim `L`-module `V` is a direct sum of irreducible submodules iff every `L`-submodule has a complementary `L`-submodule. |
+| `Ex. 6.3` | §6, p. 30 | `HumphreysCh2.exercise_6_3` | `done` | Literal: every finite-dim irreducible representation of a solvable Lie algebra `L` is 1-dimensional. |
+| `Ex. 6.4` | §6, p. 30 | `HumphreysCh2.exercise_6_4` | `done` | Literal: second proof of `ad L = Der L` for semisimple `L` via Weyl's Theorem on `F + L` (following Humphreys's `M = F δ ⊕ L` hint). |
+| `Ex. 6.5` | §6, pp. 30–31 | `HumphreysCh2.IsReductive`, `HumphreysCh2.exercise_6_5_examples`, `HumphreysCh2.exercise_6_5_a`, `HumphreysCh2.exercise_6_5_b_counterexample`, `HumphreysCh2.exercise_6_5_b_repaired`, `HumphreysCh2.exercise_6_5_c`, `HumphreysCh2.exercise_6_5_d` | `held` | **Fidelity hold (pending coordinator ruling; see `QUEUE.md`):** Parts `(a)`, `(c)`, `(d)` and reductive examples (`abelian`, `semisimple`, `gl(n, F)`) hold literally; part `(b)` asserts without rank restriction that every §1.2 classical algebra is semisimple, which fails at `D_1 = o(2, F)` (1-dim abelian, `Rad ≠ 0`, `exercise_6_5_b_counterexample`). Repaired (`exercise_6_5_b_repaired`) with explicit rank guard `2 ≤ ℓ` for `D_ℓ` (`1 ≤ ℓ` for `A_ℓ, B_ℓ, C_ℓ`). |
+| `Ex. 6.6` | §6, p. 31 | `HumphreysCh2.exercise_6_6` | `done` | Literal: on simple `L`, any two nondegenerate symmetric associative bilinear forms are scalar multiples of each other. |
+| `Ex. 6.7` | §6, p. 31 | `HumphreysCh2.exercise_6_7_from_simple` | `done` | Literal: Killing form of `sl(n, F)` (`n ≥ 2`) satisfies `κ(x, y) = 2n Tr(xy)` deduced via Ex. 6.6 and evaluation on `h = diag(1, -1, 0, …)`. |
+| `Ex. 6.8` | §6, p. 31 | `HumphreysCh2.exercise_6_8` | `done` | Literal: under the `ad`-action on `(L ⊗ L)*`, a bilinear form `β` is associative iff `L · β = 0`. |
+| `Ex. 6.9` | §6, p. 31 | `HumphreysCh2.exercise_6_9` | `done` | Literal: if `L' ≤ L` are both semisimple, the abstract Jordan decomposition in `L'` agrees with that in `L`. |
 
 ### §7 Representations of `sl(2, F)` (pp. 31–34)
 
@@ -209,22 +209,22 @@
 
 | Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
 |---|---|---|---|---|
-| **Lemma 7.1** | §7.1, p. 31 | *(pending)* | `open` | Weight-space shift: `v ∈ V_λ ⟹ x·v ∈ V_{λ+2}` and `y·v ∈ V_{λ-2}`. |
-| **Lemma 7.2(a)–(c)** | §7.2, p. 32 | *(pending)* | `open` | Action formulas `h·v_i = (λ-2i)v_i`, `y·v_i = (i+1)v_{i+1}`, `x·v_i = (λ-i+1)v_{i-1}`. |
-| **Theorem 7.2(a)–(c)** | §7.2, p. 33 | *(pending)* | `open` | Classification of irreducible finite-dim `sl(2, F)`-modules (weights, unique maximal vector of highest weight `m = dim V - 1`, uniqueness up to iso). |
-| **Corollary 7.2** | §7.2, p. 33 | *(pending)* | `open` | Eigenvalues of `h` on finite-dim `V` are integers symmetric with equal multiplicities; number of irreducible summands is `dim V_0 + dim V_1` (plus p. 33–34 `τ` Weyl symmetry). |
+| **Lemma 7.1** | §7.1, p. 31 | `HumphreysCh2.Sl2`, `HumphreysCh2.isSl2Triple_sl2`, `HumphreysCh2.sl2WeightSpace`, `HumphreysCh2.IsMaximalVector`, `HumphreysCh2.lemma_7_1`, `HumphreysCh2.sl2_weightSpace_decomp_and_maximal` | `done` | Literal: `v ∈ V_λ ⟹ x · v ∈ V_{λ+2}` and `y · v ∈ V_{λ-2}`, plus §7.1 weight-space decomposition `V = ⨁ V_λ` and existence of a maximal vector for nonzero finite-dim `V`. |
+| **Lemma 7.2(a)–(c)** | §7.2, p. 32 | `HumphreysCh2.sl2StringVec`, `HumphreysCh2.lemma_7_2` | `done` | Literal (all 3 parts): for maximal `v_0 ∈ V_λ`, `v_i = (1/i!) y^i · v_0` satisfies `(a)` `h · v_i = (λ - 2i) v_i`, `(b)` `y · v_i = (i + 1) v_{i+1}`, `(c)` `x · v_i = (λ - i + 1) v_{i-1}`. |
+| **Theorem 7.2(a)–(c)** | §7.2, p. 33 | `HumphreysCh2.theorem_7_2` | `done` | Literal (all 3 parts): for irreducible finite-dim `V` (`m = dim V - 1`), `(a)` `V = ⨁_{i=0}^m V_{m-2i}` with 1-dim weight spaces, `(b)` unique maximal vector up to scalar of highest weight `m`, `(c)` `sl(2, F)`-action given by Lemma 7.2 formulas and unique isomorphism class per dimension `m + 1`. |
+| **Corollary 7.2** | §7.2, pp. 33–34 | `HumphreysCh2.corollary_7_2`, `HumphreysCh2.nilpotentExp`, `HumphreysCh2.weyl_tau_on_irreducible` | `done` | Literal: eigenvalues of `h` on finite-dim `V` are integers symmetric with `dim V_k = dim V_{-k}`, and the number of irreducible summands is `dim V_0 + dim V_1`. **Prose-level sign note (§7.2, pp. 33–34):** printed prose states `τ(v_i) = v_{m-i}` for `τ = exp φ(x) exp φ(-y) exp φ(x)`, omitting the sign `(-1)^(m - i)`; `weyl_tau_on_irreducible` proves the exact identity `τ(v_i) = (-1)^(m - i) • v_{m - i}` (and `τ φ(h) = -φ(h) τ`). |
 
 #### §7 Exercises (`Humphreys/Ch2/Sl2Representations7.lean`, p. 34)
 
 | Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
 |---|---|---|---|---|
-| `Ex. 7.1` | §7, p. 34 | *(pending)* | `open` | Existence of maximal vector via Lie's Theorem on `B = span{h, x}`; check `V = 0` fidelity hold. |
-| `Ex. 7.2` | §7, p. 34 | *(pending)* | `open` | Decomposition of `sl(3, F)` as `sl(2, F)`-module: `V(0) ⊕ V(1) ⊕ V(1) ⊕ V(2)`. |
-| `Ex. 7.3` | §7, p. 34 | *(pending)* | `open` | Lemma 7.2 formulas define an irreducible `sl(2, F)`-module `V(m)` for every `m ≥ 0`. |
-| `Ex. 7.4` | §7, p. 34 | *(pending)* | `open` | Derivation action of `sl(2, F)` on `F[X, Y]`; homogeneous degree `m` polynomials realize `V(m)`. |
-| `Ex. 7.5` | §7, p. 34 | *(pending)* | `open` | In char `p > 0`, `V(m)` (Ex. 7.3 and Ex. 7.4) is irreducible for `m < p` and reducible for `m = p`. |
-| `Ex. 7.6` | §7, p. 34 | *(pending)* | `open` | Decomposition `V(3) ⊗ V(7) ≃ V(4) ⊕ V(6) ⊕ V(8) ⊕ V(10)` and general Clebsch–Gordan formula for `V(m) ⊗ V(n)`. |
-| `Ex. 7.7` | §7, p. 34 | *(pending)* | `open` | Infinite-dimensional Verma modules `Z(λ)` `(a)–(c)`; check `(b)` at `i = 0` (`λ = -1`) fidelity hold. |
+| `Ex. 7.1` | §7, p. 34 | `HumphreysCh2.exercise_7_1_counterexample`, `HumphreysCh2.exercise_7_1_repaired` | `held` | **Fidelity hold (pending coordinator ruling; see `QUEUE.md`):** Printed statement omits `V ≠ 0`, failing at `V = 0` (`PUnit`, which has no nonzero maximal vector; `exercise_7_1_counterexample`). Repaired (`exercise_7_1_repaired`) with explicit guard `[Nontrivial V]`, proved via Lie's Theorem on the Borel subalgebra `B = span{h, x}`. |
+| `Ex. 7.2` | §7, p. 34 | `HumphreysCh2.sl2IntoSl3`, `HumphreysCh2.exercise_7_2` | `done` | Literal: embedding `sl(2, F) ↪ sl(3, F)` in the upper-left `2 × 2` block decomposes `sl(3, F)` into irreducible `sl(2, F)`-submodules `V(0) ⊕ V(1) ⊕ V(1) ⊕ V(2)` (`1 + 2 + 2 + 3 = 8`). |
+| `Ex. 7.3` | §7, p. 34 | `HumphreysCh2.HumphreysVm`, `HumphreysCh2.HumphreysVm.rep`, `HumphreysCh2.HumphreysVm.isIrreducible_of_natCast_ne_zero`, `HumphreysCh2.exercise_7_3` | `done` | Literal: Lemma 7.2 formulas define an `(m + 1)`-dim irreducible `sl(2, F)`-module `V(m)` for every `m ≥ 0` (under `CharZero F`). |
+| `Ex. 7.4` | §7, p. 34 | `HumphreysCh2.polyXOp`, `HumphreysCh2.polyYOp`, `HumphreysCh2.polyHOp`, `HumphreysCh2.poly_ops_leibniz`, `HumphreysCh2.polySl2Rep`, `HumphreysCh2.polyHomogSubmodule`, `HumphreysCh2.exercise_7_4` | `done` | Literal: derivation action `x = X ∂_Y`, `y = Y ∂_X`, `h = X ∂_X - Y ∂_Y` on `F[X, Y]` stabilizes homogeneous degree-`m` polynomials and realizes `V(m)` (irreducible, isomorphic to `HumphreysVm F m`). |
+| `Ex. 7.5` | §7, p. 34 | `HumphreysCh2.exercise_7_5` | `done` | Literal: in prime char `p > 0`, both `V(m)` (Ex. 7.3) and degree-`m` polynomials (Ex. 7.4) are irreducible for `0 ≤ m < p` and reducible for `m = p`. |
+| `Ex. 7.6` | §7, p. 34 | `HumphreysCh2.exercise_7_6_general`, `HumphreysCh2.exercise_7_6_3_7` | `done` | Literal: general Clebsch–Gordan decomposition `V(m) ⊗ V(n) ≃ ⨁_{k=0}^{min(m, n)} V(m + n - 2k)` and specialization `V(3) ⊗ V(7) ≃ V(4) ⊕ V(6) ⊕ V(8) ⊕ V(10)`. |
+| `Ex. 7.7` | §7, p. 34 | `HumphreysCh2.VermaSl2`, `HumphreysCh2.VermaSl2.rep`, `HumphreysCh2.VermaSl2.vermaEmbed`, `HumphreysCh2.exercise_7_7_a`, `HumphreysCh2.exercise_7_7_b_counterexample`, `HumphreysCh2.exercise_7_7_b_repaired`, `HumphreysCh2.exercise_7_7_c` | `held` | **Fidelity hold (pending coordinator ruling; see `QUEUE.md`):** Parts `(a)` and `(c)` hold literally; part `(b)` asserts `Z(λ) / Im φ` is irreducible for every nonnegative integer `i = λ + 1` (explicitly citing `λ = -1, i = 0`), which fails at `i = 0, λ = -1` since `φ = id` makes `Z(-1) / Im φ = 0` (not irreducible per §6.1 p. 25; `exercise_7_7_b_counterexample`). Repaired (`exercise_7_7_b_repaired`) with explicit guard `0 < i` for irreducibility of `Z(λ) / Im φ` and non-complete-reducibility of `Z(λ)`. |
 
 ### §8 Root Space Decomposition (pp. 35–41)
 
@@ -232,31 +232,31 @@
 
 | Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
 |---|---|---|---|---|
-| **Lemma 8.1** | §8.1, p. 35 | *(pending)* | `open` | Every toral subalgebra of a (nonzero) semisimple Lie algebra `L` is abelian (plus root space decomposition `L = C_L(H) ⊕ ⨁_{α ∈ Φ} L_α`). |
-| **Proposition 8.1** | §8.1, p. 36 | *(pending)* | `open` | `[L_α, L_β] ⊂ L_{α+β}`; `x ∈ L_α` (`α ≠ 0`) ⟹ `ad x` nilpotent; `α + β ≠ 0 ⟹ L_α ⊥_κ L_β`. |
-| **Corollary 8.1** | §8.1, p. 36 | *(pending)* | `open` | Restriction of `κ` to `L_0 = C_L(H)` is nondegenerate. |
-| **Lemma 8.2** | §8.2, p. 36 | *(pending)* | `open` | Commuting `x, y ∈ End V` with `y` nilpotent ⟹ `xy` nilpotent and `Tr(xy) = 0`. |
-| **Proposition 8.2** | §8.2, p. 36 | *(pending)* | `open` | Maximal toral subalgebra `H` satisfies `H = C_L(H)`. |
-| **Corollary 8.2** | §8.2, p. 37 | *(pending)* | `open` | Restriction of `κ` to `H` is nondegenerate (plus identification `φ ↔ t_φ` between `H*` and `H`). |
-| **Proposition 8.3(a)–(g)** | §8.3, p. 37 | *(pending)* | `open` | `Φ` spans `H*`; `-Φ = Φ`; `[xy] = κ(x, y) t_α`; `[L_α, L_{-α}] = F t_α`; `α(t_α) = κ(t_α, t_α) ≠ 0`; `sl(2, F)`-triple `(x_α, y_α, h_α)`; `h_α = 2t_α/κ(t_α, t_α)` and `h_α = -h_{-α}`. |
-| **Proposition 8.4(a)–(f)** | §8.4, p. 39 | *(pending)* | `open` | `dim L_α = 1`, unique `y_α`, `S_α`; only scalar multiples `±α`; Cartan integers `β(h_α) ∈ ℤ` & reflection `β - β(h_α)α ∈ Φ`; `[L_α, L_β] = L_{α+β}`; `α`-string through `β` & `β(h_α) = r - q`; `L` generated by `{L_α}`. |
-| **Theorem 8.5(a)–(d)** | §8.5, p. 40 | *(pending)* | `open` | Rationality of `E_ℚ`, positive-definite real Euclidean space `E = ℝ ⊗_ℚ E_ℚ`, and root system axioms `(a)–(d)` for `(Φ, E)`. |
+| **Lemma 8.1** | §8.1, p. 35 | `HumphreysCh2.IsToral`, `HumphreysCh2.IsMaximalToral`, `HumphreysCh2.centralizerSubalgebra`, `HumphreysCh2.exists_nontrivial_toral`, `HumphreysCh2.lemma_8_1`, `HumphreysCh2.exists_isMaximalToral_ge`, `HumphreysCh2.exists_isMaximalToral`, `HumphreysCh2.isTriangularizable_of_isToral`, `HumphreysCh2.rootSpace_eq_weightSpace_of_isToral`, `HumphreysCh2.rootSpace_zero_eq_centralizer`, `HumphreysCh2.rootSpaceDecomposition_of_isToral` | `done` | Literal: nonzero semisimple `L` has nontrivial toral subalgebras; every toral subalgebra is abelian (`lemma_8_1`); maximal toral subalgebras exist and induce the root space decomposition `L = C_L(H) ⊕ ⨁_{α ∈ Φ} L_α`. |
+| **Proposition 8.1** | §8.1, p. 36 | `HumphreysCh2.proposition_8_1` | `done` | Literal: `[L_α, L_β] ⊂ L_{α+β}`; `x ∈ L_α` (`α ≠ 0`) ⟹ `ad x` nilpotent; `α + β ≠ 0 ⟹ L_α ⊥_κ L_β`. |
+| **Corollary 8.1** | §8.1, p. 36 | `HumphreysCh2.corollary_8_1` | `done` | Literal: the restriction of the Killing form `κ` to `L_0 = C_L(H)` is nondegenerate. |
+| **Lemma 8.2** | §8.2, p. 36 | `HumphreysCh2.lemma_8_2` | `done` | Literal: commuting `x, y ∈ End V` with `y` nilpotent satisfy `xy` nilpotent and `Tr(xy) = 0`. |
+| **Proposition 8.2** | §8.2, p. 36 | `HumphreysCh2.proposition_8_2`, `HumphreysCh2.isCartanSubalgebra_of_isMaximalToral` | `done` | Literal: every maximal toral subalgebra `H` of semisimple `L` is self-centralizing (`H = C_L(H)`), hence a Cartan subalgebra (`isCartanSubalgebra_of_isMaximalToral`). |
+| **Corollary 8.2** | §8.2, p. 37 | `HumphreysCh2.corollary_8_2` | `done` | Literal: restriction of `κ` to `H` is nondegenerate, giving the linear equivalence `φ ↔ t_φ` between `H*` and `H`. |
+| **Proposition 8.3(a)–(g)** | §8.3, p. 37 | `HumphreysCh2.proposition_8_3` | `done` | Literal (all 7 parts `(a)–(g)`): `Φ` spans `H*`; `-Φ = Φ`; `[xy] = κ(x, y) t_α`; `[L_α, L_{-α}] = F t_α`; `α(t_α) = κ(t_α, t_α) ≠ 0`; `sl(2, F)`-triple `(x_α, y_α, h_α)`; `h_α = 2 t_α / κ(t_α, t_α)` and `h_α = -h_{-α}`. |
+| **Proposition 8.4(a)–(f)** | §8.4, p. 39 | `HumphreysCh2.proposition_8_4` | `done` | Literal (all 6 parts `(a)–(f)`): `dim L_α = 1`, unique `y_α`, `S_α`; only scalar multiples `±α`; Cartan integers `β(h_α) ∈ ℤ` & reflection `β - β(h_α) α ∈ Φ`; `[L_α, L_β] = L_{α+β}`; `α`-string through `β` & `β(h_α) = r - q`; `L` generated by `{L_α}`. |
+| **Theorem 8.5(a)–(d)** | §8.5, p. 40 | `HumphreysCh2.rootRationalSpan`, `HumphreysCh2.rootRealSpace`, `HumphreysCh2.ratInvForm`, `HumphreysCh2.rootToRational`, `HumphreysCh2.ratInvForm_properties`, `HumphreysCh2.exists_rootRationalBasis`, `HumphreysCh2.rootRealCoord`, `HumphreysCh2.realInvForm`, `HumphreysCh2.rootToReal`, `HumphreysCh2.realInvForm_euclidean`, `HumphreysCh2.theorem_8_5` | `done` | Literal (all 4 root-system axioms `(a)–(d)` plus full §8.5 rationality/Euclidean construction): `dim_ℚ E_ℚ = dim_F H*`, positive-definite real Euclidean space `E = ℝ ⊗_ℚ E_ℚ` with `realInvForm`, and `(Φ, E)` satisfies `(a)–(d)`. |
 
 #### §8 Exercises (`Humphreys/Ch2/Exercises8.lean`, pp. 40–41)
 
 | Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
 |---|---|---|---|---|
-| `Ex. 8.1` | §8, p. 40 | *(pending)* | `open` | Diagonal matrices in classical `A_ℓ, B_ℓ, C_ℓ, D_ℓ` form a maximal toral subalgebra of dimension `ℓ`. |
-| `Ex. 8.2` | §8, p. 40 | *(pending)* | `open` | Explicit roots, root spaces, and `h_α` in terms of §1.2 basis of `H` for `A_ℓ, B_ℓ, C_ℓ, D_ℓ`. |
-| `Ex. 8.3` | §8, p. 40 | *(pending)* | `open` | Explicit restriction of Killing form `κ` to diagonal maximal toral subalgebra `H` for `A_ℓ, B_ℓ, C_ℓ, D_ℓ`. |
-| `Ex. 8.4` | §8, p. 40 | *(pending)* | `open` | Every maximal toral subalgebra of `sl(2, F)` is 1-dimensional. |
-| `Ex. 8.5` | §8, p. 40 | *(pending)* | `open` | Every maximal toral subalgebra `H` of semisimple `L` is self-normalizing (`H = N_L(H)`). |
-| `Ex. 8.6` | §8, p. 41 | *(pending)* | `open` | Explicit Killing-dual basis of `sl(n, F)` relative to the standard basis. |
-| `Ex. 8.7` | §8, p. 41 | *(pending)* | `open` | `C_L(h)` is reductive for `h ∈ H`; existence of regular `h ∈ H` with `C_L(h) = H`; characterization in `sl(n, F)` (distinct diagonal entries). |
-| `Ex. 8.8` | §8, p. 41 | *(pending)* | `open` | Explicit root strings and Cartan integers for `sl(n, F)` (all `0, ±1` for `α ≠ ±β`) and `B_ℓ, C_ℓ, D_ℓ`. |
-| `Ex. 8.9` | §8, p. 41 | *(pending)* | `open` | Every 3-dimensional semisimple Lie algebra has the same root system as `sl(2, F)` and is isomorphic to `sl(2, F)`. |
-| `Ex. 8.10` | §8, p. 41 | *(pending)* | `open` | No 4-, 5-, or 7-dimensional semisimple Lie algebras exist. |
-| `Ex. 8.11` | §8, p. 41 | *(pending)* | `open` | `(α, β) > 0 ⟹ α - β ∈ Φ` and converse question; check `α = β` fidelity hold + `B_2` counterexample to converse. |
+| `Ex. 8.1` | §8, p. 40 | `HumphreysCh2.diagSubalgebra`, `HumphreysCh2.isToral_diagSubalgebra`, `HumphreysCh2.diagA`, `HumphreysCh2.diagB`, `HumphreysCh2.diagC`, `HumphreysCh2.diagD`, `HumphreysCh2.diagAEquiv`, `HumphreysCh2.diagBEquiv`, `HumphreysCh2.diagCEquiv`, `HumphreysCh2.diagDEquiv`, `HumphreysCh2.exercise_8_1` | `done` | Literal: diagonal matrices in each classical algebra `A_ℓ, B_ℓ, C_ℓ, D_ℓ` form a maximal toral subalgebra of dimension `ℓ`. |
+| `Ex. 8.2` | §8, p. 40 | `HumphreysCh2.epsA`, `HumphreysCh2.epsB`, `HumphreysCh2.epsC`, `HumphreysCh2.epsD`, `HumphreysCh2.TypeBRootIdx`, `HumphreysCh2.TypeCRootIdx`, `HumphreysCh2.TypeDRootIdx`, `HumphreysCh2.rootFunTypeD`, `HumphreysCh2.rootFunTypeB`, `HumphreysCh2.rootFunTypeC`, `HumphreysCh2.exercise_8_2_and_8_3_typeA`, `HumphreysCh2.exercise_8_2_and_8_3_typeB`, `HumphreysCh2.exercise_8_2_and_8_3_typeC`, `HumphreysCh2.exercise_8_2_and_8_3_typeD` | `done` | Literal: explicit roots, 1-dim root spaces, root vectors, and coroots `h_α` in terms of the §1.2 basis of `H` for all four classical families `A_ℓ (ℓ ≥ 1)`, `B_ℓ (ℓ ≥ 1)`, `C_ℓ (ℓ ≥ 1)`, `D_ℓ (ℓ ≥ 2)`. |
+| `Ex. 8.3` | §8, p. 40 | `HumphreysCh2.exercise_8_3` (plus `exercise_8_2_and_8_3_typeA/B/C/D`) | `done` | Literal: explicit restriction of `κ` to `H`: `2(ℓ+1) ∑ d₁_i d₂_i` (`A_ℓ`), `2(2ℓ-1) ∑ d₁_i d₂_i` (`B_ℓ`), `4(ℓ+1) ∑ d₁_i d₂_i` (`C_ℓ`), `4(ℓ-1) ∑ d₁_i d₂_i` (`D_ℓ`). |
+| `Ex. 8.4` | §8, p. 40 | `HumphreysCh2.exercise_8_4` | `done` | Literal: every maximal toral subalgebra of `sl(2, F)` is 1-dimensional. |
+| `Ex. 8.5` | §8, p. 40 | `HumphreysCh2.exercise_8_5` | `done` | Literal: every maximal toral subalgebra `H` of semisimple `L` is self-normalizing (`H.normalizer = H`). |
+| `Ex. 8.6` | §8, p. 41 | `HumphreysCh2.slKillingDualVec`, `HumphreysCh2.exercise_8_6` | `done` | Literal: explicit Killing-dual basis of `sl(ℓ + 1, F)` relative to the standard basis (`(1/(2n)) E_{ji}` for off-diagonal, `(1/(2n))` explicit Cartan inverse for `H_i`). |
+| `Ex. 8.7` | §8, p. 41 | `HumphreysCh2.centralizerOfElem`, `HumphreysCh2.exercise_8_7` | `done` | Literal: `C_L(h)` is reductive for every `h ∈ H`; existence of regular `h ∈ H` with `C_L(h) = H`; in `sl(ℓ + 1, F)`, `C_L(h) = H` iff `h` has distinct diagonal entries. |
+| `Ex. 8.8` | §8, p. 41 | `HumphreysCh2.exercise_8_8` | `done` | Literal: explicit Cartan integers and root strings for `sl(ℓ + 1, F)` (all `∈ {-1, 0, 1}` for `α ≠ ±β`, strings of length `≤ 2`) and explicit length-3 strings / Cartan integer `2` in `B_ℓ, C_ℓ` (`ℓ ≥ 2`). |
+| `Ex. 8.9` | §8, p. 41 | `HumphreysCh2.exercise_8_9` | `done` | Literal: every 3-dimensional semisimple Lie algebra has rank 1, 2 roots `±α`, and is isomorphic to `sl(2, F)`. |
+| `Ex. 8.10` | §8, p. 41 | `HumphreysCh2.finrank_eq_finrank_cartan_add_card_roots`, `HumphreysCh2.exercise_8_10` | `done` | Literal: no semisimple Lie algebra has dimension `4`, `5`, or `7` (proved via `dim L = dim H + |Φ|`, even `|Φ|`, and `2 dim H ≤ |Φ| ≤ dim H · ...`). |
+| `Ex. 8.11` | §8, p. 41 | `HumphreysCh2.exercise_8_11_counterexample`, `HumphreysCh2.exercise_8_11_repaired`, `HumphreysCh2.exercise_8_11_converse_false` | `held` | **Fidelity hold (pending coordinator ruling; see `QUEUE.md`):** Printed statement asserts `(α, β) > 0 ⟹ α - β ∈ Φ` for arbitrary roots `α, β ∈ Φ` without `α ≠ β`, which fails at `α = β` (`(α, α) > 0` yet `α - α = 0 ∉ Φ`; `exercise_8_11_counterexample`). Repaired (`exercise_8_11_repaired`) with explicit guard `α ≠ β`; converse disproved in `B_2` via `α = ε_0, β = -ε_1` (`(α, β) = 0`, `α - β = ε_0 + ε_1 ∈ Φ`; `exercise_8_11_converse_false`). |
 
 ## Formalized Pin Milestones
 
