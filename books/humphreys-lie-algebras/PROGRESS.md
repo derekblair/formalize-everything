@@ -13,7 +13,7 @@
 |---|---|---|---|---|---|---|
 | Ch. I — Basic Concepts (pp. 1–14) | §§1–3 | 8 / 0 / 0 / 8 (14 / 14 lettered parts) | 34 / 0 / 0 / 34 | 42 / 0 / 0 / 42 (48 / 0 / 0 / 48 lettered items) | `Humphreys/Ch1/Definitions1.lean`, `Humphreys/Ch1/Exercises1.lean`, `Humphreys/Ch1/IdealsAndHomomorphisms2.lean`, `Humphreys/Ch1/SolvableNilpotent3.lean` | Merged in PR #165 (`65f4fcdc`); 5 fidelity holds closed by coordinator ruling 2026-12-12 |
 | Ch. II — Semisimple Lie Algebras (pp. 15–41) | §§4–8 | 33 / 0 / 0 / 33 (54 / 54 lettered parts) | 43 / 0 / 0 / 43 | 76 / 0 / 0 / 76 (97 / 0 / 0 / 97 lettered items) | `Humphreys/Ch2/LieAndCartan4.lean`, `Humphreys/Ch2/KillingForm5.lean`, `Humphreys/Ch2/CompleteReducibility6.lean`, `Humphreys/Ch2/Sl2Representations7.lean`, `Humphreys/Ch2/RootSpaceDecomposition8.lean`, `Humphreys/Ch2/Exercises8.lean` | Merged in PR #166 (`c01ddd95`); 4 fidelity holds closed by coordinator ruling 2026-12-13 |
-| Ch. III — Root Systems (pp. 42–72) | §§9–13 | 0 / 0 / 30 / 30 (0 / 34 lettered parts) | 0 / 0 / 51 / 51 | 0 / 0 / 81 / 81 (0 / 0 / 85 / 85 lettered items) | `Humphreys/Ch3/` (planned) | Enumerated from source on `humphreys-ch3-neon`; formalization in progress |
+| Ch. III — Root Systems (pp. 42–72) | §§9–13 | 3 / 0 / 27 / 30 (3 / 34 lettered parts) | 11 / 0 / 40 / 51 | 14 / 0 / 67 / 81 (14 / 0 / 71 / 85 lettered items) | `Humphreys/Ch3/Axiomatics9.lean`, `Humphreys/Ch3/Exercises9.lean` (§§10–13 in progress) | §9 complete (14/14); §§10–13 in progress on `humphreys-ch3-neon` |
 
 ## Chapter I — Basic Concepts (§§1–3, pp. 1–14)
 
@@ -263,9 +263,9 @@
 
 - **Standing conventions in Chapter III:** Printed p. 42 declares *"Throughout this chapter we are concerned with a fixed euclidean space $\mathsf{E}$, i.e., a finite dimensional vector space over $\mathbf{R}$ endowed with a positive definite symmetric bilinear form $(\alpha, \beta)$."* A root system $\Phi \subset \mathsf{E}$ satisfies `(R1)–(R4)` (§9.2, p. 42), with rank $\ell = \dim \mathsf{E}$ and Weyl group $\mathcal{W} \le GL(\mathsf{E})$. Throughout §§10–13, $\Phi$ denotes a root system in $\mathsf{E}$ with Weyl group $\mathcal{W}$ and (where fixed) a base $\Delta$ inducing the partial order $\beta \prec \alpha$ iff $\alpha - \beta$ is a sum of positive roots or $\beta = \alpha$ (§10.1, p. 47).
 - **Node counts (enumerated against `humphreys-uci.pdf`, 3rd printing revised 1980, PDF pp. 54–84 = printed pp. 42–72):**
-  - **Main-text headed results:** **30 blocks** (**34 lettered parts**: `3` / `3` in §9, `16` / `20` in §10, `3` / `3` in §11, `1` / `1` in §12, `7` / `7` in §13) — `0` done, `0` held, `30` open.
-  - **Exercises:** **51 total** (`11` in §9, `14` in §10, `6` in §11, `7` in §12, `13` in §13) — `0` done, `0` held, `51` open.
-  - **Combined:** **0 `done` / 0 `held` / 81 `open`** out of **81** blocks (**0 `done` / 0 `held` / 85 `open`** out of **85** lettered items).
+  - **Main-text headed results:** **30 blocks** (**34 lettered parts**: `3` / `3` in §9, `16` / `20` in §10, `3` / `3` in §11, `1` / `1` in §12, `7` / `7` in §13) — `3` done, `0` held, `27` open.
+  - **Exercises:** **51 total** (`11` in §9, `14` in §10, `6` in §11, `7` in §12, `13` in §13) — `11` done, `0` held, `40` open.
+  - **Combined:** **14 `done` / 0 `held` / 67 `open`** out of **81** blocks (**14 `done` / 0 `held` / 71 `open`** out of **85** lettered items).
 
 ### §9 Axiomatics (pp. 42–47)
 
@@ -273,25 +273,25 @@
 
 | Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
 |---|---|---|---|---|
-| **Lemma 9.1** | §9.1, p. 42 | *(open)* | `open` | Uniqueness of reflection $\sigma = \sigma_\alpha$ (and $P = P_\alpha$) leaving finite spanning $\Phi$ invariant, fixing hyperplane $P$, and sending nonzero $\alpha \in \Phi$ to $-\alpha$. |
-| **Lemma 9.2** | §9.2, p. 43 | *(open)* | `open` | For $\sigma \in GL(E)$ preserving $\Phi$: $\sigma \sigma_\alpha \sigma^{-1} = \sigma_{\sigma(\alpha)}$ and $\langle \beta, \alpha \rangle = \langle \sigma(\beta), \sigma(\alpha) \rangle$. (Plus §9.1–9.3 reflections, `(R1)–(R4)`, Weyl group $\mathcal{W}$, root system isomorphisms, dual $\Phi^\vee$, rank $\le 2$ examples `A₁`, `A₁×A₁`, `A₂`, `B₂`, `G₂`.) |
-| **Lemma 9.4** | §9.4, p. 45 | *(open)* | `open` | Nonproportional roots $\alpha, \beta$: $(\alpha, \beta) > 0 \implies \alpha - \beta \in \Phi$ and $(\alpha, \beta) < 0 \implies \alpha + \beta \in \Phi$. (Plus Table 1 angle/ratio classification, unbroken $\alpha$-string through $\beta$, $r - q = \langle \beta, \alpha \rangle$, length $\le 4$.) |
+| **Lemma 9.1** | §9.1, p. 42 | `HumphreysCh3.cartanBracket`, `HumphreysCh3.reflectingHyperplane`, `HumphreysCh3.IsHyperplane`, `HumphreysCh3.reflection`, `HumphreysCh3.reflectionEquiv`, `HumphreysCh3.reflectionLinearIsometryEquiv`, `HumphreysCh3.lemma_9_1` | `done` | Literal: uniqueness of reflection `σ = σ_α` (and hyperplane `P = P_α`) leaving finite spanning `Φ` invariant, fixing hyperplane `P`, and sending nonzero `α ∈ Φ` to `-α`. |
+| **Lemma 9.2** | §9.2, p. 43 | `HumphreysCh3.NonReducedRootSystem`, `HumphreysCh3.HumphreysRootSystem`, `HumphreysCh3.HumphreysRootSystem.weylGroup`, `HumphreysCh3.HumphreysRootSystem.lemma_9_2`, `HumphreysCh3.HumphreysRootSystem.autGroup`, `HumphreysCh3.RootSystemIso`, `HumphreysCh3.corootVec`, `HumphreysCh3.HumphreysRootSystem.dual`, `HumphreysCh3.HumphreysRootSystem.toRootPairing`, `HumphreysCh3.HumphreysRootSystem.autGroupEquivMathlib`, `HumphreysCh3.HumphreysRootSystem.weylGroupEquivMathlib`, `HumphreysCh3.HumphreysRootSystem.ofSemisimpleLieAlgebra`, `HumphreysCh3.rootSystemA1`, `HumphreysCh3.rootSystemA1xA1`, `HumphreysCh3.rootSystemA2`, `HumphreysCh3.rootSystemB2`, `HumphreysCh3.rootSystemG2` | `done` | Literal: for `σ ∈ GL(E)` preserving `Φ`, `σ σ_α σ⁻¹ = σ_{σ(α)}` and `⟨σ(β), σ(α)⟩ = ⟨β, α⟩`. Includes `(R1)–(R4)`, Weyl group `W`, `Aut Φ`, `RootSystemIso`, dual `Φ^∨`, canonical Mathlib `RootPairing` and Ch. II Thm. 8.5 bridges, and rank `≤ 2` examples `A₁`, `A₁×A₁`, `A₂`, `B₂`, `G₂`. |
+| **Lemma 9.4** | §9.4, p. 45 | `HumphreysCh3.HumphreysRootSystem.cartanBracket_mul_lt_four`, `HumphreysCh3.HumphreysRootSystem.table_9_4`, `HumphreysCh3.HumphreysRootSystem.lemma_9_4`, `HumphreysCh3.HumphreysRootSystem.rootStringIndices`, `HumphreysCh3.HumphreysRootSystem.rootStringR`, `HumphreysCh3.HumphreysRootSystem.rootStringQ`, `HumphreysCh3.HumphreysRootSystem.rootString_unbroken`, `HumphreysCh3.HumphreysRootSystem.rootString_sub_eq_cartanBracket`, `HumphreysCh3.HumphreysRootSystem.rootString_length_le_four` | `done` | Literal: for nonproportional `α, β ∈ Φ`, `(α, β) > 0 ⟹ α - β ∈ Φ` and `(α, β) < 0 ⟹ α + β ∈ Φ`. Includes all 7 rows of Table 1 (angles, Cartan brackets, squared-length ratios), unbroken `α`-string through `β`, `r - q = ⟨β, α⟩`, and string length `≤ 4`. |
 
-#### §9 Exercises (`Humphreys/Ch3/Axiomatics9.lean`, pp. 45–47)
+#### §9 Exercises (`Humphreys/Ch3/Exercises9.lean`, pp. 45–47)
 
 | Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
 |---|---|---|---|---|
-| `Ex. 9.1` | §9, p. 45 | *(open)* | `open` | Reflection $\sigma_\alpha$ leaving subspace $E' \le E$ invariant implies $\alpha \in E'$ or $E' \subset P_\alpha$. |
-| `Ex. 9.2` | §9, p. 46 | *(open)* | `open` | $\Phi^\vee$ is a root system with Weyl group naturally isomorphic to $\mathcal{W}$, $\langle \alpha^\vee, \beta^\vee \rangle = \langle \beta, \alpha \rangle$, and explicit $\Phi^\vee$ for $A_1, A_2, B_2, G_2$. |
-| `Ex. 9.3` | §9, p. 46 | *(open)* | `open` | Order of $\sigma_\alpha \sigma_\beta \in \mathcal{W}$ is $2, 3, 4, 6$ across Table 1 angles $\theta = \pi/2$, $\pi/3$ or $2\pi/3$, $\pi/4$ or $3\pi/4$, $\pi/6$ or $5\pi/6$. |
-| `Ex. 9.4` | §9, p. 46 | *(open)* | `open` | Weyl groups of $A_1 \times A_1, A_2, B_2, G_2$ are dihedral of orders $4, 6, 8, 12$; any rank-2 root system has one of these Weyl groups. |
-| `Ex. 9.5` | §9, p. 46 | *(open)* | `open` | Example where $\alpha - \beta \in \Phi$ despite $(\alpha, \beta) \le 0$. |
-| `Ex. 9.6` | §9, p. 46 | *(open)* | `open` | $\mathcal{W} \trianglelefteq \operatorname{Aut} \Phi$. |
-| `Ex. 9.7` | §9, p. 46 | *(open)* | `open` | $E' \cap \Phi$ and $\Phi \cap (\mathbb{Z}\alpha + \mathbb{Z}\beta)$ are root systems in $E' = \operatorname{span}\{\alpha, \beta\}$ (not necessarily equal); general closed symmetric nonempty $\Phi' \subseteq \Phi$ is a root system in $\operatorname{span}(\Phi')$. |
-| `Ex. 9.8` | §9, p. 46 | *(open)* | `open` | Compute root strings in $G_2$ verifying $r - q = \langle \beta, \alpha \rangle$. |
-| `Ex. 9.9` | §9, p. 46 | *(open)* | `open` | Non-reduced `(R1), (R3), (R4)` sets: only multiples $\pm\frac{1}{2}\alpha, \pm\alpha, \pm 2\alpha$ can occur; $\{\alpha \in \Phi \mid 2\alpha \notin \Phi\}$ is a root system; Figure 2 (`BC₂`) example. |
-| `Ex. 9.10` | §9, p. 47 | *(open)* | `open` | String symmetry identity $q(r+1)/(\beta, \beta) = q'(r'+1)/(\alpha, \alpha)$. |
-| `Ex. 9.11` | §9, p. 47 | *(open)* | `open` | Roots of fixed squared length $c > 0$ form a root system in their span; describe possibilities in Figure 1. |
+| `Ex. 9.1` | §9, p. 45 | `HumphreysCh3.exercise_9_1` | `done` | Literal: reflection `σ_α` leaving subspace `E' ≤ E` invariant implies `α ∈ E'` or `E' ≤ P_α`. |
+| `Ex. 9.2` | §9, p. 46 | `HumphreysCh3.exercise_9_2` | `done` | Literal: `Φ^∨` is a root system with `W(Φ^∨) ≃* W(Φ)`, `⟨α^∨, β^∨⟩ = ⟨β, α⟩`, and explicit self-duality isomorphisms for `A₁`, `A₂`, `B₂`, `G₂`. |
+| `Ex. 9.3` | §9, p. 46 | `HumphreysCh3.exercise_9_3` | `done` | Literal: order of `σ_α σ_β ∈ W` is `2, 3, 4, 6` across Table 1 angles (`⟨α, β⟩⟨β, α⟩ = 0, 1, 2, 3`). |
+| `Ex. 9.4` | §9, p. 46 | `HumphreysCh3.det_reflectionEquiv`, `HumphreysCh3.rank_two_weylGroup_dihedral`, `HumphreysCh3.exercise_9_4` | `done` | Literal: Weyl groups of `A₁ × A₁`, `A₂`, `B₂`, `G₂` are dihedral of orders `4, 6, 8, 12` (`DihedralGroup 2, 3, 4, 6`), and every rank-2 root system has one of these four dihedral Weyl groups. |
+| `Ex. 9.5` | §9, p. 46 | `HumphreysCh3.exercise_9_5` | `done` | Literal: explicit witnesses in `B₂` (`(α, β) = 0`) and `G₂` (`(α, β) < 0`) with `α - β ∈ Φ`. |
+| `Ex. 9.6` | §9, p. 46 | `HumphreysCh3.exercise_9_6` | `done` | Literal: `W ◁ Aut Φ`. |
+| `Ex. 9.7` | §9, p. 46 | `HumphreysCh3.mkSubspaceRootSystem`, `HumphreysCh3.exercise_9_7` | `done` | Literal: `E' ∩ Φ` and `Φ ∩ (ℤα + ℤβ)` are root systems in `E' = span{α, β}`, counterexample in `B₂` where they differ, and general closed symmetric nonempty `Φ' ⊆ Φ` is a root system in `span(Φ')`. |
+| `Ex. 9.8` | §9, p. 46 | `HumphreysCh3.exercise_9_8` | `done` | Literal: complete root-string computation for all nonproportional pairs in `G₂`, verifying `r - q = ⟨β, α⟩`. |
+| `Ex. 9.9` | §9, p. 46 | `HumphreysCh3.nonReducedBC2`, `HumphreysCh3.exercise_9_9` | `done` | Literal: non-reduced `(R1), (R3), (R4)` sets allow only multiples `±(1/2)α, ±α, ±2α`; `{α ∈ Φ | 2α ∉ Φ}` is a reduced root system; Figure 2 (`BC₂`) example. |
+| `Ex. 9.10` | §9, p. 47 | `HumphreysCh3.exercise_9_10` | `done` | Literal: string symmetry identity `q(r + 1)/(β, β) = q'(r' + 1)/(α, α)` for all `α, β ∈ Φ`. |
+| `Ex. 9.11` | §9, p. 47 | `HumphreysCh3.exercise_9_11` | `done` | Literal: roots of fixed squared length `c > 0` form a root system in their span, plus exact identification of all fixed-length subsystems in Figure 1 (`A₁ × A₁`, `A₂`, `B₂`, `G₂`). |
 
 ### §10 Simple Roots and Weyl Group (pp. 47–55)
 

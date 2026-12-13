@@ -8,6 +8,8 @@ import Humphreys.Ch2.CompleteReducibility6
 import Humphreys.Ch2.Sl2Representations7
 import Humphreys.Ch2.RootSpaceDecomposition8
 import Humphreys.Ch2.Exercises8
+import Humphreys.Ch3.Axiomatics9
+import Humphreys.Ch3.Exercises9
 import Humphreys.Ch4.ChevalleyInvolution14_3
 import Humphreys.Ch7.ChevalleyBasis25_2
 import Humphreys.Ch7.SquareIdentity25_2c
