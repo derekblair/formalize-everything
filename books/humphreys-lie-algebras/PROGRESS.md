@@ -263,9 +263,9 @@
 
 - **Standing conventions in Chapter III:** Printed p. 42 declares *"Throughout this chapter we are concerned with a fixed euclidean space $\mathsf{E}$, i.e., a finite dimensional vector space over $\mathbf{R}$ endowed with a positive definite symmetric bilinear form $(\alpha, \beta)$."* A root system $\Phi \subset \mathsf{E}$ satisfies `(R1)–(R4)` (§9.2, p. 42), with rank $\ell = \dim \mathsf{E}$ and Weyl group $\mathcal{W} \le GL(\mathsf{E})$. Throughout §§10–13, $\Phi$ denotes a root system in $\mathsf{E}$ with Weyl group $\mathcal{W}$ and (where fixed) a base $\Delta$ inducing the partial order $\beta \prec \alpha$ iff $\alpha - \beta$ is a sum of positive roots or $\beta = \alpha$ (§10.1, p. 47).
 - **Node counts (enumerated against `humphreys-uci.pdf`, 3rd printing revised 1980, PDF pp. 54–84 = printed pp. 42–72):**
-  - **Main-text headed results:** **30 blocks** (**34 lettered parts**: `3` / `3` in §9, `16` / `20` in §10, `3` / `3` in §11, `1` / `1` in §12, `7` / `7` in §13) — `19` done (`23` lettered), `0` held, `11` open (`11` lettered).
-  - **Exercises:** **51 total** (`11` in §9, `14` in §10, `6` in §11, `7` in §12, `13` in §13) — `25` done, `0` held, `26` open.
-  - **Combined:** **44 `done` / 0 `held` / 37 `open`** out of **81** blocks (**48 `done` / 0 `held` / 37 `open`** out of **85** lettered items).
+  - **Main-text headed results:** **30 blocks** (**34 lettered parts**: `3` / `3` in §9, `16` / `20` in §10, `3` / `3` in §11, `1` / `1` in §12, `7` / `7` in §13) — `22` done (`26` lettered), `0` held, `8` open (`8` lettered).
+  - **Exercises:** **51 total** (`11` in §9, `14` in §10, `6` in §11, `7` in §12, `13` in §13) — `31` done, `0` held, `20` open.
+  - **Combined:** **53 `done` / 0 `held` / 28 `open`** out of **81** blocks (**57 `done` / 0 `held` / 28 `open`** out of **85** lettered items).
 
 ### §9 Axiomatics (pp. 42–47)
 
@@ -341,20 +341,20 @@
 
 | Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
 |---|---|---|---|---|
-| **Proposition 11.1** | §11.1, p. 55 | *(open)* | `open` | Matching Cartan matrices $\langle \alpha_i, \alpha_j \rangle = \langle \alpha_i', \alpha_j' \rangle$ extend uniquely to a root system isomorphism $\phi : \Phi \xrightarrow{\sim} \Phi'$. |
-| **Proposition 11.3** | §11.3, p. 57 | *(open)* | `open` | Unique decomposition of $\Phi$ into irreducible root systems $\Phi_1 \cup \dots \cup \Phi_t$ in orthogonal direct sum $E = E_1 \oplus \dots \oplus E_t$ (matching connected components of Coxeter graph). |
-| **Theorem 11.4** | §11.4, pp. 57–63 | *(open)* | `open` | Classification Theorem: every irreducible root system has Dynkin diagram $A_\ell (\ell \ge 1)$, $B_\ell (\ell \ge 2)$, $C_\ell (\ell \ge 3)$, $D_\ell (\ell \ge 4)$, $E_6$, $E_7$, $E_8$, $F_4$, or $G_2$ (via admissible unit-vector sets steps `(1)–(10)` + Table 1 Cartan matrices). |
+| **Proposition 11.1** | §11.1, p. 55 | `HumphreysCh3.HumphreysRootSystem.orderedCartanMatrix`, `HumphreysCh3.HumphreysRootSystem.proposition_11_1`, `HumphreysCh3.HumphreysRootSystem.coxeterEdgeCount`, `HumphreysCh3.HumphreysRootSystem.coxeterGraph`, `HumphreysCh3.HumphreysRootSystem.dynkinArrow`, `HumphreysCh3.HumphreysRootSystem.dynkinDiagram_determines_cartanBracket` | `done` | Literal: matching Cartan matrices `⟨α_i, α_j⟩ = ⟨α'_i, α'_j⟩` extend uniquely to a root system isomorphism `ϕ : Φ ≃ Φ'`; plus §11.2 Coxeter graphs, Dynkin diagrams, and unique recovery of Cartan integers. |
+| **Proposition 11.3** | §11.3, p. 57 | `HumphreysCh3.HumphreysRootSystem.isIrreducible_iff_coxeterGraph_connected`, `HumphreysCh3.HumphreysRootSystem.componentBase`, `HumphreysCh3.HumphreysRootSystem.componentSubspace`, `HumphreysCh3.HumphreysRootSystem.componentRootSystem`, `HumphreysCh3.HumphreysRootSystem.proposition_11_3` | `done` | Literal: `Φ` is irreducible iff its Coxeter graph is connected, and decomposes uniquely into irreducible components `Φ_c` in pairwise-orthogonal subspaces `E_c` with internal direct sum `E = ⨁_c E_c`. |
+| **Theorem 11.4** | §11.4, pp. 57–63 | `HumphreysCh3.HumphreysRootSystem.theorem_11_4`, `HumphreysCh3.HumphreysRootSystem.dynkinType`, `HumphreysCh3.HumphreysRootSystem.dynkinType_valid`, `HumphreysCh3.HumphreysRootSystem.dynkinType_spec`, `HumphreysCh3.HumphreysRootSystem.dynkinType_eq_iff`, `HumphreysCh3.HumphreysRootSystem.dynkinType_rank_eq`, `HumphreysCh3.HumphreysRootSystem.nonempty_iso_iff_dynkinType_eq` | `done` | Literal (reusing `TauCeti.existsUnique_dynkinType`): every irreducible root system has a unique valid Dynkin type (`A_ℓ (ℓ ≥ 1)`, `B_ℓ (ℓ ≥ 2)`, `C_ℓ (ℓ ≥ 3)`, `D_ℓ (ℓ ≥ 4)`, `E₆`, `E₇`, `E₈`, `F₄`, `G₂`) with Table 1 Cartan matrix; two irreducibles are isomorphic iff their Dynkin types coincide. |
 
 #### §11 Exercises (`Humphreys/Ch3/Classification11.lean`, p. 63)
 
 | Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
 |---|---|---|---|---|
-| `Ex. 11.1` | §11, p. 63 | *(open)* | `open` | Verify the Cartan matrices in Table 1 match the §11.4 Dynkin diagrams. |
-| `Ex. 11.2` | §11, p. 63 | *(open)* | `open` | Cartan matrix determinants: $A_\ell: \ell+1$; $B_\ell, C_\ell, E_7: 2$; $D_\ell: 4$; $E_6: 3$; $E_8, F_4, G_2: 1$. |
-| `Ex. 11.3` | §11, p. 63 | *(open)* | `open` | Root-string algorithm of §11.1 enumerating all roots of $G_2$ (12 roots) and $C_3$ (18 roots). |
-| `Ex. 11.4` | §11, p. 63 | *(open)* | `open` | Weyl group of $\Phi$ is isomorphic to direct product of Weyl groups of its irreducible components. |
-| `Ex. 11.5` | §11, p. 63 | *(open)* | `open` | Self-duality of $A_\ell, B_2, D_\ell, E_6, E_7, E_8, F_4, G_2$ and mutual duality $B_\ell^\vee \cong C_\ell$ ($\ell \ge 2$, non-isomorphic for $\ell \ge 3$). |
-| `Ex. 11.6` | §11, p. 63 | *(open)* | `open` | Inclusion of Dynkin diagrams (e.g. $E_6 \hookrightarrow E_7 \hookrightarrow E_8$) induces inclusion of root systems. |
+| `Ex. 11.1` | §11, p. 63 | `HumphreysCh3.exercise_11_1` | `done` | Literal: verification of all 9 Table 1 Cartan matrices (`A_ℓ, B_ℓ, C_ℓ, D_ℓ, E₆, E₇, E₈, F₄, G₂`) against the Dynkin diagrams. |
+| `Ex. 11.2` | §11, p. 63 | `HumphreysCh3.det_prependPath`, `HumphreysCh3.det_cartanMatrix_A`, `HumphreysCh3.det_cartanMatrix_B`, `HumphreysCh3.det_cartanMatrix_C`, `HumphreysCh3.det_cartanMatrix_D`, `HumphreysCh3.exercise_11_2` | `done` | Literal: Cartan matrix determinants `A_ℓ: ℓ+1`; `B_ℓ, C_ℓ, E₇: 2`; `D_ℓ: 4`; `E₆: 3`; `E₈, F₄, G₂: 1`. |
+| `Ex. 11.3` | §11, p. 63 | `HumphreysCh3.vec3`, `HumphreysCh3.c3Coords`, `HumphreysCh3.rootSystemC3`, `HumphreysCh3.exercise_11_3` | `done` | Literal: explicit positive-root and full-root enumeration for `G₂` (6 positive, 12 total) and `C₃` (9 positive, 18 total, with exact Table 1 Cartan matrix). |
+| `Ex. 11.4` | §11, p. 63 | `HumphreysCh3.exercise_11_4` | `done` | Literal: `W(Φ) ≃* Π_c W(Φ_c)` across irreducible components. |
+| `Ex. 11.5` | §11, p. 63 | `HumphreysCh3.exercise_11_5` | `done` | Literal: every irreducible root system is self-dual (`A_ℓ, B₂, D_ℓ, E₆, E₇, E₈, F₄, G₂`) except `B_ℓ` and `C_ℓ` (`ℓ ≥ 3`), which are mutually dual and non-isomorphic. |
+| `Ex. 11.6` | §11, p. 63 | `HumphreysCh3.exercise_11_6` | `done` | Literal: Dynkin-diagram inclusion `Δ₁ ↪ Δ₂` induces injective linear map `ϕ : E₁ →ₗ[ℝ] E₂` with `ϕ '' Φ₁ = Φ₂ ∩ range ϕ` preserving Cartan brackets, plus explicit `E₆ ↪ E₇ ↪ E₈` principal submatrix embeddings. |
 
 ### §12 Construction of Root Systems and Automorphisms (pp. 63–67)
 
