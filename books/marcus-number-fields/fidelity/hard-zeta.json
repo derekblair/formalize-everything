@@ -148,19 +148,22 @@
   },
   {
     "id": "X50",
-    "status": "partial",
+    "status": "covered",
     "decls": [
       "Marcus.X50.unitIndex",
-      "Marcus.X50.classNumber_dvd"
+      "Marcus.X50.classNumber_dvd",
+      "Marcus.X50.relativeClassNumber",
+      "Marcus.X50.cyclotomicUnitIndex"
     ],
-    "delta": "weaker",
-    "lean_summary": "For an odd prime p and K = ℚ(ζ_p): K is a CM field, every unit of K is a root of unity times a unit of the maximal real subfield K⁺ (W·U(K⁺) = U(K), i.e. the unit index Q = [U(K) : W U(K⁺)] is 1), reg(K)/reg(K⁺) = 2^{(p-3)/2}, and h(K⁺) ∣ h(K) (part (i)).",
-    "delta_note": "Part (i) is proved for an arbitrary CM number field K: the relative norm Cl(K) → Cl(K⁺) on class groups is surjective. In an algebraic closure of K⁺, the Hilbert class field H of K⁺ is unramified at the infinite places while K (as the image K') ramifies at all of them, so H ∩ K' = K⁺; the restriction Gal(H·K'/K⁺) → Gal(H/K⁺) × Gal(K'/K⁺) is then bijective by linear disjointness, and for c ∈ Cl(K⁺) a lift ρ of (Artin(c), 1) has, by Chebotarev, a prime 𝔭 of K⁺ with Artin class [ρ] in H·K': residue degree 1 in K' (so 𝔭 = N(P) for a prime P of K) and Artin class Artin(c) in H (so [𝔭] = c). Divisibility follows since both class groups are finite.",
+    "delta": "stronger",
+    "lean_summary": "For an odd prime p and K = ℚ(ζ_p) with maximal real subfield K⁺: (unitIndex) K is a CM field, W·U(K⁺) = U(K) (unit index Q = [U(K) : W·U(K⁺)] = 1), and reg(K)/reg(K⁺) = 2^{(p-3)/2}; (i, classNumber_dvd) h(K⁺) ∣ h(K); (ii, relativeClassNumber, Ex. 7.35) h(K) = h(K⁺)·h⁻ with h⁻ = Q·w·∏_{χ odd} (−½ B_{1,χ}) = 2p·∏_{χ odd} (−1/(2p) Σ_{x=1}^{p-1} χ(x)·x); (iii, cyclotomicUnitIndex, Ex. 7.36–7.49) Marcus's real cyclotomic units C_p = ⟨−1, ξ_a⟩ have finite index in U(K⁺) and [U(K⁺) : C_p] = h(K⁺).",
+    "delta_note": "Part (i) is proved in the stronger generality of an arbitrary CM number field K via surjectivity of the class-group relative norm Cl(K) → Cl(K⁺). Part (ii) gives both the generalized Bernoulli formula h⁻ = Q w ∏_{χ odd} (−½ B_{1,χ}) and the explicit character-sum form 2p ∏_{χ odd} (−1/(2p) Σ_{x=1}^{p-1} χ(x) x) for any cyclotomic model K of ℚ(ζ_p); the product of odd Gauss sums ∏_{χ odd} (−i τ(χ)) = (√p)^{(p-1)/2} is proved by pairing non-real odd characters with their inverses and applying Gauss's sign (Marcus.Aux.hard_gauss.G_one) to the Legendre character when p ≡ 3 (mod 4). Part (iii) uses Marcus.Aux.ch7.realCyclotomicUnits (the canonical C_p on CyclotomicField p ℚ from C7.D9.real), evaluates the Dedekind group determinant on (ℤ/p)ˣ/{±1} by diagonalizing against the even characters, and identifies it with reg(K⁺)·h(K⁺) via T46.a, T44.C2.c, T44.C3 and Mathlib's regOfFamily_div_regulator.",
     "upstream": [
       "Marcus.CaseIFermat.unitsMulComplexConjInv_eq_pow",
       "NumberField.IsCMField.regulator_div_regulator_eq_two_pow_mul_indexRealUnits_inv",
       "IsCyclotomicExtension.Rat.isCMField",
       "IsCyclotomicExtension.Rat.nrComplexPlaces_eq_totient_div_two",
+      "IsCyclotomicExtension.Rat.torsionOrder_eq",
       "Marcus.Aux.hard_fermat_classnumber.classGroupNorm_surjective",
       "TauCeti.ClassFieldTheory.hilbertClassArtinEquiv",
       "TauCeti.NumberField.Chebotarev.infinite_frobeniusPrimeSet",
@@ -170,8 +173,23 @@
       "Ideal.relNorm_eq_pow_of_isMaximal",
       "Ideal.relNorm_comap_algEquiv",
       "IntermediateField.LinearDisjoint.of_inf_eq_bot",
-      "IntermediateField.restrictNormalHomSupProd"
+      "IntermediateField.restrictNormalHomSupProd",
+      "DirichletCharacter.generalizedBernoulli",
+      "DirichletCharacter.natCast_mul_generalizedBernoulli_one_of_ne_one",
+      "DirichletCharacter.gaussSum_mul_gaussSum_inv_eq_neg_one_mul_card_of_isPrimitive",
+      "DirichletCharacter.IsPrimitive.norm_gaussSum",
+      "TauCeti.IsCyclotomicExtension.Rat.toSubfield_fixedField_zpowers_galEquivZMod_symm_neg_one",
+      "TauCeti.NumberField.Units.torsionOrder_eq_two_of_isReal",
+      "TauCeti.NumberField.Units.torsion_eq_one_or_neg_one_of_torsionOrder_eq_two",
+      "NumberField.Units.regOfFamily_eq_det",
+      "NumberField.Units.regOfFamily_div_regulator",
+      "Marcus.T44.C2.c",
+      "Marcus.T44.C3",
+      "Marcus.T46.a",
+      "Marcus.T46.b",
+      "Marcus.Aux.hard_gauss.G_one",
+      "Marcus.Aux.ch7.realCyclotomicUnits"
     ],
-    "gap": "Parts (i) (h⁺ ∣ h, via norm surjectivity) and the unit index Q = 1 (with the regulator ratio) are proved. Missing: (ii) the relative class number formula h⁻ = Q w ∏_{χ odd} (−½ B_{1,χ}) (Ex. 7.35): T44.C2.c for K and K⁺, the regulator ratio above, the discriminant ratio from T44.C3 and T46.b give it up to the product of the odd Gauss sums, whose sign is now available (Gauss's sign for fundamental discriminants, Marcus.Aux.hard_gauss.gaussSum_fundamentalDiscriminantChar) but whose assembly with the generalized Bernoulli numbers B_{1,χ} and the index of K⁺'s characters is not done; (iii) [U(K⁺) : C_p] = h⁺ (Ex. 7.36–7.49): this needs the regulator of the cyclotomic units ξ_a as a group determinant ∏_{χ even ≠ 1} |½ Σ χ(a) log|1 − ζ^a||, and that C_p has full rank. Neither exists upstream."
+    "gap": ""
   }
 ]

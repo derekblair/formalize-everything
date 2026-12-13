@@ -1,11 +1,10 @@
 {
  "totals": {
   "nodes": 253,
-  "covered": 247,
-  "covered:stronger": 72,
-  "covered:representation": 87,
-  "covered:equal": 88,
-  "partial": 4,
+  "covered": 251,
+  "covered:stronger": 73,
+  "covered:representation": 88,
+  "covered:equal": 90,
   "open": 2
  },
  "main": {
@@ -18,11 +17,10 @@
  },
  "exercises": {
   "nodes": 62,
-  "covered": 57,
-  "covered:stronger": 16,
-  "covered:representation": 28,
-  "covered:equal": 13,
-  "partial": 4,
+  "covered": 61,
+  "covered:stronger": 17,
+  "covered:representation": 29,
+  "covered:equal": 15,
   "open": 1
  },
  "nodes": {
@@ -1293,8 +1291,8 @@
    "unit": "ch7"
   },
   "X50": {
-   "status": "partial",
-   "delta": "weaker",
+   "status": "covered",
+   "delta": "stronger",
    "audit_ok": true,
    "unit": "hard-zeta"
   },
@@ -1497,8 +1495,8 @@
    "unit": "ch8"
   },
   "X55": {
-   "status": "partial",
-   "delta": "weaker",
+   "status": "covered",
+   "delta": "equal",
    "audit_ok": true,
    "unit": "ch8"
   },
@@ -1527,14 +1525,14 @@
    "unit": "ch8"
   },
   "X60": {
-   "status": "partial",
-   "delta": "weaker",
+   "status": "covered",
+   "delta": "equal",
    "audit_ok": true,
    "unit": "ch8"
   },
   "X61": {
-   "status": "partial",
-   "delta": "weaker",
+   "status": "covered",
+   "delta": "representation",
    "audit_ok": true,
    "unit": "ch8"
   },
