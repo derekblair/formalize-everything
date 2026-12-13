@@ -1,4 +1,5 @@
 import Std
+import Mathlib.Data.Nat.Prime.Defs
 
 /-!
 # Marcus D.D1: table of primes
@@ -74,4 +75,16 @@ theorem dd1ColumnLengths :
       List.replicate 9 30 ++ List.replicate 9 45 ++ List.replicate 8 14 ++ [10] := by
   decide
 
+theorem dd1Flag_prime {n : Nat} (hn : n ≤ 6113) : dd1Flag n = true ↔ Nat.Prime n := by
+  rw [dd1Flag_iff, Nat.prime_def_le_sqrt]
+  have hs : Nat.sqrt n < 79 := Nat.sqrt_lt.mpr (by omega)
+  constructor
+  · rintro ⟨h2,h⟩
+    exact ⟨h2, fun d hd hl => h d hd (by omega) (Nat.le_sqrt.mp hl)⟩
+  · rintro ⟨h2,h⟩
+    exact ⟨h2, fun d hd _ hsq => h d hd (Nat.le_sqrt.mpr hsq)⟩
+theorem dd1_mem_iff (n : Nat) : n ∈ dd1Entries ↔ n ≤ 6113 ∧ Nat.Prime n := by
+  rw [dd1_mem_flag]
+  exact ⟨fun ⟨h,p⟩ => ⟨h,(dd1Flag_prime h).mp p⟩,
+    fun ⟨h,p⟩ => ⟨h,(dd1Flag_prime h).mpr p⟩⟩
 end Marcus.D.D1
