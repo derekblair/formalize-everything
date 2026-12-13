@@ -1,19 +1,17 @@
 {
  "totals": {
   "nodes": 253,
-  "covered": 252,
+  "covered": 253,
   "covered:stronger": 73,
-  "covered:representation": 89,
-  "covered:equal": 90,
-  "open": 1
+  "covered:representation": 90,
+  "covered:equal": 90
  },
  "main": {
   "nodes": 191,
-  "covered": 190,
+  "covered": 191,
   "covered:stronger": 56,
   "covered:equal": 75,
-  "covered:representation": 59,
-  "open": 1
+  "covered:representation": 60
  },
  "exercises": {
   "nodes": 62,
@@ -1392,8 +1390,8 @@
    "unit": "app"
   },
   "D.D1": {
-   "status": "open",
-   "delta": "none",
+   "status": "covered",
+   "delta": "representation",
    "audit_ok": true,
    "unit": "app"
   },

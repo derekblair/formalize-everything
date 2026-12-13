@@ -3,6 +3,7 @@
   "Marcus.AppA.Basic",
   "Marcus.AppB.Galois",
   "Marcus.AppC.FiniteFields",
+  "Marcus.AppD.Primes",
   "Marcus.Ch1.Basic",
   "Marcus.Ch1.CyclotomicCertificates",
   "Marcus.Ch1.CyclotomicEleven",
@@ -2423,6 +2424,46 @@
    "signature": "Marcus.C8.F3.abelian {K : Type} [Field K] [NumberField K] {L : Type} [Field L] [NumberField L]\n  [Algebra K L] [IsAbelianGalois K L] (ι : L →ₐ[K] SeparableClosure K) :\n  (∃ 𝔪, ι.fieldRange ≤ TauCeti.ClassFieldTheory.rayClassField 𝔪) ∧\n    ∀ (𝔪 : TauCeti.GlobalNumberFields.Modulus K),\n      ι.fieldRange ≤ TauCeti.ClassFieldTheory.rayClassField 𝔪 →\n        ∃ φ,\n          Function.Surjective ⇑φ ∧\n            TauCeti.GlobalNumberFields.ray 𝔪 ≤ φ.ker ∧\n              (∀ (I : ↥(TauCeti.GlobalNumberFields.idealsPrimeTo 𝔪))\n                  (v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K)),\n                  ↑↑I = ↑v.asIdeal →\n                    ∀ (Q : Ideal (NumberField.RingOfIntegers L)) [Q.IsPrime] [Q.LiesOver v.asIdeal]\n                      (x : NumberField.RingOfIntegers L),\n                      φ I • x - x ^ Ideal.absNorm v.asIdeal ∈ Q) ∧\n                Nonempty (↥(TauCeti.GlobalNumberFields.idealsPrimeTo 𝔪) ⧸ φ.ker ≃* Gal(L/K))",
    "nodes": [
     "C8.F3"
+   ]
+  },
+  {
+   "axioms": [],
+   "exists": true,
+   "name": "Marcus.D.D1.dd1ColumnLengths",
+   "signature": "Marcus.D.D1.dd1ColumnLengths :\n  List.map List.length Marcus.D.D1.dd1Columns =\n    List.replicate 9 30 ++ List.replicate 9 45 ++ List.replicate 8 14 ++ [10]",
+   "nodes": [
+    "D.D1"
+   ]
+  },
+  {
+   "axioms": [],
+   "exists": true,
+   "name": "Marcus.D.D1.dd1Columns",
+   "signature": "Marcus.D.D1.dd1Columns : List (List ℕ)",
+   "nodes": [
+    "D.D1"
+   ]
+  },
+  {
+   "axioms": [],
+   "exists": true,
+   "name": "Marcus.D.D1.dd1Length",
+   "signature": "Marcus.D.D1.dd1Length : Marcus.D.D1.dd1Entries.length = 797",
+   "nodes": [
+    "D.D1"
+   ]
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exists": true,
+   "name": "Marcus.D.D1.dd1_mem_iff",
+   "signature": "Marcus.D.D1.dd1_mem_iff (n : ℕ) : n ∈ Marcus.D.D1.dd1Entries ↔ n ≤ 6113 ∧ Nat.Prime n",
+   "nodes": [
+    "D.D1"
    ]
   },
   {
