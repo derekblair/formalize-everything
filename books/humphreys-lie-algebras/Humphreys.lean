@@ -80,6 +80,7 @@ import Humphreys.Ch6.Minimum
 import Humphreys.Ch6.Bounded
 import Humphreys.Ch6.RankOneVerma
 import Humphreys.Ch6.BaseIndependence
+import Humphreys.Ch6.Tests
 import Humphreys.Ch7.ChevalleyBasis25_2
 import Humphreys.Ch7.SquareIdentity25_2c
 import Humphreys.Ch7.ChevalleyGroup25_5

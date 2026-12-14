@@ -545,7 +545,7 @@ The contents (pp. x–xi) give §17 Universal enveloping algebras (§§17.1–5)
 
 The contents on p. xi list §20 Weights and maximal vectors, §21 Finite dimensional modules, §22 Multiplicity formula, §23 Characters and §24 Formulas of Weyl, Kostant, and Steinberg. Chapter VII starts on p. 145. The §23 appendix has two headed results. The §24 appendix (pp. 143–144) outlines an alternative Casimir proof without additional headed results. The chapter assumes a semisimple Lie algebra over an algebraically closed field of characteristic zero. Infinite-dimensional modules are allowed unless restricted.
 
-**38 headed results and 53 exercises. 83 done, 0 held, 8 open.**
+**38 headed results and 53 exercises. 84 done, 0 held, 7 open.**
 
 Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(−δ). The partition function P(ν) equals Humphreys’s p(−ν). Infinite character identities are stated coefficientwise.
 
@@ -564,7 +564,7 @@ Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(�
 | `Ex. 20.6` | §20, p. 111 | `exercise_20_6` | `done` | Simple generators for I(λ). A system of simple triples supplies the generators. The Cartan relations are indexed by the simple coroot basis. |
 | `Ex. 20.7` | §20, p. 111 | `exercise_20_7` `exercise_20_7_proper` | `done` | PBW intersection with U(N⁻) without induction of modules. The PBW equivalence makes the restriction of the quotient map injective. |
 | `Ex. 20.8` | §20, p. 111 | `exercise_20_8` `exercise_20_8_finite` `exercise_20_8_simple` | `done` | Finiteness of isomorphism classes in bounded dimension. The finite type Labels indexes all direct sums needed for dimensions at most d. Different labels may yield isomorphic modules. |
-| `Ex. 20.9` | §20, p. 111 | — | `open` | Positive monomial test for Y(λ). |
+| `Ex. 20.9` | §20, p. 111 | `exercise_20_9` | `done` | Positive monomial test for Y(λ). The test works for any ordered Cartan eigenbasis of the positive nilradical. The span excludes the highest weight. |
 | `Ex. 20.10` | §20, p. 111 | `exercise_20_10` | `done` | Injectivity of Verma maps from maximal vectors. Right multiplication by a nonzero element in U(N⁻) is injective. |
 | `Ex. 20.11` | §20, pp. 111–112 | — | `open` | Verma filtration of Z(λ) ⊗ V. |
 | `Theorem 21.1` | §21, p. 112 | `theorem_21_1` | `done` | Necessity of dominant integrality. |

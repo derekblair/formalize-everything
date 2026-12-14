@@ -37,7 +37,7 @@ theorem exercise_23_6 {lam mu : Dual K H} (hl : IsDominantIntegral b lam)
 
 /-- In a finite union of downward cones, the height above a fixed weight
 is bounded. Each upper bound contributes at most one possible total height. -/
-private theorem maximal_of_bounded_support (S : Set (Dual K H)) (hne : S.Nonempty)
+theorem maximal_of_bounded_support (S : Set (Dual K H)) (hne : S.Nonempty)
     (t : Finset (Dual K H)) (ht : ∀ μ ∈ S, ∃ ν ∈ t, ν - μ ∈ posRootCone P b) :
     ∃ μ ∈ S, ∀ i ∈ posRoots P b, (P).root i + μ ∉ S := by
   classical
