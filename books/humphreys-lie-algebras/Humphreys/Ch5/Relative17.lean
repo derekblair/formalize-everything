@@ -98,7 +98,7 @@ theorem corollary_17_3D (hc : IsCompl (A : Submodule R L) B) :
         pbwMonomial R L (fun i ↦ (bB i : L)) (β.toMultiset.sort (· ≤ ·)) := by
   classical
   let a := Module.Free.chooseBasis R A
-  letI : LinearOrder (Module.Free.ChooseBasisIndex R A) := IsWellOrder.linearOrder WellOrderingRel
+  let : LinearOrder (Module.Free.ChooseBasisIndex R A) := IsWellOrder.linearOrder WellOrderingRel
   let D := (leftBasis A hc a bB).reindex (Equiv.prodComm _ _)
   let e := (Finsupp.lcongr (Equiv.refl (ιB →₀ ℕ)) a.pbwBasis.repr).trans
     ((Finsupp.curryLinearEquiv R).symm.trans D.repr.symm)

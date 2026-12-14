@@ -12,7 +12,7 @@ variable (F : Type*) [Field F]
 theorem exercise_17_2 :
     Function.Injective (UniversalEnvelopingAlgebra.ι F :
       nonabelianDim2 F → UniversalEnvelopingAlgebra F (nonabelianDim2 F)) := by
-  letI : LieRing (Matrix (Fin 2) (Fin 2) F) := LieRing.ofAssociativeRing
+  let : LieRing (Matrix (Fin 2) (Fin 2) F) := LieRing.ofAssociativeRing
   let e := exercise_1_4_equiv (F := F)
   let f := (linearNonabelianDim2 F).incl.comp e.toLieHom
   intro x y h
