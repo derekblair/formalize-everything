@@ -6,7 +6,7 @@
 
 ## Source audit
 
-Default heads sampled 14 December. Each key below fixes the repository, commit, UTC committer date and base directory. File stems in the audit and ledger take the suffix `.lean`. Versions come from the root `lean-toolchain`.
+Default heads sampled 14 December. All dates without a year refer to 2026. Each key below fixes the repository, commit, UTC committer date and base directory. File stems in the audit and ledger take the suffix `.lean`. Versions come from the root `lean-toolchain`.
 
 | Key | GitHub source | UTC | Lean | Base |
 |---|---|---|---|---|
@@ -35,12 +35,12 @@ Root LICENSE files carry Apache 2.0 text. A also includes a prefatory ML-use not
 
 ### T · Degree, frames and integration
 
-* **Degree/Basic** defines `degreeAtRegularValue` by a signed finite-support sum. **Degree/Global** 156, 276 proves `degreeAtRegularValue_eq_of_isRegularValue` for proper smooth maps and `degree_eq_of_homotopy` for compact source with a smooth cylinder homotopy. The setting is equal-dimensional oriented boundaryless Hausdorff smooth manifolds, connected σ-compact target. Its `degree_eq_degreeAtRegularValue` joins those two conclusions. The proof uses integration. **Degree/Cobordism** gives `degreeAtRegularValue_boundaryOrientation_comp_subtypeVal_eq_zero`.
-* **CORRECTION** to any inference from Basic alone. In `TauCeti/AlgebraicTopology/Singular/LocalHomology/Degree` the homological theory has its own `degree_eq_of_homotopy` and `degree_comp`. **Degree/Homological** now includes `degree_toHomologicalOrientation_eq_degree` and `singularHomologyMap_intFundamentalClass_eq_degreeAtRegularValue_smul`. **Degree/ModTwo** 109 gives `IsRegularValue.natCast_ncard_preimage_eq` with fundamental classes supplied in characteristic two. Keep those inputs visible.
+* **Degree/Basic** 112 defines `degreeAtRegularValue` by a signed finite-support sum. **Degree/Global** 156, 276 proves `degreeAtRegularValue_eq_of_isRegularValue` for proper smooth maps and `degree_eq_of_homotopy` for compact source with a smooth cylinder homotopy. The setting is equal-dimensional oriented boundaryless Hausdorff smooth manifolds, connected σ-compact target. Its `degree_eq_degreeAtRegularValue` joins those two conclusions. The proof uses integration. **Degree/Cobordism** gives `degreeAtRegularValue_boundaryOrientation_comp_subtypeVal_eq_zero`.
+* **CORRECTION** to any inference from Basic alone. In `TauCeti/AlgebraicTopology/Singular/LocalHomology/Degree` the homological theory has its own `degree_eq_of_homotopy` and `degree_comp`. **Degree/Homological** 384 includes `degree_toHomologicalOrientation_eq_degree` and `singularHomologyMap_intFundamentalClass_eq_degreeAtRegularValue_smul`. **Degree/ModTwo** 109 gives `IsRegularValue.natCast_ncard_preimage_eq` with fundamental classes supplied in the ring ZMod 2 (more generally a Dedekind-finite ring with trivial unit group). Keep those inputs visible.
 * **Boundary/SignedCount** 82,119 gives `finsum_signBasis_orientationAt_boundaryOrientation_eq_zero` and equal cardinalities of the two signs. **TauCeti/Geometry/Diffeomorphism/Diffeotopy/Homogeneity** 135 gives `exists_diffeotopy_final_apply_eq` with compact support on a preconnected manifold, regularity m ≥ 1 and m+1 ≤ n. The directory is outside Manifold.
 * **PontryaginThom/Basic** proves `continuous_pontryaginThomCollapse` for a supplied tube with compact core and Hausdorff ambient space. Its `pontryaginThomSphereMap` uses the one-point compactification model. **Existence** in that directory gives `exists_isFramedTube_isLocalDiffeomorph` and `exists_pontryaginThomCollapse`. **NormalFraming** 419 strengthens the tube result via `exists_isFramedTube_tubeNormalMap_eq` with a global smooth linear normal trivialization and smooth inverse. **Independence** proves `IsFramedTube.pontryaginThomSphereMap_homotopicRel` under transition data. This is substantial control over choices for a fixed embedding. It does not identify the quotient by arbitrary embedded framed bordisms.
 * **VectorField/PoincareHopf** 81, `finsum_zeroSign_eq_eulerChar`, handles C¹ fields on compact boundaryless manifolds, even disconnected or nonorientable, with all zeros nondegenerate. Dropping nondegeneracy and allowing outward boundary conditions are separate obligations.
-* **CORRECTION.** GitHub contents at T returned HTTP 404 for `TauCetiRoadmap/DifferentialGeometry`. The root listing has no TauCetiRoadmap. Actual proofs include **DifferentialForm/Integration/Stokes** 42 `integralTopForm_mextDeriv` (boundary integral), **SmoothSingular/DeRham/Theorem** 111,139 (degree zero and contraction) and **SmoothSingular/DeRham/Equiv** 168 `bijective_deRhamHom` (all degrees).
+* **CORRECTION.** GitHub contents at T returned HTTP 404 for `TauCetiRoadmap/DifferentialGeometry`. The root listing has no TauCetiRoadmap. Actual proofs include **DifferentialForm/Integration/Stokes** 42 `integralTopForm_mextDeriv` (compactly supported C¹ form, oriented smooth Hausdorff σ-compact manifold with outward-first boundary), **SmoothSingular/DeRham/Theorem** 111,139 (degree zero and contraction) and **SmoothSingular/DeRham/Equiv** 168 `bijective_deRhamHom` (all degrees on finite-dimensional Hausdorff σ-compact smooth manifolds, corners allowed).
 
 ### M and B · Scope controls
 
@@ -117,7 +117,7 @@ Each numbered row is one obligation. D denotes a definition, R a remark or proof
 | 2.11 | O | Lemma 4, y regular for Xᵐ → Nⁿ and its boundary restriction gives smooth fibre with boundary exactly its intersection with ∂X. |
 | 2.12 | T | R Compact 1-manifold has evenly many endpoints. Boundary/OneDimensional 785, even_ncard_boundary_euclideanHalfSpace_one. |
 | 2.13 | O | Lemma 5, compact X with nonempty boundary has no smooth retraction onto that boundary. B only treats balls. |
-| 2.14 | B | Lemma 6, smooth self-map of the closed unit ball has a fixed point. SmoothFixedPoint 101. |
+| 2.14 | B | Lemma 6, smooth self-map of the closed unit ball has a fixed point. SmoothFixedPoint 101, using an ambient representative C¹ at each point of the ball. Passing from local extensions to one representative belongs to the §1 comparison. |
 | 2.15 | B | Brouwer fixed point theorem, continuous self-map of that ball. Ball 118. |
 | 2.16 | O | R Polynomial approximation with rescaling to stay in the ball. B's smoothing method differs. |
 
@@ -176,7 +176,9 @@ Use §4 degree hypotheses with orientations on both manifolds. For the boundary 
 | 5.16 | T | Circle powers have degree k, including negative powers. Degree/Circle 265, degree_zpow_id_circle. |
 | 5.17 | T | Antipodal degree on Sⁿ, n ≥ 1, is (−1)ⁿ⁺¹. Orientation/Sphere 398,408, degree_neg_sphere. |
 | 5.18 | T | Identity and antipodal map on even spheres are not homotopic. Degree/HairyBall 100, not_homotopic_id_neg_sphere. |
-| 5.19 | T | Nowhere-zero continuous tangent field exists on Sⁿ iff n odd. Degree/HairyBall 158, exists_continuousOn_inner_eq_zero_and_ne_zero_iff_odd. A HairyBall gives the even obstruction. The odd witness in T is linear, hence smooth. |
+| 5.19 | T | Nowhere-zero smooth tangent field exists on Sⁿ iff n odd. Degree/HairyBall 158, exists_continuousOn_inner_eq_zero_and_ne_zero_iff_odd. A HairyBall gives the even obstruction. The odd witness in T is linear, hence smooth. |
+| 5.20 | T | R On odd spheres identity is homotopic to the antipodal map. Apply TauCeti/Topology/Homotopy/Antipodal 49, homotopic_neg_of_ne_zero_of_inner_eq_zero, to the field in 5.19. |
+| 5.21 | O | R A single coordinate reflection of the sphere reverses orientation, giving the antipodal sign by composition. |
 
 The announcement of Hopf's converse has no separate row. Count it only at 7.16. In 5.17 the ambient dimension is n+1. The circle check gives +1. Do not apply a connected-target degree formula to S⁰.
 
@@ -193,8 +195,9 @@ The announcement of Hopf's converse has no separate row. Count it only at 7.16. 
 | 6.07 | O | D Index on an arbitrary manifold via a local parametrization and inverse differential. |
 | 6.08 | O | D Outward field along the boundary and Gauss map by the outward unit normal of a compact smooth domain. |
 | 6.09 | O | Lemma 3 (Hopf), for such a domain in ℝᵐ an outward field with isolated zeros has index sum equal to boundary Gauss degree. |
-| 6.10 | O | D Nondegenerate zero, derivative at zero invertible on tangent space. Intrinsic derivative agrees with the ambient restriction. |
-| 6.11 | O | Lemma 4, at such a zero the sphere index is the determinant sign. Using a sign as the definition leaves this comparison unpaid. |
+| 6.10 | O | D Nondegenerate zero, derivative at zero invertible on tangent space. |
+| 6.11a | O | Lemma 4, for a Euclidean field at such a zero the sphere index is the determinant sign. Using a sign as the definition leaves this comparison unpaid. |
+| 6.11b | O | Lemma 5, at a zero of an embedded tangent field its derivative maps the tangent plane into itself. Nonzero determinant implies isolation and index equal to its sign. |
 | 6.12 | O | Theorem 1, closed embedded M ⊂ ℝᵏ, nondegenerate zeros, index sum equals Gauss degree on boundary of a sufficiently small tube in ℝᵏ. |
 | 6.13 | O | R Extend v to tube by adding normal displacement to v at nearest point. Zeros and signs agree, boundary field points out. |
 | 6.14 | O | D Euler number as alternating cell count, compare alternating Betti sum. |
@@ -278,3 +281,91 @@ Use the degree hypotheses of §§4–5 where applicable. Subletters outside prin
 | A.05 | A | Theorem, compact connected case gives circle or closed interval. OneDimensional 5419. |
 | A.06 | O | Theorem, connected noncompact with nonempty boundary gives half-open interval. Need maximal extension with one endpoint. |
 | A.07 | O | R Compact case without connectivity is a finite disjoint union of circles and closed intervals. Parity alone at 2.12 does not give the decomposition. |
+
+## Reconciliation and readiness by chapter
+
+A reproducible count takes exactly the rows with a dotted identifier in the first column and a one-letter match in the second. Strip trailing subletters and collapse repeated problem numbers only when counting surface problems. For a conservative surface estimate omit the 24 R rows, then count the 30 exercise rows as 17 problems. That gives **111** surface obligations and **148** expanded rows. These are editorial units, not a prediction of the number of Lean declarations. The old screen's 95 and 160–185 are not recovered by either rule. In particular, unpacking the proof of relative collapse could add many more declarations.
+
+| Section | Rows | Running | M | T | A | B | Open or partial | Hardest missing result |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| 1 | 18 | 18 | 6 | 5 | 0 | 0 | 7 | Ambient-extension independence |
+| 2 | 16 | 34 | 2 | 6 | 1 | 2 | 5 | Boundary fibre theorem |
+| 3 | 7 | 41 | 0 | 1 | 5 | 0 | 1 | Whitney example, an ancillary remark |
+| 4 | 10 | 51 | 0 | 0 | 0 | 0 | 10 | Geometric homotopy lemma including noncompact target |
+| 5 | 21 | 72 | 0 | 17 | 0 | 0 | 4 | Match endpoint sign with induced orientation |
+| 6 | 20 | 92 | 0 | 1 | 0 | 0 | 19 | Degenerate isolated zeros with outward boundary |
+| 7 | 19 | 111 | 0 | 1 | 0 | 0 | 18 | Relative framed realization |
+| 8 | 30 | 141 | 1 | 2 | 0 | 0 | 27 | Well-defined intersection and stable group law |
+| Appendix | 7 | 148 | 0 | 0 | 2 | 0 | 5 | Noncompact boundary classification |
+| Total | 148 | | 9 | 33 | 8 | 2 | 96 | |
+
+The evidenced statement share is **52/148 = 35.14%**. M alone receives 9/148 (6.08%), M with T receives 42/148 (28.38%), adding A yields 50/148 (33.78%) and adding B yields 52. These cumulative counts use one assigned witness per row, without searching for substitutes when excluding a repo. They measure neither importability nor percentage of effort saved. Zero full credits in §4 coexists with useful partial results in Degree/ModTwo. A closed target and supplied mod-two fundamental classes would materially change that evaluation.
+
+**CORRECTION to the decision baseline.** The [Nov 11 crossed review](https://github.com/derekblair/formalize-everything/issues/70#issuecomment-6797318099) passed the v4 desk dossier (SHA-256 `3b0e5db1e645ef8df0c9bd317dd3ee706b75fb3cc055be7062732f205288d38b`), reporting 59/125, 51/125 and 22/125 in its three regimes. That denominator and its IDs are historical. This ledger independently splits e.g. P13–17 into fourteen rows, treats the Appendix by cases and requires explicit bridges for ambient and framed statements. Do not infer a decrease in prior art from the different ratios. The review did not award slot eight and does not certify this refresh.
+
+## Five candidates for future pins
+
+These are the strongest **relevant forms verified here** along the indicated axis. There is no single order comparing stronger regularity, broader spaces and more explicit geometric conclusions. Short verbatim excerpts identify the comparison statements. The Milnor targets below are mathematical paraphrases. Keep the extra hypotheses and conclusions separate when drafting any later manifest.
+
+### 1. Sard · §§2–3, pp. 10–11, 16–19
+
+Milnor takes smooth f on open U ⊂ ℝᵈ into ℝᵖ. The p-dimensional measure of the image of points where rank df < p is zero. Brown gives density on manifolds. The difficulty is the loss of derivatives on successive critical strata.
+
+Arthur Sard, [“The measure of the critical values of differentiable maps”](https://webusers.imj-prg.fr/~vincent.humiliere/4M022-2017/Cours-Viterbo-Geodiff-2013.pdf#page=28), *Bull. Amer. Math. Soc.* 48 (1942), 883–890, p. 883, gives “without further hypothesis on q” for d ≤ p under the paper's positive differentiability convention, and requires q ≥ d−p+1 for d > p. For d < p note the paper's stronger d-dimensional conclusion. Pin smooth p-nullity, including empty critical set for p = 0. Keep the sharper finite-order claim as a separate specialization check against T Sard/Basic 228. A's proof follows the three strata, unlike a citation to the final nullity statement alone.
+
+### 2. Brouwer degree · §5 Theorems A and B, pp. 27–29
+
+For smooth f from closed oriented Mᵐ to connected oriented boundaryless Nᵐ, the integer sum of +1 for orientation-preserving and −1 for reversing differentials over a regular y is independent of y and unchanged under smooth homotopy. Allow empty fibres, disconnected source and noncompact target. The hard comparison is between this signed sum and a global invariant.
+
+Victor Guillemin, [MIT 18.952, *Forms on Manifolds*](https://math.mit.edu/classes/18.952/2016SP/docs/chapter4.pdf#page=65), spring 2016 course notes, Theorem 4.7.9, p. 206, “the degrees of these maps are the same.” The theorem allows noncompact source with proper maps and proper smooth homotopy. Compact M makes the cylinder compact. T Global 156 and 173 handle proper maps, 276 imposes compact source. T Degree/Continuous 152,187 additionally handles continuous homotopy. Require agreement at every regular value, including sign reversal and the empty sum, before accepting any integral or homological definition.
+
+### 3. Poincaré–Hopf · §6, pp. 35–41
+
+Milnor takes a compact smooth manifold, a smooth tangent field with isolated zeros, strictly outward along the boundary if present. The local sphere degrees sum to the Euler number. This includes degenerate zeros. The closed nondegenerate tube argument is proved separately, and the remaining steps are sketched. The burden is to preserve local degree under perturbation and extension.
+
+Joel W. Robbin and Dietmar A. Salamon, [*Introduction to Differential Topology*](https://people.math.ethz.ch/~salamon/PREPRINTS/difftop.pdf#page=83), 30 July 2025 version, Theorem 2.3.1, p. 73, “Assume that X has only isolated zeros.” Same boundary scope with explicit alternating de Rham dimensions. T's C¹ closed result weakens differentiability but strengthens the zero hypothesis. Demand separate comparisons of Euler conventions and of local degree with sign. A zero-free outward field must force Euler number zero.
+
+### 4. Pontryagin–Thom · §7 Theorems A–C, pp. 42–50
+
+For closed Mᵐ and smooth maps to Sᵖ, a regular fibre framed by the inverse normal derivative on a positive basis determines a class independent of value and basis. Two maps are smoothly homotopic exactly when these fibres are framed cobordant within M. Every compact framed codimension-p submanifold occurs as such a fibre. Milnor also describes the boundary-relative extension on p. 50. The difficult direction needs a construction relative to both ends.
+
+Daniel S. Freed, [*Bordism: Old and New*](https://abel.math.harvard.edu/~dafr/bordism.pdf), University of Texas at Austin lectures, Fall 2012, Theorem 3.9 and (3.10), p. 27, “The forward map is the inverse image of a regular value”. The correspondence identifies [M,Sᑫ] with normally framed bordism classes in M, n = m−q. The set-level inverse does not by itself specify equality of the chosen frame at a particular fibre. Retain 7.12 literally at the representative level. Require smoothness across the collapsed exterior, the empty representative, fixed end collars, and transport from normal quotients to orthogonal complements. Do not substitute the stable sphere theorem.
+
+### 5. Hopf · §7, pp. 50–51
+
+For connected closed oriented Mᵐ, m positive, smooth maps to Sᵐ are smoothly homotopic iff they have equal integer degree. For connected closed nonorientable M the criterion is equality of degree modulo two. Sufficiency requires cancelling points with compatible frames, including orientation-changing transport in the second case.
+
+Ralph L. Cohen, [*Bundles, Manifolds, and Homotopy*](https://math.stanford.edu/~ralph/bookR4.pdf#page=114), Chapter 4, Theorem 4.24 and following remark, p. 102, “Let X be any n-dimensional CW complex.” Hopf–Whitney classifies maps to an (n−1)-connected Y by Hⁿ(X,πₙY) via pullback, taking n ≥ 2 here. This broadens both source and target. It leaves identification with smooth signed counts as a comparison problem. Joshua Bosshardt, [*The Hopf Degree Theorem*](https://math.uchicago.edu/~may/VIGRE/VIGRE2011/REUPapers/Bosshardt.pdf#page=19), Chicago VIGRE 2011, Theorem 4.16, p. 19, gives the oriented smooth criterion and concludes “Hence the degree map is bijective.” Pin the two equivalences separately, test the circle via T Degree/Circle 537 and preserve the smooth endpoint requirement.
+
+## Execution decision
+
+The ranking below is an execution proposal conditional on selection. Difficulty is an engineering judgment on a 1–5 scale, with 5 indicating a substantial new theory or comparison. Separate §2 definitions from the applications that consume §3 and the Appendix.
+
+| Rank | Work | Difficulty | First acceptance check |
+|---:|---|---:|---|
+| 1 | §1 and §2 definitions | 4 | Identify ambient derivatives with chart derivatives, including the face model. |
+| 2 | §3 | 2 | Check null-set conventions and expose the three private proof steps if route fidelity is required. |
+| 3 | Appendix | 3 | Establish endpoint parity early, then finish maximal arcs including the ray. |
+| 4 | §2 results | 4 | Prove 2.11 with exact boundary equality and use it for no retraction. |
+| 5 | §4 | 4 | Pair fibres along a cylinder, then move values inside a supported chart. |
+| 6 | §5 | 3 | Compare induced signs and recover antipodal degree on S¹ and S². |
+| 7 | §8 P1–12 | 4 | Obtain a uniform metric tube and relative smoothing. Pull P8–11 forward as needed in §1. |
+| 8 | §7 | 5 | Attempt 7.10–12 on one explicit framed tube first, then the relative cylinder and Hopf. |
+| 9 | §6 | 5 | Bridge sphere index and determinant, extend through the tube, then treat degenerate zeros and boundary. |
+| 10 | §8 P13–17 | 5 | Fix linking signs with H(π) = 1 before proving the stable group law. |
+
+**Three execution risks**
+
+1. **Toolchain drift.** Four source heads, three Lean versions, none the programme pin. Freeze a compatible dependency selection and check transitive trust before budgeting direct imports.
+2. **Changing models.** Abstract tangent spaces, actual subspaces, quotient normals and induced orientations must commute with restriction and products. A sign error first visible in P15 can originate in §5.
+3. **Relative constructions.** Smooth gluing and exact differential control are stronger than continuous homotopy. Require the cylinder version before relying on a collapse result for cancellation.
+
+**Three reasons to defer selection**
+
+1. The chapter with the most direct mathematical reuse, §5, already has 17 of 21 identified matches. A largely expository integration effort offers limited new theorem coverage there.
+2. The novelty is concentrated in the highest-risk chapters. §§6–8 account for 64 of the 96 open or partial rows. Count-based scheduling would underprice the book.
+3. The [prior review](https://github.com/derekblair/formalize-everything/issues/70#issuecomment-6797318099) leaves dependency regime and cross-candidate choice to the coordinator. The December baseline is [FE main at c6886675](https://github.com/derekblair/formalize-everything/tree/c688667514126925015b289000f7725ceaeb5a64), including the [Walters hold](../walters-ergodic-theory/DOSSIER.md). A hold elsewhere does not settle this comparison.
+
+**Recommendation.** Do not select Milnor next. Reconsider when the coordinator can cost a 4.34.1-compatible dependency set and compare the relative framed construction against other candidates. The best reason to take this book would be a deliberate investment in embedded framed cobordism, smooth degree comparisons and local index theory. The present evidence supports neither an inexpensive assembly project nor an ordinal slot. This research authorizes no proof work. A separate frozen manifest and coordinator-appointed crossed review remain necessary.
+
+DOSSIER COMPLETE
