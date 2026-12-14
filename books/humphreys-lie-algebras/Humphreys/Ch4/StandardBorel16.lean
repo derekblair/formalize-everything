@@ -430,6 +430,37 @@ theorem isNilpotent_ad_iff_mem_positiveNilradical {L : Type*} [LieRing L] [LieAl
     have hmod := (isNilpotent_positiveNilradical H b).1
     exact (LieModule.isNilpotent_iff_forall' (R := F)).mp hmod ⟨x, hxN⟩
 
+/-- A Lie subalgebra containing both root vectors of an `sl₂` triple is not solvable. -/
+theorem not_isSolvable_of_isSl2Triple_mem {L : Type*} [LieRing L] [LieAlgebra F L]
+    (K : LieSubalgebra F L) {h e f : L} (t : IsSl2Triple h e f) (heK : e ∈ K) (hfK : f ∈ K) :
+    ¬ LieAlgebra.IsSolvable K := by
+  intro hKsol
+  have hhK : h ∈ K := t.lie_e_f ▸ K.lie_mem heK hfK
+  let tK : IsSl2Triple (⟨h, hhK⟩ : K) ⟨e, heK⟩ ⟨f, hfK⟩ :=
+    { h_ne_zero := fun h0 => t.h_ne_zero (congrArg Subtype.val h0)
+      lie_e_f := Subtype.ext t.lie_e_f
+      lie_h_e_nsmul := Subtype.ext t.lie_h_e_nsmul
+      lie_h_f_nsmul := Subtype.ext t.lie_h_f_nsmul }
+  -- The three triple generators belong to every term of the derived series of K.
+  have hmem (k : ℕ) :
+      (⟨h, hhK⟩ : K) ∈ LieAlgebra.derivedSeries F K k ∧
+      (⟨e, heK⟩ : K) ∈ LieAlgebra.derivedSeries F K k ∧
+      (⟨f, hfK⟩ : K) ∈ LieAlgebra.derivedSeries F K k := by
+    induction k with
+    | zero => exact ⟨trivial, trivial, trivial⟩
+    | succ k ih =>
+      obtain ⟨hh', he', hf'⟩ := ih
+      rw [LieAlgebra.derivedSeries_def, LieAlgebra.derivedSeriesOfIdeal_succ]
+      exact ⟨tK.lie_e_f ▸ LieSubmodule.lie_mem_lie he' hf', by
+        have hbr := LieSubmodule.lie_mem_lie hh' he'
+        rw [tK.lie_h_e_smul F] at hbr
+        simpa [smul_smul] using SMulMemClass.smul_mem (2 : F)⁻¹ hbr, by
+        have hbr := LieSubmodule.lie_mem_lie hh' hf'
+        rw [tK.lie_lie_smul_f F, neg_mem_iff] at hbr
+        simpa [smul_smul] using SMulMemClass.smul_mem (2 : F)⁻¹ hbr⟩
+  obtain ⟨k, hk⟩ := hKsol.solvable F
+  exact tK.h_ne_zero (by simpa [hk] using (hmem k).1)
+
 /-- The standard subalgebra of a positive system is maximal solvable (Lemma 16.3C). -/
 theorem isBorelSubalgebra_standard {L : Type*} [LieRing L] [LieAlgebra F L] [FiniteDimensional F L]
     [LieAlgebra.IsKilling F L] (H : LieSubalgebra F L) [H.IsCartanSubalgebra]
@@ -506,52 +537,16 @@ theorem isBorelSubalgebra_standard {L : Type*} [LieRing L] [LieAlgebra F L] [Fin
   have hfK : f ∈ K := by
     have hfeq : f = c • v := (congrArg Subtype.val hc).symm
     rw [hfeq]; exact K.smul_mem c hvK
-  have hhK : h ∈ K := t.lie_e_f ▸ K.lie_mem heK hfK
-  let tK : IsSl2Triple (⟨h, hhK⟩ : K) ⟨e, heK⟩ ⟨f, hfK⟩ :=
-    { h_ne_zero := fun h0 => t.h_ne_zero (congrArg Subtype.val h0)
-      lie_e_f := Subtype.ext t.lie_e_f
-      lie_h_e_nsmul := Subtype.ext t.lie_h_e_nsmul
-      lie_h_f_nsmul := Subtype.ext t.lie_h_f_nsmul }
-  -- The three triple generators belong to every term of the derived series of K.
-  have hmem (k : ℕ) :
-      (⟨h, hhK⟩ : K) ∈ LieAlgebra.derivedSeries F K k ∧
-      (⟨e, heK⟩ : K) ∈ LieAlgebra.derivedSeries F K k ∧
-      (⟨f, hfK⟩ : K) ∈ LieAlgebra.derivedSeries F K k := by
-    induction k with
-    | zero => exact ⟨trivial, trivial, trivial⟩
-    | succ k ih =>
-      obtain ⟨hh', he', hf'⟩ := ih
-      rw [LieAlgebra.derivedSeries_def, LieAlgebra.derivedSeriesOfIdeal_succ]
-      exact ⟨tK.lie_e_f ▸ LieSubmodule.lie_mem_lie he' hf', by
-        have hbr := LieSubmodule.lie_mem_lie hh' he'
-        rw [tK.lie_h_e_smul F] at hbr
-        simpa [smul_smul] using SMulMemClass.smul_mem (2 : F)⁻¹ hbr, by
-        have hbr := LieSubmodule.lie_mem_lie hh' hf'
-        rw [tK.lie_lie_smul_f F, neg_mem_iff] at hbr
-        simpa [smul_smul] using SMulMemClass.smul_mem (2 : F)⁻¹ hbr⟩
-  obtain ⟨k, hk⟩ := hKsol.solvable F
-  exact tK.h_ne_zero (by simpa [hk] using (hmem k).1)
+  exact not_isSolvable_of_isSl2Triple_mem K t heK hfK hKsol
 
-/-- For a standard Borel `B = B(H, b)` of a nonzero semisimple Lie algebra `L`,
-`2 * finrank F B > finrank F L` (Humphreys §16.4, p. 86). -/
-lemma finrank_lt_two_mul_borelSubalgebra {L : Type*} [LieRing L] [LieAlgebra F L]
+/-- Opposite nilradicals have the same dimension, the number of positive roots. -/
+lemma finrank_negativeNilradical_eq_positiveNilradical {L : Type*} [LieRing L] [LieAlgebra F L]
     [FiniteDimensional F L] [LieAlgebra.IsKilling F L]
     (H : LieSubalgebra F L) [H.IsCartanSubalgebra] [LieModule.IsTriangularizable F H L]
-    (b : (IsKilling.rootSystem H).Base) (hpos : 0 < Module.finrank F L) :
-    Module.finrank F L < 2 * Module.finrank F (TauCeti.borelSubalgebra H b) := by
+    (b : (IsKilling.rootSystem H).Base) :
+    Module.finrank F (TauCeti.negativeNilradical H b) =
+      Module.finrank F (TauCeti.positiveNilradical H b) := by
   classical
-  have hcompl := TauCeti.isCompl_negativeNilradical_borelSubalgebra H b
-  have hL : Module.finrank F (TauCeti.negativeNilradical H b) +
-      Module.finrank F (TauCeti.borelSubalgebra H b) = Module.finrank F L := by
-    exact Submodule.finrank_add_eq_of_isCompl hcompl
-  have hB : Module.finrank F H + Module.finrank F (TauCeti.positiveNilradical H b) =
-      Module.finrank F (TauCeti.borelSubalgebra H b) := by
-    have hdisj := TauCeti.disjoint_cartan_positiveNilradical H b
-    have hsup := TauCeti.borelSubalgebra_toSubmodule H b
-    have h := Submodule.finrank_sup_add_finrank_inf_eq (H : Submodule F L)
-      (TauCeti.positiveNilradical H b : Submodule F L)
-    rw [← hsup, hdisj.eq_bot, finrank_bot, add_zero] at h
-    exact h.symm
   -- `finrank N⁻ = |Φ⁺| = finrank N⁺` (both are direct sums of 1-dim root spaces of equal cardinality!)
   have hN_neg : Module.finrank F (TauCeti.negativeNilradical H b) =
       Fintype.card (TauCeti.posRoots (IsKilling.rootSystem H) b) := by
@@ -577,6 +572,29 @@ lemma finrank_lt_two_mul_borelSubalgebra {L : Type*} [LieRing L] [LieAlgebra F L
       IsKilling.finrank_rootSpace_eq_one α.1.1 (H.isNonZero_coe_root α.1)
     rw [Finset.sum_congr rfl fun α _ => h1 α]
     simp
+  exact hN_neg.trans hN_pos.symm
+
+/-- For a standard Borel `B = B(H, b)` of a nonzero semisimple Lie algebra `L`,
+`2 * finrank F B > finrank F L` (Humphreys §16.4, p. 86). -/
+lemma finrank_lt_two_mul_borelSubalgebra {L : Type*} [LieRing L] [LieAlgebra F L]
+    [FiniteDimensional F L] [LieAlgebra.IsKilling F L]
+    (H : LieSubalgebra F L) [H.IsCartanSubalgebra] [LieModule.IsTriangularizable F H L]
+    (b : (IsKilling.rootSystem H).Base) (hpos : 0 < Module.finrank F L) :
+    Module.finrank F L < 2 * Module.finrank F (TauCeti.borelSubalgebra H b) := by
+  classical
+  have hcompl := TauCeti.isCompl_negativeNilradical_borelSubalgebra H b
+  have hL : Module.finrank F (TauCeti.negativeNilradical H b) +
+      Module.finrank F (TauCeti.borelSubalgebra H b) = Module.finrank F L := by
+    exact Submodule.finrank_add_eq_of_isCompl hcompl
+  have hB : Module.finrank F H + Module.finrank F (TauCeti.positiveNilradical H b) =
+      Module.finrank F (TauCeti.borelSubalgebra H b) := by
+    have hdisj := TauCeti.disjoint_cartan_positiveNilradical H b
+    have hsup := TauCeti.borelSubalgebra_toSubmodule H b
+    have h := Submodule.finrank_sup_add_finrank_inf_eq (H : Submodule F L)
+      (TauCeti.positiveNilradical H b : Submodule F L)
+    rw [← hsup, hdisj.eq_bot, finrank_bot, add_zero] at h
+    exact h.symm
+  have hN := finrank_negativeNilradical_eq_positiveNilradical H b
   have hH_pos : 0 < Module.finrank F H := by
     by_contra h0
     have hH0 : Module.finrank F H = 0 := by omega

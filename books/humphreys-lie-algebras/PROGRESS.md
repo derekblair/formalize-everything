@@ -417,8 +417,8 @@
   - **§16 (pp. 81–88):** $\mathsf{F}$ is algebraically closed of characteristic $0$, and $L$ is an arbitrary finite-dimensional Lie algebra over $\mathsf{F}$ (semisimple where specified).
 - **Node counts (enumerated against `humphreys-uci.pdf`, 3rd printing revised 1980, PDF pp. 85–100 = printed pp. 73–88):**
   - **Main-text headed results:** **17 done, 0 held, 2 open** out of 19 blocks (5 in §14, 7 in §15, 7 in §16).
-  - **Exercises:** **15 done, 1 held, 5 open** out of 21 (7 in §14, 6 in §15, 8 in §16). The held item is Exercise 15.1.
-  - **Combined:** **32 done, 1 held, 7 open** out of 40 blocks. All 7 open items are in §16.
+  - **Exercises:** **16 done, 1 held, 4 open** out of 21 (7 in §14, 6 in §15, 8 in §16). The held item is Exercise 15.1.
+  - **Combined:** **33 done, 1 held, 6 open** out of 40 blocks. All 6 open items are in §16.
 
 ### §14 Isomorphism Theorem (pp. 73–78)
 
@@ -485,7 +485,7 @@ The image assertion about the set of strongly ad-nilpotent elements on p. 82 pre
 | **Theorem 16.4** | §16.4, p. 84 | *(open)* | `open` | All Borel subalgebras of an arbitrary finite-dimensional Lie algebra `L` are conjugate under `E(L)`. |
 | **Corollary 16.4** | §16.4, p. 84 | *(open)* | `open` | All Cartan subalgebras of an arbitrary finite-dimensional Lie algebra `L` are conjugate under `E(L)` (plus `rank L`, byproduct that any Borel containing `H` is standard, and §16.5 automorphism-group decomposition). |
 
-In §16.5, `HumphreysCh4.gradingAut_coroot_mem_elementaryAutGroup` and `HumphreysCh4.isDiagonalAut_mem_elementaryAutGroup` prove that diagonal automorphisms belong to `E(L)`. The semidirect product decomposition remains open.
+In §16.5, `HumphreysCh4.gradingAut_coroot_mem_elementaryAutGroup` and `HumphreysCh4.isDiagonalAut_mem_elementaryAutGroup` prove that diagonal automorphisms belong to `E(L)`. `HumphreysCh4.elementaryAutGroup_eq_innerAutSubgroup` proves `E(L) = Int(L)`. The semidirect product decomposition remains open. Its highest-weight argument uses `HumphreysCh4.innerAut_fixes_highestWeight`. The byproduct on Borels containing a prescribed Cartan is proved independently in `HumphreysCh4.isStandardBorel_of_le`.
 
 #### §16 Exercises (pp. 87–88)
 
@@ -493,9 +493,9 @@ In §16.5, `HumphreysCh4.gradingAut_coroot_mem_elementaryAutGroup` and `Humphrey
 |---|---|---|---|---|
 | `Ex. 16.1` | §16, p. 87 | `HumphreysCh4.exercise_16_1` | `done` | `E(L)` has order 1 iff `L` is nilpotent. |
 | `Ex. 16.2` | §16, p. 87 | *(open)* | `open` | Maximal subalgebras of semisimple `L` consisting of nilpotent elements are conjugate under `E(L)` to `N(Δ)`. |
-| `Ex. 16.3` | §16, p. 87 | *(open)* | `open` | Any closed asymmetric set of roots `Ψ` (`Ψ ∩ -Ψ = ∅`) is included in `Φ⁺(Δ)` for some base `Δ`. |
+| `Ex. 16.3` | §16, p. 87 | `HumphreysCh4.exercise_16_3` | `done` | Any closed asymmetric set of roots `Ψ` (`Ψ ∩ -Ψ = ∅`) is included in `Φ⁺(Δ)` for some base `Δ`. |
 | `Ex. 16.4` | §16, p. 87 | `HumphreysCh4.Sl2.exercise_16_4` | `done` | Simplification of the proof of Theorem 16.4 for `L = sl(2, F)` (`dim B = 2`, `B ∩ B' ≠ 0`, 1-step conjugacy). |
-| `Ex. 16.5` | §16, p. 87 | *(open)* | `open` | In semisimple `L`, every regular semisimple element lies in only finitely many Borel subalgebras (plus converse). |
+| `Ex. 16.5` | §16, p. 87 | `infinite_borels_of_not_regular_cartan` (converse) | `open` | In semisimple `L`, every regular semisimple element lies in only finitely many Borel subalgebras (plus converse). |
 | `Ex. 16.6` | §16, pp. 87–88 | `standardParabolic_classification` (parts a–b) | `open` | Parabolic subalgebras: self-normalizing; `(a)` `P(Δ')` is parabolic; `(b)` every parabolic containing `B(Δ)` is `P(Δ')`; `(c)` every parabolic is `E(L)`-conjugate to some `P(Δ')`. |
 | `Ex. 16.7` | §16, p. 88 | `HumphreysCh4.exercise_16_7` | `done` | In `sl(2, F)`, explicit matrices of `w(c)` and `h(c)` in `(x, h, y)`, diagonal automorphisms are inner, and `Aut L = Int L = E(L)`. |
 | `Ex. 16.8` | §16, p. 88 | *(open)* | `open` | For semisimple `L`, the intersection of any two Borel subalgebras includes a CSA of `L` (via steps `(a)–(e)`). |

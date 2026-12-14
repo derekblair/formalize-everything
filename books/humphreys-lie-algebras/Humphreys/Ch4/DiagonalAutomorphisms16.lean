@@ -33,6 +33,39 @@ def IsDiagonalAut {L : Type*} [LieRing L] [LieAlgebra F L] [FiniteDimensional F 
     HumphreysCh1.autGroupToLieEquiv δ x = c • x
 
 omit [IsAlgClosed F] in
+/-- An automorphism fixing the Cartan pointwise acts by a nonzero scalar on
+each one-dimensional root space. -/
+theorem isDiagonalAut_iff_fixes_cartan {L : Type*} [LieRing L] [LieAlgebra F L]
+    [FiniteDimensional F L] [LieAlgebra.IsKilling F L] (H : LieSubalgebra F L)
+    [H.IsCartanSubalgebra] [LieModule.IsTriangularizable F H L] (δ : HumphreysCh1.autGroup F L) :
+    IsDiagonalAut H δ ↔ ∀ h : H, HumphreysCh1.autGroupToLieEquiv δ (h : L) = h := by
+  refine ⟨fun h => h.1, fun fixH => ⟨fixH, fun α => ?_⟩⟩
+  let e := HumphreysCh1.autGroupToLieEquiv δ
+  let U := (rootSpace H ((α : Weight F H L) : H → F)).toSubmodule
+  have dimU : finrank F U = 1 := IsKilling.finrank_rootSpace_eq_one _ (H.isNonZero_coe_root α)
+  obtain ⟨v,hv,hv0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot (by
+    intro he; have := dimU; rw [he, finrank_bot] at this; contradiction : U ≠ ⊥)
+  have spanU : span F {v} = U := Submodule.eq_of_le_of_finrank_eq
+    ((span_singleton_le_iff_mem _ _).mpr hv) ((finrank_span_singleton hv0).trans dimU.symm)
+  have mem : e v ∈ U := by
+    apply LieModule.weightSpace_le_genWeightSpace
+    rw [LieModule.mem_weightSpace]
+    intro h
+    change ⁅(h : L), e v⁆ = _
+    rw [← fixH h, ← e.map_lie]
+    exact (congrArg e (IsKilling.lie_eq_smul_of_mem_rootSpace hv h)).trans (e.map_smul _ _)
+  obtain ⟨c,hc⟩ := mem_span_singleton.mp (spanU.symm ▸ mem)
+  have c0 : c ≠ 0 := by
+    intro zero
+    rw [zero,zero_smul] at hc
+    exact hv0 (e.injective (hc.symm.trans e.map_zero.symm))
+  refine ⟨c,c0, fun w hw => ?_⟩
+  have hw' : w ∈ span F {v} := spanU.symm.le hw
+  obtain ⟨a,rfl⟩ := mem_span_singleton.mp hw'
+  change e (a • v) = _
+  rw [map_smul, ← hc, smul_comm]
+
+omit [IsAlgClosed F] in
 /-- For any root `α` of a semisimple Lie algebra `L`, `L` is the internal direct sum of the
 integer eigenspaces of `ad (coroot α)`. -/
 private lemma isInternal_eigenspace_coroot {L : Type*} [LieRing L] [LieAlgebra F L]

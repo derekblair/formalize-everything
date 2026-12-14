@@ -25,11 +25,15 @@ import Humphreys.Ch4.Exercises14
 import Humphreys.Ch4.CartanSubalgebras15
 import Humphreys.Ch4.StrongAdNilpotence16
 import Humphreys.Ch4.ElementaryAutomorphisms16
+import Humphreys.Ch4.InnerAutomorphisms16
 import Humphreys.Ch4.SolvableConjugacy16
 import Humphreys.Ch4.BorelSubalgebras16
 import Humphreys.Ch4.StandardBorel16
 import Humphreys.Ch4.BorelConjugacyLemmas16
 import Humphreys.Ch4.ParabolicSubalgebras16
+import Humphreys.Ch4.BorelsContainingCartan16
+import Humphreys.Ch4.RegularBorels16
+import Humphreys.Ch4.Intertwining16
 import Humphreys.Ch4.WeylAutomorphisms16
 import Humphreys.Ch4.DiagonalAutomorphisms16
 import Humphreys.Ch4.Sl2Automorphisms16
