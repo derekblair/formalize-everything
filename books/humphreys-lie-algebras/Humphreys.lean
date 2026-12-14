@@ -25,6 +25,7 @@ import Humphreys.Ch4.Exercises14
 import Humphreys.Ch4.CartanSubalgebras15
 import Humphreys.Ch4.StrongAdNilpotence16
 import Humphreys.Ch4.BorelSubalgebras16
+import Humphreys.Ch4.StandardBorel16
 import Humphreys.Ch7.ChevalleyBasis25_2
 import Humphreys.Ch7.SquareIdentity25_2c
 import Humphreys.Ch7.ChevalleyGroup25_5
