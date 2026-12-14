@@ -59,4 +59,24 @@ theorem minimum_pair :
     ((1,1) : ℕ × ℕ) ∉ ({(1,0),(0,1)} : Set (ℕ × ℕ)) := by
   refine ⟨fun m n hm hn => ?_, rfl, by simp⟩
   exact Nat.mul_le_mul (show 2 ≤ m+1 by omega) (show 2 ≤ n+1 by omega)
+/-- The printed minimization works when all fundamental representations
+are faithful and the zero weight is excluded. Compare the Weyl numerators
+after cancelling the common positive denominator. -/
+theorem minimum_faithful (c : J → I → ℕ)
+    (positive : ∀ j, ∃ i, 0 < c j i)
+    (simple : ∀ i, ∃ j, c j = Pi.single i 1)
+    (faithful : (I → ℕ) → Prop) (zero : ¬ faithful 0)
+    (fund : ∀ i, faithful (Pi.single i 1))
+    (m : I → ℕ) (hm : faithful m)
+    (least : ∀ n, faithful n → degreeNumerator c m ≤ degreeNumerator c n) :
+    ∃ i, m = Pi.single i 1 := by
+  apply minimum_nonzero c positive simple m (fun h => zero (h ▸ hm))
+  intro n hn
+  obtain ⟨i,hi⟩ := Function.ne_iff.mp hn
+  refine le_trans (least _ (fund i)) (prod_le_prod fun j _ => sum_le_sum fun a _ =>
+    Nat.mul_le_mul_left _ (Nat.succ_le_succ ?_))
+  by_cases ha : a = i
+  · subst a; simpa using Nat.one_le_iff_ne_zero.mpr hi
+  simp [Pi.single_eq_of_ne ha]
+
 end HumphreysCh6

@@ -545,7 +545,7 @@ The contents (pp. x–xi) give §17 Universal enveloping algebras (§§17.1–5)
 
 The contents on p. xi list §20 Weights and maximal vectors, §21 Finite dimensional modules, §22 Multiplicity formula, §23 Characters and §24 Formulas of Weyl, Kostant, and Steinberg. Chapter VII starts on p. 145. The §23 appendix has two headed results. The §24 appendix (pp. 143–144) outlines an alternative Casimir proof without additional headed results. The chapter assumes a semisimple Lie algebra over an algebraically closed field of characteristic zero. Infinite-dimensional modules are allowed unless restricted.
 
-**38 headed results and 53 exercises. 84 done, 0 held, 7 open.**
+**38 headed results and 53 exercises. 84 done, 1 held, 6 open.**
 
 Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(−δ). The partition function P(ν) equals Humphreys’s p(−ν). Infinite character identities are stated coefficientwise.
 
@@ -630,7 +630,7 @@ Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(�
 | `Corollary 24.3` | §24, p. 139 | `corollary_24_3` | `done` | Weyl dimension formula. |
 | `Theorem 24.4` | §24, p. 141 | `theorem_24_4` | `done` | Steinberg tensor multiplicity formula. The two shifted actions supply the two subtractions of δ. The partition function uses the opposite argument to the book. |
 | `Ex. 24.1` | §24, p. 141 | `exercise_24_1` | `done` | Direct rank-one character formula. |
-| `Ex. 24.2` | §24, p. 141 | — | `open` | Smallest faithful simple module. The standing semisimple hypothesis allows A₁ × A₁. Neither fundamental module sees both factors. `minimum_pair` and `minimum_nonzero` check the degree obstruction and the nonzero-weight minimum in coordinates. Faithfulness still needs a representation-level proof. |
+| `Ex. 24.2` | §24, p. 141 | `exercise_24_2_counterexample` `minimum_pair` `minimum_faithful` | `held` | Smallest faithful simple module. False for semisimple L. For sl₂ × sl₂ the left-minus-right action on 2×2 matrices is faithful and simple. A least faithful simple degree exists, yet neither Cartan generator can kill a maximal vector in any faithful simple. Both fundamental weights have a zero coordinate. The Weyl product argument works when zero is excluded and all fundamental modules are faithful. Pending coordinator ruling. |
 | `Ex. 24.3` | §24, p. 141 | `exercise_24_3` `exercise_24_3_partition` | `done` | Kostant and Weyl checks for Example 1. Kostant check at each dominant representative and complete signed multiset identity. |
 | `Ex. 24.4` | §24, p. 141 | `exercise_24_4` | `done` | Rank-one Steinberg and Clebsch–Gordan. The left side is the tensor multiplicity computed in Theorem 24.4. |
 | `Ex. 24.5` | §24, p. 141 | `exercise_24_5` | `done` | G₂ fundamental tensor product. Steinberg calculation after clearing the partition function by Lemma 24.1C. Signed multiset equality in fundamental coordinates. |
