@@ -17,7 +17,7 @@
 | Ch. IV — Isomorphism and Conjugacy Theorems (pp. 73–88) | §§14–16 | 19 / 0 / 0 / 19 | 21 / 0 / 0 / 21 | 40 / 0 / 0 / 40 | `Humphreys/Ch4/` (see declarations by section below) | Merged in PR #168. Exercise 15.1 closed by coordinator ruling 2026-12-14 with guard `¬ (ringChar F = 2 ∧ n = 2)`. |
 | Ch. V — Existence Theorem (pp. 89–106) | §§17–19 | 17 / 0 / 0 / 17 | 16 / 0 / 0 / 16 | 33 / 0 / 0 / 33 | `Humphreys/Ch5/` | Merged in PR #170. Exercise 19.6 closed by coordinator ruling 2026-12-14. |
 | Ch. VI — Representation Theory (pp. 107–144) | §§20–24 | 38 / 0 / 0 / 38 | 53 / 0 / 0 / 53 | 91 / 0 / 0 / 91 | `Humphreys/Ch6/` | Merged in PR #171. Exercise 24.2 closed by coordinator ruling 2026-12-14. |
-| Ch. VII — Chevalley Algebras and Groups (pp. 145–164) | §§25–27 | 13 / 0 / 6 / 19 | 1 / 0 / 23 / 24 | 14 / 0 / 29 / 43 | `Humphreys/Ch7/` | In progress. |
+| Ch. VII — Chevalley Algebras and Groups (pp. 145–164) | §§25–27 | 16 / 0 / 3 / 19 | 4 / 0 / 20 / 24 | 20 / 0 / 23 / 43 | `Humphreys/Ch7/` | In progress. |
 
 ## Chapter I — Basic Concepts (§§1–3, pp. 1–14)
 
@@ -782,15 +782,15 @@ The contents on pp. xi–xii give §25 Chevalley basis of L (25.1–5), §26 Kos
 
 | Node | Source | Declaration | Status | Scope |
 |---|---|---|---|---|
-| `Proposition 25.1` | §25, p. 145 | — | `open` | String pairing, two lengths and length ratio. Part (c) in rootString_length_ratio_25_1c. |
-| `Lemma 25.2` | §25, p. 146 | — | `open` | Double bracket on a root string. |
+| `Proposition 25.1` | §25, p. 145 | `string_lengths` `rootPairing_length_ratio_25_1c` | `done` | String pairing, two lengths and length ratio. Part (c) in rootString_length_ratio_25_1c. |
+| `Lemma 25.2` | §25, p. 146 | `TauCeti.lie_f_lie_e_eq_nsmul_of_mem_rootSpace` | `done` | Double bracket on a root string. |
 | `Proposition 25.2` | §25, p. 146 | `exists_rootVectors_chevalley_abc` | `done` | Normalized opposite vectors, signs and square identity. |
-| `Theorem 25.2` | §25, p. 147 | — | `open` | Chevalley multiplication table including integral coroot expansion. |
+| `Theorem 25.2` | §25, p. 147 | `chevalley_table` | `done` | Chevalley multiplication table including integral coroot expansion. |
 | `Proposition 25.5` | §25, p. 149 | `adDividedPower_mem_chevalleyLieLattice` | `done` | Adjoint divided powers preserve the integral form. |
-| `Ex. 25.1` | §25, p. 150 | — | `open` | Rank two proof of the ratio |
+| `Ex. 25.1` | §25, p. 150 | `RootPairing.InvariantForm.chainTopCoeff_mul_apply_root_self_eq` | `done` | Rank two proof via the five cases of `chainCoeff_cases_of_root_add_mem` at the pin. |
 | `Ex. 25.2` | §25, p. 150 | — | `open` | Normalize the classical bases |
-| `Ex. 25.3` | §25, p. 150 | — | `open` | String symmetry via structure constants |
-| `Ex. 25.4` | §25, p. 150 | — | `open` | Simply laced signs |
+| `Ex. 25.3` | §25, p. 150 | `string_symmetry` | `done` | String symmetry via structure constants for genuine root sums. For independent roots with no sum both forward lengths vanish. |
+| `Ex. 25.4` | §25, p. 150 | `simply_laced_sign` | `done` | Simply laced signs |
 | `Ex. 25.5` | §25, p. 150 | — | `open` | Integral form independence |
 | `Ex. 25.6` | §25, p. 150 | — | `open` | B₂ signs and brackets |
 | `Ex. 25.7` | §25, p. 151 | — | `open` | Compact real form and Killing form |
