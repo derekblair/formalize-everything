@@ -3,3 +3,4 @@ module
 public import AtiyahMacdonald.Chapter01
 public import AtiyahMacdonald.Chapter01Inline
 public import AtiyahMacdonald.Chapter01Exercises
+public import AtiyahMacdonald.Chapter02
