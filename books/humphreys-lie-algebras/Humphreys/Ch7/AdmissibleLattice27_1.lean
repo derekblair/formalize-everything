@@ -684,7 +684,7 @@ private theorem ringChoose_end_apply_of_apply_eq_smul_K
   rw [← hf_ch, ← hμ_ch, haeval]
 
 open scoped Classical in
-private theorem exists_kostantSubring_weightProjector
+theorem exists_kostantSubring_weightProjector
     [FiniteDimensional K V]
     {ω : L ≃ₗ⁅K⁆ L} {x : Weight K H L → L} (hx : TauCeti.IsChevalleySystem ω x)
     (χ₀ : Weight K H V) :

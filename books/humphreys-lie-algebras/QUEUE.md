@@ -197,11 +197,15 @@ The assertion is in the prose preceding the headed Lemma 16.1 on lifting element
 - In `ShortRoots19.lean`, `frame_bijective` and `exercise_19_6_repaired` verify the replacement basis (−r(c₁−c₂)/2, −c₃, −c₄, −c₅, c₆, c₇, c₈). TauCeti's linear equivalence parametrizes every derivation uniquely by a trace-zero matrix and two vectors. The proof computes its complete action in these coordinates. The two cross-product blocks give the short-root matrices and their negative transposes. `cayley_structure` proves simplicity, dimension 14 and irreducibility on the trace-zero space.
 - `printed_coordinates` verifies the original basis of the commutator space. `cayley_type` gives the actual based Cartan matrix with the short simple root first, written `CartanMatrix.G₂ᵀ`. The sign change in `cayley_mul` converts the multiplication convention on p. 105 and is independent of the basis correction above.
 
-## Ch. VI, Exercise 24.2 (§24, p. 141) — pending coordinator ruling
+## Ch. VI, Exercise 24.2 (§24, p. 141) — closed by coordinator ruling 2026-12-14
 
 The chapter permits semisimple Lie algebras. For sl₂ × sl₂, `Pair.lean` constructs a faithful irreducible action on 2×2 matrices by (a,b)·X = aX − Xb. It proves that a least faithful simple degree exists and that both Cartan eigenvalues at a highest vector must be nonzero in any finite-dimensional faithful simple module. Neither fundamental weight satisfies this requirement.
 
 In `Minimum.lean`, `minimum_faithful` proves the Weyl product argument in fundamental coordinates when the zero weight is excluded and each fundamental module is faithful. The simple case satisfies these guards. The numerator strictly increases when a coordinate increases because the simple coroots occur among the positive coroots.
+
+## Ch. VII, Exercise 26.1 (§26, p. 157) — pending coordinator ruling
+
+At m = 0 both bases are the same singleton. The second lattice is invariant, contradicting the exercise. For positive m the Killing dual of e is f/4, so the basis on p. 119 has coordinates i! times the binomial coefficient divided by 4ⁱ relative to the monomial basis. For m = 1 or 2, raising from position 1 would require 4 to divide m. For m ≥ 3, the third divided lowering operator from the top would require 6 to divide 64. See `RankOneLattices.lean` for both obstructions and the invariant §7.2 lattice.
 
 ## Remaining Chapters / Nodes of GTM 9
 
@@ -210,5 +214,5 @@ In `Minimum.lean`, `minimum_faithful` proves the Weyl product argument in fundam
 - **Chapter III (§§9–13, pp. 42–72):** Complete (`Humphreys/Ch3/`, merged in FE PR #167, `2c0107f8`; sole fidelity hold `Ex. 13.5` closed by coordinator ruling 2026-12-13) — **81 / 81 blocks `done` / 0 `held` / 0 `open`** (**30 / 30** main-text blocks = **34 / 34** lettered parts `done`; **51 / 51** exercises `done`, with `Ex. 13.5` closed via `G₂ × G₂` counterexample + guarded repair under `R.IsIrreducible` per ruling; **85 / 85** lettered items `done`).
 - **Chapter IV (§§14–16, pp. 73–88):** Merged in PR #168. **40 done, 0 held, 0 open** (19 headed results and 21 exercises). Exercise 15.1 closed by coordinator ruling 2026-12-14 with guard `¬ (ringChar F = 2 ∧ n = 2)`, counterexample and characteristic-zero specialization. The separate §16.5 semidirect product claim is proved in `ConjugacyTheorems16.lean`.
 - **Chapter V — Existence Theorem (§§17–19, pp. 89–106)** has 33 done, 0 held, 0 open (17 headed results and 16 exercises). Exercise 19.6 closed by coordinator ruling 2026-12-14.
-- **Chapter VI — Representation Theory (§§20–24, pp. 107–144)** has 90 done, 1 held, 0 open (38 headed results and 53 exercises).
-- **Remaining chapters/nodes of GTM 9 (Ch. VII outside landed Ch. VII §§25.1–27.3 pin milestones):** Open; tracked on `derekblair/formalize-everything#69`.
+- **Chapter VI — Representation Theory (§§20–24, pp. 107–144)** has 91 done, 0 held, 0 open (38 headed results and 53 exercises). Exercise 24.2 closed by coordinator ruling 2026-12-14.
+- **Chapter VII — Chevalley Algebras and Groups (§§25–27, pp. 145–164)** has 42 / 1 / 0 / 43 (done / held / open / total). Exercise 26.1 awaits coordinator ruling on the zero-weight counterexample and guarded repair. See the source inventory in `PROGRESS.md` for #69.

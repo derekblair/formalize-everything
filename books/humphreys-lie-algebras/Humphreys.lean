@@ -99,6 +99,24 @@ import Humphreys.Ch7.StabilizerLattice27_2
 import Humphreys.Ch7.LatticeVariation27_3
 import Humphreys.Ch7.ClosedSubsetBasis26_3B
 import Humphreys.Ch7.BinomialBasis26_1
+import Humphreys.Ch7.RootStrings25
+import Humphreys.Ch7.Independence25
+import Humphreys.Ch7.Exceptional25
+import Humphreys.Ch7.ReductionA25
+import Humphreys.Ch7.Signs25
+import Humphreys.Ch7.Projective25
+import Humphreys.Ch7.Tensor27
+import Humphreys.Ch7.Normalization25
+import Humphreys.Ch7.Compact25
+import Humphreys.Ch7.Binary27
+import Humphreys.Ch7.Multiplicity26
+import Humphreys.Ch7.Overlattice27
+import Humphreys.Ch7.Commutation26
+import Humphreys.Ch7.RankOneLattices
+import Humphreys.Ch7.Intermediate27
+import Humphreys.Ch7.Extremes27
+import Humphreys.Ch7.Stabilizer27
+import Humphreys.Ch7.WeightLattice27
 
 /-!
 # J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory* (Springer GTM 9, 1972)
