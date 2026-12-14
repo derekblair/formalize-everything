@@ -184,6 +184,13 @@ The assertion is in the prose preceding the headed Lemma 16.1 on lifting element
 
 ---
 
+## Chapter V proof conventions
+
+- In §17 the unique finite expansion in Corollary 17.3D expresses freeness as a left module. Lemma 17.4A uses restrictions of ambient linear maps to model truncations. Exercise 17.6 embeds the abstract free Lie algebra via PBW and the tensor algebra isomorphism of Exercise 17.4.
+- In §18 the presentation indexes acting coroots by rows, so the input is the transpose of the root base’s Cartan matrix. Theorem 18.3 compares based matrices across fields. Theorem 18.4a also gives an equivalence of root pairings over the same field. No irreducibility hypothesis is added. The proofs of §18.2 and Exercise 18.3 only require the stated matrix conditions.
+- In §19.1 semisimplicity means trivial radical, allowing zero. The linear inclusion is a faithful representation. In §19.2 the type A proof uses the scalar decomposition of gl. For B, C and D the orthogonal and symplectic irreducibility results in TauCeti use the defining forms. The Cartan and simplicity arguments use generating pairs of simple root vectors in place of checking every off-diagonal basis element separately. The type B natural action uses the printed form with first entry 1. The type calculation includes `humphreysTypeBEquivMathlibTypeB` from §1.2 to pass to first entry 2.
+- Exercise 19.5 proves the derivation formula in every alternative algebra. For the multiplication and basis conventions in Exercises 19.3–4 and 19.6 see below.
+
 ## Ch. V, Exercise 19.6 (§19.3, pp. 104–106) — fidelity hold pending coordinator ruling
 
 - The text identifies the restriction of the Cayley derivations in the ordered basis on p. 105 with the matrices on pp. 103–104. Let r² = 2. For every derivation the c₆ coefficient of D(c₁−c₂) is twice the c₁ coefficient of D(c₃). The printed g₁ would require these coefficients to be −r and r respectively. `exercise_19_6_counterexample` proves impossibility in characteristic zero.
@@ -196,5 +203,5 @@ The assertion is in the prose preceding the headed Lemma 16.1 on lifting element
 - **Chapter II (§§4–8, pp. 15–41):** Complete (`Humphreys/Ch2/`, merged in FE PR #166, `c01ddd95`; 4 fidelity holds closed by coordinator ruling 2026-12-13) — **76 / 76 blocks `done` / 0 `held` / 0 `open`** (**33 / 33** main-text blocks = **54 / 54** lettered parts `done`; **43 / 43** exercises `done`, with `Ex. 6.5(b)`, `7.1`, `7.7(b)`, `8.11` closed via counterexample + guarded repair per ruling; **97 / 97** lettered items `done`).
 - **Chapter III (§§9–13, pp. 42–72):** Complete (`Humphreys/Ch3/`, merged in FE PR #167, `2c0107f8`; sole fidelity hold `Ex. 13.5` closed by coordinator ruling 2026-12-13) — **81 / 81 blocks `done` / 0 `held` / 0 `open`** (**30 / 30** main-text blocks = **34 / 34** lettered parts `done`; **51 / 51** exercises `done`, with `Ex. 13.5` closed via `G₂ × G₂` counterexample + guarded repair under `R.IsIrreducible` per ruling; **85 / 85** lettered items `done`).
 - **Chapter IV (§§14–16, pp. 73–88):** Merged in PR #168. **40 done, 0 held, 0 open** (19 headed results and 21 exercises). Exercise 15.1 closed by coordinator ruling 2026-12-14 with guard `¬ (ringChar F = 2 ∧ n = 2)`, counterexample and characteristic-zero specialization. The separate §16.5 semidirect product claim is proved in `ConjugacyTheorems16.lean`.
-- **Chapter V — Existence Theorem (§§17–19, pp. 89–106)** has 31 done, 1 held, 1 open (17 headed results and 16 exercises). §20 begins Chapter VI.
+- **Chapter V — Existence Theorem (§§17–19, pp. 89–106)** has 32 done, 1 held, 0 open (17 headed results and 16 exercises). §20 begins Chapter VI.
 - **Remaining chapters/nodes of GTM 9 (Ch. VI–VII outside landed Ch. VII §§25.1–27.3 pin milestones):** Open; tracked on `derekblair/formalize-everything#69`.

@@ -44,6 +44,7 @@ import Humphreys.Ch5.Rigidity18
 import Humphreys.Ch5.Existence18
 import Humphreys.Ch5.RankOne18
 import Humphreys.Ch5.Reductive19
+import Humphreys.Ch5.Classical19
 import Humphreys.Ch5.Cayley19
 import Humphreys.Ch5.Alternative19
 import Humphreys.Ch5.ShortRoots19
