@@ -478,4 +478,14 @@ theorem finrank_eq_lieRank {L : Type*} [LieRing L] [LieAlgebra F L] [FiniteDimen
   change Module.finrank F H = Module.finrank F H₀
   rw [← hσ_eq, finrank_map_autGroup]
 
+/-- The rank of a semisimple Lie algebra is the rank of the root system
+relative to any Cartan subalgebra, computed by counting its simple roots
+(Humphreys §16.4, p. 86). -/
+theorem lieRank_eq_card_root_base {L : Type*} [LieRing L] [LieAlgebra F L] [FiniteDimensional F L]
+    [LieAlgebra.IsKilling F L] (H : LieSubalgebra F L) [H.IsCartanSubalgebra]
+    [LieModule.IsTriangularizable F H L] (b : (IsKilling.rootSystem H).Base) :
+    lieRank F L = b.support.card := by
+  rw [← finrank_eq_lieRank H inferInstance, Module.finrank_eq_card_basis b.toCoweightBasis,
+    Fintype.card_coe]
+
 end HumphreysCh4

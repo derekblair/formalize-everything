@@ -24,6 +24,7 @@ import Humphreys.Ch4.IsomorphismTheorem14
 import Humphreys.Ch4.Exercises14
 import Humphreys.Ch4.CartanSubalgebras15
 import Humphreys.Ch4.BasedAutomorphisms16
+import Humphreys.Ch4.DiagramStabilizers16
 import Humphreys.Ch4.Intertwining16
 import Humphreys.Ch4.Exercises16
 import Humphreys.Ch7.ChevalleyBasis25_2
