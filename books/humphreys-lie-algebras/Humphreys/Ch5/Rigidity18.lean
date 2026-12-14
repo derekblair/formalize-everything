@@ -34,25 +34,25 @@ theorem neutral_survives {h e f : L} (t : IsSl2Triple h e f) (J : LieIdeal K L)
 variable {H E Y : I → L}
 
 attribute [local instance 100] LieRing.ofAssociativeRing
-private theorem independent_of_nonzero (sys : IsSerreSystem K A H E Y)
+private theorem independent_of_nonzero (sys : Initial A H E Y)
     (ha : A.Nondegenerate) (hn : ∀ i, H i ≠ 0) : LinearIndependent K H := by
   have he (i : I) : E i ≠ 0 := by
     intro h
-    exact hn i (by rw [← sys.lie_E_F_self,h,zero_lie])
+    exact hn i (by rw [← sys.ef,h,zero_lie])
   choose φ hφ using fun i => Module.Projective.exists_dual_eq_one K (he i)
   let eval : L →ₗ[K] I → K := LinearMap.pi fun i =>
     (φ i).comp ((LinearMap.applyₗ (E i)).comp (ad K L).toLinearMap)
   have eq : eval ∘ H = fun i => ((Int.castRingHom K).mapMatrix A) i := by
     funext i j
     change φ j ⁅H i,E j⁆ = (A i j : K)
-    rw [sys.lie_H_E,← Int.cast_smul_eq_zsmul K,map_smul,hφ,smul_eq_mul,mul_one]
+    rw [sys.he,← Int.cast_smul_eq_zsmul K,map_smul,hφ,smul_eq_mul,mul_one]
   apply LinearIndependent.of_comp eval
   rw [eq]
   apply Matrix.linearIndependent_rows_of_det_ne_zero
   rw [← RingHom.map_det]
   simpa using! ha.det_ne_zero
 
-def systemBasis (sys : IsSerreSystem K A H E Y) (ha : A.Nondegenerate)
+def Initial.basis (sys : Initial A H E Y) (ha : A.Nondegenerate)
     (hd : ∀ i, A i i = 2) (hn : ∀ i, H i ≠ 0)
     (span : lieSpan K L (Set.range E ∪ Set.range Y) = ⊤) :
     LieAlgebra.Basis I (lieSpan K L (Set.range H)) where
@@ -65,11 +65,18 @@ def systemBasis (sys : IsSerreSystem K A H E Y) (ha : A.Nondegenerate)
   linInd := independent_of_nonzero sys ha hn
   nondegen := by rw [nondegenerate_iff_det_ne_zero,det_transpose]; exact ha.det_ne_zero
   sl2 i := Initial.triple (A := A) (h := H) (e := E) (f := Y)
-    ⟨sys.lie_H_H,sys.lie_E_F_self,sys.lie_E_F_of_ne,sys.lie_H_E,sys.lie_H_F⟩ (hd i) (hn i)
-  lie_h_h := sys.lie_H_H
-  lie_h_e i j := sys.lie_H_E j i
-  lie_h_f i j := by rw [transpose_apply,neg_smul]; exact sys.lie_H_F j i
-  lie_e_f_ne := sys.lie_E_F_of_ne
+    sys (hd i) (hn i)
+  lie_h_h := sys.hh
+  lie_h_e i j := sys.he j i
+  lie_h_f i j := by rw [transpose_apply,neg_smul]; exact sys.hf j i
+  lie_e_f_ne := sys.off
+
+def systemBasis (sys : IsSerreSystem K A H E Y) (ha : A.Nondegenerate)
+    (hd : ∀ i, A i i = 2) (hn : ∀ i, H i ≠ 0)
+    (span : lieSpan K L (Set.range E ∪ Set.range Y) = ⊤) :
+    LieAlgebra.Basis I (lieSpan K L (Set.range H)) :=
+  Initial.basis (A := A) (H := H) (E := E) (Y := Y)
+    ⟨sys.lie_H_H,sys.lie_E_F_self,sys.lie_E_F_of_ne,sys.lie_H_E,sys.lie_H_F⟩ ha hd hn span
 
 omit [CharZero K] [Fintype I] in
 private theorem image_span (p : Matrix.ToLieAlgebra K A →ₗ⁅K⁆ L)
