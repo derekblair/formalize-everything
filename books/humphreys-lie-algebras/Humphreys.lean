@@ -68,6 +68,15 @@ import Humphreys.Ch6.Stable
 import Humphreys.Ch6.Fundamental
 import Humphreys.Ch6.Trace
 import Humphreys.Ch6.Transitivity
+import Humphreys.Ch6.SimpleRelations
+import Humphreys.Ch6.Center
+import Humphreys.Ch6.CommutatorSpace
+import Humphreys.Ch6.TypeA
+import Humphreys.Ch6.TopString
+import Humphreys.Ch6.Products
+import Humphreys.Ch6.ExampleOne
+import Humphreys.Ch6.TensorSupport
+import Humphreys.Ch6.Minimum
 import Humphreys.Ch7.ChevalleyBasis25_2
 import Humphreys.Ch7.SquareIdentity25_2c
 import Humphreys.Ch7.ChevalleyGroup25_5

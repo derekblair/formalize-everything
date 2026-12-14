@@ -545,7 +545,7 @@ The contents (pp. x–xi) give §17 Universal enveloping algebras (§§17.1–5)
 
 The contents on p. xi list §20 Weights and maximal vectors, §21 Finite dimensional modules, §22 Multiplicity formula, §23 Characters and §24 Formulas of Weyl, Kostant, and Steinberg. Chapter VII starts on p. 145. The §23 appendix has two headed results. The §24 appendix (pp. 143–144) outlines an alternative Casimir proof without additional headed results. The chapter assumes a semisimple Lie algebra over an algebraically closed field of characteristic zero. Infinite-dimensional modules are allowed unless restricted.
 
-**38 headed results and 53 exercises. 61 done, 0 held, 30 open.**
+**38 headed results and 53 exercises. 80 done, 0 held, 11 open.**
 
 Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(−δ). The partition function P(ν) equals Humphreys’s p(−ν). Infinite character identities are stated coefficientwise.
 
@@ -561,7 +561,7 @@ Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(�
 | `Ex. 20.3` | §20, p. 111 | — | `open` | Natural modules of types A–D. |
 | `Ex. 20.4` | §20, p. 111 | — | `open` | Compare sl₂ Verma constructions and classify finite quotients. |
 | `Ex. 20.5` | §20, p. 111 | `exercise_20_5` `exercise_20_5_basis` `exercise_20_5_span` | `done` | PBW basis of a Verma weight space and partition count. |
-| `Ex. 20.6` | §20, p. 111 | — | `open` | Simple generators for I(λ). |
+| `Ex. 20.6` | §20, p. 111 | `exercise_20_6` | `done` | Simple generators for I(λ). A system of simple triples supplies the generators. The Cartan relations are indexed by the simple coroot basis. |
 | `Ex. 20.7` | §20, p. 111 | `exercise_20_7` `exercise_20_7_proper` | `done` | PBW intersection with U(N⁻) without induction of modules. The PBW equivalence makes the restriction of the quotient map injective. |
 | `Ex. 20.8` | §20, p. 111 | — | `open` | Finiteness of isomorphism classes in bounded dimension. |
 | `Ex. 20.9` | §20, p. 111 | — | `open` | Positive monomial test for Y(λ). |
@@ -571,34 +571,34 @@ Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(�
 | `Theorem 21.2` | §21, p. 113 | `theorem_21_2` `theorem_21_2_multiplicity` `theorem_21_2_weights` | `done` | Finite dimension and Weyl invariance of weights and multiplicities. |
 | `Corollary 21.2` | §21, p. 113 | `corollary_21_2_injective` `corollary_21_2_surjective` | `done` | Classification by dominant integral weights. |
 | `Lemma 21.2` | §21, p. 113 | `lemma_21_2a` `lemma_21_2b` `lemma_21_2c` | `done` | Three commutator identities in U(L). In an arbitrary associative ring, assuming the indicated commutators on generators. The Cartan eigenvalue a is the signed Cartan integer. |
-| `Proposition 21.3` | §21, p. 114 | — | `open` | Saturation and orbit criterion. |
+| `Proposition 21.3` | §21, p. 114 | `proposition_21_3` `proposition_21_3_string` | `done` | Saturation and orbit criterion. Both signs of the string use integral multiples in the dual. Generalized and ordinary weight spaces agree here. |
 | `Theorem 21.4` | §21, p. 115 | `theorem_21_4` | `done` | Generators for J(λ). Uses Harish-Chandra linkage over a Type 0 field. The relations are imposed for every simple negative root vector. |
 | `Lemma 21.4` | §21, p. 116 | `lemma_21_4` | `done` | Associative algebra commutator expansion. |
 | `Ex. 21.1` | §21, p. 116 | `exercise_21_1` | `done` | Simple transitivity via representations. Assign distinct positive integers to the simple coroots. Weyl stability and the upper bound on weights force the top weight to be fixed. |
-| `Ex. 21.2` | §21, p. 116 | — | `open` | B₂ weight diagram. |
-| `Ex. 21.3` | §21, p. 116 | — | `open` | Zero weight criterion. |
+| `Ex. 21.2` | §21, p. 116 | `exercise_21_2` | `done` | B₂ weight diagram. Coordinate diagram, short root first. Interchange axes for the opposite convention. Verified by the Weyl identity. |
+| `Ex. 21.3` | §21, p. 116 | `exercise_21_3` | `done` | Zero weight criterion. The lattice is the integer span of all roots. Dominance forces the negative part of the simple coefficients to vanish. |
 | `Ex. 21.4` | §21, p. 116 | `exercise_21_4` | `done` | Simple singular vectors in Z(λ). |
 | `Ex. 21.5` | §21, p. 116 | — | `open` | Intermediate lattices from faithful representations. |
 | `Ex. 21.6` | §21, p. 116 | `exercise_21_6` | `done` | Dual highest weight. |
 | `Ex. 21.7` | §21, p. 117 | `exercise_21_7` `exercise_21_7_multiplicity` `exercise_21_7_sums` `exercise_21_7_weights` | `done` | Tensor product weights, multiplicities and top summand. |
 | `Ex. 21.8` | §21, p. 117 | `exercise_21_8` | `done` | Construction from fundamental modules. The inductive construction retains a multiplicity-one summand at every tensor step, starting at the empty product. |
 | `Ex. 21.9` | §21, p. 117 | `exercise_21_9_linear` `exercise_21_9_quadratic` | `done` | Prove Lemma 21.4 and deduce Lemma 21.2. The linear and quadratic truncations of Lemma 21.4 now prove the three parts of Lemma 21.2. |
-| `Ex. 21.10` | §21, p. 117 | — | `open` | Type A coordinates, reflections and fundamental weights. |
+| `Ex. 21.10` | §21, p. 117 | `exercise_21_10_base` `exercise_21_10_basis` `exercise_21_10_fundamental` `exercise_21_10_pairing` `exercise_21_10_positive` `exercise_21_10_reflection` `exercise_21_10_roots` `exercise_21_10_sum` | `done` | Type A coordinates, reflections and fundamental weights. The simple reflection formula on the coordinate basis realizes the adjacent transpositions, which generate the permutations. |
 | `Ex. 21.11` | §21, p. 117 | — | `open` | Fundamental modules via alternating tensors. |
 | `Lemma 22.1` | §22, p. 118 | `lemma_22_1` | `done` | Proportionality of invariant forms on a simple Lie algebra. Apply to the simple adjoint module (Chapter II, isIrreducible_ad_of_isSimple). Nonzero invariant forms suffice. |
 | `Theorem 22.3` | §22, p. 122 | `theorem_22_3` `theorem_22_3_weight_spaces` | `done` | Freudenthal recursion. The generalized weight spaces are ordinary weight spaces in finite dimension. |
 | `Proposition 22.5A` | §22, p. 125 | `proposition_22_5A` | `done` | Irreducible characters form an integral basis of invariants. Existence by orbit subtraction and triangular induction. Uniqueness by Exercise 22.8. Integrality is imposed on the support in the full dual. |
 | `Proposition 22.5B` | §22, p. 125 | `proposition_22_5B` | `done` | Tensor product character. |
-| `Ex. 22.1` | §22, p. 125 | — | `open` | Multiplicity one on a simple string from the top. |
+| `Ex. 22.1` | §22, p. 125 | `exercise_22_1` | `done` | Multiplicity one on a simple string from the top. The Verma weight space has dimension at most one by the partition bound. Saturation supplies nonvanishing in the quotient. |
 | `Ex. 22.2` | §22, p. 125 | `exercise_22_2_basis` `exercise_22_2_center` | `done` | Centrality and basis independence of the Casimir. |
-| `Ex. 22.3` | §22, p. 125 | — | `open` | Weyl orbits in Example 1. |
-| `Ex. 22.4` | §22, p. 125 | — | `open` | Figure 1 multiplicities. |
-| `Ex. 22.5` | §22, p. 126 | — | `open` | A₂ diagram for (2,2). |
-| `Ex. 22.6` | §22, p. 126 | — | `open` | G₂ multiplicities and dimension 286. |
+| `Ex. 22.3` | §22, p. 125 | `exercise_22_3` | `done` | Weyl orbits in Example 1. Orbit rows in fundamental coordinates, checked for closure and multiplicity. |
+| `Ex. 22.4` | §22, p. 125 | `exercise_22_4` | `done` | Figure 1 multiplicities. Figure 1 encoded by dominant representatives with multiplicities and verified by the full Weyl identity. |
+| `Ex. 22.5` | §22, p. 126 | `exercise_22_5` | `done` | A₂ diagram for (2,2). The expanded coordinate list gives the diagram. Freudenthal checked at each dominant representative and the full Weyl identity verified. |
+| `Ex. 22.6` | §22, p. 126 | `exercise_22_6` | `done` | G₂ multiplicities and dimension 286. Expand the dominant row of Table 2 into orbits in fundamental coordinates. The cardinality with multiplicity is 286. |
 | `Ex. 22.7` | §22, p. 126 | `exercise_22_7` `exercise_22_7_factors` | `done` | Clebsch–Gordan via characters. TauCeti’s internal decomposition uses explicit highest vectors. Exercise 24.4 compares the coefficients by character inversion. |
 | `Ex. 22.8` | §22, p. 126 | `exercise_22_8` | `done` | Uniqueness in Proposition 22.5A. |
 | `Theorem 23.1` | §23, p. 127 | `theorem_23_1` | `done` | Chevalley restriction surjectivity. Symmetric algebras via Killing duality and infinitesimal invariants. |
-| `Lemma 23.2` | §23, p. 128 | — | `open` | Center equals G-invariants. |
+| `Lemma 23.2` | §23, p. 128 | `lemma_23_2` | `done` | Center equals G-invariants. Test the generators of G using a pointwise cutoff for each exponential. A system of simple triples supplies Lie generators. |
 | `Proposition 23.2` | §23, p. 129 | `proposition_23_2` | `done` | Simple singular vector and weight. |
 | `Corollary 23.2` | §23, p. 129 | `corollary_23_2` | `done` | Central character under a shifted reflection. |
 | `Corollary′ 23.2` | §23, p. 130 | `corollary_23_2` | `done` | Linked integral weights have the same central character. |
@@ -612,7 +612,7 @@ Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(�
 | `Ex. 23.4` | §23, p. 134 | `exercise_23_4` `exercise_23_4_scalar` | `done` | Casimir scalar via projection. The scalar is evaluated on the cyclic generator and extended by centrality. |
 | `Ex. 23.5` | §23, p. 134 | `exercise_23_5` | `done` | Span by powers of linear forms. The symmetric algebra statement applies to the space of linear forms. |
 | `Ex. 23.6` | §23, p. 134 | `exercise_23_6` | `done` | Linked weights of a dominant weight in Z(λ). |
-| `Ex. 23.7` | §23, p. 134 | — | `open` | Commutators complementary to center. |
+| `Ex. 23.7` | §23, p. 134 | `exercise_23_7` | `done` | Commutators complementary to center. Uses local finiteness from Exercise 17.3 and complete reducibility on each finite piece. |
 | `Ex. 23.8` | §23, p. 134 | `exercise_23_8` `exercise_23_8_extension` | `done` | Zariski density of the lattice and extension of linkage. Vanishing on dominant integral weights alone suffices. The shifted projection is invariant for all weights. |
 | `Ex. 23.9` | §23, p. 134 | `exercise_23_9` | `done` | Realization of every central character. Type 0 scalar field as in Theorem 23.3. Extend the character by lying over and Zariski’s lemma. |
 | `Ex. 23.10` | §23, p. 134 | — | `open` | Base independence of the Harish-Chandra map. |
@@ -630,17 +630,17 @@ Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(�
 | `Corollary 24.3` | §24, p. 139 | `corollary_24_3` | `done` | Weyl dimension formula. |
 | `Theorem 24.4` | §24, p. 141 | `theorem_24_4` | `done` | Steinberg tensor multiplicity formula. The two shifted actions supply the two subtractions of δ. The partition function uses the opposite argument to the book. |
 | `Ex. 24.1` | §24, p. 141 | `exercise_24_1` | `done` | Direct rank-one character formula. |
-| `Ex. 24.2` | §24, p. 141 | — | `open` | Smallest faithful simple module. |
-| `Ex. 24.3` | §24, p. 141 | — | `open` | Kostant and Weyl checks for Example 1. |
+| `Ex. 24.2` | §24, p. 141 | — | `open` | Smallest faithful simple module. The standing semisimple hypothesis allows A₁ × A₁. Neither fundamental module sees both factors. `minimum_pair` and `minimum_nonzero` check the degree obstruction and the nonzero-weight minimum in coordinates. Faithfulness still needs a representation-level proof. |
+| `Ex. 24.3` | §24, p. 141 | `exercise_24_3` `exercise_24_3_partition` | `done` | Kostant and Weyl checks for Example 1. Kostant check at each dominant representative and complete signed multiset identity. |
 | `Ex. 24.4` | §24, p. 141 | `exercise_24_4` | `done` | Rank-one Steinberg and Clebsch–Gordan. The left side is the tensor multiplicity computed in Theorem 24.4. |
-| `Ex. 24.5` | §24, p. 141 | — | `open` | G₂ fundamental tensor product. |
-| `Ex. 24.6` | §24, p. 141 | — | `open` | A₂ natural times dual. |
-| `Ex. 24.7` | §24, p. 141 | — | `open` | Rank-two degrees, type C and coroot coefficients. |
+| `Ex. 24.5` | §24, p. 141 | `exercise_24_5` | `done` | G₂ fundamental tensor product. Steinberg calculation after clearing the partition function by Lemma 24.1C. Signed multiset equality in fundamental coordinates. |
+| `Ex. 24.6` | §24, p. 141 | `exercise_24_6` | `done` | A₂ natural times dual. As in Exercise 24.5, check the double alternating product after multiplying by the denominator. |
+| `Ex. 24.7` | §24, p. 141 | `exercise_24_7_A` `exercise_24_7_B` `exercise_24_7_C` `exercise_24_7_G` `exercise_24_7_coefficients` | `done` | Rank-two degrees, type C and coroot coefficients. Rank-two products use explicit simple coroot coordinates. The C formula pairs the factors for eᵢ ± eⱼ in orthogonal coordinates. |
 | `Ex. 24.8` | §24, p. 142 | `exercise_24_8` | `done` | Cancellation for singular weights. |
 | `Ex. 24.9` | §24, p. 142 | `exercise_24_9` `exercise_24_9_characters` `exercise_24_9_unique` | `done` | Racah–Speiser decomposition. Coefficientwise, with the sign given by a sum over transporters. There is at most one transporter to any specified shifted dominant weight. |
-| `Ex. 24.10` | §24, p. 142 | — | `open` | Recompute Exercises 5 and 6. |
-| `Ex. 24.11` | §24, p. 142 | — | `open` | A₂ product (1,1) by (1,2). |
-| `Ex. 24.12` | §24, p. 142 | — | `open` | Tensor support, stable multiplicities and A₂ example. |
+| `Ex. 24.10` | §24, p. 142 | `exercise_24_10` | `done` | Recompute Exercises 5 and 6. Exercise 9 in its form before collecting the shifted orbits, with both input diagrams checked by Weyl. |
+| `Ex. 24.11` | §24, p. 142 | `exercise_24_11` | `done` | A₂ product (1,1) by (1,2). Alternating multiset calculation, with the repeated summand retained. |
+| `Ex. 24.12` | §24, p. 142 | `exercise_24_12_example` `exercise_24_12_stable` `exercise_24_12_support` | `done` | Tensor support, stable multiplicities and A₂ example. The tensor arguments are ordered with the fixed shift first. The explicit A₂ list gives all summands with repetitions encoded by multiplicity. |
 | `Ex. 24.13` | §24, p. 142 | `exercise_24_13` | `done` | Stabilization near nδ. Bound every coordinate of every partition of γ. The conclusion holds for arbitrary γ. |
 
 ## Formalized Pin Milestones
