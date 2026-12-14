@@ -103,6 +103,7 @@ import Humphreys.Ch7.RootStrings25
 import Humphreys.Ch7.Commutation26
 import Humphreys.Ch7.RankOneLattices
 import Humphreys.Ch7.Intermediate27
+import Humphreys.Ch7.Extremes27
 import Humphreys.Ch7.WeightLattice27
 
 /-!
