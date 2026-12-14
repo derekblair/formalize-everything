@@ -34,6 +34,8 @@ import Humphreys.Ch5.Filtration17
 import Humphreys.Ch5.Relative17
 import Humphreys.Ch5.Polynomial17
 import Humphreys.Ch5.Generators18
+import Humphreys.Ch5.Reductive19
+import Humphreys.Ch5.Cayley19
 import Humphreys.Ch7.ChevalleyBasis25_2
 import Humphreys.Ch7.SquareIdentity25_2c
 import Humphreys.Ch7.ChevalleyGroup25_5
