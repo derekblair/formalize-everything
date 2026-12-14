@@ -532,4 +532,63 @@ theorem isBorelSubalgebra_standard {L : Type*} [LieRing L] [LieAlgebra F L] [Fin
   obtain ⟨k, hk⟩ := hKsol.solvable F
   exact tK.h_ne_zero (by simpa [hk] using (hmem k).1)
 
+/-- For a standard Borel `B = B(H, b)` of a nonzero semisimple Lie algebra `L`,
+`2 * finrank F B > finrank F L` (Humphreys §16.4, p. 86). -/
+lemma finrank_lt_two_mul_borelSubalgebra {L : Type*} [LieRing L] [LieAlgebra F L]
+    [FiniteDimensional F L] [LieAlgebra.IsKilling F L]
+    (H : LieSubalgebra F L) [H.IsCartanSubalgebra] [LieModule.IsTriangularizable F H L]
+    (b : (IsKilling.rootSystem H).Base) (hpos : 0 < Module.finrank F L) :
+    Module.finrank F L < 2 * Module.finrank F (TauCeti.borelSubalgebra H b) := by
+  classical
+  have hcompl := TauCeti.isCompl_negativeNilradical_borelSubalgebra H b
+  have hL : Module.finrank F (TauCeti.negativeNilradical H b) +
+      Module.finrank F (TauCeti.borelSubalgebra H b) = Module.finrank F L := by
+    exact Submodule.finrank_add_eq_of_isCompl hcompl
+  have hB : Module.finrank F H + Module.finrank F (TauCeti.positiveNilradical H b) =
+      Module.finrank F (TauCeti.borelSubalgebra H b) := by
+    have hdisj := TauCeti.disjoint_cartan_positiveNilradical H b
+    have hsup := TauCeti.borelSubalgebra_toSubmodule H b
+    have h := Submodule.finrank_sup_add_finrank_inf_eq (H : Submodule F L)
+      (TauCeti.positiveNilradical H b : Submodule F L)
+    rw [← hsup, hdisj.eq_bot, finrank_bot, add_zero] at h
+    exact h.symm
+  -- `finrank N⁻ = |Φ⁺| = finrank N⁺` (both are direct sums of 1-dim root spaces of equal cardinality!)
+  have hN_neg : Module.finrank F (TauCeti.negativeNilradical H b) =
+      Fintype.card (TauCeti.posRoots (IsKilling.rootSystem H) b) := by
+    rw [Module.finrank_eq_card_basis (TauCeti.negativeNilradicalBasis H b)]
+  have hN_pos : Module.finrank F (TauCeti.positiveNilradical H b) =
+      Fintype.card (TauCeti.posRoots (IsKilling.rootSystem H) b) := by
+    have hind : iSupIndep (fun α : TauCeti.posRoots (IsKilling.rootSystem H) b =>
+        (rootSpace H ((α : H.root) : H → F)).toSubmodule) :=
+      (LieSubmodule.iSupIndep_toSubmodule.mpr (LieModule.iSupIndep_genWeightSpace F H L)).comp
+        (fun i j hij => Subtype.ext (Subtype.ext (LieModule.Weight.ext fun h => congrFun hij h)))
+    have htop : (TauCeti.positiveNilradical H b : Submodule F L) =
+        ⨆ α : TauCeti.posRoots (IsKilling.rootSystem H) b,
+          (rootSpace H ((α : H.root) : H → F)).toSubmodule := by
+      rw [TauCeti.positiveNilradical, TauCeti.rootSpaceSubalgebra_toSubmodule,
+        TauCeti.rootSpaceSpan_eq_iSup, LieSubmodule.iSup_toSubmodule]
+    rw [show Module.finrank F (TauCeti.positiveNilradical H b) =
+        Module.finrank F (TauCeti.positiveNilradical H b : Submodule F L) from rfl, htop,
+      Submodule.iSup_eq_range_dfinsupp_lsum,
+      LinearMap.finrank_range_of_inj hind.dfinsupp_lsum_injective,
+      DFinsupp.linearEquivFunOnFintype.finrank_eq, Module.finrank_pi_fintype]
+    have h1 : ∀ α : TauCeti.posRoots (IsKilling.rootSystem H) b,
+        Module.finrank F (rootSpace H ((α : H.root) : H → F)).toSubmodule = 1 := fun α =>
+      IsKilling.finrank_rootSpace_eq_one α.1.1 (H.isNonZero_coe_root α.1)
+    rw [Finset.sum_congr rfl fun α _ => h1 α]
+    simp
+  have hH_pos : 0 < Module.finrank F H := by
+    by_contra h0
+    have hH0 : Module.finrank F H = 0 := by omega
+    have hHbot : H = ⊥ := LieSubalgebra.toSubmodule_injective
+      (Submodule.finrank_eq_zero.mp hH0)
+    have hHnorm : H.normalizer = ⊤ := by
+      rw [hHbot]; ext x; simp [LieSubalgebra.mem_normalizer_iff]
+    rw [(inferInstance : H.IsCartanSubalgebra).self_normalizing] at hHnorm
+    have hL0 : Module.finrank F L = 0 := by
+      have : (⊤ : Submodule F L) = ⊥ := congrArg LieSubalgebra.toSubmodule (hHnorm.symm.trans hHbot)
+      rw [← finrank_top F L, this, finrank_bot]
+    omega
+  omega
+
 end HumphreysCh4
