@@ -17,6 +17,7 @@ def FixedExp (D : V →ₗ[K] V) (v : V) : Prop :=
   ∃ n : ℕ, (D ^ (n+1)) v = 0 ∧
     ∑ i ∈ range (n+1), (i.factorial : K)⁻¹ • (D ^ i) v = v
 
+omit [CharZero K] in
 theorem fixedExp_iff (D : V →ₗ[K] V) (v : V) : FixedExp D v ↔ D v = 0 := by
   constructor
   · rintro ⟨n,hn,hs⟩

@@ -11,6 +11,7 @@ variable {K L I : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
 local notation "U" => UniversalEnvelopingAlgebra K L
 local notation "ι₀" => UniversalEnvelopingAlgebra.ι K
 
+omit [CharZero K] [IsKilling K L] [FiniteDimensional K L] [Fintype I] in
 private theorem generators_mem (J : Submodule U U) (v : I → L)
     (h : ∀ i, ι₀ (v i) ∈ J) {x : L} (hx : x ∈ LieSubalgebra.lieSpan K L (Set.range v)) :
     ι₀ x ∈ J := by
@@ -30,8 +31,8 @@ theorem exercise_20_6 (B : LieAlgebra.Basis I H) (lam : Dual K H) :
       (Set.range (fun i : I => ι₀ (B.e i)) ∪
         Set.range (fun i : B.base.support =>
           ι₀ (B.base.toCoweightBasis i : H).val - algebraMap K U (lam (B.base.toCoweightBasis i)))) := by
-  letI := B.isCartanSubalgebra
-  letI := B.isTriangularizable
+  let := B.isCartanSubalgebra
+  let := B.isTriangularizable
   let F : H →ₗ[K] U := (UniversalEnvelopingAlgebra.ι K (L := L)).toLinearMap.comp H.incl.toLinearMap -
     (Algebra.linearMap K U).comp lam
   let S := Set.range (fun i : I => ι₀ (B.e i)) ∪ Set.range (F ∘ B.base.toCoweightBasis)

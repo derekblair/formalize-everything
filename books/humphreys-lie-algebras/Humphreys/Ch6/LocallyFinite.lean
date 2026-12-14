@@ -8,6 +8,7 @@ open LieAlgebra LieModule LieSubmodule IsCompactlyGenerated
 variable {K L M : Type*} [Field K] [LieRing L] [LieAlgebra K L]
   [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M]
 
+omit [LieAlgebra K L] [LieModule K L M] in
 private theorem atom_incl (N : LieSubmodule K L M) {A : LieSubmodule K L N}
     (ha : IsAtom A) : IsAtom (A.map N.incl) := by
   have hi : Function.Injective N.incl := Subtype.val_injective

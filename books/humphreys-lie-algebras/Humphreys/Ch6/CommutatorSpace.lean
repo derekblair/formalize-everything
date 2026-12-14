@@ -35,9 +35,9 @@ theorem commutator_span :
 theorem exercise_23_7 [CharZero K] [IsKilling K L] [FiniteDimensional K L] :
     IsCompl (Subalgebra.center K U).toSubmodule
       (Submodule.span K {z : U | ∃ x y : U, ⁅x,y⁆ = z}) := by
-  letI : LieRingModule L U := LieRingModule.compLieHom U (UniversalEnvelopingAlgebra.ι K)
-  letI : LieModule K L U := LieModule.compLieHom U (UniversalEnvelopingAlgebra.ι K)
-  haveI : ComplementedLattice (LieSubmodule K L U) := by
+  let : LieRingModule L U := LieRingModule.compLieHom U (UniversalEnvelopingAlgebra.ι K)
+  let : LieModule K L U := LieModule.compLieHom U (UniversalEnvelopingAlgebra.ι K)
+  have : ComplementedLattice (LieSubmodule K L U) := by
     apply complemented_of_locally_finite
     intro z
     obtain ⟨W,hw,hf,hl⟩ := HumphreysCh5.exercise_17_3 K L z

@@ -596,7 +596,7 @@ Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(�
 | `Ex. 22.4` | §22, p. 125 | `exercise_22_4` | `done` | Figure 1 multiplicities. Figure 1 encoded by dominant representatives with multiplicities and verified by the full Weyl identity. |
 | `Ex. 22.5` | §22, p. 126 | `exercise_22_5` | `done` | A₂ diagram for (2,2). The expanded coordinate list gives the diagram. Freudenthal checked at each dominant representative and the full Weyl identity verified. |
 | `Ex. 22.6` | §22, p. 126 | `exercise_22_6` | `done` | G₂ multiplicities and dimension 286. Expand the dominant row of Table 2 into orbits in fundamental coordinates. The cardinality with multiplicity is 286. |
-| `Ex. 22.7` | §22, p. 126 | `exercise_22_7` `exercise_22_7_factors` | `done` | Clebsch–Gordan via characters. TauCeti’s internal decomposition uses explicit highest vectors. Exercise 24.4 compares the coefficients by character inversion. |
+| `Ex. 22.7` | §22, p. 126 | `exercise_22_7` `exercise_22_7_factors` `exercise_22_7_character` `exercise_22_7_multiplicity` | `done` | Clebsch–Gordan via characters. The rank-one strings and Proposition 22.5B give the product. Coefficient inversion recovers the summands independently of TauCeti’s explicit internal decomposition. |
 | `Ex. 22.8` | §22, p. 126 | `exercise_22_8` | `done` | Uniqueness in Proposition 22.5A. |
 | `Theorem 23.1` | §23, p. 127 | `theorem_23_1` | `done` | Chevalley restriction surjectivity. Symmetric algebras via Killing duality and infinitesimal invariants. |
 | `Lemma 23.2` | §23, p. 128 | `lemma_23_2` | `done` | Center equals G-invariants. Test the generators of G using a pointwise cutoff for each exponential. A system of simple triples supplies Lie generators. |
@@ -608,7 +608,7 @@ Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(�
 | `Appendix Lemma 23` | §23, p. 133 | `appendix_23_lemma` | `done` | Irreducibility of affine space. |
 | `Appendix Corollary 23` | §23, p. 133 | `appendix_23_corollary` | `done` | Density of nonempty open sets. |
 | `Ex. 23.1` | §23, p. 134 | `exercise_23_1` | `done` | Rank-one trace polynomial. The normalization is half the trace of the square, giving h*² on the Cartan. |
-| `Ex. 23.2` | §23, p. 134 | `exercise_23_2` `exercise_23_2_lifts` | `done` | Rank-two invariants and lifts. Long node first. The two simple reflections act in fundamental coordinates. The rotation average gives explicit generators of degrees 2 and 3, 4 or 6. Under the Killing identification the filtered lifting theorem gives central preimages in those PBW degrees. |
+| `Ex. 23.2` | §23, p. 134 | `exercise_23_2` `exercise_23_2_lifts` `exercise_23_2_central` | `done` | Rank-two invariants and lifts. Long node first. The two simple reflections act in fundamental coordinates. The rotation average gives explicit generators of degrees 2 and 3, 4 or 6. Under the Killing identification the filtered lifting theorem gives central preimages in those PBW degrees. |
 | `Ex. 23.3` | §23, p. 134 | `proposition_23_2` | `done` | Singular vector under one integral pairing. The proposition retains m ≥ 0. Only the chosen pairing must be integral. |
 | `Ex. 23.4` | §23, p. 134 | `exercise_23_4` `exercise_23_4_scalar` | `done` | Casimir scalar via projection. The scalar is evaluated on the cyclic generator and extended by centrality. |
 | `Ex. 23.5` | §23, p. 134 | `exercise_23_5` | `done` | Span by powers of linear forms. The symmetric algebra statement applies to the space of linear forms. |
@@ -643,6 +643,31 @@ Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(�
 | `Ex. 24.11` | §24, p. 142 | `exercise_24_11` | `done` | A₂ product (1,1) by (1,2). Alternating multiset calculation, with the repeated summand retained. |
 | `Ex. 24.12` | §24, p. 142 | `exercise_24_12_example` `exercise_24_12_stable` `exercise_24_12_support` | `done` | Tensor support, stable multiplicities and A₂ example. The tensor arguments are ordered with the fixed shift first. The explicit A₂ list gives all summands with repetitions encoded by multiplicity. |
 | `Ex. 24.13` | §24, p. 142 | `exercise_24_13` | `done` | Stabilization near nδ. Bound every coordinate of every partition of γ. The conclusion holds for arbitrary γ. |
+
+### Weight diagrams for Exercises 21.2 and 22.5
+
+Each entry gives the multiplicity at that weight. The coordinates below are integer projections of the fundamental coordinates (a,b) used by `expand` in [Diagrams.lean](Humphreys/Ch6/Diagrams.lean). Empty positions carry multiplicity zero.
+
+**B₂, highest weight (1,1)**. With the short root first, plot (a+2b,a). The outer orbit has eight points of multiplicity one and the inner orbit has four of multiplicity two.
+
+```text
+  y     x = −3  −1   1   3
+  3              1   1
+  1          1   2   2   1
+ −1          1   2   2   1
+ −3              1   1
+```
+
+**A₂, highest weight (2,2)**. Plot (a,a+2b). The nineteen weights have total multiplicity 27. The zero weight has multiplicity three.
+
+```text
+  y     x = −4 −3 −2 −1  0  1  2  3  4
+  6                1     1     1
+  3             1     2     2     1
+  0          1     2     3     2     1
+ −3             1     2     2     1
+ −6                1     1     1
+```
 
 ## Formalized Pin Milestones
 
