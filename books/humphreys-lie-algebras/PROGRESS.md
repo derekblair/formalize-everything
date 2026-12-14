@@ -545,7 +545,7 @@ The contents (pp. x–xi) give §17 Universal enveloping algebras (§§17.1–5)
 
 The contents on p. xi list §20 Weights and maximal vectors, §21 Finite dimensional modules, §22 Multiplicity formula, §23 Characters and §24 Formulas of Weyl, Kostant, and Steinberg. Chapter VII starts on p. 145. The §23 appendix has two headed results. The §24 appendix (pp. 143–144) outlines an alternative Casimir proof without additional headed results. The chapter assumes a semisimple Lie algebra over an algebraically closed field of characteristic zero. Infinite-dimensional modules are allowed unless restricted.
 
-**38 headed results and 53 exercises. 59 done, 0 held, 32 open.**
+**38 headed results and 53 exercises. 61 done, 0 held, 30 open.**
 
 Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(−δ). The partition function P(ν) equals Humphreys’s p(−ν). Infinite character identities are stated coefficientwise.
 
@@ -574,7 +574,7 @@ Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(�
 | `Proposition 21.3` | §21, p. 114 | — | `open` | Saturation and orbit criterion. |
 | `Theorem 21.4` | §21, p. 115 | `theorem_21_4` | `done` | Generators for J(λ). Uses Harish-Chandra linkage over a Type 0 field. The relations are imposed for every simple negative root vector. |
 | `Lemma 21.4` | §21, p. 116 | `lemma_21_4` | `done` | Associative algebra commutator expansion. |
-| `Ex. 21.1` | §21, p. 116 | — | `open` | Simple transitivity via representations. |
+| `Ex. 21.1` | §21, p. 116 | `exercise_21_1` | `done` | Simple transitivity via representations. Assign distinct positive integers to the simple coroots. Weyl stability and the upper bound on weights force the top weight to be fixed. |
 | `Ex. 21.2` | §21, p. 116 | — | `open` | B₂ weight diagram. |
 | `Ex. 21.3` | §21, p. 116 | — | `open` | Zero weight criterion. |
 | `Ex. 21.4` | §21, p. 116 | `exercise_21_4` | `done` | Simple singular vectors in Z(λ). |
@@ -606,7 +606,7 @@ Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(�
 | `Lemma 23.3` | §23, p. 131 | `lemma_23_3` `lemma_23_3_translation` | `done` | Separation of distinct Weyl orbits. Translated coordinates identify ordinary and shifted orbits. |
 | `Appendix Lemma 23` | §23, p. 133 | `appendix_23_lemma` | `done` | Irreducibility of affine space. |
 | `Appendix Corollary 23` | §23, p. 133 | `appendix_23_corollary` | `done` | Density of nonempty open sets. |
-| `Ex. 23.1` | §23, p. 134 | — | `open` | Rank-one trace polynomial. |
+| `Ex. 23.1` | §23, p. 134 | `exercise_23_1` | `done` | Rank-one trace polynomial. The normalization is half the trace of the square, giving h*² on the Cartan. |
 | `Ex. 23.2` | §23, p. 134 | — | `open` | Rank-two invariants and lifts. |
 | `Ex. 23.3` | §23, p. 134 | `proposition_23_2` | `done` | Singular vector under one integral pairing. The proposition retains m ≥ 0. Only the chosen pairing must be integral. |
 | `Ex. 23.4` | §23, p. 134 | `exercise_23_4` `exercise_23_4_scalar` | `done` | Casimir scalar via projection. The scalar is evaluated on the cyclic generator and extended by centrality. |

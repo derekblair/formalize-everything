@@ -63,6 +63,11 @@ import Humphreys.Ch6.Singular
 import Humphreys.Ch6.Tensor
 import Humphreys.Ch6.Triangular
 import Humphreys.Ch6.Presentation
+import Humphreys.Ch6.Geometric
+import Humphreys.Ch6.Stable
+import Humphreys.Ch6.Fundamental
+import Humphreys.Ch6.Trace
+import Humphreys.Ch6.Transitivity
 import Humphreys.Ch7.ChevalleyBasis25_2
 import Humphreys.Ch7.SquareIdentity25_2c
 import Humphreys.Ch7.ChevalleyGroup25_5
@@ -79,6 +84,3 @@ import Humphreys.Ch7.BinomialBasis26_1
 Root module importing formalized targets from Humphreys's *Introduction to Lie Algebras and
 Representation Theory* (Springer GTM 9, 1972; 3rd printing, revised, 1980).
 -/
-import Humphreys.Ch6.Geometric
-import Humphreys.Ch6.Stable
-import Humphreys.Ch6.Fundamental
