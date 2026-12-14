@@ -17,7 +17,7 @@
 | Ch. IV — Isomorphism and Conjugacy Theorems (pp. 73–88) | §§14–16 | 19 / 0 / 0 / 19 | 21 / 0 / 0 / 21 | 40 / 0 / 0 / 40 | `Humphreys/Ch4/` (see declarations by section below) | Merged in PR #168. Exercise 15.1 closed by coordinator ruling 2026-12-14 with guard `¬ (ringChar F = 2 ∧ n = 2)`. |
 | Ch. V — Existence Theorem (pp. 89–106) | §§17–19 | 17 / 0 / 0 / 17 | 16 / 0 / 0 / 16 | 33 / 0 / 0 / 33 | `Humphreys/Ch5/` | Merged in PR #170. Exercise 19.6 closed by coordinator ruling 2026-12-14. |
 | Ch. VI — Representation Theory (pp. 107–144) | §§20–24 | 38 / 0 / 0 / 38 | 53 / 0 / 0 / 53 | 91 / 0 / 0 / 91 | `Humphreys/Ch6/` | Merged in PR #171. Exercise 24.2 closed by coordinator ruling 2026-12-14. |
-| Ch. VII — Chevalley Algebras and Groups (pp. 145–164) | §§25–27 | 19 / 0 / 0 / 19 | 4 / 0 / 20 / 24 | 23 / 0 / 20 / 43 | `Humphreys/Ch7/` | In progress. |
+| Ch. VII — Chevalley Algebras and Groups (pp. 145–164) | §§25–27 | 19 / 0 / 0 / 19 | 5 / 1 / 18 / 24 | 24 / 1 / 18 / 43 | `Humphreys/Ch7/` | In progress. |
 
 ## Chapter I — Basic Concepts (§§1–3, pp. 1–14)
 
@@ -808,7 +808,7 @@ The contents on pp. xi–xii give §25 Chevalley basis of L (25.1–5), §26 Kos
 | `Lemma 26.3C` | §26, p. 155 | `dividedPower_mul_dividedPower_sub_comm_mem_lowDegSpan` | `done` | Lower height commutator |
 | `Lemma 26.3D` | §26, p. 155 | `translate_polynomial` | `done` | Polynomial translation |
 | `Theorem 26.4` | §26, p. 156 | `kostantSubringBasis` | `done` | Integral PBW basis |
-| `Ex. 26.1` | §26, p. 157 | — | `open` | Compare the two rank one lattices |
+| `Ex. 26.1` | §26, p. 157 | `exercise_26_1_first` `exercise_26_1_counterexample` `exercise_26_1_guarded` | `held` | The two integral spans coincide for m = 0. For m > 0 the §22.2 rescaling uses the Killing dual f/4. Stability is tested on all root divided powers. Pending coordinator ruling. |
 | `Ex. 26.2` | §26, p. 157 | — | `open` | Integral multiplicity matrix and worked example |
 | `Lemma 27.1` | §27, p. 158 | `exists_intValued_mvPolynomial_sep` | `done` | Integral weight separation |
 | `Theorem 27.1` | §27, p. 158 | `weightSpace_inter_directSum_of_isKostantInvariant` `exists_isAdmissibleLattice` | `done` | Weight splitting and existence |
@@ -824,4 +824,4 @@ The contents on pp. xi–xii give §25 Chevalley basis of L (25.1–5), §26 Kos
 | `Ex. 27.7` | §27, p. 164 | — | `open` | Irreducibility below the characteristic |
 | `Ex. 27.8` | §27, p. 164 | — | `open` | Extremal bases and index |
 | `Ex. 27.9` | §27, p. 164 | — | `open` | Intermediate basis and factorial product |
-| `Ex. 27.10` | §27, p. 164 | — | `open` | Divisibility criterion and weight four |
+| `Ex. 27.10` | §27, p. 164 | `criterion` `four_classification` | `done` | Diagonal coordinates with positive generators (signs do not affect the span). Both divided-power divisibilities and all eight possibilities at weight four. |

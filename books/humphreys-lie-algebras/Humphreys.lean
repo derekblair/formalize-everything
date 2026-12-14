@@ -101,6 +101,7 @@ import Humphreys.Ch7.ClosedSubsetBasis26_3B
 import Humphreys.Ch7.BinomialBasis26_1
 import Humphreys.Ch7.RootStrings25
 import Humphreys.Ch7.Commutation26
+import Humphreys.Ch7.RankOneLattices
 
 /-!
 # J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory* (Springer GTM 9, 1972)
