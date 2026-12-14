@@ -34,6 +34,7 @@ import Humphreys.Ch5.Filtration17
 import Humphreys.Ch5.Relative17
 import Humphreys.Ch5.Polynomial17
 import Humphreys.Ch5.Generators18
+import Humphreys.Ch5.Words18
 import Humphreys.Ch5.Reductive19
 import Humphreys.Ch5.Cayley19
 import Humphreys.Ch5.Alternative19
