@@ -642,8 +642,7 @@ private theorem exists_intValuedBinomialBasis
 
 /-- **Bundled `ℤ`-basis form of Humphreys Lemma 26.1 (p. 152):**
 The binomial products `b ↦ ∏_{i : Fin ℓ} (T_i choose b_i)` form a free `ℤ`-module basis of
-`intValuedMvSubring K ℓ` (using the `TauCeti.mvBinomialPolynomialBasis` `.choose` pattern so no
-`def` carries a `sorry`). -/
+`intValuedMvSubring K ℓ` via the existence theorem above. -/
 noncomputable def intValuedBinomialBasis
     (K : Type u) [Field K] [CharZero K] (ℓ : ℕ) :
     Module.Basis (Fin ℓ → ℕ) ℤ (intValuedMvSubring K ℓ) :=
