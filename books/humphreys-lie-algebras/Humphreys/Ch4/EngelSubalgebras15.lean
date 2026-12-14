@@ -248,4 +248,36 @@ theorem lemma_15_4A [FiniteDimensional F L] [FiniteDimensional F L']
 
 end Sec15_4
 
+variable {R : Type*} [CommRing R]
+
+private theorem isCartanSubalgebra_map_of_equiv {L L' : Type*} [LieRing L] [LieAlgebra R L]
+    [LieRing L'] [LieAlgebra R L'] (φ : L ≃ₗ⁅R⁆ L') (H : LieSubalgebra R L)
+    (hH : H.IsCartanSubalgebra) : (H.map φ.toLieHom).IsCartanSubalgebra := by
+  refine ⟨(H.equivMapOfInjective φ.toLieHom φ.injective).nilpotent_iff_equiv_nilpotent.mp
+    hH.nilpotent, le_antisymm ?_ (LieSubalgebra.le_normalizer _)⟩
+  rintro y hy
+  obtain ⟨x, rfl⟩ := φ.surjective y
+  refine ⟨x, ?_, rfl⟩
+  change x ∈ H
+  rw [← hH.self_normalizing, LieSubalgebra.mem_normalizer_iff]
+  intro h hh
+  have hx := (LieSubalgebra.mem_normalizer_iff _ _).mp hy (φ h) ⟨h, hh, rfl⟩
+  obtain ⟨z, hz, he⟩ := hx
+  exact φ.injective (he.trans (φ.map_lie x h).symm) ▸ hz
+
+/-- A Lie equivalence carries Cartan subalgebras to Cartan subalgebras in both directions. -/
+theorem isCartanSubalgebra_map_equiv {L L' : Type*} [LieRing L] [LieAlgebra R L]
+    [LieRing L'] [LieAlgebra R L'] (φ : L ≃ₗ⁅R⁆ L') (H : LieSubalgebra R L) :
+    H.IsCartanSubalgebra ↔ (H.map φ.toLieHom).IsCartanSubalgebra := by
+  refine ⟨isCartanSubalgebra_map_of_equiv φ H, fun hH => ?_⟩
+  have heq : (H.map φ.toLieHom).map φ.symm.toLieHom = H := by
+    ext z
+    simp only [LieSubalgebra.mem_map, LieEquiv.coe_toLieHom]
+    constructor
+    · rintro ⟨_, ⟨x, hx, rfl⟩, rfl⟩
+      simpa using hx
+    · intro hz
+      exact ⟨φ z, ⟨z, hz, rfl⟩, φ.symm_apply_apply z⟩
+  exact heq ▸ isCartanSubalgebra_map_of_equiv φ.symm _ hH
+
 end HumphreysCh4

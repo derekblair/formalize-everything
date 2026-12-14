@@ -496,7 +496,7 @@ In §16.5, `HumphreysCh4.gradingAut_coroot_mem_elementaryAutGroup` and `Humphrey
 | `Ex. 16.3` | §16, p. 87 | *(open)* | `open` | Any closed asymmetric set of roots `Ψ` (`Ψ ∩ -Ψ = ∅`) is included in `Φ⁺(Δ)` for some base `Δ`. |
 | `Ex. 16.4` | §16, p. 87 | *(open)* | `open` | Simplification of the proof of Theorem 16.4 for `L = sl(2, F)` (`dim B = 2`, `B ∩ B' ≠ 0`, 1-step conjugacy). |
 | `Ex. 16.5` | §16, p. 87 | *(open)* | `open` | In semisimple `L`, every regular semisimple element lies in only finitely many Borel subalgebras (plus converse). |
-| `Ex. 16.6` | §16, pp. 87–88 | *(open)* | `open` | Parabolic subalgebras: self-normalizing; `(a)` `P(Δ')` is parabolic; `(b)` every parabolic containing `B(Δ)` is `P(Δ')`; `(c)` every parabolic is `E(L)`-conjugate to some `P(Δ')`. |
+| `Ex. 16.6` | §16, pp. 87–88 | `standardParabolic_classification` (parts a–b) | `open` | Parabolic subalgebras: self-normalizing; `(a)` `P(Δ')` is parabolic; `(b)` every parabolic containing `B(Δ)` is `P(Δ')`; `(c)` every parabolic is `E(L)`-conjugate to some `P(Δ')`. |
 | `Ex. 16.7` | §16, p. 88 | *(open)* | `open` | In `sl(2, F)`, explicit matrices of `w(c)` and `h(c)` in `(x, h, y)`, diagonal automorphisms are inner, and `Aut L = Int L = E(L)`. |
 | `Ex. 16.8` | §16, p. 88 | *(open)* | `open` | For semisimple `L`, the intersection of any two Borel subalgebras includes a CSA of `L` (via steps `(a)–(e)`). |
 
