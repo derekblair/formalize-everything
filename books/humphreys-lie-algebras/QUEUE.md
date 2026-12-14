@@ -1,5 +1,7 @@
 # Queue — Open Targets and Holds (`humphreys-lie-algebras`)
 
+**Book complete.** Chapters I–VII have 42, 76, 81, 40, 33, 91 and 43 blocks done respectively. **406 done, 0 held, 0 open.**
+
 Ticket: `derekblair/formalize-everything#69`.
 
 ## Current Milestone (`PIN-CHEVALLEY-GROUP-25-5`)
@@ -203,11 +205,11 @@ The chapter permits semisimple Lie algebras. For sl₂ × sl₂, `Pair.lean` con
 
 In `Minimum.lean`, `minimum_faithful` proves the Weyl product argument in fundamental coordinates when the zero weight is excluded and each fundamental module is faithful. The simple case satisfies these guards. The numerator strictly increases when a coordinate increases because the simple coroots occur among the positive coroots.
 
-## Ch. VII, Exercise 26.1 (§26, p. 157) — pending coordinator ruling
+## Ch. VII, Exercise 26.1 (§26, p. 157) — closed by coordinator ruling 2026-12-14
 
-At m = 0 both bases are the same singleton. The second lattice is invariant, contradicting the exercise. For positive m the Killing dual of e is f/4, so the basis on p. 119 has coordinates i! times the binomial coefficient divided by 4ⁱ relative to the monomial basis. For m = 1 or 2, raising from position 1 would require 4 to divide m. For m ≥ 3, the third divided lowering operator from the top would require 6 to divide 64. See `RankOneLattices.lean` for both obstructions and the invariant §7.2 lattice.
+The first assertion holds for all highest weights (`exercise_26_1_first`). The second fails at zero (`exercise_26_1_counterexample`) and holds for positive highest weight (`exercise_26_1_guarded`). At m = 0 both bases are the same singleton. The second lattice is invariant, contradicting the exercise. For positive m the Killing dual of e is f/4, so the basis on p. 119 has coordinates i! times the binomial coefficient divided by 4ⁱ relative to the monomial basis. For m = 1 or 2, raising from position 1 would require 4 to divide m. For m ≥ 3, the third divided lowering operator from the top would require 6 to divide 64. See `RankOneLattices.lean` for both obstructions and the invariant §7.2 lattice.
 
-## Remaining Chapters / Nodes of GTM 9
+## Completed Chapters / Nodes of GTM 9
 
 - **Chapter I (§§1–3, pp. 1–14):** Complete (`Humphreys/Ch1/`, merged in FE PR #165, `65f4fcdc`; 5 fidelity holds closed by coordinator ruling 2026-12-12) — **42 / 42 blocks `done` / 0 `held` / 0 `open`** (**8 / 8** main-text blocks = **14 / 14** lettered parts `done`; **34 / 34** exercises `done`, with `Ex. 1.8`, `1.9`, `1.10`, `3.8`, `3.9` closed via counterexample + guarded repair per ruling).
 - **Chapter II (§§4–8, pp. 15–41):** Complete (`Humphreys/Ch2/`, merged in FE PR #166, `c01ddd95`; 4 fidelity holds closed by coordinator ruling 2026-12-13) — **76 / 76 blocks `done` / 0 `held` / 0 `open`** (**33 / 33** main-text blocks = **54 / 54** lettered parts `done`; **43 / 43** exercises `done`, with `Ex. 6.5(b)`, `7.1`, `7.7(b)`, `8.11` closed via counterexample + guarded repair per ruling; **97 / 97** lettered items `done`).
@@ -215,4 +217,4 @@ At m = 0 both bases are the same singleton. The second lattice is invariant, con
 - **Chapter IV (§§14–16, pp. 73–88):** Merged in PR #168. **40 done, 0 held, 0 open** (19 headed results and 21 exercises). Exercise 15.1 closed by coordinator ruling 2026-12-14 with guard `¬ (ringChar F = 2 ∧ n = 2)`, counterexample and characteristic-zero specialization. The separate §16.5 semidirect product claim is proved in `ConjugacyTheorems16.lean`.
 - **Chapter V — Existence Theorem (§§17–19, pp. 89–106)** has 33 done, 0 held, 0 open (17 headed results and 16 exercises). Exercise 19.6 closed by coordinator ruling 2026-12-14.
 - **Chapter VI — Representation Theory (§§20–24, pp. 107–144)** has 91 done, 0 held, 0 open (38 headed results and 53 exercises). Exercise 24.2 closed by coordinator ruling 2026-12-14.
-- **Chapter VII — Chevalley Algebras and Groups (§§25–27, pp. 145–164)** has 42 / 1 / 0 / 43 (done / held / open / total). Exercise 26.1 awaits coordinator ruling on the zero-weight counterexample and guarded repair. See the source inventory in `PROGRESS.md` for #69.
+- **Chapter VII — Chevalley Algebras and Groups (§§25–27, pp. 145–164)** has 43 / 0 / 0 / 43 (done / held / open / total). Exercise 26.1 closed by coordinator ruling 2026-12-14. See the source inventory in `PROGRESS.md` for #69.
