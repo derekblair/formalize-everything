@@ -185,4 +185,47 @@ theorem root_expansion {i j : Fin 2} (h : i ≠ j) (t : K) (a b : ℕ) :
   rw [map_mul, map_pow, map_natCast, pow_add, mul_pow]
   ring
 
+/-- In fundamental-weight coordinates the full lattice is ℤ and the
+root lattice is 2ℤ. -/
+def weights (n : ℕ) : Submodule ℤ ℤ :=
+  Submodule.span ℤ (Set.range fun i : Fin (n+1) => (n : ℤ) - 2 * i.val)
+
+theorem weight_parity {n : ℕ} (hn : 0 < n) :
+    weights n = if Even n then Submodule.span ℤ {(2 : ℤ)} else ⊤ := by
+  have w (i : Fin (n+1)) : (n : ℤ) - 2 * i.val ∈ weights n :=
+    Submodule.subset_span (Set.mem_range_self i)
+  have a : (n : ℤ) ∈ weights n := by simpa using w 0
+  have d : (2 : ℤ) ∈ weights n := by
+    simpa using (weights n).sub_mem a (w ⟨1,by omega⟩)
+  split
+  · next he =>
+    apply le_antisymm
+    · apply Submodule.span_le.mpr
+      rintro _ ⟨i,rfl⟩
+      obtain ⟨m,hm⟩ := he
+      exact Submodule.mem_span_singleton.mpr ⟨(m : ℤ) - i.val,by dsimp only; rw [smul_eq_mul]; omega⟩
+    · exact Submodule.span_le.mpr (Set.singleton_subset_iff.mpr d)
+  · next he =>
+    obtain ⟨m,hm⟩ := Nat.not_even_iff_odd.mp he
+    have e : (1 : ℤ) ∈ weights n := by
+      have h := (weights n).sub_mem a ((weights n).smul_mem (m : ℤ) d)
+      rw [smul_eq_mul,show (n : ℤ) - m * 2 = 1 by omega] at h
+      exact h
+    exact top_unique fun z _ => by simpa [smul_eq_mul] using (weights n).smul_mem z e
+
+theorem groups {n : ℕ} (hn : 0 < n) :
+    (weights n = ⊤ → Nonempty (SL K ≃* ↥(rootGroup K n))) ∧
+    (weights n = Submodule.span ℤ {(2 : ℤ)} →
+      Nonempty ((SL K ⧸ Subgroup.center _) ≃* ↥(rootGroup K n))) := by
+  have ne : Submodule.span ℤ {(2 : ℤ)} ≠ ⊤ := by
+    intro h
+    have t : (1 : ℤ) ∈ Submodule.span ℤ {(2 : ℤ)} := by rw [h]; trivial
+    obtain ⟨z,hz⟩ := Submodule.mem_span_singleton.mp t
+    rw [smul_eq_mul] at hz
+    omega
+  rw [weight_parity hn]
+  split
+  · next he => exact ⟨fun h => (ne h).elim,fun _ => ⟨adjoint hn he⟩⟩
+  · next he => exact ⟨fun _ => ⟨universal (Nat.not_even_iff_odd.mp he)⟩,fun h => (ne h.symm).elim⟩
+
 end HumphreysCh7.Binary

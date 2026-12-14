@@ -90,6 +90,72 @@ theorem multiplicity_matrix (hx : TauCeti.IsChevalleySystem ω x)
     rw [hw', map_smul, map_smul, ← h, smul_comm]
     simp [hN]
 
+
+open TauCeti.Associative
+
+noncomputable local instance : Algebra ℚ (UniversalEnvelopingAlgebra K L) :=
+  Algebra.compHom _ (algebraMap ℚ K)
+
+/-- Each pair specifies a root (of either sign) and its divided exponent. -/
+noncomputable def word (x : Weight K H L → L) (l : List (Weight K H L × ℕ)) :=
+  (l.map fun p => dividedPower p.2 (UniversalEnvelopingAlgebra.ι K (x p.1))).prod
+
+def shift (l : List (Weight K H L × ℕ)) : H → K :=
+  (l.map fun p => p.2 • (p.1 : H → K)).sum
+
+theorem word_mem (hx : TauCeti.IsChevalleySystem ω x) (l : List (Weight K H L × ℕ)) :
+    word x l ∈ S := by
+  refine Subring.list_prod_mem _ fun y hy => ?_
+  obtain ⟨p,_,rfl⟩ := List.mem_map.mp hy
+  exact GapA.dividedPower_weight_mem_rootSubring hx _ _
+
+theorem word_shift (hx : TauCeti.IsChevalleySystem ω x) (l : List (Weight K H L × ℕ))
+    (μ : H → K) {v : V} (hv : v ∈ weightSpace V μ) :
+    ρ (word x l) v ∈ weightSpace V (μ + shift l) := by
+  induction l with
+  | nil => simpa [word,shift] using hv
+  | cons p l ih =>
+    have power (k : ℕ) :
+        (ρ (UniversalEnvelopingAlgebra.ι K (x p.1)) ^ k) (ρ (word x l) v) ∈
+        weightSpace V (μ + shift l + k • (p.1 : H → K)) := by
+      induction k with
+      | zero => simpa using ih
+      | succ k hk =>
+        rw [pow_succ',mul_apply_eq_comp,representation_ι_apply]
+        rw [← TauCeti.genWeightSpace_eq_weightSpace] at hk ⊢
+        have a := LieAlgebra.lie_mem_genWeightSpace_of_mem_genWeightSpace
+          (hx.toIsSl2System.mem_rootSpace p.1) hk
+        rw [succ_nsmul,← add_assoc,add_comm _ (p.1 : H → K)]
+        exact a
+    have e : word x (p::l) = dividedPower p.2 (UniversalEnvelopingAlgebra.ι K (x p.1)) *
+        word x l := rfl
+    have d : shift (p::l) = p.2 • (p.1 : H → K) + shift l := by simp [shift]
+    rw [e,d,add_comm _ (shift l),← add_assoc,map_mul,mul_apply_eq_comp,dividedPower_def,
+      Algebra.smul_def ((p.2.factorial : ℚ)⁻¹) _,map_mul,map_pow,mul_apply_eq_comp]
+    change ρ (algebraMap K _ (algebraMap ℚ K (p.2.factorial : ℚ)⁻¹)) _ ∈ _
+    rw [AlgHom.commutes,Algebra.algebraMap_eq_smul_one,LinearMap.smul_apply,one_apply_eq_self]
+    exact (weightSpace V _).toSubmodule.smul_mem _ (power p.2)
+
+/-- In particular this covers e_C f_A whenever the two root sums agree.
+The proof uses the integral top line of the minimal lattice, so it does
+not require the spanning or separation tests for the rank formula. -/
+theorem integral_word [IsIrreducible K L V] (hx : TauCeti.IsChevalleySystem ω x)
+    (b : (LieAlgebra.IsKilling.rootSystem H).Base) {lam : Dual K H} {v : V}
+    (hv : TauCeti.IsHighestWeightVector b lam v)
+    (l : List (Weight K H L × ℕ)) (h : shift l = 0) :
+    ∃ n : ℤ, ρ (word x l) v = n • v := by
+  have hw : v ∈ weightSpace V (lam : H → K) := by
+    rw [← TauCeti.genWeightSpace_eq_weightSpace]
+    exact hv.mem_genWeightSpace
+  have e := word_shift hx l _ hw
+  rw [h,add_zero] at e
+  have top := (isAdmissibleLattice_minAdmissibleLattice hx b hv).2.2
+  have hm : ρ (word x l) v ∈ Submodule.span ℤ {v} := by
+    rw [← top]
+    exact ⟨Subring.apply_mem_orbitOfRep _ _ _ (word_mem hx l) (Set.mem_singleton v),e⟩
+  obtain ⟨n,hn⟩ := Submodule.mem_span_singleton.mp hm
+  exact ⟨n,hn.symm⟩
+
 namespace A2
 open Matrix
 private abbrev E (i j : Fin 3) := single i j (1 : ℤ)

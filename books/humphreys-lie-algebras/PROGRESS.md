@@ -789,7 +789,7 @@ The contents on pp. xi–xii give §25 Chevalley basis of L (25.1–5), §26 Kos
 | `Proposition 25.5` | §25, p. 149 | `adDividedPower_mem_chevalleyLieLattice` | `done` | Adjoint divided powers preserve the integral form. |
 | `Ex. 25.1` | §25, p. 150 | `RootPairing.InvariantForm.chainTopCoeff_mul_apply_root_self_eq` | `done` | Rank two proof via the five cases of `chainCoeff_cases_of_root_add_mem` at the pin. |
 | `Ex. 25.2` | §25, p. 150 | `normalize_classical` | `done` | Uniform square equation on the nonzero root lines, with the simple coroots of Exercise 14.7. Assumes the §1.2 eigenvectors as input, without tabulating matrix scalars by type. |
-| `Ex. 25.3` | §25, p. 150 | `string_symmetry` | `done` | String symmetry via structure constants for genuine root sums. For independent roots with no sum both forward lengths vanish. |
+| `Ex. 25.3` | §25, p. 150 | `all_strings` `string_symmetry` | `done` | Structure constants for genuine root sums, zero forward lengths for absent sums and explicit endpoints for opposite roots. |
 | `Ex. 25.4` | §25, p. 150 | `simply_laced_sign` | `done` | Simply laced signs |
 | `Ex. 25.5` | §25, p. 150 | `integral_form_independent` | `done` | Integral form independence for fixed Cartan via the Serre presentation and conjugacy of involutions. |
 | `Ex. 25.6` | §25, p. 150 | `BTwo.signs` | `done` | All fourteen equations and four opposite brackets in the integral symplectic model B₂ = C₂. |
@@ -809,7 +809,7 @@ The contents on pp. xi–xii give §25 Chevalley basis of L (25.1–5), §26 Kos
 | `Lemma 26.3D` | §26, p. 155 | `translate_polynomial` | `done` | Polynomial translation |
 | `Theorem 26.4` | §26, p. 156 | `kostantSubringBasis` | `done` | Integral PBW basis |
 | `Ex. 26.1` | §26, p. 157 | `exercise_26_1_first` `exercise_26_1_counterexample` `exercise_26_1_guarded` | `held` | The two integral spans coincide for m = 0. For m > 0 the §22.2 rescaling uses the Killing dual f/4. Stability is tested on all root divided powers. Pending coordinator ruling. |
-| `Ex. 26.2` | §26, p. 157 | `multiplicity_matrix` `A2.zero_weight` | `done` | In the simple quotient using the primitive top line from §27.1. Inputs are the Kostant elements, PBW spanning, weight shifts and separation of Exercise 20.9. No automatic enumeration of PBW words. Adjoint A₂ at zero has matrix [[1,1],[-1,2]] of rank two. |
+| `Ex. 26.2` | §26, p. 157 | `integral_word` `word_shift` `multiplicity_matrix` `A2.zero_weight` | `done` | In the simple quotient using the primitive top line from §27.1. The weight shift and integrality of every balanced word are proved directly. The rank formula takes PBW spanning and the separation test from Exercise 20.9 as inputs. No automatic enumeration of PBW words. Adjoint A₂ at zero has matrix [[1,1],[-1,2]] of rank two. |
 | `Lemma 27.1` | §27, p. 158 | `exists_intValued_mvPolynomial_sep` | `done` | Integral weight separation |
 | `Theorem 27.1` | §27, p. 158 | `weightSpace_inter_directSum_of_isKostantInvariant` `exists_isAdmissibleLattice` | `done` | Weight splitting and existence |
 | `Lemma 27.2` | §27, p. 159 | `ad_dividedPower_apply_uea` | `done` | Adjoint divided power expansion |
@@ -820,7 +820,7 @@ The contents on pp. xi–xii give §25 Chevalley basis of L (25.1–5), §26 Kos
 | `Ex. 27.3` | §27, p. 163 | `tensor_admissible` `stabilizer_stable` | `done` | Tensor lattice and alternative stabilizer proof |
 | `Ex. 27.4` | §27, p. 163 | `stabilizer_parity` | `done` | Monomial lattice in Chevalley coordinates, n positive by the faithfulness convention on p. 159. |
 | `Ex. 27.5` | §27, p. 163 | `rank_one_base_change` | `done` | Actual Lie equivalence induced by inclusion. Takes the rank-one decomposition of Proposition 27.2 as input, including integrality of the weight 2 on the toral part. |
-| `Ex. 27.6` | §27, p. 164 | `Binary.universal` `Binary.adjoint` `Binary.root_expansion` | `done` | Monomial lattice model for positive highest weight. Parity distinguishes the weight lattices. Other lattice choices would use §27.5(1), stated without proof in the book. |
+| `Ex. 27.6` | §27, p. 164 | `Binary.groups` `Binary.universal` `Binary.adjoint` `Binary.root_expansion` | `done` | Monomial lattice model for positive highest weight. Parity distinguishes the weight lattices. Other lattice choices would use §27.5(1), stated without proof in the book. |
 | `Ex. 27.7` | §27, p. 164 | `irreducible_below` | `done` | Standard monomial model over any field with n below the characteristic. |
 | `Ex. 27.8` | §27, p. 164 | `extremes` `diagonal_basis` `ordinary_action` `minimal_index` | `done` | Monomial realization. Extremal lattices bounded by divided powers and Cartan binomials, with respective coordinates binomial and one. Index computed in the free abelian group on the monomial basis. |
 | `Ex. 27.9` | §27, p. 164 | `intermediate_basis` `edge_coefficients` `intermediate` | `done` | Reflection and factorial product proved by `intermediate` and `edge_coefficients` for positive diagonal generators. Cartan binomials extract the coordinates of an arbitrary normalized lattice. Signs are absorbed into the choice of generators. |

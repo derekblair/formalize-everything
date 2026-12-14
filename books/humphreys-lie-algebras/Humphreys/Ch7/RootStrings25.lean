@@ -134,4 +134,39 @@ theorem simply_laced_sign (hx : IsChevalleySystem ω x)
   have hz : LieModule.chainBotCoeff α β = 0 := (rootSystem_chainCoeffs_eq hi).2.symm.trans he
   simpa [hz] using hx.intStructureConstant_eq_natCast_or_eq_neg_natCast α β γ ha hb hg h
 
+
+/-- Exercise 25.3 including opposite roots and missing sums. For opposite
+roots the Lie weight string passes through the zero weight. -/
+theorem all_strings (hx : IsChevalleySystem ω x)
+    (α β : Weight K H L) (ha : α.IsNonZero) (hb : β.IsNonZero) :
+    ((LieModule.chainTopCoeff α β * (LieModule.chainBotCoeff α β + 1) : ℕ) : K) /
+      invForm (β : Module.Dual K H) (β : Module.Dual K H) =
+    ((LieModule.chainTopCoeff β α * (LieModule.chainBotCoeff β α + 1) : ℕ) : K) /
+      invForm (α : Module.Dual K H) (α : Module.Dual K H) := by
+  by_cases he : (α : H → K) + β = 0
+  · have eq : β = -α := Weight.ext fun y => congrFun (eq_neg_of_add_eq_zero_right he) y
+    subst β
+    cases subsingleton_or_nontrivial L
+    · exact IsEmpty.elim inferInstance α
+    have ends (γ : Weight K H L) (hg : γ.IsNonZero) :
+        LieModule.chainTopCoeff γ (-γ) = 2 ∧ LieModule.chainBotCoeff γ (-γ) = 0 := by
+      have e : ((-γ : Weight K H L) : H → K) = (-1 : ℤ) • (γ : H → K) +
+          (0 : Weight K H L) := by simp
+      have t := chainTopCoeff_of_eq_zsmul_add γ 0 hg (-γ) (-1) e
+      have s := chainBotCoeff_of_eq_zsmul_add γ 0 hg (-γ) (-1) e
+      rw [chainTopCoeff_zero_right γ hg] at t
+      rw [chainBotCoeff_zero_right γ hg] at s
+      omega
+    have e := ends (-α) hb
+    rw [neg_neg] at e
+    rw [(ends α ha).1,(ends α ha).2,e.1,e.2,Weight.toLinear_neg,map_neg,
+      map_neg,LinearMap.neg_apply,neg_neg]
+  by_cases h : genWeightSpace L ((α : H → K) + (β : H → K)) = ⊥
+  · have zero (i j : Weight K H L) (hij : genWeightSpace L ((i : H → K) + (j : H → K)) = ⊥) :
+        LieModule.chainTopCoeff i j = 0 := by
+      by_contra hn
+      apply genWeightSpace_nsmul_add_ne_bot_of_le (i : H → K) j (Nat.one_le_iff_ne_zero.mpr hn)
+      rwa [one_smul]
+    simp [zero α β h, zero β α (by rwa [add_comm])]
+  exact string_symmetry hx α β ⟨_,h⟩ ha hb he rfl
 end HumphreysCh7
