@@ -50,8 +50,12 @@ import Humphreys.Ch5.Alternative19
 import Humphreys.Ch5.ShortRoots19
 import Humphreys.Ch5.Details19
 import Humphreys.Ch6.HighestWeights
+import Humphreys.Ch6.Cyclic
 import Humphreys.Ch6.Commutators
 import Humphreys.Ch6.Characters
+import Humphreys.Ch6.CharacterBasis
+import Humphreys.Ch6.LinkedWeights
+import Humphreys.Ch6.AffineSpace
 import Humphreys.Ch6.Formulas
 import Humphreys.Ch7.ChevalleyBasis25_2
 import Humphreys.Ch7.SquareIdentity25_2c

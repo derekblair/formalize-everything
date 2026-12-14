@@ -1,3 +1,4 @@
+import TauCeti.Algebra.Lie.HighestWeight.Weyl.Inversion
 import TauCeti.Algebra.Lie.InvariantForm.Basic
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Powers
 import TauCeti.Algebra.Lie.HighestWeight.Freudenthal
@@ -38,5 +39,29 @@ alias exercise_23_4_scalar := TauCeti.casimirScalar_def
 alias exercise_23_5 := TauCeti.SymmetricAlgebra.span_range_ι_pow_eq_top
 alias exercise_23_8 := TauCeti.polynomial_eq_zero_of_dominantIntegral
 alias exercise_23_8_extension := TauCeti.hcProjection_mem_dotInvariants
+
+open TauCeti LieAlgebra Module
+
+/-- Exercise 22.8. Multiplication by Δ followed by reading a dominant
+coefficient recovers the corresponding coordinate of any finite expansion. -/
+theorem exercise_22_8 {K L : Type*} [Field K] [CharZero K] [IsAlgClosed K]
+    [LieRing L] [LieAlgebra K L] [IsKilling K L] [FiniteDimensional K L]
+    {H : LieSubalgebra K L} [H.IsCartanSubalgebra] (b : (IsKilling.rootSystem H).Base) :
+    LinearIndependent ℤ (irreducibleFormalCharacter b) := by
+  classical
+  rw [linearIndependent_iff']
+  intro s c h μ hμ
+  let read : AddMonoidAlgebra ℤ (Dual K H) →+ ℤ :=
+    { toFun := fun x => (x * weylDenominator (IsKilling.rootSystem H) b).coeff μ.val
+      map_zero' := by simp
+      map_add' := by intros; simp [add_mul] }
+  have hr (ν : {l : Dual K H // IsDominantIntegral b l}) :
+      read (irreducibleFormalCharacter b ν) = if ν = μ then 1 else 0 := by
+    change (_ * _ : AddMonoidAlgebra ℤ (Dual K H)).coeff μ.val = _
+    rw [coeff_irreducibleFormalCharacter_mul_weylDenominator_of_isDominantIntegral b ν μ.property]
+    simp [Subtype.ext_iff]
+  have hh := congrArg read h
+  simp only [map_sum, map_zsmul, hr, map_zero] at hh
+  simpa [hμ] using hh
 
 end HumphreysCh6
