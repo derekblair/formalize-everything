@@ -14,7 +14,7 @@
 | Ch. I — Basic Concepts (pp. 1–14) | §§1–3 | 8 / 0 / 0 / 8 (14 / 14 lettered parts) | 34 / 0 / 0 / 34 | 42 / 0 / 0 / 42 (48 / 0 / 0 / 48 lettered items) | `Humphreys/Ch1/Definitions1.lean`, `Humphreys/Ch1/Exercises1.lean`, `Humphreys/Ch1/IdealsAndHomomorphisms2.lean`, `Humphreys/Ch1/SolvableNilpotent3.lean` | Merged in PR #165 (`65f4fcdc`); 5 fidelity holds closed by coordinator ruling 2026-12-12 |
 | Ch. II — Semisimple Lie Algebras (pp. 15–41) | §§4–8 | 33 / 0 / 0 / 33 (54 / 54 lettered parts) | 43 / 0 / 0 / 43 | 76 / 0 / 0 / 76 (97 / 0 / 0 / 97 lettered items) | `Humphreys/Ch2/LieAndCartan4.lean`, `Humphreys/Ch2/KillingForm5.lean`, `Humphreys/Ch2/CompleteReducibility6.lean`, `Humphreys/Ch2/Sl2Representations7.lean`, `Humphreys/Ch2/RootSpaceDecomposition8.lean`, `Humphreys/Ch2/Exercises8.lean` | Merged in PR #166 (`c01ddd95`); 4 fidelity holds closed by coordinator ruling 2026-12-13 |
 | Ch. III — Root Systems (pp. 42–72) | §§9–13 | 30 / 0 / 0 / 30 (34 / 34 lettered parts) | 51 / 0 / 0 / 51 | 81 / 0 / 0 / 81 (85 / 0 / 0 / 85 lettered items) | `Humphreys/Ch3/Axiomatics9.lean`, `Humphreys/Ch3/Exercises9.lean`, `Humphreys/Ch3/SimpleRootsWeyl10.lean`, `Humphreys/Ch3/Exercises10.lean`, `Humphreys/Ch3/Classification11.lean`, `Humphreys/Ch3/Classical12.lean`, `Humphreys/Ch3/Constructions12.lean`, `Humphreys/Ch3/Automorphisms12.lean`, `Humphreys/Ch3/Exercises12.lean`, `Humphreys/Ch3/Weights13.lean`, `Humphreys/Ch3/Exercises13.lean` | Merged in PR #167 (`2c0107f8`); sole fidelity hold (`Ex. 13.5`) closed by coordinator ruling 2026-12-13 |
-| Ch. IV — Isomorphism and Conjugacy Theorems (pp. 73–88) | §§14–16 | 19 / 0 / 0 / 19 | 20 / 1 / 0 / 21 | 39 / 1 / 0 / 40 | `Humphreys/Ch4/` (see declarations by section below) | Draft PR #168 covers §§14–16, including the §16.5 decomposition. Exercise 15.1 has a counterexample and guarded repair. |
+| Ch. IV — Isomorphism and Conjugacy Theorems (pp. 73–88) | §§14–16 | 19 / 0 / 0 / 19 | 21 / 0 / 0 / 21 | 40 / 0 / 0 / 40 | `Humphreys/Ch4/` (see declarations by section below) | Merged in PR #168. Exercise 15.1 closed by coordinator ruling 2026-12-14 with guard `¬ (ringChar F = 2 ∧ n = 2)`. |
 
 ## Chapter I — Basic Concepts (§§1–3, pp. 1–14)
 
@@ -417,8 +417,8 @@
   - **§16 (pp. 81–88):** $\mathsf{F}$ is algebraically closed of characteristic $0$, and $L$ is an arbitrary finite-dimensional Lie algebra over $\mathsf{F}$ (semisimple where specified).
 - **Node counts (enumerated against `humphreys-uci.pdf`, 3rd printing revised 1980, PDF pp. 85–100 = printed pp. 73–88):**
   - **Main-text headed results:** **19 done, 0 held, 0 open** out of 19 blocks (5 in §14, 7 in §15, 7 in §16).
-  - **Exercises:** **20 done, 1 held, 0 open** out of 21 (7 in §14, 6 in §15, 8 in §16). The held item is Exercise 15.1.
-  - **Combined:** **39 done, 1 held, 0 open** out of 40 blocks. The additional §16.5 semidirect product claim is proved separately.
+  - **Exercises:** **21 done, 0 held, 0 open** out of 21 (7 in §14, 6 in §15, 8 in §16).
+  - **Combined:** **40 done, 0 held, 0 open** out of 40 blocks. The additional §16.5 semidirect product claim is proved separately.
 
 ### §14 Isomorphism Theorem (pp. 73–78)
 
@@ -462,7 +462,7 @@
 
 | Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
 |---|---|---|---|---|
-| `Ex. 15.1` | §15, p. 81 | `HumphreysCh4.exercise_15_1_counterexample_charTwo`, `HumphreysCh4.exercise_15_1_repaired`, `HumphreysCh4.exercise_15_1_charZero` | `held` | **Fidelity hold (`QUEUE.md`), pending coordinator ruling.** Under §15's standing arbitrary-characteristic convention the printed claim fails for `sl(2, F)`, `char F = 2`: `s = 0` is semisimple and regular (`sl(2, F)` is nilpotent there, so `L_0(ad 0) = L` is a CSA) but its eigenvalues `0, 0` are not distinct and `minpoly ≠ charpoly` (kernel-proved over `AlgebraicClosure (ZMod 2)`). Repaired theorem proved under the sharp guard `¬ (char F = 2 ∧ n = 2)` and under `char F = 0`. Caveat: Humphreys defines "regular semisimple" only for semisimple `L`, `char F = 0` (p. 80); the hold uses `IsRegularElem` (`L_0(ad s)` is a CSA). |
+| `Ex. 15.1` | §15, p. 81 | `HumphreysCh4.exercise_15_1_counterexample_charTwo`, `HumphreysCh4.exercise_15_1_repaired`, `HumphreysCh4.exercise_15_1_charZero` | `done` | **Fidelity hold closed by coordinator ruling 2026-12-14.** Under §15's standing arbitrary-characteristic convention the printed claim fails for `sl(2, F)`, `char F = 2`: `s = 0` is semisimple and regular (`sl(2, F)` is nilpotent there, so `L_0(ad 0) = L` is a CSA) but its eigenvalues `0, 0` are not distinct and `minpoly ≠ charpoly` (kernel-proved over `AlgebraicClosure (ZMod 2)`). Repaired theorem proved under the sharp guard `¬ (char F = 2 ∧ n = 2)` and under `char F = 0`. Caveat: Humphreys defines "regular semisimple" only for semisimple `L`, `char F = 0` (p. 80); the hold uses `IsRegularElem` (`L_0(ad s)` is a CSA). |
 | `Ex. 15.2` | §15, p. 81 | `HumphreysCh4.exercise_15_2` | `done` | Literal (as an iff): an Engel subalgebra `L_0(ad x)` of semisimple `L` is solvable ⟺ it is a CSA. |
 | `Ex. 15.3` | §15, p. 81 | `HumphreysCh4.exercise_15_3` | `done` | Literal: semisimple `x` is regular ⟺ `∃!` CSA containing `x`. |
 | `Ex. 15.4` | §15, p. 81 | `HumphreysCh4.exercise_15_4` | `done` | Literal: every CSA (any field) is maximal nilpotent; converse refuted over every field by the 1-dimensional ideal of the nonabelian 2-dimensional algebra. |
