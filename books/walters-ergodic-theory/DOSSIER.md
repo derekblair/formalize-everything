@@ -10,12 +10,12 @@ GitHub default branches sampled 14 December. Dates are UTC head committer times.
 
 | Key | Repository and branch | Revision | UTC |
 |---|---|---|---|
-| M | [leanprover-community/mathlib4](https://github.com/leanprover-community/mathlib4/tree/611130ad06ebe04d7560638626983a5a8a1f5511) · master |  | 2026-12-14T14:13:14Z |
-| A | [facebookresearch/atlas-lean](https://github.com/facebookresearch/atlas-lean/tree/687b1d3b45dba9b2285840a00f2c387ebf94c2e0) · main |  | 2026-12-14T15:12:40Z |
-| R | [rwst/lean-code](https://github.com/rwst/lean-code/tree/a58c1a4348607997c806bb619a392954c693a358) · main |  | 2026-10-23T15:37:38Z |
-| B | [mseri/bet](https://github.com/mseri/bet/tree/fb9abd4d030302299314f40b5816c87ccc1e737d) · main |  | 2026-12-11T15:42:08Z |
-| E | [marcmorningstar/lean4-ergodic-theory](https://github.com/marcmorningstar/lean4-ergodic-theory/tree/ae16fa3851e3ff46b64d05e3a2639662ece39863) · main |  | 2026-12-01T09:47:35Z |
-| F | [prove2me/formalpedia](https://github.com/prove2me/formalpedia/tree/4734b79fd81f40118e7bcbbe64c9451668554304) · main |  | 2026-12-14T14:03:34Z |
+| M | [leanprover-community/mathlib4](https://github.com/leanprover-community/mathlib4/tree/611130ad06ebe04d7560638626983a5a8a1f5511) · master | `611130ad06ebe04d7560638626983a5a8a1f5511` | 2026-12-14T14:13:14Z |
+| A | [facebookresearch/atlas-lean](https://github.com/facebookresearch/atlas-lean/tree/687b1d3b45dba9b2285840a00f2c387ebf94c2e0) · main | `687b1d3b45dba9b2285840a00f2c387ebf94c2e0` | 2026-12-14T15:12:40Z |
+| R | [rwst/lean-code](https://github.com/rwst/lean-code/tree/a58c1a4348607997c806bb619a392954c693a358) · main | `a58c1a4348607997c806bb619a392954c693a358` | 2026-10-23T15:37:38Z |
+| B | [mseri/bet](https://github.com/mseri/bet/tree/fb9abd4d030302299314f40b5816c87ccc1e737d) · main | `fb9abd4d030302299314f40b5816c87ccc1e737d` | 2026-12-11T15:42:08Z |
+| E | [marcmorningstar/lean4-ergodic-theory](https://github.com/marcmorningstar/lean4-ergodic-theory/tree/ae16fa3851e3ff46b64d05e3a2639662ece39863) · main | `ae16fa3851e3ff46b64d05e3a2639662ece39863` | 2026-12-01T09:47:35Z |
+| F | [prove2me/formalpedia](https://github.com/prove2me/formalpedia/tree/4734b79fd81f40118e7bcbbe64c9451668554304) · main | `4734b79fd81f40118e7bcbbe64c9451668554304` | 2026-12-14T14:03:34Z |
 
 **M · upstream.** [PR 34031](https://github.com/leanprover-community/mathlib4/pull/34031) closed 5 November at 10:45:20 UTC with a Bors merge title and null GitHub `merged_at`. The [landed commit](https://github.com/leanprover-community/mathlib4/commit/994fb8edc8fe317229965ae18d488144e3fab7e3) at 10:35:38 and current `Mathlib/Dynamics/BirkhoffSum/Maximal.lean` settle inclusion. Lines 228, 236 and 258 give the positive-supremum integral and maximal bounds. A maximal inequality alone gives no identification of the pointwise limit. A second upstream win is `Mathlib/Dynamics/Ergodic/EmpiricalMeasure.lean` lines 111 and 144, invariant probability existence including a compact forward-invariant set variant.
 
