@@ -197,6 +197,12 @@ The assertion is in the prose preceding the headed Lemma 16.1 on lifting element
 - In `ShortRoots19.lean`, `frame_bijective` and `exercise_19_6_repaired` verify the replacement basis (−r(c₁−c₂)/2, −c₃, −c₄, −c₅, c₆, c₇, c₈). TauCeti's linear equivalence parametrizes every derivation uniquely by a trace-zero matrix and two vectors. The proof computes its complete action in these coordinates. The two cross-product blocks give the short-root matrices and their negative transposes. `cayley_structure` proves simplicity, dimension 14 and irreducibility on the trace-zero space.
 - `printed_coordinates` verifies the original basis of the commutator space. `cayley_type` gives the actual based Cartan matrix with the short simple root first, written `CartanMatrix.G₂ᵀ`. The sign change in `cayley_mul` converts the multiplication convention on p. 105 and is independent of the basis correction above.
 
+## Ch. VI, Exercise 24.2 (§24, p. 141) — pending coordinator ruling
+
+The chapter permits semisimple Lie algebras. For sl₂ × sl₂, `Pair.lean` constructs a faithful irreducible action on 2×2 matrices by (a,b)·X = aX − Xb. It proves that a least faithful simple degree exists and that both Cartan eigenvalues at a highest vector must be nonzero in any finite-dimensional faithful simple module. Neither fundamental weight satisfies this requirement.
+
+In `Minimum.lean`, `minimum_faithful` proves the Weyl product argument in fundamental coordinates when the zero weight is excluded and each fundamental module is faithful. The simple case satisfies these guards. The numerator strictly increases when a coordinate increases because the simple coroots occur among the positive coroots.
+
 ## Remaining Chapters / Nodes of GTM 9
 
 - **Chapter I (§§1–3, pp. 1–14):** Complete (`Humphreys/Ch1/`, merged in FE PR #165, `65f4fcdc`; 5 fidelity holds closed by coordinator ruling 2026-12-12) — **42 / 42 blocks `done` / 0 `held` / 0 `open`** (**8 / 8** main-text blocks = **14 / 14** lettered parts `done`; **34 / 34** exercises `done`, with `Ex. 1.8`, `1.9`, `1.10`, `3.8`, `3.9` closed via counterexample + guarded repair per ruling).
@@ -204,5 +210,5 @@ The assertion is in the prose preceding the headed Lemma 16.1 on lifting element
 - **Chapter III (§§9–13, pp. 42–72):** Complete (`Humphreys/Ch3/`, merged in FE PR #167, `2c0107f8`; sole fidelity hold `Ex. 13.5` closed by coordinator ruling 2026-12-13) — **81 / 81 blocks `done` / 0 `held` / 0 `open`** (**30 / 30** main-text blocks = **34 / 34** lettered parts `done`; **51 / 51** exercises `done`, with `Ex. 13.5` closed via `G₂ × G₂` counterexample + guarded repair under `R.IsIrreducible` per ruling; **85 / 85** lettered items `done`).
 - **Chapter IV (§§14–16, pp. 73–88):** Merged in PR #168. **40 done, 0 held, 0 open** (19 headed results and 21 exercises). Exercise 15.1 closed by coordinator ruling 2026-12-14 with guard `¬ (ringChar F = 2 ∧ n = 2)`, counterexample and characteristic-zero specialization. The separate §16.5 semidirect product claim is proved in `ConjugacyTheorems16.lean`.
 - **Chapter V — Existence Theorem (§§17–19, pp. 89–106)** has 33 done, 0 held, 0 open (17 headed results and 16 exercises). Exercise 19.6 closed by coordinator ruling 2026-12-14.
-- **Chapter VI — Representation Theory (§§20–24, pp. 107–144)** has 89 done, 1 held, 1 open (38 headed results and 53 exercises).
+- **Chapter VI — Representation Theory (§§20–24, pp. 107–144)** has 90 done, 1 held, 0 open (38 headed results and 53 exercises).
 - **Remaining chapters/nodes of GTM 9 (Ch. VII outside landed Ch. VII §§25.1–27.3 pin milestones):** Open; tracked on `derekblair/formalize-everything#69`.

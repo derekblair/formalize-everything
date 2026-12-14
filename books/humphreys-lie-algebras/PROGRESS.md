@@ -15,7 +15,8 @@
 | Ch. II — Semisimple Lie Algebras (pp. 15–41) | §§4–8 | 33 / 0 / 0 / 33 (54 / 54 lettered parts) | 43 / 0 / 0 / 43 | 76 / 0 / 0 / 76 (97 / 0 / 0 / 97 lettered items) | `Humphreys/Ch2/LieAndCartan4.lean`, `Humphreys/Ch2/KillingForm5.lean`, `Humphreys/Ch2/CompleteReducibility6.lean`, `Humphreys/Ch2/Sl2Representations7.lean`, `Humphreys/Ch2/RootSpaceDecomposition8.lean`, `Humphreys/Ch2/Exercises8.lean` | Merged in PR #166 (`c01ddd95`); 4 fidelity holds closed by coordinator ruling 2026-12-13 |
 | Ch. III — Root Systems (pp. 42–72) | §§9–13 | 30 / 0 / 0 / 30 (34 / 34 lettered parts) | 51 / 0 / 0 / 51 | 81 / 0 / 0 / 81 (85 / 0 / 0 / 85 lettered items) | `Humphreys/Ch3/Axiomatics9.lean`, `Humphreys/Ch3/Exercises9.lean`, `Humphreys/Ch3/SimpleRootsWeyl10.lean`, `Humphreys/Ch3/Exercises10.lean`, `Humphreys/Ch3/Classification11.lean`, `Humphreys/Ch3/Classical12.lean`, `Humphreys/Ch3/Constructions12.lean`, `Humphreys/Ch3/Automorphisms12.lean`, `Humphreys/Ch3/Exercises12.lean`, `Humphreys/Ch3/Weights13.lean`, `Humphreys/Ch3/Exercises13.lean` | Merged in PR #167 (`2c0107f8`); sole fidelity hold (`Ex. 13.5`) closed by coordinator ruling 2026-12-13 |
 | Ch. IV — Isomorphism and Conjugacy Theorems (pp. 73–88) | §§14–16 | 19 / 0 / 0 / 19 | 21 / 0 / 0 / 21 | 40 / 0 / 0 / 40 | `Humphreys/Ch4/` (see declarations by section below) | Merged in PR #168. Exercise 15.1 closed by coordinator ruling 2026-12-14 with guard `¬ (ringChar F = 2 ∧ n = 2)`. |
-| Ch. V — Existence Theorem (pp. 89–106) | §§17–19 | 17 / 0 / 0 / 17 | 15 / 1 / 0 / 16 | 32 / 1 / 0 / 33 | `Humphreys/Ch5/` | Draft PR #170 |
+| Ch. V — Existence Theorem (pp. 89–106) | §§17–19 | 17 / 0 / 0 / 17 | 16 / 0 / 0 / 16 | 33 / 0 / 0 / 33 | `Humphreys/Ch5/` | Merged in PR #170. Exercise 19.6 closed by coordinator ruling 2026-12-14. |
+| Ch. VI — Representation Theory (pp. 107–144) | §§20–24 | 38 / 0 / 0 / 38 | 52 / 1 / 0 / 53 | 90 / 1 / 0 / 91 | `Humphreys/Ch6/` | Draft PR #171. Exercise 24.2 awaits a coordinator ruling. |
 
 ## Chapter I — Basic Concepts (§§1–3, pp. 1–14)
 
@@ -545,7 +546,7 @@ The contents (pp. x–xi) give §17 Universal enveloping algebras (§§17.1–5)
 
 The contents on p. xi list §20 Weights and maximal vectors, §21 Finite dimensional modules, §22 Multiplicity formula, §23 Characters and §24 Formulas of Weyl, Kostant, and Steinberg. Chapter VII starts on p. 145. The §23 appendix has two headed results. The §24 appendix (pp. 143–144) outlines an alternative Casimir proof without additional headed results. The chapter assumes a semisimple Lie algebra over an algebraically closed field of characteristic zero. Infinite-dimensional modules are allowed unless restricted.
 
-**38 headed results and 53 exercises. 89 done, 1 held, 1 open.**
+**38 headed results and 53 exercises. 90 done, 1 held, 0 open.**
 
 Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(−δ). The partition function P(ν) equals Humphreys’s p(−ν). Infinite character identities are stated coefficientwise.
 
@@ -566,7 +567,7 @@ Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(�
 | `Ex. 20.8` | §20, p. 111 | `exercise_20_8` `exercise_20_8_finite` `exercise_20_8_simple` | `done` | Finiteness of isomorphism classes in bounded dimension. The finite type Labels indexes all direct sums needed for dimensions at most d. Different labels may yield isomorphic modules. |
 | `Ex. 20.9` | §20, p. 111 | `exercise_20_9` | `done` | Positive monomial test for Y(λ). The test works for any ordered Cartan eigenbasis of the positive nilradical. The span excludes the highest weight. |
 | `Ex. 20.10` | §20, p. 111 | `exercise_20_10` | `done` | Injectivity of Verma maps from maximal vectors. Right multiplication by a nonzero element in U(N⁻) is injective. |
-| `Ex. 20.11` | §20, pp. 111–112 | — | `open` | Verma filtration of Z(λ) ⊗ V. |
+| `Ex. 20.11` | §20, pp. 111–112 | `exercise_20_11` | `done` | Verma filtration of Z(λ) ⊗ V. Bottom-to-top chain. Each successive quotient is its image in the ambient quotient. The labels form a weight basis, including all repetitions. |
 | `Theorem 21.1` | §21, p. 112 | `theorem_21_1` | `done` | Necessity of dominant integrality. |
 | `Theorem 21.2` | §21, p. 113 | `theorem_21_2` `theorem_21_2_multiplicity` `theorem_21_2_weights` | `done` | Finite dimension and Weyl invariance of weights and multiplicities. |
 | `Corollary 21.2` | §21, p. 113 | `corollary_21_2_injective` `corollary_21_2_surjective` | `done` | Classification by dominant integral weights. |
