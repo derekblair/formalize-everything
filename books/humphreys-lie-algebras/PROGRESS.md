@@ -16,7 +16,8 @@
 | Ch. III — Root Systems (pp. 42–72) | §§9–13 | 30 / 0 / 0 / 30 (34 / 34 lettered parts) | 51 / 0 / 0 / 51 | 81 / 0 / 0 / 81 (85 / 0 / 0 / 85 lettered items) | `Humphreys/Ch3/Axiomatics9.lean`, `Humphreys/Ch3/Exercises9.lean`, `Humphreys/Ch3/SimpleRootsWeyl10.lean`, `Humphreys/Ch3/Exercises10.lean`, `Humphreys/Ch3/Classification11.lean`, `Humphreys/Ch3/Classical12.lean`, `Humphreys/Ch3/Constructions12.lean`, `Humphreys/Ch3/Automorphisms12.lean`, `Humphreys/Ch3/Exercises12.lean`, `Humphreys/Ch3/Weights13.lean`, `Humphreys/Ch3/Exercises13.lean` | Merged in PR #167 (`2c0107f8`); sole fidelity hold (`Ex. 13.5`) closed by coordinator ruling 2026-12-13 |
 | Ch. IV — Isomorphism and Conjugacy Theorems (pp. 73–88) | §§14–16 | 19 / 0 / 0 / 19 | 21 / 0 / 0 / 21 | 40 / 0 / 0 / 40 | `Humphreys/Ch4/` (see declarations by section below) | Merged in PR #168. Exercise 15.1 closed by coordinator ruling 2026-12-14 with guard `¬ (ringChar F = 2 ∧ n = 2)`. |
 | Ch. V — Existence Theorem (pp. 89–106) | §§17–19 | 17 / 0 / 0 / 17 | 16 / 0 / 0 / 16 | 33 / 0 / 0 / 33 | `Humphreys/Ch5/` | Merged in PR #170. Exercise 19.6 closed by coordinator ruling 2026-12-14. |
-| Ch. VI — Representation Theory (pp. 107–144) | §§20–24 | 38 / 0 / 0 / 38 | 52 / 1 / 0 / 53 | 90 / 1 / 0 / 91 | `Humphreys/Ch6/` | Draft PR #171. Exercise 24.2 awaits a coordinator ruling. |
+| Ch. VI — Representation Theory (pp. 107–144) | §§20–24 | 38 / 0 / 0 / 38 | 53 / 0 / 0 / 53 | 91 / 0 / 0 / 91 | `Humphreys/Ch6/` | Merged in PR #171. Exercise 24.2 closed by coordinator ruling 2026-12-14. |
+| Ch. VII — Chevalley Algebras and Groups (pp. 145–164) | §§25–27 | 13 / 0 / 6 / 19 | 1 / 0 / 23 / 24 | 14 / 0 / 29 / 43 | `Humphreys/Ch7/` | In progress. |
 
 ## Chapter I — Basic Concepts (§§1–3, pp. 1–14)
 
@@ -546,7 +547,7 @@ The contents (pp. x–xi) give §17 Universal enveloping algebras (§§17.1–5)
 
 The contents on p. xi list §20 Weights and maximal vectors, §21 Finite dimensional modules, §22 Multiplicity formula, §23 Characters and §24 Formulas of Weyl, Kostant, and Steinberg. Chapter VII starts on p. 145. The §23 appendix has two headed results. The §24 appendix (pp. 143–144) outlines an alternative Casimir proof without additional headed results. The chapter assumes a semisimple Lie algebra over an algebraically closed field of characteristic zero. Infinite-dimensional modules are allowed unless restricted.
 
-**38 headed results and 53 exercises. 90 done, 1 held, 0 open.**
+**38 headed results and 53 exercises. 91 done, 0 held, 0 open.**
 
 Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(−δ). The partition function P(ν) equals Humphreys’s p(−ν). Infinite character identities are stated coefficientwise.
 
@@ -631,7 +632,7 @@ Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(�
 | `Corollary 24.3` | §24, p. 139 | `corollary_24_3` | `done` | Weyl dimension formula. |
 | `Theorem 24.4` | §24, p. 141 | `theorem_24_4` | `done` | Steinberg tensor multiplicity formula. The two shifted actions supply the two subtractions of δ. The partition function uses the opposite argument to the book. |
 | `Ex. 24.1` | §24, p. 141 | `exercise_24_1` | `done` | Direct rank-one character formula. |
-| `Ex. 24.2` | §24, p. 141 | `exercise_24_2_counterexample` `minimum_pair` `minimum_faithful` | `held` | Smallest faithful simple module. False for semisimple L. For sl₂ × sl₂ the left-minus-right action on 2×2 matrices is faithful and simple. A least faithful simple degree exists, yet neither Cartan generator can kill a maximal vector in any faithful simple. Both fundamental weights have a zero coordinate. The Weyl product argument works when zero is excluded and all fundamental modules are faithful. Pending coordinator ruling. |
+| `Ex. 24.2` | §24, p. 141 | `exercise_24_2_counterexample` `minimum_pair` `minimum_faithful` | `done` | Smallest faithful simple module. False for semisimple L. For sl₂ × sl₂ the left-minus-right action on 2×2 matrices is faithful and simple. A least faithful simple degree exists, yet neither Cartan generator can kill a maximal vector in any faithful simple. Both fundamental weights have a zero coordinate. The Weyl product argument works when zero is excluded and all fundamental modules are faithful. Exercise closed by coordinator ruling 2026-12-14. |
 | `Ex. 24.3` | §24, p. 141 | `exercise_24_3` `exercise_24_3_partition` | `done` | Kostant and Weyl checks for Example 1. Kostant check at each dominant representative and complete signed multiset identity. |
 | `Ex. 24.4` | §24, p. 141 | `exercise_24_4` | `done` | Rank-one Steinberg and Clebsch–Gordan. The left side is the tensor multiplicity computed in Theorem 24.4. |
 | `Ex. 24.5` | §24, p. 141 | `exercise_24_5` | `done` | G₂ fundamental tensor product. Steinberg calculation after clearing the partition function by Lemma 24.1C. Signed multiset equality in fundamental coordinates. |
@@ -774,3 +775,53 @@ The module also proves the pinned `private theorem exists_intValuedBinomialBasis
 4. `Humphreys25_5.expAdRootPolyMatrix` and `Humphreys25_5.expAdRootEnd_toMatrix_eq_map_aeval_and_det_eq_one` — Humphreys §25.5 (p. 150): universal polynomial matrix `exp ad(T x_α)` over `ℤ[T]` of determinant `1`, specialization `T ↦ t ∈ F` matching `toMatrix (expAdRootEnd hx α F t)`, and `det = 1` over arbitrary `[CommRing F]`.
 5. `Humphreys25_5.chevalleyGroupAdjoint`, `Humphreys25_5.chevalleyGroupAdjoint_generation_and_lieAut`, `Humphreys25_5.chevalleyGroupAdjointLieEquiv`, `Humphreys25_5.chevalleyGroupAdjointToSL`, and `Humphreys25_5.chevalleyGroupAdjointToSL_injective` — Humphreys `D25.5` + Exercise 25.11 (pp. 150–151): adjoint Chevalley group `G(F) ≤ GL_F(L(F))` (with authorized coordinator erratum `[B-3]` adding `noncomputable`), unique root generators and subgroup universal property, `F`-Lie-algebra automorphism action `G(F) → Aut_F(L(F))`, and faithful matrix-group embedding `G(F) ↪ SL(H.root ⊕ b.support, F)` (with authorized coordinator erratum `[B-1]` on `map_mul'` and `[NB-1]` confirming injectivity in the 7-theorem contract).
 6. `Humphreys25_5.exists_chevalleyGroupAdjoint` — Unconditional existence of `(ω, x, hx)` and its adjoint Chevalley group `G(F)` for every finite-dimensional split Killing Lie algebra `(L, H)` over a characteristic-zero field `K` and every target field `F` of arbitrary characteristic (composing `Humphreys25_2.exists_isChevalleySystem`).
+
+## Chapter VII — Chevalley Algebras and Groups (§§25–27, pp. 145–164)
+
+The contents on pp. xi–xii give §25 Chevalley basis of L (25.1–5), §26 Kostant’s Theorem (26.1–4) and §27 Admissible lattices (27.1–5). References begin on p. 165. The staged scan's PDF pages 157–176 contain 19 headed blocks and 24 exercises. The construction and survey in §§27.4–5 have no separate headed result. The chapter starts with a semisimple algebra over an algebraically closed field of characteristic zero and explicitly changes base for reduction.
+
+| Node | Source | Declaration | Status | Scope |
+|---|---|---|---|---|
+| `Proposition 25.1` | §25, p. 145 | — | `open` | String pairing, two lengths and length ratio. Part (c) in rootString_length_ratio_25_1c. |
+| `Lemma 25.2` | §25, p. 146 | — | `open` | Double bracket on a root string. |
+| `Proposition 25.2` | §25, p. 146 | `exists_rootVectors_chevalley_abc` | `done` | Normalized opposite vectors, signs and square identity. |
+| `Theorem 25.2` | §25, p. 147 | — | `open` | Chevalley multiplication table including integral coroot expansion. |
+| `Proposition 25.5` | §25, p. 149 | `adDividedPower_mem_chevalleyLieLattice` | `done` | Adjoint divided powers preserve the integral form. |
+| `Ex. 25.1` | §25, p. 150 | — | `open` | Rank two proof of the ratio |
+| `Ex. 25.2` | §25, p. 150 | — | `open` | Normalize the classical bases |
+| `Ex. 25.3` | §25, p. 150 | — | `open` | String symmetry via structure constants |
+| `Ex. 25.4` | §25, p. 150 | — | `open` | Simply laced signs |
+| `Ex. 25.5` | §25, p. 150 | — | `open` | Integral form independence |
+| `Ex. 25.6` | §25, p. 150 | — | `open` | B₂ signs and brackets |
+| `Ex. 25.7` | §25, p. 151 | — | `open` | Compact real form and Killing form |
+| `Ex. 25.8` | §25, p. 151 | — | `open` | Type A reduction and radical |
+| `Ex. 25.9` | §25, p. 151 | — | `open` | Adjoint type A group |
+| `Ex. 25.10` | §25, p. 151 | — | `open` | G₂ in characteristic three |
+| `Ex. 25.11` | §25, p. 151 | `chevalleyGroupAdjointLieEquiv` | `done` | Group action by Lie automorphisms |
+| `Ex. 25.12` | §25, p. 151 | — | `open` | Test the §19.3 basis |
+| `Lemma 26.1` | §26, p. 152 | `intValuedBinomialBasis` | `done` | Integer-valued polynomial basis |
+| `Lemma 26.2` | §26, p. 153 | `LieHom.dividedPower_map_e_mul_dividedPower_map_f` | `done` | Rank one straightening |
+| `Corollary 26.2` | §26, p. 153 | `ringChoose_coroot_mem_rootSubring` | `done` | Cartan binomials in the root subring |
+| `Lemma 26.3A` | §26, p. 154 | — | `open` | Tensor stability |
+| `Corollary 26.3` | §26, p. 154 | — | `open` | Adjoint tensor powers |
+| `Lemma 26.3B` | §26, p. 154 | `closedSubsetSubringBasis` | `done` | Closed asymmetric subsets |
+| `Lemma 26.3C` | §26, p. 155 | `dividedPower_mul_dividedPower_sub_comm_mem_lowDegSpan` | `done` | Lower height commutator |
+| `Lemma 26.3D` | §26, p. 155 | — | `open` | Polynomial translation |
+| `Theorem 26.4` | §26, p. 156 | `kostantSubringBasis` | `done` | Integral PBW basis |
+| `Ex. 26.1` | §26, p. 157 | — | `open` | Compare the two rank one lattices |
+| `Ex. 26.2` | §26, p. 157 | — | `open` | Integral multiplicity matrix and worked example |
+| `Lemma 27.1` | §27, p. 158 | `exists_intValued_mvPolynomial_sep` | `done` | Integral weight separation |
+| `Theorem 27.1` | §27, p. 158 | `weightSpace_inter_directSum_of_isKostantInvariant` `exists_isAdmissibleLattice` | `done` | Weight splitting and existence |
+| `Lemma 27.2` | §27, p. 159 | `ad_dividedPower_apply_uea` | `done` | Adjoint divided power expansion |
+| `Proposition 27.2` | §27, p. 160 | `isAdmissibleLattice_stabilizerLattice_and_decomposition` `stabilizerLattice_eq_of_moduleWeightLattice_eq` | `done` | Faithful stabilizer decomposition and independence |
+| `Proposition 27.3` | §27, p. 162 | `minAdmissibleLattice_le_and_le_maxAdmissibleLattice` | `done` | Normalized lattice bounds |
+| `Ex. 27.1` | §27, p. 163 | — | `open` | Weight intersections |
+| `Ex. 27.2` | §27, p. 163 | — | `open` | Realize bracket-closed overlattices |
+| `Ex. 27.3` | §27, p. 163 | — | `open` | Tensor lattice and alternative stabilizer proof |
+| `Ex. 27.4` | §27, p. 163 | — | `open` | Parity of the stabilizer |
+| `Ex. 27.5` | §27, p. 163 | — | `open` | Base change away from two |
+| `Ex. 27.6` | §27, p. 164 | — | `open` | SL₂ versus PSL₂ |
+| `Ex. 27.7` | §27, p. 164 | — | `open` | Irreducibility below the characteristic |
+| `Ex. 27.8` | §27, p. 164 | — | `open` | Extremal bases and index |
+| `Ex. 27.9` | §27, p. 164 | — | `open` | Intermediate basis and factorial product |
+| `Ex. 27.10` | §27, p. 164 | — | `open` | Divisibility criterion and weight four |
