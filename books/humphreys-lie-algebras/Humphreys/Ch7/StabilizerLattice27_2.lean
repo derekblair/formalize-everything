@@ -211,7 +211,7 @@ private theorem mem_one_submodule_int_iff (c : K) :
   simp only [zsmul_one]
 
 omit [CharZero K] [LieModule.IsTriangularizable K H L] in
-private theorem mem_cartanWeightDualSubmodule_iff
+theorem mem_cartanWeightDualSubmodule_iff
     {V : Type w} [AddCommGroup V] [Module K V] [LieRingModule L V] [LieModule K L V] (h : H) :
     h ∈ cartanWeightDualSubmodule H V ↔
       ∀ μ ∈ moduleWeightLattice H V, ∃ z : ℤ, (z : K) = μ h := by
