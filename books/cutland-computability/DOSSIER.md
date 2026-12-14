@@ -2,7 +2,7 @@
 
 *An Introduction to Recursive Function Theory*, Cambridge University Press, 1980, ISBN 9780521294652 · [FE #75 with reviews](https://github.com/derekblair/formalize-everything/issues/75) · 14 December 2026 UTC
 
-**Hold at #11.** The strongest opportunity is a uniform translation between register programs and recursive codes. It affects even apparently settled results such as the recursion theorem. The remaining degree theory and complexity work each need a separate effort. A dossier PASS establishes neither a slot nor permission to start proofs.
+**Hold Cutland for the next slot.** The strongest opportunity is a uniform translation between register programs and recursive codes. The separate Alama development already proves unary equivalence. The translation affects even apparently settled results such as the recursion theorem. The remaining degree theory and complexity work each need a separate effort. A dossier PASS establishes neither a slot nor permission to start proofs.
 
 ## 1. Inventory and provenance
 
@@ -87,7 +87,7 @@ Needs 1–3 · 11 tasks · 51 cumulative
 |2.2|76|Enumeration: every $f \in \mathcal{C}_n$ equals $\phi_e^{(n)}$ for infinitely many $e$|✓|
 |2.4|77|$\mathcal{C}_n$ is denumerable|✓|
 |2.5|78|Cor: $\mathcal{C} = \bigcup_n \mathcal{C}_n$ is denumerable|✓|
-|2.6|78|Total unary non-computable function exists (diagonal $\phi_x(x)+1$)|✓|
+|2.6|78|Total unary non-computable function exists (diagonal $\phi_x(x)+1$ when defined, zero otherwise)|✓|
 |4.1|81|$s$-$m$-$n$ theorem (basic $(1,1)$ form)|✓|
 |4.3|83|$s$-$m$-$n$ theorem (general $(m,n)$ form $s_n^m(e, \mathbf{x})$)|✓|
 
@@ -201,7 +201,7 @@ Needs 4–7, with 11 for 3.5 · 46 tasks · 165 cumulative
 |2.2|**161**|Theorem: the relation $\equiv_m$ is an equivalence relation|✓|
 |2.4|**162**|Def: an m-degree is an equivalence class of sets under $\equiv_m$, i.e. $\mathrm{d}_m(A)$ *(rec/r.e. m-degree is unnumbered prose on p. 162)*|✓|
 |2.5|**162**|Def: `(a)` $\mathbf{a} \le_m \mathbf{b}$ if $\exists A\in\mathbf{a}, B\in\mathbf{b}$ with $A \le_m B$; `(b)` $\mathbf{a} <_m \mathbf{b}$ if $\mathbf{a} \le_m \mathbf{b}$ and $\mathbf{a} \neq \mathbf{b}$|✓|
-|2.6|**162**|Theorem: the relation $<_m$ (inducing $\le_m$) is a partial ordering of m-degrees|✓|
+|2.6|**162**|Theorem: the induced order $\le_m$ on m-degrees is a partial order, with strict part $<_m$|✓|
 |2.7|**162–163**|Theorem: `(a)` $\mathbf{o}=\{\emptyset\},\mathbf{n}=\{\mathbb{N}\}$ rec m-degrees; `(b)` other rec sets form $\mathbf{0}_m \le_m \mathbf{a}$ ($\mathbf{a}\neq\mathbf{o},\mathbf{n}$); `(c)` $\mathbf{o}\le_m\mathbf{a}$ ($\mathbf{a}\neq\mathbf{n}$) and $\mathbf{n}\le_m\mathbf{a}$ ($\mathbf{a}\neq\mathbf{o}$); `(d)` r.e. m-degree has only r.e. sets; `(e)` $\mathbf{a}\le_m\mathbf{b}$ and $\mathbf{b}$ r.e. $\Rightarrow \mathbf{a}$ r.e.; `(f)` max r.e. m-degree $\mathbf{0}'_m = \mathrm{d}_m(K)$ *($2^{\aleph_0}$ cardinality is `Ex. 2.9(6)`, p. 165)*|✓|
 |2.8|**164**|Theorem: least upper bound $\mathbf{c}$ of any pair $\mathbf{a}, \mathbf{b}$ of m-degrees (via $A \oplus B$)|✓|
 |3.1|**165**|Def: m-complete set ($A$ r.e. and every r.e. set is m-reducible to $A$)|✓|
@@ -237,7 +237,7 @@ Needs 4–7, with 11 for 3.5 · 46 tasks · 165 cumulative
 |5.17|**180**|Theorem (Lachlan, Yates): `(a)` minimal pair of r.e. degrees $> \mathbf{0}$ with glb $\mathbf{0}$; `(b)` some pair of r.e. degrees has no greatest lower bound either among all degrees or among r.e. degrees|⚠|
 |5.18|**180**|Theorem (Shoenfield): $\exists$ non-r.e. degree $\mathbf{a} < \mathbf{0}'$|⚠|
 |5.19|**180**|Theorem (Spector): minimal degree existence ($\mathbf{a} > \mathbf{0}$ with no $\mathbf{0} < \mathbf{b} < \mathbf{a}$)|⚠|
-|5.20|**180**|**Proof requires repair.** Cor (to `5.14`): for any r.e. m-degree $\mathbf{a} > \mathbf{0}_m$ there is an r.e. m-degree $\mathbf{b}$ with $\mathbf{b} \mid \mathbf{a}$ (proved `✓` in 6 lines on p. 180)|✓|
+|5.20|**180**|**False as printed, proof requires repair.** Cor (to `5.14`): for any r.e. m-degree $\mathbf{a} > \mathbf{0}_m$ there is an r.e. m-degree $\mathbf{b}$ with $\mathbf{b} \mid \mathbf{a}$ (proved `✓` in 6 lines on p. 180)|✓|
 
 ### 10 — Effective operations on partial functions
 
@@ -309,7 +309,7 @@ The archived v2 `book-ocr-item-census.txt` (SHA-256 `2da86e71d8d190b3ceb3af7bbf1
 
 ## 2. Live screen audit
 
-Checked 14 December 2026 UTC using GitHub default HEAD commits, recursive trees and raw files at the recorded SHA. Dates are commit timestamps. Paths below are relative to the indicated repository or stated directory, with .lean understood for Lean modules. A, T and P returned truncated global trees. Positive evidence is from file bodies. Counts there are observed paths, with no global absence inference. Reading theorem hypotheses and proof bodies and searching for placeholders do not verify builds, transitive axioms, independence or license compatibility.
+Checked 14 December 2026 UTC using GitHub default HEAD commits, recursive trees and raw files at the recorded SHA. Dates are commit timestamps. Paths below are relative to the indicated repository or stated directory, with .lean understood for Lean modules. A, T and P returned truncated global trees. Positive evidence is from file bodies. Separate recursive reads of A's Decidability and T's Computability subtrees returned untruncated counts of 69 and 150 Lean files. No global absence inference. Reading theorem hypotheses and proof bodies and searching for placeholders do not verify builds, transitive axioms, independence or license compatibility.
 
 |Key|Repository at revision|UTC|
 |---|---|---|
@@ -345,7 +345,7 @@ These are re-resolved revisions from the screen and #75 spot checks. Counts use 
 
 ### Register machines and indices
 
-* **C** Cslib/Computability/URM (6). Defs:24,43–47,102,132,159 credits Cutland and defines Z/S/T/J, total register maps, lists of instructions and state. Its header credits Jesse Alama under Apache 2.0. Execution:174–214 distinguishes halting from output and relates evaluation to execution. Computable:35–40 requires equality of partial outputs on every finite input vector. StandardForm:196–225 preserves halting and evaluation. StraightLine.straight_line_halts covers jump-free programs. Basic completes the directory. This settles the model question. The chapter still needs program composition and recursion with disjoint scratch registers.
+* **C** Cslib/Computability/URM (6). Defs:24,43–47,102,132,159 credits Cutland and defines Z/S/T/J, total register maps, lists of instructions and state. Its header credits Jesse Alama under Apache 2.0. Execution:174–214 distinguishes halting from output and relates evaluation to execution. Computable:35–40 requires equality of partial outputs on every finite input vector. StandardForm:196–225 preserves halting and evaluation. StraightLine.straight_line_halts covers jump-free programs. Basic completes the directory. This settles the model question. For composition and recursion with disjoint scratch registers see the separate U development below.
 * **A** CSLibExt/Computability/Decidability (68 direct Lean files, 69 recursive). No literal sorry found in the 69 bodies. LICENSE begins with an ML-use notice before Apache text. Do not infer unrestricted reuse or repository-wide proof status. URMBridge:839 proves unary URM to Partrec. ChurchTuring imports that file and MathlibExt/Computability/TuringMachine/Recursive/Equiv:51, which equates **total** computability with inhabited binary-encoded TM2 computations. CounterMachines:249,260 simulates increment and conditional jump steps. RAMMachines:192–224 stabilizes halted executions and gives evaluation membership. None supplies the reverse compiler.
 * **CORRECTION on wanted files.** At f2bb5a9 the four cited routes were missing. At A, WantedExt/TheoryOfComputation/{PartrecToURM,BlumSpeedup,FriedbergMuchnik} contain `theorem_wanted` declarations. MyhillBackAndForth was not located there. See the actual isomorphism proof below. Wanted declarations contribute zero.
 * **M** Partrec:157,231–247 defines unary recursion and encoded partial and total maps. PartrecBasis:151–161 connects vector and unary presentations. TuringMachine/ToPartrec describes PartrecToTM2.tr in the direction **from** recursive codes. Its machine construction cannot be used backwards by name. PartrecCode:509–530 gives primitive recursive specialization, injectivity, s-m-n and code existence. Lines 649,702,938,1006,1011 prove bounded soundness, completeness, primitive recursiveness, unbounded search and universal partial evaluation. These are Code facts. No equality with Cutland's program numbering follows automatically.
@@ -365,3 +365,100 @@ These are re-resolved revisions from the screen and #75 spot checks. Counts use 
 * **T** Simple/Post:171 proves simplicity, Simple/Low.simple_lowSimpleSet and Simple/Lowness:117 prove simplicity and lowness of the same set. FriedbergMuchnik/Basic:364–405 proves incomparability and both strict bounds, answering 9-5.11 via 9-5.13. SacksSplitting/Degree:185 gives low incomparable halves strictly below a noncomputable c.e. degree with exactly that supremum (9-5.16). Line 272 additionally requires that the empty jump does **not** reduce to the given set for the repaired 5.14.
 * **P** envs/0df444a/index-002.jsonl:7629 still identifies f8667d51-9f79-4281-aa2c-9b64f99087eb. Solutions/hex_f8/hex_66/Sol_Computability_friedberg_muchnik.lean:14–16 proves CEnumerable A and B with TuringIncomparable A B ([accepted solution](https://prove2.me/submissions/bc70d5ac-4c92-4145-b9bb-ae32091ae48f)). Checked the eight solution bodies corresponding to index-003.jsonl:3786–3793 under Solutions/hex_{3c,53,88,83,56,d2,a0,50} in row order, covering finite evaluation, exactness, stabilization, follower safety, requirements and enumeration. No sorry, unsafe or axiom tokens found there. Check the local predicates against T before combining. Only these two shards queried for statements. MANIFEST.json lists multiple environments. No full-index negative.
 * **CORRECTION.** A Blum:44,67,78,96 supplies domain agreement, decidable cost graph, eventual classes and monotonicity. BlumGap:87 gives equal classes under computable stretch ≥ identity without an increasing-bound conclusion. **F** CslibFrontier/Computability/BlumComplexity (10 files) Gap:181 provides a strictly increasing bound above an arbitrary computable floor. Speedup:424,512,521 gives a binary-valued total computable function, eventual strict improvement for computable stretch and no fastest program. The faster program computes the same function. This existential theorem alone cannot supply the effective index map in 12-2.1 with almost-everywhere agreement. Check concrete URM costs and the class's totality convention. F is a separate community repository requiring provenance and independence review.
+
+F also supplies relevant comparisons under CslibFrontier/Foundations/Computability. RecursiveInSmn:144 and RecursiveInUniversalPartial:871 supply specialization and universality. RecursiveInRecursion:101 proves a single self-reference equation uniform in **every partial oracle**. RecursiveInContinuous:254 characterizes continuity on total Baire space by a code with an auxiliary oracle parameter. This leaves the effectiveness and partial-input issues of 10-2.3. KleenePostJump:534 bounds incomparable sequences by halting without the c.e. requirement of 9-5.13.
+
+### Independent searches and negatives
+
+**Material CORRECTION to novelty.** Repository queries for Cutland and "unlimited register machine" with language Lean found two additional sources.
+
+* **U** Jesse Alama, [jessealama/cslib-urm, 68440bfcfae6e8dbcf3d549e59949053fcc776e2](https://github.com/jessealama/cslib-urm/tree/68440bfcfae6e8dbcf3d549e59949053fcc776e2), Jan 25 2026 UTC. Urm/Computable:31–36 requires both domain equivalence and correct output. Lines 57,68 give successor and projections. StandardForm:418–447 preserves halting and result. Composition/Basic:39 assumes nonzero outer arity. PrimitiveRecursion/Basic:54 and Minimization/Basic:43 construct register realizers. **Both directions of unary equivalence have proofs in U**, detailed below. All 43 Urm/ Lean files searched without finding sorry, admit, unsafe or axiom. Its lean-toolchain is v4.27.0-rc1. C and U have different definitions and overlapping authorship. Count this once. Neither a drop-in import nor a second independent implementation is established.
+* [petervdonovan/cutland-urm, 5a77ed43346a6b5f63e940b6e09dab819b221ce1](https://github.com/petervdonovan/cutland-urm/tree/5a77ed43346a6b5f63e940b6e09dab819b221ce1), Oct 3 2023 UTC. Urm/Urm:13–15,40,65,76 uses arrays and bounded execution, with execute_big fixing fuel 100. No equivalence proof there. A Rice-Shapiro code search also surfaced [flengyel/CategoricalEssentialIncompleteness, c599a68f540eff69595873140a5b9af4b8acc80c](https://github.com/flengyel/CategoricalEssentialIncompleteness/blob/c599a68f540eff69595873140a5b9af4b8acc80c/Lean/PCats.lean), Dec 9 2026 UTC. Lean/PCats:31–50,138 describes categorical foundations. No finite graph basis theorem for Code follows from the cited imports.
+
+**Palomar CORRECTION.** [Versions](https://data.palomar-registry.org/versions/PALOMAR-2026-10-03-000001.json) lists v1 and v2 of Marbach's linear control work. [Entry v2](https://data.palomar-registry.org/entries/PALOMAR-2026-10-03-000001-v2.json), SHA-256 `bf869467d32de3c2f49db7c1b25a1cc27691d8584d044f148de8d0b668b269cc`, concerns continuity of solutions. It gives no priority construction. No Cutland, Myhill, Friedberg or Blum hit in [recent](https://data.palomar-registry.org/recent.json). [PalomarWeb assets/security.mjs](https://github.com/PalomarRegistry/PalomarWeb/blob/c36a2fce489a5b630d52a270136fa85d7554e7ab/assets/security.mjs) (Dec 13 2026) describes a capped feed. Index, manifest and MSC 03D25 JSON probes returned 404. The coordinator's rev 852 registry-wide negative remains **UNVERIFIED** independently.
+
+**R and LeanPool.** R's full path list and ReasBook/Books/*/README.md catalog links gave no Cutland, computability, Friedberg, Myhill or Blum match. This does not inspect separate release branches. The [LeanPool root module](https://github.com/LeanPool/lean-pool/blob/main/LeanPool.lean) in the web index only describes the build. GitHub API repository, HEAD and historical commit queries and raw main and historical module requests returned 404. Repository and commit searches did not recover the source. The November v1 dossier §3 row 22 (SHA-256 `e3dc978cf55b47562e1bb40f78b588c99d68a754972d0b16ef0911ccded27e25`, per #75) names `8bbde3a6de815108d41922c9362ebbe38422663a`, Nov 10, LeanPool/PointwiseComposition/CategoricalRiceShapiro. Its current head, any corresponding classical theorem and the screen's blanket negative remain **UNVERIFIED**.
+
+**Other proof assistants.** These are evidence for proof design only.
+
+* Q theories/Synthetic/Models_Equivalent.v:24 chains TM, stack, Minsky, FRACTRAN, functional Diophantine and μ-recursive realizability. MinskyMachines/MM_undec.v:23, MuRec/MuRec_undec.v:8 and TM/UTM_undec.v:9 give undecidability results. StringRewriting/Reductions/SR_to_PCSnf.v:133 and StringRewriting/PCSnf_undec.v:10 concern normal systems. L/Computability/Rice.v:146,187 and Scott.v:6 are undecidability for extensional λ-term predicates. The latter does not assert the Rice–Shapiro basis criterion.
+* S theories/Basic/Myhill.v:296 gives mutually inverse reductions for discrete enumerable types with injections each way. PostsProblem/low_simple_predicates.v:78 proves existence of an undecidable semidecidable predicate to which K does not Turing-reduce under partiality, EPF and encoding parameters. No Shapiro string found in the S theory sources. A constructive Post result and the two-set priority theorem need different pins.
+* I thys/Universal_Turing_Machine/HaltingProblems_K_H.thy:378,460 reduces K1 to H1 and excludes a decider. Minsky_Machines/Minsky.thy:798 establishes recursive inseparability of reachability cases. Recursion-Theory-I/RecEnSet.thy:1201,1622,1783 gives Post's characteristic-function test, one-completeness of the universal set and Rice. The creative/simple attribution is unsupported there. Complete_Non_Orders/Kleene_Fixed_Point.thy:113 gives order-theoretic leastness of a quasi-fixed point, without recursive indices. DPRM_Theorem/DPRM.thy:14 converts r.e. sets to Diophantine sets. Incompleteness/Goedel_I.thy:647 and Goedel_II.thy:50 give an independent true sentence and a consistency unprovability result in the HF development. The four latter subject files RecEnSet, DPRM, Goedel_I and Goedel_II still have the #75 corrected historical blob prefixes 49202490, 2780b0e2, 671f9e97 and 74396652 (historical commit `4b076586fd221d5514e28428a35910db2e814e41`, Nov 8). No basis for the screen's broad Ch. 1–11 credit.
+* H examples/computability/recursivefnsScript.sml:164 and unary_recfnsScript.sml:387 relate recursive presentations. lambda/recfunsScript.sml:237 gives recursion, lambda/recsetsScript.sml:513,552 non-enumerability of the complement of K and Rice, lambda/HaltingProblemsScript.sml:34 self-application. A separate Kleene normal-form endpoint in the inspected scripts remains UNVERIFIED.
+
+Web cross-checks used author/title with Lean, Coq, HOL and URM, then Rice–Shapiro, Myhill and Friedberg–Muchnik queries. [Carneiro, ITP 2019](https://arxiv.org/abs/1810.08380) explains the recursive-code foundations. [Ciaffaglione, 2011](https://arxiv.org/abs/1111.3109) studies coinductive URM semantics. [Zammit, thesis Ch. 3](https://kar.kent.ac.uk/21861/1/on_the_readability_of_machine_checkable_zammit.pdf#page=39) discusses register machines in HOL. [Close, The Axiom Profile of Computation](https://larsenclose.com/research/the-axiom-profile-of-computation/) reports categorical results including Myhill. These were discovery checks, with no node credit. The November search misses on Rice–Shapiro and Friedberg–Muchnik are overturned by A, T and P. No complete text implementation identified in this bounded search.
+
+## 3. Mathlib readiness
+
+This is a conservative **source overlap** count. Each listed item gets one point for a matching mathematical definition or conclusion in the source's own representation, including specialization of a stronger theorem. M takes precedence. E counts additional Lean sources. No credit for partial clauses, a plausible construction alone, other assistants or a second proof of the same item within a row. Unlisted items are unscored, even where support is likely. This measures reusable statements before transport, with no estimate of hours saved. Numeric keys are local to the chapter.
+
+|Ch.|Tasks|M keys|E keys|Main dependency or outstanding proof|
+|---|---:|---|---|---|
+|1|3|4.1|C 3.1|RE.ComputablePred and URM execution. Relate register offsets and domain codings.|
+|2|22|4.1, 5.1|C 2.1, 2.2 and U 3.1, 4.4, 5.2|Primrec/Basic.nat_rec and Nat.rfind_min give recursion and ordered search. Preserve divergence at earlier candidates, including in compiled substitution.|
+|3|15|2.1, 3.1|U 2.2|PartrecBasis and Primrec. Ackermann:344,389 separates classes for M's ack. Check ψ normalization and implement the Post and Markov translations.|
+|4|11|4.1|—|PartrecCode.smn solves binary specialization. Establish γ bijective, padding, tuple iteration and effective translations. Define the total diagonal in 2.6 with a fallback value when evaluation diverges.|
+|5|8|1.2, 1.3|—|eval_part and Halting:64 (a two-input decider would decide every section). Convert bounded evaluation into the book's primitive recursive computation trace.|
+|6|20|1.7, 6.1, 6.11|T 4.1|Halting.rice and RE. Endpoint removal for Sturm is immediate. Effective root counting, group word problem and multivariate DPRM need separate proofs.|
+|7|26|1.1, 2.1, 2.6|A 2.9, 2.16, 4.3|RE and Code. Use Totality, RiceShapiro and SimpleExistence. Transport total productive witnesses and derive the non-negative polynomial range characterization.|
+|8|14|—|G 3.7|Apply Rosser to PA with the required instances. Need a common syntax and effective numeral substitution for truth, representation and creative provability.|
+|9|46|1.1, 2.1, 2.2, 2.4, 2.5, 2.6, 2.8, 5.1|A 1.6, 3.4, 3.5 and T 5.10, 5.11, 5.13, 5.16|Reduce:43,133–154,308–431 and TuringDegree. Prove oracle presentation invariance. Sacks density, minimal pairs and nonexistence of meets remain major risks. Resolve 5.14 and 5.20 first.|
+|10|8|—|—|Partrec.fix concerns iteration of a partial transition. Need graph continuity, effective finite approximants, unique operator extension and a least computable fixed point.|
+|11|8|1.1|A 1.8|PartrecCode.fixed_point and RecursionTheorem.exists_quine. Uniform parameter dependence and literal self-indexing require special care.|
+|12|20|—|A 1.6 and F 2.2, 3.2|Specialize gap to stretch ≥ identity. Bound both simulator and compiler in the elementary class. Preserve the totality condition at 4.11.|
+|13|0|—|—|Further reading only.|
+
+**23/201 = 11.4% M**, plus 23 external, **46/201 = 22.9% surveyed Lean overlap**. The remaining 155 include uninspected candidates and disputed statements. No global novelty percentage follows. For comparison my independent reparse of v5 §3, preserving its double rows, zero rows and Post answer, gave 66 PIN, 18 variant, 67 assembly and 50 open/external. Its half-weight convention gives (66 + 9 + 33.5)/201 = 54.0%. That is a historical planning score. In particular v5's PIN labels do not certify equivalence of numberings, and subsequent U, A and T findings change the underlying evidence.
+
+## 4. Five candidate pins
+
+The short verbatim extracts below come from the strongest relevant public formal statements located in this audit. Repository, version and date are specified above, with file and lines linked here. Each target is keyed to the Cutland statement in §1. No priority claim or claim of globally maximal generality is intended. Freeze types, arity, indexing, domain equivalence, library versions, licenses and axiom reports in a separate reviewed manifest.
+
+### 1. URM and partial recursion · 3-2.2 p. 50, 3-4.7 p. 57
+
+[Alama, U, Urm/Partrec.lean:823–832](https://github.com/jessealama/cslib-urm/blob/68440bfcfae6e8dbcf3d549e59949053fcc776e2/Urm/Partrec.lean#L823-L832) gives `(hf : Nat.Partrec f) : URMComputable1 f`. [U, Urm/Simulate/Simulate.lean:250ff](https://github.com/jessealama/cslib-urm/blob/68440bfcfae6e8dbcf3d549e59949053fcc776e2/Urm/Simulate/Simulate.lean#L250) gives `(hf : URMComputable1 f) :` followed by `Nat.Partrec f`. The first proof inducts on zero, successor, projections, pairing, composition, recursion and search. The second encodes a fixed program and simulates it. Thus the A wanted theorem has a semantic counterpart outside A.
+
+**Acceptance.** For every arity, identify partial graphs after tuple encoding, prove U ↔ C by a step correspondence with identical outputs and reflected halting, then connect the book's tape presentation. To support Ch. 4–5 require total computable maps from Code to γ and back preserving evaluation for every input. An existential Prop proof choosing programs separately does not establish such maps. Test zero and out-of-range jumps, unused inputs and a divergent first search trial. Church's informal thesis is outside the equivalence proof.
+
+### 2. Rice–Shapiro · 7-2.16 p. 130
+
+[A, RiceShapiro.lean:302–306](https://github.com/facebookresearch/atlas-lean/blob/5d2bbea27beea4c52237341f01ad734ae807f723/CSLibExt/Computability/Decidability/RiceShapiro.lean#L302-L306) gives `∃ B : List (ℕ × ℕ) → Prop, TM2Recognizable B ∧ (∀ θ, B θ → IsGraph θ)` with membership on partial recursive functions equivalent to containing a listed graph. This is a two-way effective basis characterization. Cutland needs only the necessary condition with a finite **member** of the class.
+
+**Acceptance.** Pull the r.e. index predicate back via the translator. Use rice_shapiro_finite:115–117 to get a finite-domain member below f and rice_shapiro_mono:83–85 for the converse. Prove finite graphs recursive and reconcile equality on repeated inputs. Avoid extending the conclusion to noncomputable f or inferring enumerability merely from existence of finite witnesses.
+
+### 3. Myhill · distinguish isomorphism from 9-3.5 p. 166 and 11-3.2 p. 210
+
+[A, MyhillIsomorphism.lean:339ff](https://github.com/facebookresearch/atlas-lean/blob/5d2bbea27beea4c52237341f01ad734ae807f723/CSLibExt/Computability/Decidability/MyhillIsomorphism.lean#L339) proves `(h : OneOneEquiv P Q) :` followed by `RecursiveIsomorphic P Q`. The reverse appears in Myhill:86. Freeze both computable injections and both membership biconditionals. The construction extends finite matchings in both directions. Myhill:38–49 defines the computable bijection and proves computability of its inverse. M MyhillNerode.isRegular_iff_finite_range_leftQuotient is about languages.
+
+**Acceptance.** Keep isomorphism as a separate comparison, zero extra book nodes. For the printed implication use [A, MyhillCreative.lean:312–319](https://github.com/facebookresearch/atlas-lean/blob/5d2bbea27beea4c52237341f01ad734ae807f723/CSLibExt/TheoryOfComputation/MyhillCreative.lean#L312-L319). For an r.e. predicate it links a total productive witness for the complement, one-one equivalence to halting, one-one completeness and many-one completeness. Translate W indices before applying the witness. Recover both 9-3.4 and 9-3.5. If following the textbook proof, use 11-3.1 without assuming the result being proved.
+
+### 4. Kleene II · 11-1.1 p. 200 and 11-3.1 p. 210
+
+[M, PartrecCode.lean:1021–1042](https://github.com/leanprover-community/mathlib4/blob/dee8aebd1fb112149d288e7514efd6949189b4e1/Mathlib/Computability/PartrecCode.lean#L1021-L1042) gives `(hf : Partrec₂ f) : ∃ c : Code, eval c = f c`. Its fixed_point at 1021 handles total code transformers directly. A RecursionTheorem:55,63 derives a quine and a singleton domain, not the general source theorem.
+
+**Acceptance.** For total computable F(e,z) require a total computable n(z) with equal partial evaluations at n(z) and F(n(z),z) on every m-tuple. Apply the fixed point once to a body taking paired parameter and input, computing F on the current code specialized to the parameter. Specialize that single fixed point by smn. Choosing a witness for each z separately loses computability. Code equality and leastness are absent.
+
+### 5. Friedberg–Muchnik · 9-5.13 p. 179
+
+[T, FriedbergMuchnik/Basic.lean:364–417](https://github.com/TauCetiProject/TauCeti/blob/8e79718bb615237855c8662226bfb51ab981f149/TauCeti/Computability/FriedbergMuchnik/Basic.lean#L364-L417) gives `¬TuringReducible A.oracle B.oracle ∧ ¬TuringReducible B.oracle A.oracle` with both membership predicates r.e. Line 405 adds both strict interval memberships and incomparable degrees. This matches the printed theorem including the consequence. P provides another predicate-level formulation.
+
+**Acceptance.** Translate characteristic oracles both ways and verify that reduction quantifies over all oracle programs. Identify the bottom and the empty jump with the book's 0 and degree of K. Preserve both nonreductions under quotienting. For proof reconstruction, separate the effective stage construction, finite injury and permanent witness verification from the degree argument. A single intermediate degree proves only 5.11.
+
+## 5. Execution order and decision
+
+1. **Pilot 1–3 and 4 §1.** Fix a common state and numbering interface and work through U ↔ C on substitution, search and nontermination. Require a uniform compiler before expanding scope.
+2. **Finish 4–5, then the recursion core of 6–7.** Build specialization, universal simulation, Rice, Post and effective finite witnesses. Isolate the external group, polynomial and logic applications.
+3. **11 and 9 §§1–3.** Derive uniform self-reference, then creative completeness. Use the result once. Keep the isomorphism comparison separate.
+4. **10.** Construct the finite graph presentation, prove Myhill–Shepherdson both ways, then iterate from the empty graph. Effective union and leastness are separate deliverables.
+5. **8 and the applications of 6–7.** Settle arithmetic syntax, representation, incompleteness and the positive reduction to provability. Return to Sturm, group word problems, DPRM and 3 §5.
+6. **9 §§4–5 and 12.** Transport relative computation and priority results after the errata decision. Freeze step costs independently and prove elementary bounds before claiming complexity coverage. Audit the Ch. 13 bibliography at closeout.
+
+|Execution risk|Early check|
+|---|---|
+|Numbering or oracle translation preserves outputs only on terminating inputs|Require equality of partial graphs in both directions and uniform parameter maps.|
+|Different toolchains, licenses and proof dependencies|Check a common revision, transitive axioms and permission for each proposed reuse before importing anything.|
+|False statements or stronger hypotheses hidden in reductions|Keep literal and corrected targets side by side for 9-5.14/20, total witnesses, arithmetic effectiveness and eventual time inequalities.|
+
+**Recommendation — do not pick Cutland next.** First, even the reverse unary bridge and the hard Myhill direction have public proofs, reducing the novelty of the screen's flagship package. Second, a whole-book commitment includes unrelated major results such as density and minimal pairs whose proofs the text sends elsewhere. Third, the printed degree assertions prevent a literal all-statements completion. The strongest smaller candidate is a reviewed uniform indexing interface followed by Ch. 10, conditional on the pilot establishing a genuine gap. The November PASS and the rotation label confer no selection. No proof work, vendoring or review appointment is authorized here.
+
+DOSSIER COMPLETE.
