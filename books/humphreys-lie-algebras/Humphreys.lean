@@ -104,6 +104,7 @@ import Humphreys.Ch7.Independence25
 import Humphreys.Ch7.Exceptional25
 import Humphreys.Ch7.ReductionA25
 import Humphreys.Ch7.Signs25
+import Humphreys.Ch7.Tensor27
 import Humphreys.Ch7.Commutation26
 import Humphreys.Ch7.RankOneLattices
 import Humphreys.Ch7.Intermediate27
