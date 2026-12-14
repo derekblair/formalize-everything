@@ -1,3 +1,4 @@
+import Humphreys.Ch2.RootRealSpace
 import Humphreys.Ch2.Sl2Representations7
 import Mathlib.Algebra.Lie.Weights.Killing
 import Mathlib.Algebra.Lie.Weights.RootSystem
@@ -495,7 +496,7 @@ theorem proposition_8_2 [CharZero F] [IsAlgClosed F] {L : Type*} [LieRing L] [Li
       rcases Submodule.mem_span_singleton.mp hv with ⟨c, rfl⟩
       rw [map_add, map_smul]
       have hcomm : Commute (LieAlgebra.ad F L h) (c • LieAlgebra.ad F L x) := by
-        rw [commute_iff_lie_eq, lie_smul, ← LieHom.map_lie, hxC h hh, map_zero, smul_zero]
+        rw [← map_smul, commute_iff_lie_eq, ← LieHom.map_lie, lie_smul, hxC h hh, smul_zero, map_zero]
       exact (hH.1 ⟨h, hh⟩).add_of_commute hcomm (Module.End.IsSemisimple_smul c hxss)
     have hTH : T = H := hH.2 T hT_toral (fun h hh => Submodule.mem_sup_left hh)
     have hxT : x ∈ T := Submodule.mem_sup_right (Submodule.mem_span_singleton_self x)
@@ -1034,18 +1035,6 @@ section Sec8_5
 variable {F L : Type*} [Field F] [CharZero F]
   [LieRing L] [LieAlgebra F L] [FiniteDimensional F L]
 
-/-- **Humphreys §8.5 (p. 40):** The `ℚ`-subspace `E_ℚ` of `H*` spanned over `ℚ` by the roots `Φ`. -/
-noncomputable def rootRationalSpan (H : LieSubalgebra F L)
-    [LieAlgebra.IsKilling F L] [H.IsCartanSubalgebra] [LieModule.IsTriangularizable F H L] :
-    Submodule ℚ (Module.Dual F H) :=
-  Submodule.span ℚ (Set.range (fun α : H.root => (α.1 : Module.Dual F H)))
-
-/-- The real Euclidean space `E = ℝ ⊗_ℚ E_ℚ` (Humphreys §8.5, p. 40). -/
-abbrev rootRealSpace (H : LieSubalgebra F L)
-    [LieAlgebra.IsKilling F L] [H.IsCartanSubalgebra] [LieModule.IsTriangularizable F H L] :
-    Type _ :=
-  ℝ ⊗[ℚ] rootRationalSpan H
-
 omit [FiniteDimensional F L] in
 private theorem rat_smul_dual_eq_cast_smul (H : LieSubalgebra F L) (q : ℚ) (w : Module.Dual F H) :
     q • w = (q : F) • w := by
@@ -1124,12 +1113,6 @@ theorem ratInvForm_cast (H : LieSubalgebra F L)
     (u v : rootRationalSpan H) :
     ((ratInvForm H u v : ℚ) : F) = TauCeti.invForm (H := H) u.1 v.1 :=
   (exists_rat_invForm_mem_rootRationalSpan H u v).choose_spec.symm
-
-/-- Embedding of a root `α ∈ H.root` into `E_ℚ = rootRationalSpan H`. -/
-noncomputable def rootToRational (H : LieSubalgebra F L)
-    [LieAlgebra.IsKilling F L] [H.IsCartanSubalgebra] [LieModule.IsTriangularizable F H L]
-    (α : H.root) : rootRationalSpan H :=
-  ⟨(α.1 : Module.Dual F H), Submodule.subset_span ⟨α, rfl⟩⟩
 
 /-- **Humphreys §8.5 (p. 40):** `ratInvForm` on `E_ℚ` is symmetric, equals the sum-of-products
 `∑_{α ∈ Φ} (α, u)(α, v)`, and is **positive definite** (`0 < (u, u)` for all `u ≠ 0`). -/
@@ -1360,12 +1343,6 @@ noncomputable def realInvForm (H : LieSubalgebra F L)
     (fun c x y => by simp [map_smul, mul_assoc, Finset.mul_sum])
     (fun x y1 y2 => by simp [map_add, mul_add, Finset.sum_add_distrib])
     (fun c x y => by simp [map_smul, mul_left_comm, Finset.mul_sum])
-
-/-- Embedding `α ↦ 1 ⊗ₜ α` of the roots `Φ = H.root` into the real Euclidean space `E = ℝ ⊗_ℚ E_ℚ`. -/
-noncomputable def rootToReal (H : LieSubalgebra F L)
-    [LieAlgebra.IsKilling F L] [H.IsCartanSubalgebra] [LieModule.IsTriangularizable F H L]
-    (α : H.root) : rootRealSpace H :=
-  (1 : ℝ) ⊗ₜ[ℚ] rootToRational H α
 
 theorem realInvForm_tmul (H : LieSubalgebra F L)
     [LieAlgebra.IsKilling F L] [H.IsCartanSubalgebra] [LieModule.IsTriangularizable F H L]

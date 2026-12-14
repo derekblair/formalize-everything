@@ -13,7 +13,8 @@
 |---|---|---|---|---|---|---|
 | Ch. I — Basic Concepts (pp. 1–14) | §§1–3 | 8 / 0 / 0 / 8 (14 / 14 lettered parts) | 34 / 0 / 0 / 34 | 42 / 0 / 0 / 42 (48 / 0 / 0 / 48 lettered items) | `Humphreys/Ch1/Definitions1.lean`, `Humphreys/Ch1/Exercises1.lean`, `Humphreys/Ch1/IdealsAndHomomorphisms2.lean`, `Humphreys/Ch1/SolvableNilpotent3.lean` | Merged in PR #165 (`65f4fcdc`); 5 fidelity holds closed by coordinator ruling 2026-12-12 |
 | Ch. II — Semisimple Lie Algebras (pp. 15–41) | §§4–8 | 33 / 0 / 0 / 33 (54 / 54 lettered parts) | 43 / 0 / 0 / 43 | 76 / 0 / 0 / 76 (97 / 0 / 0 / 97 lettered items) | `Humphreys/Ch2/LieAndCartan4.lean`, `Humphreys/Ch2/KillingForm5.lean`, `Humphreys/Ch2/CompleteReducibility6.lean`, `Humphreys/Ch2/Sl2Representations7.lean`, `Humphreys/Ch2/RootSpaceDecomposition8.lean`, `Humphreys/Ch2/Exercises8.lean` | Merged in PR #166 (`c01ddd95`); 4 fidelity holds closed by coordinator ruling 2026-12-13 |
-| Ch. III — Root Systems (pp. 42–72) | §§9–13 | 30 / 0 / 0 / 30 (34 / 34 lettered parts) | 50 / 1 / 0 / 51 | 80 / 1 / 0 / 81 (84 / 1 / 0 / 85 lettered items) | `Humphreys/Ch3/Axiomatics9.lean`, `Humphreys/Ch3/Exercises9.lean`, `Humphreys/Ch3/SimpleRootsWeyl10.lean`, `Humphreys/Ch3/Exercises10.lean`, `Humphreys/Ch3/Classification11.lean`, `Humphreys/Ch3/Classical12.lean`, `Humphreys/Ch3/Constructions12.lean`, `Humphreys/Ch3/Automorphisms12.lean`, `Humphreys/Ch3/Exercises12.lean`, `Humphreys/Ch3/Weights13.lean`, `Humphreys/Ch3/Exercises13.lean` | §§9–13 formalized on `humphreys-ch3-neon` (Draft PR #167; 80 done / 1 held / 0 open; `Ex. 13.5` pending coordinator ruling) |
+| Ch. III — Root Systems (pp. 42–72) | §§9–13 | 30 / 0 / 0 / 30 (34 / 34 lettered parts) | 51 / 0 / 0 / 51 | 81 / 0 / 0 / 81 (85 / 0 / 0 / 85 lettered items) | `Humphreys/Ch3/Axiomatics9.lean`, `Humphreys/Ch3/Exercises9.lean`, `Humphreys/Ch3/SimpleRootsWeyl10.lean`, `Humphreys/Ch3/Exercises10.lean`, `Humphreys/Ch3/Classification11.lean`, `Humphreys/Ch3/Classical12.lean`, `Humphreys/Ch3/Constructions12.lean`, `Humphreys/Ch3/Automorphisms12.lean`, `Humphreys/Ch3/Exercises12.lean`, `Humphreys/Ch3/Weights13.lean`, `Humphreys/Ch3/Exercises13.lean` | Merged in PR #167 (`2c0107f8`); sole fidelity hold (`Ex. 13.5`) closed by coordinator ruling 2026-12-13 |
+| Ch. IV — Isomorphism and Conjugacy Theorems (pp. 73–88) | §§14–16 | 19 / 0 / 0 / 19 | 20 / 1 / 0 / 21 | 39 / 1 / 0 / 40 | `Humphreys/Ch4/` (see declarations by section below) | Draft PR #168 covers §§14–16, including the §16.5 decomposition. Exercise 15.1 has a counterexample and guarded repair. |
 
 ## Chapter I — Basic Concepts (§§1–3, pp. 1–14)
 
@@ -264,8 +265,8 @@
 - **Standing conventions in Chapter III:** Printed p. 42 declares *"Throughout this chapter we are concerned with a fixed euclidean space $\mathsf{E}$, i.e., a finite dimensional vector space over $\mathbf{R}$ endowed with a positive definite symmetric bilinear form $(\alpha, \beta)$."* A root system $\Phi \subset \mathsf{E}$ satisfies `(R1)–(R4)` (§9.2, p. 42), with rank $\ell = \dim \mathsf{E}$ and Weyl group $\mathcal{W} \le GL(\mathsf{E})$. Throughout §§10–13, $\Phi$ denotes a root system in $\mathsf{E}$ with Weyl group $\mathcal{W}$ and (where fixed) a base $\Delta$ inducing the partial order $\beta \prec \alpha$ iff $\alpha - \beta$ is a sum of positive roots or $\beta = \alpha$ (§10.1, p. 47).
 - **Node counts (enumerated against `humphreys-uci.pdf`, 3rd printing revised 1980, PDF pp. 54–84 = printed pp. 42–72):**
   - **Main-text headed results:** **30 / 30 blocks** (**34 / 34 lettered parts**: `3` / `3` in §9, `16` / `20` in §10, `3` / `3` in §11, `1` / `1` in §12, `7` / `7` in §13) — all `done`, `0` held, `0` open.
-  - **Exercises:** **51 total** (`11` in §9, `14` in §10, `6` in §11, `7` in §12, `13` in §13) — **50 `done`**, **1 `held`** (`Ex. 13.5`, kernel-proved counterexample on `G₂ × G₂` + guarded repair under `R.IsIrreducible`, pending coordinator ruling in `QUEUE.md`), **0 `open`**.
-  - **Combined:** **80 `done` / 1 `held` / 0 `open`** out of **81** blocks (**84 `done` / 1 `held` / 0 `open`** out of **85** lettered items).
+  - **Exercises:** **51 total** (`11` in §9, `14` in §10, `6` in §11, `7` in §12, `13` in §13) — **51 `done`** (**50** literal + **1** closed by coordinator ruling 2026-12-13 via counterexample + guarded repair: `Ex. 13.5` with guard `R.IsIrreducible`, see `QUEUE.md`), **0 `held`**, **0 `open`**.
+  - **Combined:** **81 `done` / 0 `held` / 0 `open`** out of **81** blocks (**85 `done` / 0 `held` / 0 `open`** out of **85** lettered items).
 
 ### §9 Axiomatics (pp. 42–47)
 
@@ -398,7 +399,7 @@
 | `Ex. 13.2` | §13, p. 71 | `HumphreysCh3.exercise_13_2` | `done` | Literal: explicit `A₂` witness (`λ = -λ₀ + 2 λ₁ ∉ Λ⁺`, `α = α₁ ∈ Δ`, `λ - α = 0 ∈ Λ⁺`). |
 | `Ex. 13.3` | §13, p. 71 | `HumphreysCh3.exercise_13_3` | `done` | Literal: packages verification of all 9 entries of Table 1 (`A_ℓ`–`G₂`, including `F₄`). |
 | `Ex. 13.4` | §13, p. 71 | `HumphreysCh3.HumphreysRootSystem.fundamentalGroupEquivZModA`, `HumphreysCh3.HumphreysRootSystem.fundamentalGroupEquivZMod4D`, `HumphreysCh3.HumphreysRootSystem.fundamentalGroupEquivKleinD`, `HumphreysCh3.exercise_13_4` | `done` | Literal: explicit additive group isomorphisms `Λ / Λ_r(A_ℓ) ≃+ ZMod (ℓ + 1)` and `Λ / Λ_r(D_ℓ) ≃+ ZMod 4` (`ℓ` odd) or `ZMod 2 × ZMod 2` (`ℓ` even). |
-| `Ex. 13.5` | §13, p. 71 | `HumphreysCh3.HumphreysRootSystem.exercise_13_5_weyl_invariant`, `HumphreysCh3.HumphreysRootSystem.autToFundamentalGroupAut`, `HumphreysCh3.HumphreysRootSystem.autQuotToFundamentalGroupAut`, `HumphreysCh3.rootSystemG2xG2`, `HumphreysCh3.exercise_13_5_counterexample`, `HumphreysCh3.HumphreysRootSystem.exercise_13_5_injective_repaired`, `HumphreysCh3.HumphreysRootSystem.exercise_13_5_neg_one_iff` | `held` | **Source-fidelity hold (pending coordinator ruling in `QUEUE.md`):** Printed statement omits irreducibility and claims `φ : Aut Φ / W → Aut(Λ / Λ_r)` is injective for arbitrary `Φ`. Counterexample proved on `Φ = G₂ × G₂` (`exercise_13_5_counterexample`: `|Λ / Λ_r| = 1` while the factor swap lies in `Aut Φ \ W`). `W`-invariance of intermediate lattices (`exercise_13_5_weyl_invariant`), construction of `φ` (`autQuotToFundamentalGroupAut`), injectivity under explicit guard `R.IsIrreducible` (`exercise_13_5_injective_repaired`), and `-1 ∈ W ↔ 2 • Λ ≤ Λ_r` + irreducible classification (`exercise_13_5_neg_one_iff`) are all kernel-proved. |
+| `Ex. 13.5` | §13, p. 71 | `HumphreysCh3.HumphreysRootSystem.exercise_13_5_weyl_invariant`, `HumphreysCh3.HumphreysRootSystem.autToFundamentalGroupAut`, `HumphreysCh3.HumphreysRootSystem.autQuotToFundamentalGroupAut`, `HumphreysCh3.rootSystemG2xG2`, `HumphreysCh3.exercise_13_5_counterexample`, `HumphreysCh3.HumphreysRootSystem.exercise_13_5_injective_repaired`, `HumphreysCh3.HumphreysRootSystem.exercise_13_5_neg_one_iff` | `done` | **Closed by coordinator ruling 2026-12-13 (`QUEUE.md`):** Printed statement omits irreducibility and claims `φ : Aut Φ / W → Aut(Λ / Λ_r)` is injective for arbitrary `Φ`. Counterexample proved on `Φ = G₂ × G₂` (`exercise_13_5_counterexample`: `|Λ / Λ_r| = 1` while the factor swap lies in `Aut Φ \ W`). `W`-invariance of intermediate lattices (`exercise_13_5_weyl_invariant`), construction of `φ` (`autQuotToFundamentalGroupAut`), repaired injectivity under explicit guard `R.IsIrreducible` (`exercise_13_5_injective_repaired`), and `-1 ∈ W ↔ 2 • Λ ≤ Λ_r` + irreducible classification (`exercise_13_5_neg_one_iff`) are all kernel-proved. |
 | `Ex. 13.6` | §13, p. 72 | `HumphreysCh3.HumphreysRootSystem.exercise_13_6` | `done` | Literal: dominant roots of irreducible `Φ` are precisely `{β}` (equal-length) or `{β_L, β_S}` (two lengths). |
 | `Ex. 13.7` | §13, p. 72 | `HumphreysCh3.exercise_13_7` | `done` | Literal: the dual basis of an obtuse basis of Euclidean `E` is acute (`∀ i j, 0 ≤ ⟪bDual i, bDual j⟫`). |
 | `Ex. 13.8` | §13, p. 72 | `HumphreysCh3.HumphreysRootSystem.fundamentalWeight_nonneg_rat_coords`, `HumphreysCh3.HumphreysRootSystem.exercise_13_8` | `done` | Literal: for irreducible `Φ`, every fundamental weight `λ_α` expands in `Δ` with strictly positive rational coefficients `q_{αβ} ∈ ℚ_{>0}` (proved conceptually from `Ex. 13.7` without Table 1). |
@@ -407,6 +408,97 @@
 | `Ex. 13.11` | §13, p. 72 | `HumphreysCh3.HumphreysRootSystem.exercise_13_11` | `done` | Literal: every `S ⊆ Λ` has a unique smallest saturated superset, finite whenever `S` is finite. |
 | `Ex. 13.12` | §13, p. 72 | `HumphreysCh3.exercise_13_12` | `done` | Literal: explicit `W`-actions on `λ₀, λ₁` and exact dominant-weight posets below `λ₀ + 3 λ₁` in `A₂` (4 dominant weights) and `λ₀ + 2 λ₁` in `G₂` (10 dominant weights). |
 | `Ex. 13.13` | §13, p. 72 | `HumphreysCh3.HumphreysRootSystem.IsMinimalWeight`, `HumphreysCh3.HumphreysRootSystem.exercise_13_13_equiv`, `HumphreysCh3.HumphreysRootSystem.exercise_13_13_unique_per_coset`, `HumphreysCh3.HumphreysRootSystem.isMinimalWeight_fundamentalWeight_iff_dual_highestRoot_coeff_eq_one`, `HumphreysCh3.isMinimalWeight_of_iso`, `HumphreysCh3.exercise_13_13_classification` | `done` | Literal: equivalence of minimal dominant weights, saturated `W`-orbits, and `⟨λ, α⟩ ∈ {-1, 0, 1}`; unique minimal weight in every `Λ_r`-coset; complete classification of nonzero minimal weights across all 9 irreducible types (`A_ℓ: all λ_i`, `B_ℓ: {λ_{ℓ-1}}`, `C_ℓ: {λ₀}`, `D_ℓ: {λ₀, λ_{ℓ-2}, λ_{ℓ-1}}`, `E₆: {λ₀, λ₅}`, `E₇: {λ₆}`, `E₈/F₄/G₂: ∅`). |
+
+## Chapter IV — Isomorphism and Conjugacy Theorems (§§14–16, pp. 73–88)
+
+- **Standing conventions in Chapter IV:**
+  - **§14 (pp. 73–78):** Returns to Chapter II's standing setup: $\mathsf{F}$ is an algebraically closed field of characteristic $0$, $L$ is a finite-dimensional semisimple Lie algebra over $\mathsf{F}$ (nonzero where root-system base/order-2 claims invoke §8), $H$ a maximal toral subalgebra, $\Phi \subset H^*$ its root system.
+  - **§15 (pp. 78–81):** $L$ is an arbitrary finite-dimensional Lie algebra over an algebraically closed field $\mathsf{F}$ of **arbitrary characteristic**, except where otherwise specified (`char F = 0` in `Lem. 15.1` final clause, `Cor. 15.3`, `Ex. 15.2`, `Ex. 15.3`, `Ex. 15.6`; `|F| > dim L` in `Ex. 15.5`).
+  - **§16 (pp. 81–88):** $\mathsf{F}$ is algebraically closed of characteristic $0$, and $L$ is an arbitrary finite-dimensional Lie algebra over $\mathsf{F}$ (semisimple where specified).
+- **Node counts (enumerated against `humphreys-uci.pdf`, 3rd printing revised 1980, PDF pp. 85–100 = printed pp. 73–88):**
+  - **Main-text headed results:** **19 done, 0 held, 0 open** out of 19 blocks (5 in §14, 7 in §15, 7 in §16).
+  - **Exercises:** **20 done, 1 held, 0 open** out of 21 (7 in §14, 6 in §15, 8 in §16). The held item is Exercise 15.1.
+  - **Combined:** **39 done, 1 held, 0 open** out of 40 blocks. The additional §16.5 semidirect product claim is proved separately.
+
+### §14 Isomorphism Theorem (pp. 73–78)
+
+#### §14 Main-Text Headed Results & Constructions (`Humphreys/Ch4/IsomorphismTheorem14.lean`, `Humphreys/Ch4/ChevalleyInvolution14_3.lean`)
+
+| Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
+|---|---|---|---|---|
+| **Proposition 14.1** | §14.1, p. 73 | `HumphreysCh4.lieRootSystem`, `HumphreysCh4.proposition_14_1` | `done` | Literal: for simple `L` and maximal toral `H`, the §8.5 Euclidean root system `Φ ⊂ E` (`lieRootSystem H hH`, ℚ-form of `H*` extended to ℝ with the Killing-dual inner product) is irreducible; also proved for Mathlib's `IsKilling.rootSystem H`. |
+| **Corollary 14.1** | §14.1, p. 74 | `HumphreysCh4.corollary_14_1` | `done` | Literal: for semisimple `L = L₁ ⊕ … ⊕ L_t` (simple ideals, internal direct sum), each `H_i = H ∩ L_i` is maximal toral in `L_i`, `H = ⨁ H_i`, and `Φ_i = {α | L_α ⊆ L_i}` are nonempty, pairwise orthogonal, cover `Φ`, span `E = ⨁ E_i`, and each is identified with the irreducible root system of `(L_i, H_i)`. |
+| **Proposition 14.2** | §14.2, p. 74 | `HumphreysCh4.proposition_14_2` | `done` | Literal: `L` is generated by `{L_α, L_{-α} | α ∈ Δ}` and by any nonzero `x_α ∈ L_α`, `y_α ∈ L_{-α}` (`α ∈ Δ`). |
+| **Theorem 14.2 (Isomorphism Theorem)** | §14.2, p. 75 | `HumphreysCh4.inducedRootEquiv`, `HumphreysCh4.inducedCartanEquiv`, `HumphreysCh4.theorem_14_2`, `HumphreysCh4.theorem_14_2_semisimple`, `HumphreysCh4.isoDiagSubalgebra`, `HumphreysCh4.isoMaxRootSubspace`, `HumphreysCh4.isoDiagSubalgebra_eq_graph` | `done` | Literal statement (simple `L, L'`; root-system isomorphism `Φ ≃ Φ'` inducing `π : H ≃ H'` via the Killing form; base `Δ`; arbitrary nonzero `x_α`, `x'_{α'}` ⟹ `∃!` isomorphism `L ≃ L'` extending `π` and `x_α ↦ x'_{α'}`). **Proof-route delta (named):** existence is proved through the Serre-presentation isomorphism (TauCeti `Presentation.Serre`) for semisimple `L` (`theorem_14_2_semisimple`, which is also `Ex. 14.1`) rather than Winter's `D`/`M` argument; Humphreys's `D` and `M` are defined (`isoDiagSubalgebra`, `isoMaxRootSubspace`) and `D` is proved to be the graph of `π`. |
+| **Proposition 14.3** | §14.3, p. 77 | `Humphreys14_3.exists_chevalleyInvolution_of_base`, `Humphreys14_3.chevalleyInvolution_unique_of_base`, `Humphreys14_3.existsUnique_chevalleyInvolution_of_lieBasis`, `HumphreysCh4.proposition_14_3`, `HumphreysCh4.rootWeylAut`, `HumphreysCh4.rootWeylAut_mem_intLieAlgebra`, `HumphreysCh4.rootWeylAut_apply_cartan`, `HumphreysCh4.rootWeylAut_map_rootSpace` | `done` | Literal (plus uniqueness): Chevalley involution `σ` with `σ² = 1`, `σ ≠ 1` when `Nontrivial L`, `σ(x_α) = -y_α`, `σ(y_α) = -x_α` (`α ∈ Δ`), `σ|_H = -1` (`PIN-CHEVALLEY-14-3`, PR #121, re-exported in the §14 `IsMaximalToral` interface as `proposition_14_3`). §14.3 prose: `τ_α = exp ad x_α · exp ad(-y_α) · exp ad x_α ∈ Int L` agrees with `σ_α` on `H` and sends `L_β` to `L_{σ_α β}`. |
+
+#### §14 Exercises (`Humphreys/Ch4/Exercises14.lean`, pp. 77–78)
+
+| Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
+|---|---|---|---|---|
+| `Ex. 14.1` | §14, p. 77 | `HumphreysCh4.exercise_14_1` | `done` | Literal: Theorem 14.2 for semisimple `L, L'` (`∃!` isomorphism extending `π : H ≃ H'` and `x_α ↦ x'_{α'}`). |
+| `Ex. 14.2` | §14, p. 77 | `HumphreysCh4.exercise_14_2` | `done` | Literal: any two maximal toral `H, H' ≤ sl(2, F)` satisfy `π(H) = H'` for some `π ∈ Aut sl(2, F)`. |
+| `Ex. 14.3` | §14, p. 77 | `HumphreysCh4.exercise_14_3` | `done` | Literal: for simple `L, L'` there are a maximal root `β` and nonzero `x ∈ L_β`, `x' ∈ L'_{β'}` with `M = D` (`isoMaxRootSubspace = isoDiagSubalgebra`). |
+| `Ex. 14.4` | §14, p. 77 | `HumphreysCh4.exercise_14_4` | `done` | Answer **no**, proved: for any involution `σ` with `σ|_H = -1` (in particular the Chevalley involution) and every root `α`, some `x_α, y_α` with `[x_α, y_α] = h_α` has `σ(x_α) ≠ -y_α` (rescaling `x_α ↦ t x_α`, `y_α ↦ t⁻¹ y_α`); a normalized pair with `σ(x_α) = -y_α`, `σ(y_α) = -x_α` always exists. |
+| `Ex. 14.5` | §14, p. 77 | `HumphreysCh4.exercise_14_5` | `done` | Literal: in `sl(3, F)`, `τ₁² = conj(diag(-1,-1,1))`, `τ₂² = conj(diag(1,-1,-1))` computed explicitly; `G = ⟨τ₁, τ₂⟩ ≤ Int L` surjects onto `S₃` with kernel of order `≥ 4`, so `|G| ≥ 24 > 6` and `G ≄ S₃`. |
+| `Ex. 14.6` | §14, p. 77 | `HumphreysCh4.diagramAutToIso`, `HumphreysCh4.exercise_14_6` | `done` | Literal: injective homomorphism `Γ(Φ) = diagramAutGroup →* Aut L` via Theorem 14.2 (acting on `H` by the induced map and permuting the chosen `x_α`), with image `Γ(L) ≃* Γ(Φ)`. |
+| `Ex. 14.7` | §14, p. 78 | `HumphreysCh4.exercise_14_7_typeA`, `HumphreysCh4.exercise_14_7_typeB`, `HumphreysCh4.exercise_14_7_typeC`, `HumphreysCh4.exercise_14_7_typeD`, `HumphreysCh4.exercise_14_7` | `done` | Literal: explicit base `Δ` and simple coroots `h_α ∈ H` for `A_ℓ` (`ℓ ≥ 1`), `B_ℓ` (`ℓ ≥ 1`), `C_ℓ` (`ℓ ≥ 1`), `D_ℓ` (`ℓ ≥ 2`) (diagonal `H` of §1.2; reuses `Ex. 8.2/8.3`). |
+
+### §15 Cartan Subalgebras (pp. 78–81)
+
+#### §15 Main-Text Headed Results & Constructions (`Humphreys/Ch4/AdjointEigenspaces15.lean`, `Humphreys/Ch4/EngelSubalgebras15.lean`, `Humphreys/Ch4/CartanSubalgebras15.lean`)
+
+| Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
+|---|---|---|---|---|
+| **Lemma 15.1** | §15.1, p. 78 | `HumphreysCh4.adGenEigenspace`, `HumphreysCh4.adNonzeroEigenspace`, `HumphreysCh4.lemma_15_1_bracket`, `HumphreysCh4.lemma_15_1` | `done` | Literal: `[L_a(ad x), L_b(ad x)] ⊆ L_{a+b}(ad x)`, `L_0(ad x) = engel x` is a subalgebra, `L = L_0 ⊕ L_*`, and for `char F = 0`, `a ≠ 0`, elements of `L_a(ad x)` are ad-nilpotent. |
+| **Lemma 15.2A** | §15.2, p. 79 | `HumphreysCh4.lemma_15_2A` | `done` | Literal conclusion; hypothesis on `F` generalized from algebraically closed to `dim L ≤ #F` (any algebraically closed field satisfies it; delta named, strictly stronger). |
+| **Lemma 15.2B** | §15.2, p. 79 | `HumphreysCh4.lemma_15_2B` | `done` | Literal (any field): `L_0(ad x) ⊆ K ⟹ N_L(K) = K`; Engel subalgebras are self-normalizing. |
+| **Theorem 15.3** | §15.3, p. 80 | `HumphreysCh4.IsMinimalEngelSubalgebra`, `HumphreysCh4.theorem_15_3` | `done` | Literal: CSA ⟺ minimal Engel subalgebra, and CSAs exist; field hypothesis generalized to `dim L ≤ #F` (covers algebraically closed `F`). |
+| **Corollary 15.3** | §15.3, p. 80 | `HumphreysCh4.IsRegularElem`, `HumphreysCh4.corollary_15_3` | `done` | Literal: for semisimple `L`, `char F = 0`, CSAs = maximal toral subalgebras, and each CSA is `C_L(s)` for a regular semisimple `s`. **Definition delta (named):** `IsRegularElem x := L_0(ad x)` is a CSA; for semisimple `x` (`L_0(ad x) = C_L(x)`) this is exactly Humphreys's "regular semisimple" (`C_L(s)` maximal toral = CSA by this corollary). |
+| **Lemma 15.4A** | §15.4, p. 81 | `HumphreysCh4.lemma_15_4A` | `done` | Literal (field hypothesis `dim L ≤ #F`, as above). |
+| **Lemma 15.4B** | §15.4, p. 81 | `HumphreysCh4.lemma_15_4B` | `done` | Literal (field hypothesis `dim L ≤ #F`, as above). |
+
+#### §15 Exercises (`Humphreys/Ch4/CartanSubalgebras15.lean`, p. 81)
+
+| Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
+|---|---|---|---|---|
+| `Ex. 15.1` | §15, p. 81 | `HumphreysCh4.exercise_15_1_counterexample_charTwo`, `HumphreysCh4.exercise_15_1_repaired`, `HumphreysCh4.exercise_15_1_charZero` | `held` | **Fidelity hold (`QUEUE.md`), pending coordinator ruling.** Under §15's standing arbitrary-characteristic convention the printed claim fails for `sl(2, F)`, `char F = 2`: `s = 0` is semisimple and regular (`sl(2, F)` is nilpotent there, so `L_0(ad 0) = L` is a CSA) but its eigenvalues `0, 0` are not distinct and `minpoly ≠ charpoly` (kernel-proved over `AlgebraicClosure (ZMod 2)`). Repaired theorem proved under the sharp guard `¬ (char F = 2 ∧ n = 2)` and under `char F = 0`. Caveat: Humphreys defines "regular semisimple" only for semisimple `L`, `char F = 0` (p. 80); the hold uses `IsRegularElem` (`L_0(ad s)` is a CSA). |
+| `Ex. 15.2` | §15, p. 81 | `HumphreysCh4.exercise_15_2` | `done` | Literal (as an iff): an Engel subalgebra `L_0(ad x)` of semisimple `L` is solvable ⟺ it is a CSA. |
+| `Ex. 15.3` | §15, p. 81 | `HumphreysCh4.exercise_15_3` | `done` | Literal: semisimple `x` is regular ⟺ `∃!` CSA containing `x`. |
+| `Ex. 15.4` | §15, p. 81 | `HumphreysCh4.exercise_15_4` | `done` | Literal: every CSA (any field) is maximal nilpotent; converse refuted over every field by the 1-dimensional ideal of the nonabelian 2-dimensional algebra. |
+| `Ex. 15.5` | §15, p. 81 | `HumphreysCh4.exercise_15_5`, `HumphreysCh4.lemma_15_2A` | `done` | Literal: Lemma 15.2A whenever `dim L < #F` (indeed `≤`). |
+| `Ex. 15.6` | §15, p. 81 | `HumphreysCh4.exercise_15_6` | `done` | Literal (via `Ex. 6.9`). |
+
+### §16 Conjugacy Theorems (pp. 81–88)
+
+The image assertion about the set of strongly ad-nilpotent elements on p. 82 precedes Lemma 16.1. The surjection from the two-by-two matrix Lie algebra onto zero is a counterexample for the literal definition. `StrongAdNilpotence16.lean` proves the equality when the target admits a nonzero adjoint eigenvalue, and proves it without that guard after adjoining zero to both sets. See `QUEUE.md` for the declarations.
+
+#### §16 Main-Text Headed Results & Constructions
+
+| Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
+|---|---|---|---|---|
+| **Lemma 16.1** | §16.1, p. 82 | `HumphreysCh4.lemma_16_1`, `HumphreysCh4.elementaryAutSubgroup_restrict_surjective`, `HumphreysCh4.elementaryAutGroup_normal`, `HumphreysCh4.elementaryAutGroup_eq_closure_eigenvalueSet` | `done` | Strongly ad-nilpotent elements `N(L)`, normal subgroup `E(L) ≤ Int L`, `E(L; K)` restricting onto `E(K)`, and epimorphism lifting `φ ∘ σ = σ' ∘ φ`. |
+| **Theorem 16.2** | §16.2, p. 82 | `HumphreysCh4.theorem_16_2` | `done` | In solvable `L`, any two CSAs are conjugate under `E(L)`. |
+| **Lemma 16.3A** | §16.3, p. 83 | `HumphreysCh4.lemma_16_3A` | `done` | Every maximal solvable subalgebra is self-normalizing. The proof works over any field and in any dimension. |
+| **Lemma 16.3B** | §16.3, p. 83 | `HumphreysCh4.lemma_16_3B` | `done` | Each Borel contains the solvable radical. Quotient image and inverse image give mutually inverse bijections on Borels for any finite-dimensional Lie algebra over a field, including when `Rad L = L`. |
+| **Lemma 16.3C** | §16.3, p. 84 | `HumphreysCh4.isBorelSubalgebra_standard`, `HumphreysCh4.lemma_16_3C` | `done` | The standard subalgebra for each base is maximal solvable. Its derived algebra is the positive nilradical. Weyl representatives in `E(L)` conjugate the standard Borels associated to any two bases for the same Cartan subalgebra. |
+| **Theorem 16.4** | §16.4, p. 84 | `HumphreysCh4.theorem_16_4` | `done` | All Borel subalgebras of an arbitrary finite-dimensional Lie algebra `L` are conjugate under `E(L)`. |
+| **Corollary 16.4** | §16.4, p. 84 | `HumphreysCh4.corollary_16_4`, `HumphreysCh4.finrank_eq_lieRank`, `HumphreysCh4.lieRank_eq_card_root_base` | `done` | All Cartan subalgebras of an arbitrary finite-dimensional Lie algebra `L` are conjugate under `E(L)`; hence they have the same dimension. In the semisimple case this dimension equals the number of simple roots. |
+
+In §16.5, `HumphreysCh4.gradingAut_coroot_mem_elementaryAutGroup` and `HumphreysCh4.isDiagonalAut_mem_elementaryAutGroup` prove that diagonal automorphisms belong to `E(L)`. `HumphreysCh4.elementaryAutGroup_eq_innerAutSubgroup` proves `E(L) = Int(L)`. `HumphreysCh4.section_16_5_aut_decomp` proves the semidirect product decomposition using Exercise 14.6 and `HumphreysCh4.innerAut_fixes_cartan_of_stabilizes_borel`. Its highest-weight argument uses `HumphreysCh4.innerAut_fixes_highestWeight`. The stabilizer action on the real root space and faithfulness on the Cartan are proved in `DiagramStabilizers16.lean`. The byproduct on Borels containing a prescribed Cartan is proved independently in `HumphreysCh4.isStandardBorel_of_le`.
+
+#### §16 Exercises (pp. 87–88)
+
+| Node | Book Location | Lean Declaration(s) | Status | Statement / Delta Notes |
+|---|---|---|---|---|
+| `Ex. 16.1` | §16, p. 87 | `HumphreysCh4.exercise_16_1` | `done` | `E(L)` has order 1 iff `L` is nilpotent. |
+| `Ex. 16.2` | §16, p. 87 | `HumphreysCh4.exercise_16_2` | `done` | Maximal subalgebras of semisimple `L` consisting of nilpotent elements are conjugate under `E(L)` to `N(Δ)`. |
+| `Ex. 16.3` | §16, p. 87 | `HumphreysCh4.exercise_16_3` | `done` | Any closed asymmetric set of roots `Ψ` (`Ψ ∩ -Ψ = ∅`) is included in `Φ⁺(Δ)` for some base `Δ`. |
+| `Ex. 16.4` | §16, p. 87 | `HumphreysCh4.Sl2.exercise_16_4` | `done` | Simplification of the proof of Theorem 16.4 for `L = sl(2, F)` (`dim B = 2`, `B ∩ B' ≠ 0`, 1-step conjugacy). |
+| `Ex. 16.5` | §16, p. 87 | `HumphreysCh4.exercise_16_5` | `done` | In semisimple `L`, every regular semisimple element lies in only finitely many Borel subalgebras (plus converse). |
+| `Ex. 16.6` | §16, pp. 87–88 | `HumphreysCh4.exercise_16_6` | `done` | Parabolic subalgebras: self-normalizing; `(a)` `P(Δ')` is parabolic; `(b)` every parabolic containing `B(Δ)` is `P(Δ')`; `(c)` every parabolic is `E(L)`-conjugate to some `P(Δ')`. |
+| `Ex. 16.7` | §16, p. 88 | `HumphreysCh4.exercise_16_7` | `done` | In `sl(2, F)`, explicit matrices of `w(c)` and `h(c)` in `(x, h, y)`, diagonal automorphisms are inner, and `Aut L = Int L = E(L)`. |
+| `Ex. 16.8` | §16, p. 88 | `HumphreysCh4.exercise_16_8` | `done` | For semisimple `L`, the intersection of any two Borel subalgebras includes a CSA of `L` (via steps `(a)–(e)`). |
 
 ## Formalized Pin Milestones
 
