@@ -17,7 +17,7 @@
 | Ch. IV — Isomorphism and Conjugacy Theorems (pp. 73–88) | §§14–16 | 19 / 0 / 0 / 19 | 21 / 0 / 0 / 21 | 40 / 0 / 0 / 40 | `Humphreys/Ch4/` (see declarations by section below) | Merged in PR #168. Exercise 15.1 closed by coordinator ruling 2026-12-14 with guard `¬ (ringChar F = 2 ∧ n = 2)`. |
 | Ch. V — Existence Theorem (pp. 89–106) | §§17–19 | 17 / 0 / 0 / 17 | 16 / 0 / 0 / 16 | 33 / 0 / 0 / 33 | `Humphreys/Ch5/` | Merged in PR #170. Exercise 19.6 closed by coordinator ruling 2026-12-14. |
 | Ch. VI — Representation Theory (pp. 107–144) | §§20–24 | 38 / 0 / 0 / 38 | 53 / 0 / 0 / 53 | 91 / 0 / 0 / 91 | `Humphreys/Ch6/` | Merged in PR #171. Exercise 24.2 closed by coordinator ruling 2026-12-14. |
-| Ch. VII — Chevalley Algebras and Groups (pp. 145–164) | §§25–27 | 19 / 0 / 0 / 19 | 12 / 1 / 11 / 24 | 31 / 1 / 11 / 43 | `Humphreys/Ch7/` | In progress. |
+| Ch. VII — Chevalley Algebras and Groups (pp. 145–164) | §§25–27 | 19 / 0 / 0 / 19 | 14 / 1 / 9 / 24 | 33 / 1 / 9 / 43 | `Humphreys/Ch7/` | In progress. |
 
 ## Chapter I — Basic Concepts (§§1–3, pp. 1–14)
 
@@ -796,9 +796,9 @@ The contents on pp. xi–xii give §25 Chevalley basis of L (25.1–5), §26 Kos
 | `Ex. 25.7` | §25, p. 151 | — | `open` | Compact real form and Killing form |
 | `Ex. 25.8` | §25, p. 151 | — | `open` | Type A reduction and radical |
 | `Ex. 25.9` | §25, p. 151 | — | `open` | Adjoint type A group |
-| `Ex. 25.10` | §25, p. 151 | — | `open` | G₂ in characteristic three |
+| `Ex. 25.10` | §25, p. 151 | `seven_dimensional` `project` | `done` | Octonion derivation model of §19.3, with quotient the adjoint module of sl₃ modulo scalars. Uses this split model directly without a new tensor identification. |
 | `Ex. 25.11` | §25, p. 151 | `chevalleyGroupAdjointLieEquiv` | `done` | Group action by Lie automorphisms |
-| `Ex. 25.12` | §25, p. 151 | — | `open` | Test the §19.3 basis |
+| `Ex. 25.12` | §25, p. 151 | `wrong_sign` | `done` | No. In the §19.6 repaired frame the first short pair fails the sl₂ triple identity. |
 | `Lemma 26.1` | §26, p. 152 | `intValuedBinomialBasis` | `done` | Integer-valued polynomial basis |
 | `Lemma 26.2` | §26, p. 153 | `LieHom.dividedPower_map_e_mul_dividedPower_map_f` | `done` | Rank one straightening |
 | `Corollary 26.2` | §26, p. 153 | `ringChoose_coroot_mem_rootSubring` | `done` | Cartan binomials in the root subring |
