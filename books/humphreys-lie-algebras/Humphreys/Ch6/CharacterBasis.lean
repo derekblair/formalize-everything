@@ -5,7 +5,7 @@ import TauCeti.Algebra.Lie.HighestWeight.OrbitSum
 
 All coefficients live in the group ring of the full dual. The integral
 lattice condition is imposed on the support. Different cosets of the root
-lattice need not admit a common upper bound in the root order. -/
+lattice need not have a common upper bound in the root order. -/
 
 namespace HumphreysCh6
 open LieAlgebra Module TauCeti RootPairing
@@ -50,6 +50,24 @@ private theorem orbit_mem {μ : Dual K H} (hm : IsDominantIntegral b μ) :
     exact Finset.card_lt_card (dominantWeightsBelow_ssubset_of_mem_of_ne
       (isDominantIntegral_iff.mp hm) hν hne)
 
+theorem dominant_of_maximal {s : Finset (Dual K H)} {μ : Dual K H}
+    (hmax : ∀ ν ∈ s, ν - μ ∈ posRootCone P b → ν = μ)
+    (hr : ∀ i, (P).reflection i μ ∈ s)
+    (hint : ∀ i, ∃ z : ℤ, (P).coroot' i μ = (z : K)) : IsDominantIntegral b μ := by
+  rw [isDominantIntegral_iff_forall_coroot']
+  intro i hi
+  obtain ⟨z, hz'⟩ := hint i
+  cases z with
+  | ofNat k => exact ⟨k, by simpa using hz'⟩
+  | negSucc k =>
+    have hd : (P).reflection i μ - μ = (k+1) • (P).root i := by
+      rw [(P).reflection_apply, hz', Int.cast_smul_eq_zsmul, negSucc_zsmul]
+      abel
+    have hn := hmax _ (hr i) (hd.symm ▸ nsmul_mem
+      (root_mem_posRootCone_of_mem_posRoots P b (support_subset_posRoots P b hi)) (k+1))
+    rw [hn, sub_self] at hd
+    exact False.elim ((smul_ne_zero (Nat.succ_ne_zero k) ((P).ne_zero i)) hd.symm)
+
 theorem proposition_22_5A (f : AddMonoidAlgebra ℤ (Dual K H))
     (hf : IsWeylInvariant P f)
     (hint : ∀ μ, f.coeff μ ≠ 0 → IsIntegralWeight μ) :
@@ -59,26 +77,15 @@ theorem proposition_22_5A (f : AddMonoidAlgebra ℤ (Dual K H))
     by_cases hs : f.coeff.support.Nonempty
     · obtain ⟨μ, hm, hmax⟩ := maximal_in_finset b _ hs
       have hdom : IsDominantIntegral b μ := by
-        rw [isDominantIntegral_iff_forall_coroot']
-        intro i hi
-        obtain ⟨z, hz⟩ := (hint μ (Finsupp.mem_support_iff.mp hm)).exists_int_apply_coroot
-          (i : LieModule.Weight K H L)
-        have hz' : (P).coroot' i μ = (z : K) := by
-          rw [rootSystem_coroot'_apply, IsKilling.rootSystem_coroot_apply, hz]
-        cases z with
-        | ofNat k => exact ⟨k, by simpa using hz'⟩
-        | negSucc k =>
-          have hr : (P).reflection i μ ∈ f.coeff.support := by
-            have hh := hf.coeff_smul (RootPairing.weylGroup.ofIdx P i) μ
-            rw [weylGroup.ofIdx_smul, RootPairing.Equiv.reflection_smul] at hh
-            rwa [Finsupp.mem_support_iff, hh, ← Finsupp.mem_support_iff]
-          have hd : (P).reflection i μ - μ = (k+1) • (P).root i := by
-            rw [(P).reflection_apply, hz', Int.cast_smul_eq_zsmul, negSucc_zsmul]
-            abel
-          have hn := hmax _ hr (hd.symm ▸ nsmul_mem
-            (root_mem_posRootCone_of_mem_posRoots P b (support_subset_posRoots P b hi)) (k+1))
-          rw [hn, sub_self] at hd
-          exact False.elim ((smul_ne_zero (Nat.succ_ne_zero k) ((P).ne_zero i)) hd.symm)
+        apply dominant_of_maximal b hmax
+        · intro i
+          have hh := hf.coeff_smul (RootPairing.weylGroup.ofIdx P i) μ
+          rw [weylGroup.ofIdx_smul, RootPairing.Equiv.reflection_smul] at hh
+          rwa [Finsupp.mem_support_iff, hh, ← Finsupp.mem_support_iff]
+        · intro i
+          obtain ⟨z, hz⟩ := (hint μ (Finsupp.mem_support_iff.mp hm)).exists_int_apply_coroot
+            (i : LieModule.Weight K H L)
+          exact ⟨z, by rw [rootSystem_coroot'_apply, IsKilling.rootSystem_coroot_apply, hz]⟩
       let g := f - f.coeff μ • (P).weightOrbitSum μ
       have hg : IsWeylInvariant P g :=
         hf.sub ((isWeylInvariant_weightOrbitSum μ).zsmul _)

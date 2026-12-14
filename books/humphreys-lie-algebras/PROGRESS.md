@@ -545,7 +545,7 @@ The contents (pp. x–xi) give §17 Universal enveloping algebras (§§17.1–5)
 
 The contents on p. xi list §20 Weights and maximal vectors, §21 Finite dimensional modules, §22 Multiplicity formula, §23 Characters and §24 Formulas of Weyl, Kostant, and Steinberg. Chapter VII starts on p. 145. The §23 appendix has two headed results. The §24 appendix (pp. 143–144) outlines an alternative Casimir proof without additional headed results. The chapter assumes a semisimple Lie algebra over an algebraically closed field of characteristic zero. Infinite-dimensional modules are allowed unless restricted.
 
-**38 headed results and 53 exercises. 45 done, 0 held, 46 open.**
+**38 headed results and 53 exercises. 52 done, 0 held, 39 open.**
 
 Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(−δ). The partition function P(ν) equals Humphreys’s p(−ν). Infinite character identities are stated coefficientwise.
 
@@ -580,7 +580,7 @@ Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(�
 | `Ex. 21.4` | §21, p. 116 | `exercise_21_4` | `done` | Simple singular vectors in Z(λ). |
 | `Ex. 21.5` | §21, p. 116 | — | `open` | Intermediate lattices from faithful representations. |
 | `Ex. 21.6` | §21, p. 116 | `exercise_21_6` | `done` | Dual highest weight. |
-| `Ex. 21.7` | §21, p. 117 | — | `open` | Tensor product weights, multiplicities and top summand. |
+| `Ex. 21.7` | §21, p. 117 | `exercise_21_7` `exercise_21_7_multiplicity` `exercise_21_7_sums` `exercise_21_7_weights` | `done` | Tensor product weights, multiplicities and top summand. |
 | `Ex. 21.8` | §21, p. 117 | — | `open` | Construction from fundamental modules. |
 | `Ex. 21.9` | §21, p. 117 | — | `open` | Prove Lemma 21.4 and deduce Lemma 21.2. |
 | `Ex. 21.10` | §21, p. 117 | — | `open` | Type A coordinates, reflections and fundamental weights. |
@@ -595,14 +595,14 @@ Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(�
 | `Ex. 22.4` | §22, p. 125 | — | `open` | Figure 1 multiplicities. |
 | `Ex. 22.5` | §22, p. 126 | — | `open` | A₂ diagram for (2,2). |
 | `Ex. 22.6` | §22, p. 126 | — | `open` | G₂ multiplicities and dimension 286. |
-| `Ex. 22.7` | §22, p. 126 | — | `open` | Clebsch–Gordan via characters. |
+| `Ex. 22.7` | §22, p. 126 | `exercise_22_7` `exercise_22_7_factors` | `done` | Clebsch–Gordan via characters. TauCeti’s internal decomposition uses explicit highest vectors. Exercise 24.4 compares the coefficients by character inversion. |
 | `Ex. 22.8` | §22, p. 126 | `exercise_22_8` | `done` | Uniqueness in Proposition 22.5A. |
 | `Theorem 23.1` | §23, p. 127 | `theorem_23_1` | `done` | Chevalley restriction surjectivity. Symmetric algebras via Killing duality and infinitesimal invariants. |
 | `Lemma 23.2` | §23, p. 128 | — | `open` | Center equals G-invariants. |
 | `Proposition 23.2` | §23, p. 129 | `proposition_23_2` | `done` | Simple singular vector and weight. |
 | `Corollary 23.2` | §23, p. 129 | `corollary_23_2` | `done` | Central character under a shifted reflection. |
 | `Corollary′ 23.2` | §23, p. 130 | `corollary_23_2` | `done` | Linked integral weights have the same central character. |
-| `Theorem 23.3` | §23, p. 130 | `theorem_23_3` | `done` | Harish-Chandra linkage from equal central characters. |
+| `Theorem 23.3` | §23, p. 130 | `theorem_23_3` | `done` | Harish-Chandra linkage from equal central characters. As at the pinned Harish-Chandra isomorphism, the scalar field lives in Type 0. |
 | `Lemma 23.3` | §23, p. 131 | `lemma_23_3` `lemma_23_3_translation` | `done` | Separation of distinct Weyl orbits. Translated coordinates identify ordinary and shifted orbits. |
 | `Appendix Lemma 23` | §23, p. 133 | `appendix_23_lemma` | `done` | Irreducibility of affine space. |
 | `Appendix Corollary 23` | §23, p. 133 | `appendix_23_corollary` | `done` | Density of nonempty open sets. |
@@ -614,7 +614,7 @@ Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(�
 | `Ex. 23.6` | §23, p. 134 | `exercise_23_6` | `done` | Linked weights of a dominant weight in Z(λ). |
 | `Ex. 23.7` | §23, p. 134 | — | `open` | Commutators complementary to center. |
 | `Ex. 23.8` | §23, p. 134 | `exercise_23_8` `exercise_23_8_extension` | `done` | Zariski density of the lattice and extension of linkage. Vanishing on dominant integral weights alone suffices. The shifted projection is invariant for all weights. |
-| `Ex. 23.9` | §23, p. 134 | — | `open` | Realization of every central character. |
+| `Ex. 23.9` | §23, p. 134 | `exercise_23_9` | `done` | Realization of every central character. Type 0 scalar field as in Theorem 23.3. Extend the character by lying over and Zariski’s lemma. |
 | `Ex. 23.10` | §23, p. 134 | — | `open` | Base independence of the Harish-Chandra map. |
 | `Lemma 24.1A` | §24, p. 136 | — | `open` | Partition function product, geometric inverse and denominator factorization. |
 | `Lemma 24.1B` | §24, p. 136 | `lemma_24_1B` | `done` | Alternation of the Weyl function. |
@@ -629,15 +629,15 @@ Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(�
 | `Theorem 24.3` | §24, p. 139 | `theorem_24_3` | `done` | Weyl character formula. |
 | `Corollary 24.3` | §24, p. 139 | `corollary_24_3` | `done` | Weyl dimension formula. |
 | `Theorem 24.4` | §24, p. 141 | `theorem_24_4` | `done` | Steinberg tensor multiplicity formula. The two shifted actions supply the two subtractions of δ. The partition function uses the opposite argument to the book. |
-| `Ex. 24.1` | §24, p. 141 | — | `open` | Direct rank-one character formula. |
+| `Ex. 24.1` | §24, p. 141 | `exercise_24_1` | `done` | Direct rank-one character formula. |
 | `Ex. 24.2` | §24, p. 141 | — | `open` | Smallest faithful simple module. |
 | `Ex. 24.3` | §24, p. 141 | — | `open` | Kostant and Weyl checks for Example 1. |
-| `Ex. 24.4` | §24, p. 141 | — | `open` | Rank-one Steinberg and Clebsch–Gordan. |
+| `Ex. 24.4` | §24, p. 141 | `exercise_24_4` | `done` | Rank-one Steinberg and Clebsch–Gordan. The left side is the tensor multiplicity computed in Theorem 24.4. |
 | `Ex. 24.5` | §24, p. 141 | — | `open` | G₂ fundamental tensor product. |
 | `Ex. 24.6` | §24, p. 141 | — | `open` | A₂ natural times dual. |
 | `Ex. 24.7` | §24, p. 141 | — | `open` | Rank-two degrees, type C and coroot coefficients. |
-| `Ex. 24.8` | §24, p. 142 | — | `open` | Cancellation for singular weights. |
-| `Ex. 24.9` | §24, p. 142 | — | `open` | Racah–Speiser decomposition. |
+| `Ex. 24.8` | §24, p. 142 | `exercise_24_8` | `done` | Cancellation for singular weights. |
+| `Ex. 24.9` | §24, p. 142 | `exercise_24_9` `exercise_24_9_characters` `exercise_24_9_unique` | `done` | Racah–Speiser decomposition. Coefficientwise, with the sign given by a sum over transporters. There is at most one transporter to any specified shifted dominant weight. |
 | `Ex. 24.10` | §24, p. 142 | — | `open` | Recompute Exercises 5 and 6. |
 | `Ex. 24.11` | §24, p. 142 | — | `open` | A₂ product (1,1) by (1,2). |
 | `Ex. 24.12` | §24, p. 142 | — | `open` | Tensor support, stable multiplicities and A₂ example. |

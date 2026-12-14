@@ -53,10 +53,14 @@ import Humphreys.Ch6.HighestWeights
 import Humphreys.Ch6.Cyclic
 import Humphreys.Ch6.Commutators
 import Humphreys.Ch6.Characters
+import Humphreys.Ch6.CentralCharacters
 import Humphreys.Ch6.CharacterBasis
 import Humphreys.Ch6.LinkedWeights
 import Humphreys.Ch6.AffineSpace
 import Humphreys.Ch6.Formulas
+import Humphreys.Ch6.RankOne
+import Humphreys.Ch6.Singular
+import Humphreys.Ch6.Tensor
 import Humphreys.Ch7.ChevalleyBasis25_2
 import Humphreys.Ch7.SquareIdentity25_2c
 import Humphreys.Ch7.ChevalleyGroup25_5
