@@ -496,7 +496,7 @@ theorem proposition_8_2 [CharZero F] [IsAlgClosed F] {L : Type*} [LieRing L] [Li
       rcases Submodule.mem_span_singleton.mp hv with ⟨c, rfl⟩
       rw [map_add, map_smul]
       have hcomm : Commute (LieAlgebra.ad F L h) (c • LieAlgebra.ad F L x) := by
-        rw [commute_iff_lie_eq, lie_smul, ← LieHom.map_lie, hxC h hh, map_zero, smul_zero]
+        rw [← map_smul, commute_iff_lie_eq, ← LieHom.map_lie, lie_smul, hxC h hh, smul_zero, map_zero]
       exact (hH.1 ⟨h, hh⟩).add_of_commute hcomm (Module.End.IsSemisimple_smul c hxss)
     have hTH : T = H := hH.2 T hT_toral (fun h hh => Submodule.mem_sup_left hh)
     have hxT : x ∈ T := Submodule.mem_sup_right (Submodule.mem_span_singleton_self x)
