@@ -15,7 +15,7 @@
 | Ch. II — Semisimple Lie Algebras (pp. 15–41) | §§4–8 | 33 / 0 / 0 / 33 (54 / 54 lettered parts) | 43 / 0 / 0 / 43 | 76 / 0 / 0 / 76 (97 / 0 / 0 / 97 lettered items) | `Humphreys/Ch2/LieAndCartan4.lean`, `Humphreys/Ch2/KillingForm5.lean`, `Humphreys/Ch2/CompleteReducibility6.lean`, `Humphreys/Ch2/Sl2Representations7.lean`, `Humphreys/Ch2/RootSpaceDecomposition8.lean`, `Humphreys/Ch2/Exercises8.lean` | Merged in PR #166 (`c01ddd95`); 4 fidelity holds closed by coordinator ruling 2026-12-13 |
 | Ch. III — Root Systems (pp. 42–72) | §§9–13 | 30 / 0 / 0 / 30 (34 / 34 lettered parts) | 51 / 0 / 0 / 51 | 81 / 0 / 0 / 81 (85 / 0 / 0 / 85 lettered items) | `Humphreys/Ch3/Axiomatics9.lean`, `Humphreys/Ch3/Exercises9.lean`, `Humphreys/Ch3/SimpleRootsWeyl10.lean`, `Humphreys/Ch3/Exercises10.lean`, `Humphreys/Ch3/Classification11.lean`, `Humphreys/Ch3/Classical12.lean`, `Humphreys/Ch3/Constructions12.lean`, `Humphreys/Ch3/Automorphisms12.lean`, `Humphreys/Ch3/Exercises12.lean`, `Humphreys/Ch3/Weights13.lean`, `Humphreys/Ch3/Exercises13.lean` | Merged in PR #167 (`2c0107f8`); sole fidelity hold (`Ex. 13.5`) closed by coordinator ruling 2026-12-13 |
 | Ch. IV — Isomorphism and Conjugacy Theorems (pp. 73–88) | §§14–16 | 19 / 0 / 0 / 19 | 21 / 0 / 0 / 21 | 40 / 0 / 0 / 40 | `Humphreys/Ch4/` (see declarations by section below) | Merged in PR #168. Exercise 15.1 closed by coordinator ruling 2026-12-14 with guard `¬ (ringChar F = 2 ∧ n = 2)`. |
-| Ch. V — Existence Theorem (pp. 89–106) | §§17–19 | 4 / 0 / 13 / 17 | 3 / 0 / 13 / 16 | 7 / 0 / 26 / 33 | `Humphreys/Ch5/` | Draft PR #170 |
+| Ch. V — Existence Theorem (pp. 89–106) | §§17–19 | 5 / 0 / 12 / 17 | 6 / 0 / 10 / 16 | 11 / 0 / 22 / 33 | `Humphreys/Ch5/` | Draft PR #170 |
 
 ## Chapter I — Basic Concepts (§§1–3, pp. 1–14)
 
@@ -622,13 +622,13 @@ The contents (pp. x–xi) give §17 Universal enveloping algebras (§§17.1–5)
 | `Corollary 17.3D` | §17.3, p. 92 | — | `open` | Subalgebra embedding and free left module on complementary monomials. |
 | `Corollary 17.3E` | §17.3, p. 92 | — | `open` | Characteristic-zero symmetrization splits the filtration. |
 | `Lemma 17.4A` | §17.4, p. 93 | — | `open` | Existence, uniqueness and compatibility of truncated actions satisfying A–C. |
-| `Lemma 17.4B` | §17.4, p. 94 | — | `open` | Polynomial representation with ordered and leading terms. |
+| `Lemma 17.4B` | §17.4, p. 94 | `HumphreysCh5.lemma_17_4B` | `done` | Polynomial representation with ordered and leading terms. |
 | `Lemma 17.4C` | §17.4, p. 94 | — | `open` | Top tensor of a defining relation maps to zero in the symmetric algebra. |
 | `Ex. 17.1` | §17, p. 95 | `HumphreysCh5.exercise_17_1` | `done` | No zero divisors. |
-| `Ex. 17.2` | §17, p. 95 | — | `open` | Direct injectivity for the nonabelian plane. |
-| `Ex. 17.3` | §17, p. 95 | — | `open` | Local finiteness of the commutator action. |
+| `Ex. 17.2` | §17, p. 95 | `HumphreysCh5.exercise_17_2` | `done` | Direct injectivity for the nonabelian plane. |
+| `Ex. 17.3` | §17, p. 95 | `HumphreysCh5.exercise_17_3` | `done` | Local finiteness of the commutator action. |
 | `Ex. 17.4` | §17, p. 95 | `HumphreysCh5.exercise_17_4` | `done` | Enveloping algebra of a free Lie algebra is the tensor algebra. |
-| `Ex. 17.5` | §17, p. 95 | — | `open` | Free Lie algebra on one generator. |
+| `Ex. 17.5` | §17, p. 95 | `HumphreysCh5.exercise_17_5` | `done` | Free Lie algebra on one generator. |
 | `Ex. 17.6` | §17, p. 95 | `HumphreysCh5.exercise_17_6` | `done` | PBW embeds the abstract free Lie algebra into the tensor algebra via Exercise 17.4. This reverses the construction on p. 95. |
 | `Proposition 18.1` | §18.1, p. 96 | — | `open` | Standard generators and all five families of relations. |
 | `Proposition 18.2` | §18.2, p. 97 | — | `open` | Word action factors through the first three relations. |

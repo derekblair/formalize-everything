@@ -57,4 +57,16 @@ theorem exercise_17_6 {X V : Type*} [AddCommGroup V] [Module F V] (b : Module.Ba
       freeTensorEquiv b (UniversalEnvelopingAlgebra.ι F z)) :=
   (freeTensorEquiv b).injective.comp (corollary_17_3B F _)
 
+open MvPolynomial
+attribute [local instance 100] LieRing.ofAssociativeRing
+
+theorem lemma_17_4B {I : Type*} [LinearOrder I] (b : Module.Basis I F L) :
+    ∃ ρ : L →ₗ⁅F⁆ Module.End F (MvPolynomial I F),
+      (∀ i (σ : I →₀ ℕ), (∀ j ∈ σ.support, i ≤ j) →
+        ρ (b i) (monomial σ 1) = X i * monomial σ 1) ∧
+      ∀ d (x : L) (p : MvPolynomial I F), p ∈ restrictTotalDegree I F d →
+        ρ x p - b.constr F X x * p ∈ restrictTotalDegree I F d :=
+  ⟨b.pbwPolynomialRep, fun _ _ h => b.pbwPolynomialRep_basis_monomial_of_le 1 h,
+    fun _ x _ hp => b.pbwPolynomialRep_sub_mul_mem_restrictTotalDegree x hp⟩
+
 end HumphreysCh5
