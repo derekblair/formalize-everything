@@ -45,3 +45,25 @@ Maps are unital. Only 1.2 and 1.3 assume a nonzero source explicitly.
   singleton is the annihilator of the generated principal ideal.
 - 1.17 uses the actual ranges of contraction and extension for the two
   sets. The equivalence acts by extension with contraction as inverse.
+
+## Exercises and source exceptions
+
+[QUEUE.md](QUEUE.md) tracks all 3 inline exercises and 28 exercises in the
+final block. All 3 inline and 16 final exercises are proved as printed.
+10 final exercises remain queued. Two more final exercises have both
+formal counterexamples and proofs under a nonzero-ring hypothesis.
+
+Page 1 permits the zero ring. On p. 11, Exercise 10(ii) holds there since
+every element is nilpotent, while no prime exists and the reduced quotient
+is not a field. On p. 12, Exercise 14 has no eligible ideal there. Even
+zero has no nonzero annihilating witness. The declarations
+`Exercises.exercise10Obstruction` and `Exercises.exercise14Obstruction`
+cover every subsingleton commutative ring. The corresponding positive
+results explicitly require `Nontrivial R`.
+
+## Verification
+
+Run `lake build` here. The three chapter modules contain 60 explicit
+declarations (24 core, 9 inline, 27 final exercise declarations).
+A separate `#print axioms` check of each found only `propext`,
+`Classical.choice` and `Quot.sound`.
