@@ -8,7 +8,7 @@ Fourth edition, Wiley, 2016 · ISBN 9781119061953 · [FE #74 and all review comm
 
 ## Reproducible source audit
 
-GitHub default HEAD snapshots via commits API, then trees and file contents at SHA. Dates are UTC committer dates. B is the historical Atlas comparison. Truncated global A/T/F trees cannot support absence claims. All theorem comparisons are source inspections, without recompilation, transitive axiom checks or a license clearance for vendoring.
+GitHub default HEAD snapshots via commits API, then trees and file contents at SHA. Dates are UTC committer dates. B is the historical Atlas comparison. W identifies the Palomar frontend only. The entry records below independently pin the data. Truncated global A/T/F trees cannot support absence claims. All theorem comparisons are source inspections, without recompilation, transitive axiom checks or a license clearance for vendoring.
 
 |Key|Repository and revision|Date|
 |---|---|---|
@@ -27,7 +27,7 @@ GitHub default HEAD snapshots via commits API, then trees and file contents at S
 ### Finite probability and random graphs
 
 * **M** `Mathlib/Probability/Distributions/SetBernoulli.lean` 47,79,132,136 defines setBernoulli, proves almost sure containment, finite subset mass and the binomial cardinality law. Sibling `../Combinatorics/BinomialRandomGraph/Defs.lean` 50–71 defines binomialRandom. Its binomialRandom_eq_map sends setBer on off-diagonal unordered pairs through fromEdgeSet. Neither statement estimates a subgraph threshold.
-* **E CORRECTION** — six Lean files. Repository pushed 29 October 13:40:44 UTC, LICENSE Apache-2.0. Fresh complete Lean source retrieval at the tree SHA in place of a second clone under fleet rules. Whole-file word scan for sorry, admit, axiom across root ProbabilisticMethod.lean and the five files below gives zero. Paths relative to `ProbabilisticMethod/`.
+* **E CORRECTION** — six Lean files. Repository pushed 29 October 13:40:44 UTC, LICENSE Apache-2.0. Fresh complete Lean source retrieval at the tree SHA in place of a second clone under fleet rules. All six Git blob IDs matched. Whole-file word scan for sorry, admit, axiom across root ProbabilisticMethod.lean and the five files below gives zero. Paths relative to `ProbabilisticMethod/`.
 * `BernoulliWeights.lean` 89,210,267,280,290 normalizes the powerset weights, factors disjoint-coordinate events, finds a value at most its mean, sums indicator expectations and avoids a family with probability sum below one. `MeasureBridge.lean` 42,81,102,110 (setBernoulli_real_eq_bernoulliProb, binomialRandom_real_eq_bernoulliProb and the clique pair) gives an actual bridge from M for finite homogeneous trials. It does not convert arbitrary variable probabilities.
 * `RandomGraph.lean` 174,216,255. Write b = C(n,k)p^C(k,2) + C(n,l)(1−p)^C(l,2). exists_large_cliqueFree_of_deletion gives a subset of size ≥ n−b avoiding both configurations for positive k,l. exists_cliqueFree_of_lt_one gives full avoidance if b < 1. exists_cliqueFree_of_sq_le_two_pow handles k=l≥3 and n²≤2^k.
 * `LocalLemma.lean` 146,286,312,329,349,367. LopsidedWeights uses avoidance of non-neighbours. prod_one_sub_le_weightProb_forall_not supplies the product bound for normalized finite weights under the lopsided and local product hypotheses. The coordinate specialization exists_forall_not_of_symmetric_lll uses at most d other overlapping supports, individual probability ≤q and e q(d+1)≤1.
@@ -51,7 +51,7 @@ The [data service](https://data.palomar-registry.org/recent.json) versions/PALOM
 
 **CORRECTION — 15 and 294 are not reproducible as coverage.** At F, recursively enumerate only one level at a time from envs, then stream every index-*.jsonl under 0df444a, c5ea003 and 777aaa6. All 1,102 Git blob SHA-1s matched. The 1,676,782 lines reconcile to MANIFEST.json (1,322,927+309,967, 17,273+6,070, 19,683+862). Case-insensitive literal Spencer anywhere on the JSON line yields **933** (431 Proved, 349 Definition, 149 Open, 4 Disproved). Examples of noise include Kodaira–Spencer and Salem–Spencer. MatrixSpencer and FreeSpencer prefixes alone account for 48 and 41 lines. The screen supplied neither a snapshot nor query syntax.
 
-Within these hits, source field matching `\balon\b.{0,50}spencer` case-insensitively returns **four**. Read all four ACCEPTED solution bodies, paths under `envs/<env>/Solutions/`, declaration solution. This measures explicit citations with this spelling, excluding unattributed overlap.
+Within these hits, source field matching `\balon\b.{0,50}spencer` case-insensitively returns **four**. I checked all four ACCEPTED solution bodies against the index exported_sha256 after stripping the six-line provenance header (see F README.md, export layout). Paths under `envs/<env>/Solutions/`, declaration solution. This measures explicit citations with this spelling, excluding unattributed overlap.
 
 |Env|Path|Statement|
 |---|---|---|
@@ -59,6 +59,8 @@ Within these hits, source field matching `\balon\b.{0,50}spencer` case-insensiti
 |0df444a|hex_61/hex_2b/Sol_NonmonotoneSubmod_QueryLB_chernoff_theorem_1_2.lean:30|Independent centered variables in [−1,1], sum exceeds positive λ with probability ≤exp(−λ²/(2t)) for t terms. Secondary citation via Feige et al.|
 |c5ea003|hex_a5/hex_29/Sol_BookSixth_sum_biUnion_le.lean:12|Nonnegative weight of a finite union ≤ sum of weights.|
 |c5ea003|hex_88/hex_3b/Sol_BookSixth_sum_func_prod_eq_prod_sum.lean:14|Sum over Boolean assignments of a coordinate product equals product of two-term sums.|
+
+The F local-lemma proof uses the statement stub at `envs/0df444a/Theorems/hex_7c/hex_e7/Thm_Combinatorics_finite_symmetric_local_lemma_criterion.lean:35` (sorry). Its separately accepted counterpart `envs/0df444a/Solutions/hex_7c/hex_e7/Sol_Combinatorics_finite_symmetric_local_lemma_criterion.lean:7` in turn imports the avoidance-positive statement. Rebuild the proof dependency chain before any reuse. The F credits here are the Boolean factorization and centered tail only.
 
 ### Isabelle, other leads and limits of the novelty search
 
@@ -77,7 +79,7 @@ Paths below start at TauCeti/Combinatorics/ for T and CslibFrontier/ for C.
 * T DenseGraphLimits/GraphonSpace/Compact.lean:59,65 GraphonSpaceI.instCompactSpace and GraphonSpace.instCompactSpace cover the interval and standard Borel probability with null singletons. DenseGraphLimits/StepGraphon/Regularity.lean:161 weak_regularity_frieze_kannan gives ≤4^⌈1/ε²⌉ blocks with cut norm error ≤ε. Regularity/Graph/StrongRegularity.lean:160,222 exists_strong_regular respects an initial equipartition up to almost refinement and StrongRegular.inducedGraphCount3_estimate handles three vertices. The latter cannot by itself handle arbitrary forbidden induced graphs.
 * C Foundations/Combinatorics/Bregman.lean:283 permanent_le_prod_factorial_rpow bounds a square 0–1 permanent by ∏(rᵢ!)^(1/rᵢ) with row sums rᵢ. C Probability/MoserTardos.lean:632,646 lintegral_sum_resamplings_le and ae_exists_run_eq_none go beyond the finite-table comparison above. Check measurable events, variable support, overlap neighbourhood and selector hypotheses separately.
 * **CORRECTION — concentration.** C Probability/TalagrandConvexDistance.lean:494,570 gives a finite PMF exponential moment and separation bound (pin below). A MathlibExt/Probability/TalagrandConcentration.lean:190 talagrand_concentration_median concerns convex 1-Lipschitz functions of bounded independent reals. A MathlibExt/Probability/KimVuConcentration.lean:782 kim_vu_concentration handles positive weighted squarefree monomials of degree ≤k on independent bits of varying biases. For λ>1 its threshold is 8^k√(k!)√(max(E₀,S)S)λ^k with S the supremum of positive-order average effects, tail ≤Cₖ exp(−λ+(k−1) log n). Do not extend to signed coefficients.
-* J Sunflower/Janson.lean:188,559,739 pBiased_mul_le_pBiased_and, janson and janson_ext give positive association and upper bounds exp(−μ+D), exp(−μ²/(4D)) for avoiding all containment events under a **single** p. D counts earlier overlapping pairs once, μ sums event probabilities. The second requires D>0 and μ≤2D. C Foundations/Combinatorics/Janson.lean:203 card_filter_forall_not_subset_le counts uniform subsets under a per-step overlap budget ≤1/2. Neither supplies arbitrary coordinate biases by substitution.
+* J Sunflower/Janson.lean (767 lines, 40,650 UTF-8 bytes) at lines 188,559,739 pBiased_mul_le_pBiased_and, janson and janson_ext give positive association and upper bounds exp(−μ+D), exp(−μ²/(4D)) for avoiding all containment events under a **single** p. D counts earlier overlapping pairs once, μ sums event probabilities. The second requires D>0 and μ≤2D. C Foundations/Combinatorics/Janson.lean:203 card_filter_forall_not_subset_le counts uniform subsets under a per-step overlap budget ≤1/2. Neither supplies arbitrary coordinate biases by substitution.
 * C Logics/FirstOrder/ZeroOneLaw/BinomialRandomGraph.lean:128,159 binomialRandom_zero_one_law and tendsto_binomialRandom_real_one_iff_radoGraph treat fixed 0<p<1. C Foundations/Probability/Combinatorics/BinomialRandomGraph/ConnectivityThreshold.lean:637 tendsto_binomialRandom_real_connected_nhds gives exp(−exp(−c)) when np−log n→c. This is a different scale from the giant component window.
 * C Computability/DecisionTree/Switching.lean:484 card_switching_le bounds bad ℓ-extensions of a partial assignment by the count at ℓ−s times (4k)^s for width k DNF with distinct variables per term and depth threshold s. Computability/Circuit/Boolean/Smolensky.lean:323,345 parity_notMem_AC0Mod excludes parity for odd prime modulus. MachineLearning/PACLearning/EpsilonNet.lean:248,348,365 measure_pi_not_isEpsNet_le_of_vcSampleSize_le gives failure ≤δ on countable domains with measurable singletons, VC dimension ≤d, 0<ε,δ≤1 and m≥vcSampleSize d ε δ. No direct dual-shatter discrepancy bound follows from this statement.
 
@@ -94,7 +96,7 @@ Wiley supplies section identities and starts. The statements below are my propos
 
 **311 proposed nodes, 57/311 (18.3%) with a direct Lean statement witness in this audit**, of which 16/311 (5.1%) in M. This is a conservative count of scoped matches. It measures neither progress in FE nor importable licensed coverage. No FE implementations were attempted. A label credits exactly the restricted version stated here, even if the general book version still needs work. Each unlabelled item is uncredited, including plausible corollaries, Du's restricted source and items outside the detailed search. No global absence inferred.
 
-Recount by splitting the last column at each middle dot. The stable research ID is row key plus one-based position. L denotes the following lens. Each bold letter credits that source only, P denotes Palomar solutions. Totals M16 C14 E10 P7 T4 J3 F2 A1, uncredited 254. Pages were checked against the publisher contents. 99 substantive numbered sections in 1–17, two in A, plus 19 lenses = 120 rows. Chapters including their lenses contribute 304, appendix material seven. Collapsing each numbered section to two items and each lens to one gives 221. Allowing four per section and two per lens gives 442. This wide sensitivity is why the screen's 270–290 should not be used as an acceptance count.
+Recount by splitting the last column at each middle dot. The stable research ID is row key plus one-based position. L denotes the following lens. Each bold letter credits that source only, P denotes Palomar solutions. The inventory uses the restrictions and hypotheses in the keyed source descriptions. Totals M16 C14 E10 P7 T4 J3 F2 A1, uncredited 254. Pages were checked against the publisher contents. 99 substantive numbered sections in 1–17, two in A, plus 19 lenses = 120 rows. Chapters including their lenses contribute 304, appendix material seven. Collapsing each numbered section to two items and each lens to one gives 221. Allowing four per section and two per lens gives 442. This wide sensitivity is why the screen's 270–290 should not be used as an acceptance count.
 
 For comparison, the **reported** v4 census in #74 (artifact SHA-256 `5371c3dd1844ccdb8d6f65a4e9b391571af802778ebec673b43005a4a979fc6f`) reconciles as 203+163=366, then +4=370 core or +27=393 full. The comment reports 56+35+5=96 exercises. I could verify the arithmetic, not the underlying desk ledger. No exercise, biographical B section, hints in C, reference or index is counted here. Keep the independent planning estimate separate from that earlier itemization. Neither the failed 159/365 headline nor a percentage using different denominators is defensible.
 
@@ -249,3 +251,65 @@ The middle column is total / M / all witnessed (including M). High means a plaus
 |Total|311 / 16 / 57|Source matches only.|254 uncredited.|
 
 For §16.1 the specific C witness is Algorithms/Lean/MaxCut/Derandomized.lean:200,321 scaledUncut_assignVertex_add (two branches sum to twice the old potential for a fresh vertex) and nonLoopWeight_le_two_mul_cutWeight_derandomizedCutSide (half the non-loop weight). For §16.2 it is Probability/KWiseIndependent/Polynomial.lean:56 isKWiseIndependentHash_polynomialHash on a finite field with uniform coefficients. Neither proves the general efficiency claim. The cut application in §2.2 remains uncredited there to avoid counting the same guarantee twice.
+
+## Five proposed pins, hardest first
+
+These are the strongest relevant formulations in the cited sources selected for this scope. Only §13.2 has been compared directly to author-hosted chapter text. The snippets quote those sources, with mathematical typography normalized. The stronger external endpoints are comparison targets until the book's actual quantifiers are checked. No claim of a world-best result or a frozen manifest.
+
+### 1 · AS11-WINDOW · row 11.10 item 3, pp.212–213
+
+[Nachmias and Peres, The critical random graph, with martingales, Theorem 3, p.2](https://arxiv.org/pdf/math/0512201#page=2), reporting Łuczak, Pittel and Wierman (1994), says the vector “converges in distribution to a random vector with positive components.”
+
+Fix real λ and positive integer m. Set pₙ=1/n+λn^(−4/3) eventually, with harmless clipping to [0,1] on the initial segment. For G(Fin n,pₙ), sort connected components by decreasing size and pad by zero. The joint law of the first m sizes divided by n^(2/3) converges weakly to a law supported almost surely on strictly positive coordinates. Do not replace positivity almost surely by a topological support claim. First target two-sided tightness for the largest component. Full convergence requires uniqueness of subsequential laws. Separate the exploration walk, depletion drift, excursion ordering and small-component truncation. Check λ=0, ties and graphs with fewer than m components. C's connectivity theorem cannot substitute since npₙ−log n diverges to minus infinity.
+
+### 2 · AS10-SPARSE · row 10.4 item 3, pp.186–192
+
+[Izvestiya: Mathematics 81 (2017), Theorem 1, citing the Shelah–Spencer law](https://www.mathnet.ru/links/9e408377870e516d355789af3ae55f26/im8557_eng.pdf#page=1) states “Let α be an irrational positive number. Then the random graph G(n,n⁻ᵅ) obeys the zero-one law.”
+
+For every fixed positive irrational α and each first-order sentence φ of the single symmetric irreflexive adjacency relation, there exists b in {0,1} such that the probability of φ tends to b along pₙ=n^(−α), n≥1. No uniformity over sentences or exponents. Use C's Satisfies interface. For bounded quantifier rank first enumerate bounded rooted extensions and separate positive from negative values of new vertices minus α times new edges. Prove scarcity for rigid extensions, abundance for safe ones, bounded closures and the finite-round game comparison. Check α>2 via vanishing expected edge count. At α=1 a triangle witness has nontrivial limiting probability, so the irrationality guard cannot simply be erased. Fixed-p extension axioms fail for sufficiently large common-neighbour demands here.
+
+### 3 · AS17-TEST · row 17.4 item 3, pp.314–315
+
+[Alon and Shapira, A Characterization of the (natural) Graph Properties Testable with One-Sided Error, Definitions 2.1–2.2 and Theorem 2](https://www.math.tau.ac.il/~nogaa/PDFS/heredit2.pdf) states “A graph property P has an oblivious one-sided error tester if and only if P is semi-hereditary.”
+
+For isomorphism-invariant properties of finite simple graphs use edge edits on a fixed vertex set, scaled by n². For each ε>0 sample a uniform induced Q(ε)-subset, returning the whole graph if smaller. Decide from ε and the sample alone. Accept members surely and reject ε-far inputs with probability at least 2/3. Equivalently, there exists an induced-hereditary H containing P such that for each ε, all sufficiently large ε-far graphs have an induced subgraph outside H. The size threshold can depend on ε. For necessity analyze the hereditary closure and the positive probability of every fixed sample. For sufficiency isolate the induced-removal theorem and handle small inputs separately. Validate on triangle-freeness before general families. T's three-vertex count and M's non-induced removal cannot certify uniformity over H.
+
+### 4 · AS07-DIST · row 7.6 items 1–3, pp.116–118
+
+[Cook, Talagrand's convex distance inequality, Theorem 1, equation (1)](https://sites.math.duke.edu/~nickcook/talagrand.pdf#page=2) gives “∫Ω e^{d_C(x,A)²/4} dP(x) ≤ 1/P(A)” for independent coordinates. For the first interface take finite probability factors and P(A)>0. Any extension beyond finite factors must specify measurability of the distance and sections.
+
+Define d by the least Euclidean norm in the convex hull of coordinate disagreement vectors against A. Prove equality with the supremum over nonnegative weights of norm ≤1 of the minimum weighted distance. One direction uses Cauchy–Schwarz, the other the supporting hyperplane at the nearest hull point, treating zero separately. C:95 uses the latter weighted definition. Its :494 improves 4 to 4(1−θ) for θ<1 below every positive atom mass of each marginal. Choose θ=0 for the quoted form. For a direct section induction the squared norm of a mixture is bounded by **linear** weights λ and 1−λ on the two squared norms, plus the squared extra coordinate (1−λ)² when the λ section agrees. The singleton origin in the two-bit cube at (1,0), λ=1/2, rules out squaring both mixture coefficients. Treat empty fibers separately. Check the positive-mass guard before converting extended reals.
+
+### 5 · AS13-ROUND · row 13.2 item 4, pp.241–244
+
+[Spencer's author-hosted §13.2 excerpt, Theorems 13.2.1–2](https://cs.nyu.edu/~spencer/sixsigma.pdf) gives “|rᵢ · (x − z)| ≤ K√n” and “Here K is an absolute constant.”
+
+Quantify K first. For every n, n real rows of length n bounded coordinatewise by one and every z in [−1,1]^n, find a signing x satisfying the bound simultaneously. The preceding 13.2.1 states 6√n for n subsets on n points. The excerpt explicitly relaxes the proof constant. Neither the zero-start matrix theorem alone nor a large unspecified K proves both statements.
+
+C:641 requires λ≥2 and 4.1m exp(−3λ²/8)≤3n/40 to sign more than 30% of the coordinates with row error ≤λ√n. A possible independent reduction for the absolute-K version uses C:927 on every restriction to k active columns. For 1≤k≤n, k log(2n/k+e) ≤ (2+e)n by log u ≤ u. Thus every column submatrix has a signing of cost ≤H=29√((2+e)n). Round (z+1)/2 on a dyadic grid from fine to coarse by signing the odd numerators at each precision j. The update stays in the cube and costs ≤H/2^j. Sum the geometric series, take a constant subsequence of final Boolean vectors for approximations to arbitrary z, then scale back, giving 2H. Check k=0 separately. This route would establish existence only. If the Lovett–Meka walk is in scope it needs its own progress, constraint and termination proofs. Du addresses the sharper zero-start endpoint under different licensing.
+
+## Integration gates and order of work
+
+Revisions below come from lean-toolchain and lake-manifest.json at the source heads, the P entry formalization fields and F MANIFEST.json. M itself reports 4.37.0-rc2. These are comparison points, not a working dependency lock.
+
+|Sources|Lean|Mathlib revision|
+|---|---|---|
+|E and three P|4.35.0-rc3|`c55e6e786f49471c72fbddbec5415808896aec1e`|
+|J|4.35.0-rc2|`065356127b1dc0016f66b7283ce0ce2c4055aa55`|
+|A, K|4.36.0|`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`|
+|C|4.37.0-rc2|`0c200c9b54fe785fbaeea52be8f47c60245788bc`|
+|T|4.37.0-rc2|`a7bad5ae42e320dcf36ebf887120108d5239c727`|
+|F direct hits|4.33.1 and 4.30.0|`0df444a360eaa60ab8c11dca51a86af692955474` and `c5ea00351c28e24afc9f0f84379aa41082b1188f`|
+
+M, E, T, C, J and K root LICENSE files contain Apache 2.0. A adds a model-development notice before the Apache text. F manifest specifies Apache-only selection. P source license fields report Apache-2.0. Verify attribution, transitive imports and exact file terms before adopting code. The 57 are source-level mathematical matches, never a prediction of 57 clean imports.
+
+1. **First pilot — 1, 2, 3 and finite 4.** Choose M's graph measure as the public interface. Compare E finite weights and P on their shared revision before porting a single subset to the target Mathlib. Require the clique mass, complementary mass and deletion bound with the same graph carrier. Test p=0,1 and empty vertex sets on paper first.
+2. **5, 6, A and elementary 7.** Reduce product-space independence to avoidance inequalities, keeping the direction of the lopsided inequality explicit. Separate P's finite table from C's infinite process. Prove one nontrivial application with no duplicate probability definitions.
+3. **16, 8, remaining 4 and 7.** Use conditional choices and limited independence as finite checks. Before importing J, match depBelow to half the ordered overlap and handle D=0 directly. Validate distance conventions and positive polynomial weights.
+4. **9, 17, 12.** Compare finite partitions to graphon step functions, then sample triangles. Treat general induced removal as a separate decision. Circuit statements can proceed independently once restriction distributions are fixed.
+5. **13, 14, 15.** Start with fractional rounding, then dual shatter and geometric matching. Decide whether games require executable strategies or only existence. Keep the independent lights lenses distinct from any common row estimate.
+6. **10, 11 and B lens.** Start fixed-p logic and branch-process estimates before committing to irrational exponents or critical scaling. Stop at finite-rank or tightness statements unless a separate estimate for the stronger endpoints is accepted.
+
+**Decision — hold Alon and Spencer.** The first pilot is attractive on its own. The whole book combines substantial overlap in early methods with little demonstrated transfer in the costliest chapters. The high-risk statements need a licensed edition concordance and an agreed distinction between matching a theorem and reproducing its method. Reconsider after a single-version bridge, a reviewed target list and a separate budget for Chapters 10–11 and 17. Screen rank ten supplies no comparative evidence for selection.
+
+DOSSIER COMPLETE.
