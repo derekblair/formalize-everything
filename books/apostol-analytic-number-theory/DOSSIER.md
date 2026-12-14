@@ -31,3 +31,42 @@ Page ranges and § numbers follow S. Bare numbers after **T** are local result n
 | 13 · 278–303 | **T1–5** grouped analytic preliminaries, contour for integrated ψ divided by x² and bounds near Re s = 1. **6** zero exclusion on the line away from the pole. **7–10** reciprocal and logarithmic derivative estimates, PNT conclusion, zero-free region and RH discussion (§§13.6–9, RH is no proof target). **11–15** zeta specialization, divisor and totient growth bounds and extension of the character inequality. |
 | 14 · 304–328 | **§§1–3** partitions, diagram conjugation and product generating functions. **4–6** signed generalized pentagonal coefficients, combinatorial cancellation and recurrence for p(n). **7–9** upper bound, Jacobi triple product and specializations. **10–11** coefficient relations by logarithmic differentiation and Ramanujan partition identities. |
 
+## Live evidence ledger
+
+Read 2026-12-14 from GitHub default HEAD commits, trees and SHA-addressed source files. Dates are committer UTC. Follow the linked revision and append the stated path under its tree. The checks below concern source declarations and their hypotheses. No build, axiom audit or whole-book equivalence check was performed.
+
+| Key · repository | Branch | Revision | UTC |
+|---|---|---|---|
+| M · leanprover-community/mathlib4 | master | [611130ad06ebe04d7560638626983a5a8a1f5511](https://github.com/leanprover-community/mathlib4/tree/611130ad06ebe04d7560638626983a5a8a1f5511) | Dec 14 14:13:14 |
+| F · prove2me/formalpedia | main | [4734b79fd81f40118e7bcbbe64c9451668554304](https://github.com/prove2me/formalpedia/tree/4734b79fd81f40118e7bcbbe64c9451668554304) | Dec 14 14:03:34 |
+| Sₗ · jyh/salt | main | [69cd91fffcf3e0e4ab683769ed2babb1be52384c](https://github.com/jyh/salt/tree/69cd91fffcf3e0e4ab683769ed2babb1be52384c) | Dec 10 16:17:44 |
+| U · UyNewNas/analytic-number-theory-lean | main | [88ee563ba0021702ea370b13bae7c7e7fec59657](https://github.com/UyNewNas/analytic-number-theory-lean/tree/88ee563ba0021702ea370b13bae7c7e7fec59657) | Sep 22 17:08:16 |
+| T · TauCetiProject/TauCeti | main | [75f32fc65d50a154f48c1438dba36261a6111fc6](https://github.com/TauCetiProject/TauCeti/tree/75f32fc65d50a154f48c1438dba36261a6111fc6) | Dec 14 13:51:26 |
+| A · isabelle-prover/mirror-afp-devel | master | [b839bf451c63c6d7645c9f2d514b2ad88934a2fd](https://github.com/isabelle-prover/mirror-afp-devel/tree/b839bf451c63c6d7645c9f2d514b2ad88934a2fd) | Dec 10 22:36:50 |
+
+### Formalpedia and Salt
+
+The claimed 20 lemmas could not be reproduced. I streamed F's historical comparison window `envs/0df444a/index-000.jsonl` through `index-019.jsonl` inclusive, searched each line case-insensitively for Apostol and read the source fields. Of 391,361 rows, 16 mention Apostol, nine cite this title and Salt. The others are 004 lines 3364, 3394–95 and 006 lines 783–86. The live environment has 714 numbered shards, so these nine are a reproducible lower bound, **not a global count**. Neither a citation nor a utility lemma implies a numbered result match. Searching all 1,497 Lean files at Sₗ for the word Apostol returned zero. The attribution comes from F. These declarations were independently located at Sₗ.
+
+| F shard and 1-based line | Sₗ file | Declaration names in line order |
+|---|---|---|
+| 000:9402, 002:11695, 11699, 11700 | `Salt/SW/FourFold.lean` | `mul_apply_prime_pow`, `toArithmeticFunction_prime_pow`, `LSeriesSummable_toArithmeticFunction`, `LSeries_toArithmeticFunction_eq` |
+| 002:6425, 004:3076, 3077, 3080 | `Salt/Maynard/Mertens.lean` | `sum_log_eq_sum_vonMangoldt_mul_div`, `integral_inv_tlog`, `integral_inv_tlogsq`, `sum_log_div_prime_le` |
+| 002:13095 | `Salt/BV/DivisorSum.lean` | `sum_card_divisors_le` |
+
+For example [F record d09af852](https://prove2.me/theorems/d09af852-f479-4509-a198-8f0ba56f9115) points at T4.10. Salt proves ∑_{p≤N} log(p)/p ≤ log N + log 4 + 4 for N ≥ 1. A lower bound is still needed for the bounded difference. A has both signs.
+
+### Other Lean developments
+
+* U's `AnalyticNumberTheory/Analysis/PerronSeries.lean` imports `LiuWang/Proof/ExplicitPerron/Series.lean`. There `norm_vertical_sub_sum_le` bounds the error by a summable majorant for positive **nonintegral** x, positive height and abscissa, and absolute summability. This is quantitative finite-height input. Its hypotheses exclude the integer jump.
+* T has moved beyond the screen path. Use `TauCeti/NumberTheory/ArithmeticDirichletSeries/Perron/Formula.lean` (and `Endpoint.lean`) for inversion. The neighboring `Convergence.lean` contains prime ideal sums, insufficient evidence for ordinary conditional convergence. The three T paths below also supply Euler summation, Pólya–Vinogradov and Jacobi. A [repository search](https://github.com/search?q=apostol+analytic+number+theory+language%3ALean&type=repositories) returned no book project for those terms. This is bounded negative evidence only.
+
+### Isabelle audit
+
+Paths under A use `thys/<entry>/<file>.thy`. Entry dates and authors come from `metadata/entries/<entry>.toml`. The SHA identifies the Git mirror snapshot, not an AFP release or a Mercurial revision.
+
+* [Dirichlet_Series](https://www.isa-afp.org/entries/Dirichlet_Series.html), Eberl, 2017-10-12. Ch. 2, 3 and 11 overlap. E maps Möbius inversion to `Moebius_Mu` and averages to `Arithmetic_Summatory_Asymptotics`. In `Dirichlet_Series_Analysis`, `conv_le_abs_conv_abscissa` and `abs_conv_le_conv_abscissa_plus_1` sandwich the abscissae. E omits T11.15–18. Separately, A's `Euler_MacLaurin/Euler_MacLaurin.thy` has `euler_maclaurin_strong_int`, and Song and Yao's 2024-05-05 `PNT_with_Remainder/Perron_Formula.thy` gives `perron_formula` with height and abscissa constraints.
+* [Dirichlet_L](https://www.isa-afp.org/entries/Dirichlet_L.html), Eberl, 2017-12-21. Ch. 6–7 and parts of 12. `Multiplicative_Characters`, `Dirichlet_Characters`, `Dirichlet_L_Functions` supply characters and L-function analysis. `Dirichlet_Theorem` has `Dirichlet_strong` on the weighted prime sum and `Dirichlet` on infinitude. E records a different route through Ch. 7 and assigns Hurwitz continuation to `Zeta_Function/Zeta_Function.thy`. The named trio does not establish all Ch. 12 bounds.
+* [Prime_Number_Theorem](https://www.isa-afp.org/entries/Prime_Number_Theorem.html), Eberl and Paulson, 2018-09-19. Ch. 4 and 13. `Prime_Number_Theorem` gives `prime_number_theorem` for π via `Newman_Ingham_Tauberian`. `Mertens_Theorems` gives `mertens_first_theorem` with absolute error < 2 and `mertens_second_theorem`. For the elementary route see [Prime_Distribution_Elementary](https://www.isa-afp.org/entries/Prime_Distribution_Elementary.html), specifically `Shapiro_Tauberian` and `Selberg_Asymptotic_Formula`. The integrated-ψ contour sequence is a separate obligation.
+* **What the original attribution misses.** Ch. 5 rests chiefly on HOL library material (E counts 25/33), as do 1 and much of 9–10. Ch. 8 now has its own [Gauss_Sums](https://www.isa-afp.org/entries/Gauss_Sums.html), Raya and Eberl, 2019-12-10, explicitly claiming the whole chapter. See `Finite_Fourier_Series`, `Ramanujan_Sums` and `Polya_Vinogradov` with `polya_vinogradov_inequality_primitive` and the general inequality. For 14, Eberl's 2025-04-23 `Pentagonal_Number_Theorem/Pentagonal_Number_Theorem.thy` now includes `pentagonal_number_theorem_complex`, `Partition'_recurrence` and `Partition'_le`. This evidence does not certify all exercises, Ramanujan identities or book proof routes.
+
