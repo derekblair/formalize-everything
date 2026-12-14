@@ -14,7 +14,7 @@ variable {K L M : Type*} [Field K] [LieRing L] [LieAlgebra K L]
 omit [H.IsCartanSubalgebra] in
 /-- Isolate a chosen component by repeatedly killing another weight with
 h − χ(h). Only the support of the given vector needs to be finite. -/
-private theorem component (N : LieSubmodule K L M) (μ : Dual K H)
+theorem component (N : LieSubmodule K L M) (μ : Dual K H)
     (s : Finset (Dual K H)) (f : Dual K H → M) (hf : ∀ χ : Dual K H, f χ ∈ weightSpace M (χ : H → K))
     (hm : μ ∈ s) (hs : ∑ χ ∈ s, f χ ∈ N) : f μ ∈ N := by
   classical

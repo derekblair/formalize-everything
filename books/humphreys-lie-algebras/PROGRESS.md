@@ -545,7 +545,7 @@ The contents (pp. x–xi) give §17 Universal enveloping algebras (§§17.1–5)
 
 The contents on p. xi list §20 Weights and maximal vectors, §21 Finite dimensional modules, §22 Multiplicity formula, §23 Characters and §24 Formulas of Weyl, Kostant, and Steinberg. Chapter VII starts on p. 145. The §23 appendix has two headed results. The §24 appendix (pp. 143–144) outlines an alternative Casimir proof without additional headed results. The chapter assumes a semisimple Lie algebra over an algebraically closed field of characteristic zero. Infinite-dimensional modules are allowed unless restricted.
 
-**38 headed results and 53 exercises. 52 done, 0 held, 39 open.**
+**38 headed results and 53 exercises. 55 done, 0 held, 36 open.**
 
 Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(−δ). The partition function P(ν) equals Humphreys’s p(−ν). Infinite character identities are stated coefficientwise.
 
@@ -572,7 +572,7 @@ Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(�
 | `Corollary 21.2` | §21, p. 113 | `corollary_21_2_injective` `corollary_21_2_surjective` | `done` | Classification by dominant integral weights. |
 | `Lemma 21.2` | §21, p. 113 | `lemma_21_2a` `lemma_21_2b` `lemma_21_2c` | `done` | Three commutator identities in U(L). In an arbitrary associative ring, assuming the indicated commutators on generators. The Cartan eigenvalue a is the signed Cartan integer. |
 | `Proposition 21.3` | §21, p. 114 | — | `open` | Saturation and orbit criterion. |
-| `Theorem 21.4` | §21, p. 115 | — | `open` | Generators for J(λ). |
+| `Theorem 21.4` | §21, p. 115 | `theorem_21_4` | `done` | Generators for J(λ). Uses Harish-Chandra linkage over a Type 0 field. The relations are imposed for every simple negative root vector. |
 | `Lemma 21.4` | §21, p. 116 | `lemma_21_4` | `done` | Associative algebra commutator expansion. |
 | `Ex. 21.1` | §21, p. 116 | — | `open` | Simple transitivity via representations. |
 | `Ex. 21.2` | §21, p. 116 | — | `open` | B₂ weight diagram. |
@@ -622,8 +622,8 @@ Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(�
 | `Lemma 24.1D` | §24, p. 136 | `lemma_24_1D` | `done` | Verma character as translated partition function. |
 | `Lemma 24.1E` | §24, p. 136 | `lemma_24_1E` | `done` | Denominator times Verma character. |
 | `Lemma 24.2` | §24, p. 137 | `lemma_24_2` | `done` | Maximal vector in a nonzero object of Mλ. Only nontriviality, the weight decomposition and a finite union of downward cones are needed. |
-| `Proposition 24.2` | §24, p. 137 | — | `open` | Verma composition series, linkage and top multiplicity. |
-| `Corollary 24.2` | §24, p. 138 | — | `open` | Integral triangular expansion in Verma characters. |
+| `Proposition 24.2` | §24, p. 137 | `proposition_24_2` | `done` | Verma composition series, linkage and top multiplicity. Type 0 field as in Theorem 23.3. Series records successive simple factors by submodule and quotient. |
+| `Corollary 24.2` | §24, p. 138 | `corollary_24_2` | `done` | Integral triangular expansion in Verma characters. Type 0 field. Integral span encodes a finite sum with integer coefficients. |
 | `Theorem 24.2` | §24, p. 138 | `theorem_24_2` | `done` | Kostant multiplicity formula. |
 | `Lemma 24.3` | §24, p. 138 | `lemma_24_3` | `done` | Weyl denominator identity. |
 | `Theorem 24.3` | §24, p. 139 | `theorem_24_3` | `done` | Weyl character formula. |

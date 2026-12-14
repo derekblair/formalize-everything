@@ -61,6 +61,8 @@ import Humphreys.Ch6.Formulas
 import Humphreys.Ch6.RankOne
 import Humphreys.Ch6.Singular
 import Humphreys.Ch6.Tensor
+import Humphreys.Ch6.Triangular
+import Humphreys.Ch6.Presentation
 import Humphreys.Ch7.ChevalleyBasis25_2
 import Humphreys.Ch7.SquareIdentity25_2c
 import Humphreys.Ch7.ChevalleyGroup25_5
