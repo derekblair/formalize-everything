@@ -23,6 +23,7 @@ import Humphreys.Ch4.ChevalleyInvolution14_3
 import Humphreys.Ch4.IsomorphismTheorem14
 import Humphreys.Ch4.Exercises14
 import Humphreys.Ch4.CartanSubalgebras15
+import Humphreys.Ch4.ElementaryAutomorphisms16
 import Humphreys.Ch4.StrongAdNilpotence16
 import Humphreys.Ch4.BorelSubalgebras16
 import Humphreys.Ch4.StandardBorel16
