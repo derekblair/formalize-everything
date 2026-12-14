@@ -417,8 +417,8 @@
   - **§16 (pp. 81–88):** $\mathsf{F}$ is algebraically closed of characteristic $0$, and $L$ is an arbitrary finite-dimensional Lie algebra over $\mathsf{F}$ (semisimple where specified).
 - **Node counts (enumerated against `humphreys-uci.pdf`, 3rd printing revised 1980, PDF pp. 85–100 = printed pp. 73–88):**
   - **Main-text headed results:** **17 done, 0 held, 2 open** out of 19 blocks (5 in §14, 7 in §15, 7 in §16).
-  - **Exercises:** **13 done, 1 held, 7 open** out of 21 (7 in §14, 6 in §15, 8 in §16). The held item is Exercise 15.1.
-  - **Combined:** **30 done, 1 held, 9 open** out of 40 blocks. All 9 open items are in §16.
+  - **Exercises:** **14 done, 1 held, 6 open** out of 21 (7 in §14, 6 in §15, 8 in §16). The held item is Exercise 15.1.
+  - **Combined:** **31 done, 1 held, 8 open** out of 40 blocks. All 8 open items are in §16.
 
 ### §14 Isomorphism Theorem (pp. 73–78)
 
@@ -497,7 +497,7 @@ In §16.5, `HumphreysCh4.gradingAut_coroot_mem_elementaryAutGroup` and `Humphrey
 | `Ex. 16.4` | §16, p. 87 | *(open)* | `open` | Simplification of the proof of Theorem 16.4 for `L = sl(2, F)` (`dim B = 2`, `B ∩ B' ≠ 0`, 1-step conjugacy). |
 | `Ex. 16.5` | §16, p. 87 | *(open)* | `open` | In semisimple `L`, every regular semisimple element lies in only finitely many Borel subalgebras (plus converse). |
 | `Ex. 16.6` | §16, pp. 87–88 | `standardParabolic_classification` (parts a–b) | `open` | Parabolic subalgebras: self-normalizing; `(a)` `P(Δ')` is parabolic; `(b)` every parabolic containing `B(Δ)` is `P(Δ')`; `(c)` every parabolic is `E(L)`-conjugate to some `P(Δ')`. |
-| `Ex. 16.7` | §16, p. 88 | *(open)* | `open` | In `sl(2, F)`, explicit matrices of `w(c)` and `h(c)` in `(x, h, y)`, diagonal automorphisms are inner, and `Aut L = Int L = E(L)`. |
+| `Ex. 16.7` | §16, p. 88 | `HumphreysCh4.exercise_16_7` | `done` | In `sl(2, F)`, explicit matrices of `w(c)` and `h(c)` in `(x, h, y)`, diagonal automorphisms are inner, and `Aut L = Int L = E(L)`. |
 | `Ex. 16.8` | §16, p. 88 | *(open)* | `open` | For semisimple `L`, the intersection of any two Borel subalgebras includes a CSA of `L` (via steps `(a)–(e)`). |
 
 ## Formalized Pin Milestones

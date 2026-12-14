@@ -28,9 +28,11 @@ import Humphreys.Ch4.ElementaryAutomorphisms16
 import Humphreys.Ch4.SolvableConjugacy16
 import Humphreys.Ch4.BorelSubalgebras16
 import Humphreys.Ch4.StandardBorel16
+import Humphreys.Ch4.BorelConjugacyLemmas16
 import Humphreys.Ch4.ParabolicSubalgebras16
 import Humphreys.Ch4.WeylAutomorphisms16
 import Humphreys.Ch4.DiagonalAutomorphisms16
+import Humphreys.Ch4.Sl2Automorphisms16
 import Humphreys.Ch4.ElementaryGroupExercise16
 import Humphreys.Ch7.ChevalleyBasis25_2
 import Humphreys.Ch7.SquareIdentity25_2c
