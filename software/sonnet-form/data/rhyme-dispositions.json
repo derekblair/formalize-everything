@@ -1,0 +1,11624 @@
+{
+  "classes": {
+    "AA DH ER D": [
+      1
+    ],
+    "AA F AH S IY Z": [
+      2,
+      85
+    ],
+    "AA L AH T IY": [
+      84
+    ],
+    "AA L AH T R IY": [
+      84
+    ],
+    "AA L IH T IY": [
+      3,
+      84
+    ],
+    "AA L IY": [
+      4,
+      84
+    ],
+    "AA M EH N T": [
+      5,
+      80
+    ],
+    "AA N": [
+      6,
+      7
+    ],
+    "AA N AH M IY": [
+      84
+    ],
+    "AA N ER IH NG": [
+      83
+    ],
+    "AA N IH SH T": [],
+    "AA N S T AH N S IY": [
+      84
+    ],
+    "AA N T AH N N AH S": [],
+    "AA N T EH N T": [
+      80
+    ],
+    "AA N T IH NG": [
+      8,
+      83
+    ],
+    "AA N V ER T": [
+      9
+    ],
+    "AA N Y AH M AH N T S": [
+      81
+    ],
+    "AA N Y UW M AH N T": [
+      80
+    ],
+    "AA R": [
+      10,
+      11
+    ],
+    "AA R D": [],
+    "AA R G Y AH M AH N T": [
+      80
+    ],
+    "AA R IY": [
+      84
+    ],
+    "AA R JH D": [],
+    "AA R K": [],
+    "AA R M D": [
+      12
+    ],
+    "AA R OW": [],
+    "AA R T": [
+      9,
+      13
+    ],
+    "AA R T IH S T": [
+      14
+    ],
+    "AA R T S": [
+      15
+    ],
+    "AA R Z": [],
+    "AA S T S": [],
+    "AA T": [],
+    "AA T AH N": [],
+    "AA V ER T IY": [
+      84
+    ],
+    "AA V IH D AH N T": [
+      80
+    ],
+    "AA Z": [
+      16
+    ],
+    "AE CH": [],
+    "AE D": [],
+    "AE D L IY": [
+      84
+    ],
+    "AE D V AH K AH T": [],
+    "AE DH ER D": [
+      1
+    ],
+    "AE JH AH S T IY": [
+      17,
+      84
+    ],
+    "AE K": [],
+    "AE K S AH D AH N T": [
+      80
+    ],
+    "AE K S AH D AH N T S": [
+      81
+    ],
+    "AE L K AH M IY": [
+      18,
+      84
+    ],
+    "AE N": [],
+    "AE N AH L D": [],
+    "AE N AH P IY": [
+      84
+    ],
+    "AE N D": [],
+    "AE N S": [],
+    "AE N T IH NG": [
+      8,
+      83
+    ],
+    "AE NG": [],
+    "AE S": [
+      16
+    ],
+    "AE S AH L IH JH": [
+      19
+    ],
+    "AE S T": [
+      20
+    ],
+    "AE SH AH N": [],
+    "AE T ER": [],
+    "AE T ER IY": [
+      84
+    ],
+    "AE V": [
+      21
+    ],
+    "AE V AH T IY": [
+      22,
+      84
+    ],
+    "AH D": [
+      23
+    ],
+    "AH DH ER": [],
+    "AH K": [],
+    "AH L N AH S": [
+      24
+    ],
+    "AH M": [
+      25
+    ],
+    "AH M P AH T IH D": [],
+    "AH N": [
+      26,
+      27
+    ],
+    "AH NG": [
+      28
+    ],
+    "AH P": [],
+    "AH S": [],
+    "AH S T": [],
+    "AH T AH L T IY Z": [
+      29,
+      85
+    ],
+    "AH TH IH NG": [
+      30,
+      83
+    ],
+    "AH V": [
+      31
+    ],
+    "AH V D": [
+      32
+    ],
+    "AH V ER": [],
+    "AH V IH NG": [
+      33,
+      83
+    ],
+    "AH Z B AH N D R IY": [
+      84
+    ],
+    "AO L": [
+      34
+    ],
+    "AO L T": [],
+    "AO L Z": [],
+    "AO N": [
+      6,
+      35
+    ],
+    "AO N T AH N L IY": [
+      36,
+      84
+    ],
+    "AO NG": [
+      28
+    ],
+    "AO NG ER": [],
+    "AO NG G ER": [],
+    "AO NG Z": [],
+    "AO R": [
+      10
+    ],
+    "AO R AH T IY": [
+      84
+    ],
+    "AO R D": [
+      37
+    ],
+    "AO R D ER IH NG": [
+      83
+    ],
+    "AO R D Z": [
+      38
+    ],
+    "AO R IY": [
+      84
+    ],
+    "AO R M D": [
+      12
+    ],
+    "AO R N": [],
+    "AO R N AH M AH N T": [
+      80
+    ],
+    "AO R N AH M AH N T S": [
+      81
+    ],
+    "AO R S": [],
+    "AO R T": [],
+    "AO R TH": [
+      39
+    ],
+    "AO S": [],
+    "AO S T": [],
+    "AO T": [],
+    "AO Z": [],
+    "AW": [
+      40
+    ],
+    "AW ER": [],
+    "AW ER Z": [],
+    "AW N": [],
+    "AW N D": [],
+    "AW N D Z": [],
+    "AW N T": [],
+    "AW T": [],
+    "AY": [
+      3,
+      17,
+      18,
+      22,
+      36,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "AY AH T IY": [
+      84
+    ],
+    "AY B Z": [],
+    "AY D": [],
+    "AY ER": [],
+    "AY ER D": [],
+    "AY F": [],
+    "AY L": [],
+    "AY L D": [],
+    "AY M": [],
+    "AY N": [],
+    "AY N D": [],
+    "AY N D N AH S": [],
+    "AY N D Z": [],
+    "AY N Z": [],
+    "AY R": [],
+    "AY R D": [],
+    "AY S T": [],
+    "AY T": [],
+    "AY T AH D": [],
+    "AY T S": [],
+    "AY V": [
+      46
+    ],
+    "AY Z": [
+      2,
+      29
+    ],
+    "AY Z D": [],
+    "AY Z IH NG": [
+      83
+    ],
+    "EH CH UW AH L": [
+      34
+    ],
+    "EH D": [
+      47,
+      48
+    ],
+    "EH D Z": [
+      49
+    ],
+    "EH F T": [],
+    "EH G AH S IY": [
+      84
+    ],
+    "EH JH": [
+      50
+    ],
+    "EH JH IH S T ER": [],
+    "EH K": [],
+    "EH K S AH L AH N S": [
+      79
+    ],
+    "EH K S AH L AH N T": [
+      80
+    ],
+    "EH K SH AH N": [],
+    "EH K T": [
+      77
+    ],
+    "EH K T AH D": [
+      51
+    ],
+    "EH K T IH D": [
+      51
+    ],
+    "EH K T S": [
+      78
+    ],
+    "EH K W IH P IH JH": [
+      52
+    ],
+    "EH L": [],
+    "EH L AH JH AH N S": [
+      79
+    ],
+    "EH L AH K W AH N S": [
+      79
+    ],
+    "EH L AH S IY": [
+      41,
+      84
+    ],
+    "EH L D": [
+      53
+    ],
+    "EH L Z": [],
+    "EH M AH D IY": [
+      42,
+      84
+    ],
+    "EH M B AH L": [],
+    "EH M B AH S IH JH": [
+      19
+    ],
+    "EH M B ER D": [],
+    "EH M ER IY": [
+      43,
+      84
+    ],
+    "EH M P ER AH T": [
+      54
+    ],
+    "EH M Z": [],
+    "EH N": [],
+    "EH N AH M IY Z": [
+      85
+    ],
+    "EH N D": [
+      55
+    ],
+    "EH N D ER D": [],
+    "EH N D Z": [],
+    "EH N IY": [
+      84
+    ],
+    "EH N M AH T IY": [
+      84
+    ],
+    "EH N S": [
+      79
+    ],
+    "EH N T": [
+      80
+    ],
+    "EH N T S": [
+      81
+    ],
+    "EH P T": [],
+    "EH R": [
+      11,
+      56,
+      57,
+      58
+    ],
+    "EH R AH T": [],
+    "EH R AH T IH K": [
+      82
+    ],
+    "EH R AH T IY": [
+      84
+    ],
+    "EH R D": [],
+    "EH R IH K T ER": [],
+    "EH R IH NG": [
+      83
+    ],
+    "EH R IH SH": [],
+    "EH R IY": [
+      84
+    ],
+    "EH R IY D": [
+      47
+    ],
+    "EH R Z": [],
+    "EH S": [],
+    "EH S IH JH": [],
+    "EH S IH NG": [
+      83
+    ],
+    "EH S T": [
+      59
+    ],
+    "EH S T AH M AH T": [],
+    "EH T": [
+      60
+    ],
+    "EH T ER": [
+      61
+    ],
+    "EH TH": [],
+    "EH V AH D AH N T": [
+      80
+    ],
+    "EH V AH L": [
+      62
+    ],
+    "EH V AH N": [
+      63
+    ],
+    "EH V ER": [
+      64
+    ],
+    "EH Z ER T": [
+      13
+    ],
+    "EH Z ER T S": [
+      15
+    ],
+    "EH ZH ER": [],
+    "ER": [
+      56,
+      65
+    ],
+    "ER D": [
+      37,
+      66
+    ],
+    "ER D Z": [
+      38
+    ],
+    "ER JH": [],
+    "ER M AH N D": [],
+    "ER N": [],
+    "ER N AH T IY": [
+      84
+    ],
+    "ER N D": [],
+    "ER S": [],
+    "ER T AH N T IY": [
+      84
+    ],
+    "ER T IH S T": [
+      14
+    ],
+    "ER TH": [
+      39
+    ],
+    "ER V IH NG": [
+      83
+    ],
+    "EY": [
+      67
+    ],
+    "EY B AH L D": [],
+    "EY D": [
+      48
+    ],
+    "EY JH": [
+      52,
+      68
+    ],
+    "EY K": [
+      69
+    ],
+    "EY K AH N": [],
+    "EY K IH NG": [
+      83
+    ],
+    "EY L": [],
+    "EY L D": [],
+    "EY M": [],
+    "EY N": [],
+    "EY N D": [],
+    "EY N IH TH": [],
+    "EY N JH": [],
+    "EY N JH D": [],
+    "EY N T IH D": [],
+    "EY N Z": [],
+    "EY S": [],
+    "EY S AH N R IY": [
+      84
+    ],
+    "EY S AH Z": [
+      70
+    ],
+    "EY S IH Z": [
+      70
+    ],
+    "EY S T": [
+      20,
+      71
+    ],
+    "EY SH AH S": [],
+    "EY T": [
+      54,
+      72
+    ],
+    "EY T AH D": [
+      73
+    ],
+    "EY T ER": [
+      61
+    ],
+    "EY V": [
+      21
+    ],
+    "EY V ER": [],
+    "EY Z": [],
+    "EY Z D": [
+      71
+    ],
+    "EY Z IH TH": [],
+    "IH D": [],
+    "IH F ER AH N S": [
+      79
+    ],
+    "IH G ER D IH NG": [
+      83
+    ],
+    "IH G N AH T IY": [
+      44,
+      84
+    ],
+    "IH G N ER AH N S": [
+      79
+    ],
+    "IH G Y ER IH NG": [
+      83
+    ],
+    "IH K": [
+      82
+    ],
+    "IH K S T": [],
+    "IH K W AH T IY": [
+      84
+    ],
+    "IH K W IH T IY": [
+      84
+    ],
+    "IH L": [],
+    "IH L D": [],
+    "IH L G R AH M AH JH": [
+      68
+    ],
+    "IH M": [],
+    "IH M D": [],
+    "IH N": [
+      74
+    ],
+    "IH N D Z": [],
+    "IH N JH ER IY": [
+      84
+    ],
+    "IH N JH ER IY Z": [
+      85
+    ],
+    "IH N T R AH S T": [],
+    "IH NG": [
+      83
+    ],
+    "IH NG K": [],
+    "IH NG Z": [],
+    "IH P S": [],
+    "IH R": [
+      57,
+      65
+    ],
+    "IH R AH N IY": [
+      84
+    ],
+    "IH R AH T": [],
+    "IH R D": [
+      66
+    ],
+    "IH R ER": [],
+    "IH R L IY": [
+      84
+    ],
+    "IH R Z": [],
+    "IH S": [
+      75
+    ],
+    "IH S AH T IY": [
+      84
+    ],
+    "IH S T": [],
+    "IH S T ER IY": [
+      45,
+      84
+    ],
+    "IH T": [
+      60
+    ],
+    "IH T AH D": [
+      76
+    ],
+    "IH T IH D": [
+      76
+    ],
+    "IH T S": [],
+    "IH V": [],
+    "IH V L AH JH": [
+      50
+    ],
+    "IH Z": [
+      75
+    ],
+    "IY": [
+      4,
+      67,
+      84
+    ],
+    "IY CH ER": [],
+    "IY D": [],
+    "IY D IH NG": [
+      83
+    ],
+    "IY D Z": [
+      49
+    ],
+    "IY F": [],
+    "IY F EH K T": [
+      77
+    ],
+    "IY F EH K T S": [
+      78
+    ],
+    "IY IH NG": [
+      83
+    ],
+    "IY K": [
+      69
+    ],
+    "IY K S": [],
+    "IY L": [],
+    "IY L D": [
+      53
+    ],
+    "IY M": [],
+    "IY M D": [],
+    "IY M IH NG": [
+      83
+    ],
+    "IY N": [
+      74
+    ],
+    "IY N D": [
+      55
+    ],
+    "IY P": [],
+    "IY R": [
+      58
+    ],
+    "IY S": [],
+    "IY S IH NG": [
+      83
+    ],
+    "IY S T": [
+      59
+    ],
+    "IY T": [
+      72
+    ],
+    "IY T AH D": [
+      73
+    ],
+    "IY T N AH S": [],
+    "IY T S": [],
+    "IY V": [
+      46
+    ],
+    "IY V AH L": [
+      62
+    ],
+    "IY V D": [],
+    "IY V ER": [
+      64
+    ],
+    "IY V IH N": [
+      63
+    ],
+    "IY V IH S T": [],
+    "IY V Z": [],
+    "IY Z": [
+      85
+    ],
+    "IY Z AH N": [],
+    "OW": [
+      40
+    ],
+    "OW IH NG": [
+      83
+    ],
+    "OW K": [],
+    "OW K AH N": [],
+    "OW L": [],
+    "OW L D": [],
+    "OW L IH NG": [
+      83
+    ],
+    "OW M AH N T": [
+      5,
+      80
+    ],
+    "OW N": [
+      7,
+      26,
+      35
+    ],
+    "OW P": [],
+    "OW P AH N": [],
+    "OW S T": [],
+    "OW T": [],
+    "OW T IH NG": [
+      30,
+      83
+    ],
+    "OW TH": [],
+    "OW Z": [],
+    "OW Z IH Z": [],
+    "OY": [],
+    "OY L D": [],
+    "UH D": [],
+    "UH K": [],
+    "UH K S": [],
+    "UH L N AH S": [
+      24
+    ],
+    "UH R": [],
+    "UH R D": [],
+    "UW": [],
+    "UW AH L": [],
+    "UW D": [
+      23
+    ],
+    "UW IH N IH NG": [
+      83
+    ],
+    "UW IH S T": [],
+    "UW M": [
+      25
+    ],
+    "UW N": [
+      27
+    ],
+    "UW S": [],
+    "UW T": [],
+    "UW TH": [],
+    "UW V": [
+      31
+    ],
+    "UW V D": [
+      32
+    ],
+    "UW V IH NG": [
+      33,
+      83
+    ],
+    "UW Z": [],
+    "UW Z D": [],
+    "UW Z IH S T": [],
+    "UW ZH ER IY": [
+      84
+    ]
+  },
+  "links": {
+    "1": [
+      [
+        "AA DH ER D",
+        "AE DH ER D",
+        "S124-U02-04"
+      ]
+    ],
+    "2": [
+      [
+        "AA F AH S IY Z",
+        "AY Z",
+        "S106-U09-11"
+      ]
+    ],
+    "3": [
+      [
+        "AY",
+        "AA L IH T IY",
+        "S066-U01-03"
+      ]
+    ],
+    "4": [
+      [
+        "IY",
+        "AA L IY",
+        "S045-U06-08"
+      ]
+    ],
+    "5": [
+      [
+        "OW M AH N T",
+        "AA M EH N T",
+        "S015-U02-04"
+      ]
+    ],
+    "6": [
+      [
+        "AA N",
+        "AO N",
+        "S005-U05-07"
+      ]
+    ],
+    "7": [
+      [
+        "AA N",
+        "OW N",
+        "S050-U09-11"
+      ],
+      [
+        "AA N",
+        "OW N",
+        "S149-U06-08"
+      ]
+    ],
+    "8": [
+      [
+        "AE N T IH NG",
+        "AA N T IH NG",
+        "S087-U05-07"
+      ]
+    ],
+    "9": [
+      [
+        "AA R T",
+        "AA N V ER T",
+        "S014-U10-12"
+      ]
+    ],
+    "10": [
+      [
+        "AO R",
+        "AA R",
+        "S046-U01-03"
+      ]
+    ],
+    "11": [
+      [
+        "AA R",
+        "EH R",
+        "S013-U01-03"
+      ],
+      [
+        "EH R",
+        "AA R",
+        "S035-U06-08"
+      ],
+      [
+        "AA R",
+        "EH R",
+        "S048-U05-07"
+      ],
+      [
+        "EH R",
+        "AA R",
+        "S052-U05-07"
+      ],
+      [
+        "EH R",
+        "AA R",
+        "S112-U09-11"
+      ],
+      [
+        "EH R",
+        "AA R",
+        "S147-U09-11"
+      ]
+    ],
+    "12": [
+      [
+        "AO R M D",
+        "AA R M D",
+        "S154-U06-08"
+      ]
+    ],
+    "13": [
+      [
+        "EH Z ER T",
+        "AA R T",
+        "S072-U06-08"
+      ]
+    ],
+    "14": [
+      [
+        "AA R T IH S T",
+        "ER T IH S T",
+        "S011-U02-04"
+      ]
+    ],
+    "15": [
+      [
+        "EH Z ER T S",
+        "AA R T S",
+        "S017-U02-04"
+      ]
+    ],
+    "16": [
+      [
+        "AE S",
+        "AA Z",
+        "S005-U10-12"
+      ],
+      [
+        "AE S",
+        "AA Z",
+        "S049-U05-07"
+      ]
+    ],
+    "17": [
+      [
+        "AY",
+        "AE JH AH S T IY",
+        "S007-U02-04"
+      ],
+      [
+        "AY",
+        "AE JH AH S T IY",
+        "S078-U06-08"
+      ]
+    ],
+    "18": [
+      [
+        "AY",
+        "AE L K AH M IY",
+        "S033-U02-04"
+      ]
+    ],
+    "19": [
+      [
+        "AE S AH L IH JH",
+        "EH M B AH S IH JH",
+        "S026-U01-03"
+      ]
+    ],
+    "20": [
+      [
+        "AE S T",
+        "EY S T",
+        "S030-U02-04"
+      ],
+      [
+        "AE S T",
+        "EY S T",
+        "S090-U09-11"
+      ],
+      [
+        "AE S T",
+        "EY S T",
+        "S123-U10-12"
+      ]
+    ],
+    "21": [
+      [
+        "AE V",
+        "EY V",
+        "S081-U05-07"
+      ]
+    ],
+    "22": [
+      [
+        "AY",
+        "AE V AH T IY",
+        "S049-U06-08"
+      ]
+    ],
+    "23": [
+      [
+        "UW D",
+        "AH D",
+        "S019-U02-04"
+      ]
+    ],
+    "24": [
+      [
+        "UH L N AH S",
+        "AH L N AH S",
+        "S056-U06-08"
+      ]
+    ],
+    "25": [
+      [
+        "AH M",
+        "UW M",
+        "S017-U01-03"
+      ],
+      [
+        "AH M",
+        "UW M",
+        "S083-U10-12"
+      ],
+      [
+        "AH M",
+        "UW M",
+        "S101-U09-11"
+      ],
+      [
+        "AH M",
+        "UW M",
+        "S107-U02-04"
+      ],
+      [
+        "AH M",
+        "UW M",
+        "S116-U10-12"
+      ],
+      [
+        "AH M",
+        "UW M",
+        "S145-U05-07"
+      ]
+    ],
+    "26": [
+      [
+        "OW N",
+        "AH N",
+        "S006-U06-08"
+      ],
+      [
+        "AH N",
+        "OW N",
+        "S036-U02-04"
+      ],
+      [
+        "AH N",
+        "OW N",
+        "S039-U06-08"
+      ],
+      [
+        "AH N",
+        "OW N",
+        "S042-U13-14"
+      ],
+      [
+        "AH N",
+        "OW N",
+        "S094-U01-03"
+      ],
+      [
+        "OW N",
+        "AH N",
+        "S105-U13-14"
+      ]
+    ],
+    "27": [
+      [
+        "UW N",
+        "AH N",
+        "S007-U13-14"
+      ]
+    ],
+    "28": [
+      [
+        "AH NG",
+        "AO NG",
+        "S017-U10-12"
+      ],
+      [
+        "AO NG",
+        "AH NG",
+        "S019-U13-14"
+      ],
+      [
+        "AH NG",
+        "AO NG",
+        "S089-U09-11"
+      ],
+      [
+        "AH NG",
+        "AO NG",
+        "S102-U13-14"
+      ],
+      [
+        "AH NG",
+        "AO NG",
+        "S112-U06-08"
+      ],
+      [
+        "AO NG",
+        "AH NG",
+        "S139-U01-03"
+      ]
+    ],
+    "29": [
+      [
+        "AY Z",
+        "AH T AH L T IY Z",
+        "S138-U02-04"
+      ]
+    ],
+    "30": [
+      [
+        "OW T IH NG",
+        "AH TH IH NG",
+        "S020-U10-12"
+      ]
+    ],
+    "31": [
+      [
+        "UW V",
+        "AH V",
+        "S032-U13-14"
+      ],
+      [
+        "UW V",
+        "AH V",
+        "S039-U09-11"
+      ],
+      [
+        "AH V",
+        "UW V",
+        "S047-U09-11"
+      ],
+      [
+        "UW V",
+        "AH V",
+        "S070-U05-07"
+      ],
+      [
+        "AH V",
+        "UW V",
+        "S072-U02-04"
+      ],
+      [
+        "AH V",
+        "UW V",
+        "S116-U02-04"
+      ],
+      [
+        "UW V",
+        "AH V",
+        "S117-U13-14"
+      ],
+      [
+        "AH V",
+        "UW V",
+        "S136-U05-07"
+      ],
+      [
+        "AH V",
+        "UW V",
+        "S147-U05-07"
+      ],
+      [
+        "AH V",
+        "UW V",
+        "S151-U02-04"
+      ],
+      [
+        "AH V",
+        "UW V",
+        "S153-U05-07"
+      ],
+      [
+        "UW V",
+        "AH V",
+        "S154-U13-14"
+      ]
+    ],
+    "32": [
+      [
+        "AH V D",
+        "UW V D",
+        "S025-U13-14"
+      ],
+      [
+        "UW V D",
+        "AH V D",
+        "S116-U13-14"
+      ]
+    ],
+    "33": [
+      [
+        "UW V IH NG",
+        "AH V IH NG",
+        "S026-U09-11"
+      ]
+    ],
+    "34": [
+      [
+        "EH CH UW AH L",
+        "AO L",
+        "S154-U10-12"
+      ]
+    ],
+    "35": [
+      [
+        "OW N",
+        "AO N",
+        "S004-U09-11"
+      ],
+      [
+        "AO N",
+        "OW N",
+        "S030-U09-11"
+      ],
+      [
+        "AO N",
+        "OW N",
+        "S031-U10-12"
+      ],
+      [
+        "AO N",
+        "OW N",
+        "S044-U10-12"
+      ],
+      [
+        "AO N",
+        "OW N",
+        "S045-U05-07"
+      ],
+      [
+        "AO N",
+        "OW N",
+        "S066-U13-14"
+      ],
+      [
+        "OW N",
+        "AO N",
+        "S071-U13-14"
+      ],
+      [
+        "AO N",
+        "OW N",
+        "S075-U05-07"
+      ]
+    ],
+    "36": [
+      [
+        "AY",
+        "AO N T AH N L IY",
+        "S054-U05-07"
+      ]
+    ],
+    "37": [
+      [
+        "ER D",
+        "AO R D",
+        "S079-U09-11"
+      ]
+    ],
+    "38": [
+      [
+        "ER D Z",
+        "AO R D Z",
+        "S085-U05-07"
+      ],
+      [
+        "ER D Z",
+        "AO R D Z",
+        "S105-U10-12"
+      ]
+    ],
+    "39": [
+      [
+        "ER TH",
+        "AO R TH",
+        "S038-U09-11"
+      ],
+      [
+        "AO R TH",
+        "ER TH",
+        "S072-U13-14"
+      ],
+      [
+        "AO R TH",
+        "ER TH",
+        "S103-U01-03"
+      ]
+    ],
+    "40": [
+      [
+        "AW",
+        "OW",
+        "S060-U10-12"
+      ]
+    ],
+    "41": [
+      [
+        "AY",
+        "EH L AH S IY",
+        "S061-U06-08"
+      ]
+    ],
+    "42": [
+      [
+        "AY",
+        "EH M AH D IY",
+        "S062-U01-03"
+      ],
+      [
+        "AY",
+        "EH M AH D IY",
+        "S154-U09-11"
+      ]
+    ],
+    "43": [
+      [
+        "AY",
+        "EH M ER IY",
+        "S001-U02-04"
+      ],
+      [
+        "AY",
+        "EH M ER IY",
+        "S015-U06-08"
+      ]
+    ],
+    "44": [
+      [
+        "AY",
+        "IH G N AH T IY",
+        "S094-U10-12"
+      ]
+    ],
+    "45": [
+      [
+        "AY",
+        "IH S T ER IY",
+        "S093-U05-07"
+      ]
+    ],
+    "46": [
+      [
+        "AY V",
+        "IY V",
+        "S067-U01-03"
+      ]
+    ],
+    "47": [
+      [
+        "EH D",
+        "EH R IY D",
+        "S031-U02-04"
+      ]
+    ],
+    "48": [
+      [
+        "EH D",
+        "EY D",
+        "S056-U01-03"
+      ]
+    ],
+    "49": [
+      [
+        "EH D Z",
+        "IY D Z",
+        "S034-U13-14"
+      ]
+    ],
+    "50": [
+      [
+        "IH V L AH JH",
+        "EH JH",
+        "S095-U13-14"
+      ]
+    ],
+    "51": [
+      [
+        "EH K T AH D",
+        "EH K T IH D",
+        "weak vowel"
+      ]
+    ],
+    "52": [
+      [
+        "EY JH",
+        "EH K W IH P IH JH",
+        "S032-U10-12"
+      ]
+    ],
+    "53": [
+      [
+        "IY L D",
+        "EH L D",
+        "S002-U02-04"
+      ]
+    ],
+    "54": [
+      [
+        "EH M P ER AH T",
+        "EY T",
+        "S018-U02-04"
+      ]
+    ],
+    "55": [
+      [
+        "IY N D",
+        "EH N D",
+        "S144-U09-11"
+      ],
+      [
+        "EH N D",
+        "IY N D",
+        "S145-U09-11"
+      ]
+    ],
+    "56": [
+      [
+        "ER",
+        "EH R",
+        "S013-U06-08"
+      ]
+    ],
+    "57": [
+      [
+        "EH R",
+        "IH R",
+        "S061-U13-14"
+      ],
+      [
+        "EH R",
+        "IH R",
+        "S080-U06-08"
+      ],
+      [
+        "EH R",
+        "IH R",
+        "S110-U01-03"
+      ],
+      [
+        "IH R",
+        "EH R",
+        "S136-U01-03"
+      ]
+    ],
+    "58": [
+      [
+        "IY R",
+        "EH R",
+        "S008-U06-08"
+      ]
+    ],
+    "59": [
+      [
+        "EH S T",
+        "IY S T",
+        "S029-U06-08"
+      ],
+      [
+        "IY S T",
+        "EH S T",
+        "S047-U05-07"
+      ],
+      [
+        "IY S T",
+        "EH S T",
+        "S132-U06-08"
+      ]
+    ],
+    "60": [
+      [
+        "EH T",
+        "IH T",
+        "S016-U06-08"
+      ],
+      [
+        "IH T",
+        "EH T",
+        "S053-U05-07"
+      ]
+    ],
+    "61": [
+      [
+        "EH T ER",
+        "EY T ER",
+        "S119-U10-12"
+      ]
+    ],
+    "62": [
+      [
+        "IY V AH L",
+        "EH V AH L",
+        "S144-U05-07"
+      ]
+    ],
+    "63": [
+      [
+        "EH V AH N",
+        "IY V IH N",
+        "S028-U10-12"
+      ],
+      [
+        "EH V AH N",
+        "IY V IH N",
+        "S132-U05-07"
+      ]
+    ],
+    "64": [
+      [
+        "EH V ER",
+        "IY V ER",
+        "S119-U06-08"
+      ]
+    ],
+    "65": [
+      [
+        "ER",
+        "IH R",
+        "S140-U05-07"
+      ]
+    ],
+    "66": [
+      [
+        "ER D",
+        "IH R D",
+        "S012-U06-08"
+      ]
+    ],
+    "67": [
+      [
+        "IY",
+        "EY",
+        "S052-U01-03"
+      ]
+    ],
+    "68": [
+      [
+        "EY JH",
+        "IH L G R AH M AH JH",
+        "S007-U06-08"
+      ]
+    ],
+    "69": [
+      [
+        "EY K",
+        "IY K",
+        "S034-U05-07"
+      ]
+    ],
+    "70": [
+      [
+        "EY S AH Z",
+        "EY S IH Z",
+        "weak vowel"
+      ]
+    ],
+    "71": [
+      [
+        "EY S T",
+        "EY Z D",
+        "S064-U01-03"
+      ]
+    ],
+    "72": [
+      [
+        "EY T",
+        "IY T",
+        "S061-U09-11"
+      ]
+    ],
+    "73": [
+      [
+        "EY T AH D",
+        "IY T AH D",
+        "S020-U09-11"
+      ]
+    ],
+    "74": [
+      [
+        "IH N",
+        "IY N",
+        "S097-U01-03"
+      ]
+    ],
+    "75": [
+      [
+        "IH S",
+        "IH Z",
+        "S072-U09-11"
+      ],
+      [
+        "IH Z",
+        "IH S",
+        "S151-U01-03"
+      ]
+    ],
+    "76": [
+      [
+        "IH T AH D",
+        "IH T IH D",
+        "weak vowel"
+      ]
+    ],
+    "77": [
+      [
+        "IY F EH K T",
+        "EH K T",
+        "terminal EH K T"
+      ]
+    ],
+    "78": [
+      [
+        "IY F EH K T S",
+        "EH K T S",
+        "terminal EH K T S"
+      ]
+    ],
+    "79": [
+      [
+        "EH K S AH L AH N S",
+        "EH N S",
+        "promoted -ent/-ence"
+      ],
+      [
+        "EH L AH JH AH N S",
+        "EH N S",
+        "promoted -ent/-ence"
+      ],
+      [
+        "EH L AH K W AH N S",
+        "EH N S",
+        "promoted -ent/-ence"
+      ],
+      [
+        "IH F ER AH N S",
+        "EH N S",
+        "promoted -ent/-ence"
+      ],
+      [
+        "IH G N ER AH N S",
+        "EH N S",
+        "promoted -ent/-ence"
+      ]
+    ],
+    "80": [
+      [
+        "AA M EH N T",
+        "EH N T",
+        "terminal EH N T"
+      ],
+      [
+        "AA N T EH N T",
+        "EH N T",
+        "terminal EH N T"
+      ],
+      [
+        "AA N Y UW M AH N T",
+        "EH N T",
+        "promoted -ent/-ence"
+      ],
+      [
+        "AA R G Y AH M AH N T",
+        "EH N T",
+        "promoted -ent/-ence"
+      ],
+      [
+        "AA V IH D AH N T",
+        "EH N T",
+        "promoted -ent/-ence"
+      ],
+      [
+        "AE K S AH D AH N T",
+        "EH N T",
+        "promoted -ent/-ence"
+      ],
+      [
+        "AO R N AH M AH N T",
+        "EH N T",
+        "promoted -ent/-ence"
+      ],
+      [
+        "EH K S AH L AH N T",
+        "EH N T",
+        "promoted -ent/-ence"
+      ],
+      [
+        "EH V AH D AH N T",
+        "EH N T",
+        "promoted -ent/-ence"
+      ],
+      [
+        "OW M AH N T",
+        "EH N T",
+        "promoted -ent/-ence"
+      ]
+    ],
+    "81": [
+      [
+        "AA N Y AH M AH N T S",
+        "EH N T S",
+        "promoted -ent/-ence"
+      ],
+      [
+        "AE K S AH D AH N T S",
+        "EH N T S",
+        "promoted -ent/-ence"
+      ],
+      [
+        "AO R N AH M AH N T S",
+        "EH N T S",
+        "promoted -ent/-ence"
+      ]
+    ],
+    "82": [
+      [
+        "EH R AH T IH K",
+        "IH K",
+        "terminal IH K"
+      ]
+    ],
+    "83": [
+      [
+        "AA N ER IH NG",
+        "IH NG",
+        "terminal IH NG"
+      ],
+      [
+        "AA N T IH NG",
+        "IH NG",
+        "terminal IH NG"
+      ],
+      [
+        "AE N T IH NG",
+        "IH NG",
+        "terminal IH NG"
+      ],
+      [
+        "AH TH IH NG",
+        "IH NG",
+        "terminal IH NG"
+      ],
+      [
+        "AH V IH NG",
+        "IH NG",
+        "terminal IH NG"
+      ],
+      [
+        "AO R D ER IH NG",
+        "IH NG",
+        "terminal IH NG"
+      ],
+      [
+        "AY Z IH NG",
+        "IH NG",
+        "terminal IH NG"
+      ],
+      [
+        "EH R IH NG",
+        "IH NG",
+        "terminal IH NG"
+      ],
+      [
+        "EH S IH NG",
+        "IH NG",
+        "terminal IH NG"
+      ],
+      [
+        "ER V IH NG",
+        "IH NG",
+        "terminal IH NG"
+      ],
+      [
+        "EY K IH NG",
+        "IH NG",
+        "terminal IH NG"
+      ],
+      [
+        "IH G ER D IH NG",
+        "IH NG",
+        "terminal IH NG"
+      ],
+      [
+        "IH G Y ER IH NG",
+        "IH NG",
+        "terminal IH NG"
+      ],
+      [
+        "IY D IH NG",
+        "IH NG",
+        "terminal IH NG"
+      ],
+      [
+        "IY IH NG",
+        "IH NG",
+        "terminal IH NG"
+      ],
+      [
+        "IY M IH NG",
+        "IH NG",
+        "terminal IH NG"
+      ],
+      [
+        "IY S IH NG",
+        "IH NG",
+        "terminal IH NG"
+      ],
+      [
+        "OW IH NG",
+        "IH NG",
+        "terminal IH NG"
+      ],
+      [
+        "OW L IH NG",
+        "IH NG",
+        "terminal IH NG"
+      ],
+      [
+        "OW T IH NG",
+        "IH NG",
+        "terminal IH NG"
+      ],
+      [
+        "UW IH N IH NG",
+        "IH NG",
+        "terminal IH NG"
+      ],
+      [
+        "UW V IH NG",
+        "IH NG",
+        "terminal IH NG"
+      ]
+    ],
+    "84": [
+      [
+        "AA L AH T IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "AA L AH T R IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "AA L IH T IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "AA L IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "AA N AH M IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "AA N S T AH N S IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "AA R IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "AA V ER T IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "AE D L IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "AE JH AH S T IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "AE L K AH M IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "AE N AH P IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "AE T ER IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "AE V AH T IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "AH Z B AH N D R IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "AO N T AH N L IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "AO R AH T IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "AO R IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "AY AH T IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "EH G AH S IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "EH L AH S IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "EH M AH D IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "EH M ER IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "EH N IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "EH N M AH T IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "EH R AH T IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "EH R IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "ER N AH T IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "ER T AH N T IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "EY S AH N R IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "IH G N AH T IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "IH K W AH T IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "IH K W IH T IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "IH N JH ER IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "IH R AH N IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "IH R L IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "IH S AH T IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "IH S T ER IY",
+        "IY",
+        "terminal IY"
+      ],
+      [
+        "UW ZH ER IY",
+        "IY",
+        "terminal IY"
+      ]
+    ],
+    "85": [
+      [
+        "AA F AH S IY Z",
+        "IY Z",
+        "terminal IY Z"
+      ],
+      [
+        "AH T AH L T IY Z",
+        "IY Z",
+        "terminal IY Z"
+      ],
+      [
+        "EH N AH M IY Z",
+        "IY Z",
+        "terminal IY Z"
+      ],
+      [
+        "IH N JH ER IY Z",
+        "IY Z",
+        "terminal IY Z"
+      ]
+    ]
+  },
+  "original_open_dispositions": {
+    "LICENSED": 60,
+    "ANOMALOUS": 103
+  },
+  "sonnets": {
+    "1": {
+      "families": [
+        [],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [],
+        [
+          43,
+          84
+        ],
+        [
+          2,
+          29
+        ],
+        [],
+        [
+          2,
+          29
+        ],
+        [],
+        [
+          80
+        ],
+        [
+          83
+        ],
+        [
+          80
+        ],
+        [
+          83
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          4,
+          67,
+          84
+        ]
+      ],
+      "differences": [
+        [
+          2,
+          4,
+          "LICENSED"
+        ],
+        [
+          4,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          4,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          9,
+          11,
+          "LICENSED"
+        ],
+        [
+          10,
+          12,
+          "LICENSED"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S001-U02-04": "LICENSED",
+        "S001-U09-11": "LICENSED",
+        "S001-U10-12": "LICENSED"
+      }
+    },
+    "2": {
+      "families": [
+        [
+          40
+        ],
+        [
+          53
+        ],
+        [
+          40
+        ],
+        [
+          53
+        ],
+        [
+          2,
+          29
+        ],
+        [],
+        [
+          2,
+          29
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          2,
+          4,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S002-U02-04": "LICENSED"
+      }
+    },
+    "3": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [
+          25
+        ],
+        [
+          84
+        ],
+        [
+          25
+        ],
+        [
+          84
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          4,
+          67,
+          84
+        ]
+      ],
+      "differences": [
+        [
+          6,
+          8,
+          "LICENSED"
+        ],
+        [
+          6,
+          9,
+          "ANOMALOUS"
+        ],
+        [
+          6,
+          11,
+          "ANOMALOUS"
+        ],
+        [
+          6,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          6,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          8,
+          9,
+          "ANOMALOUS"
+        ],
+        [
+          8,
+          11,
+          "ANOMALOUS"
+        ],
+        [
+          8,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          8,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          9,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          9,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          11,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          11,
+          14,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S003-U06-08": "LICENSED",
+        "S003-C09-13": "ANOMALOUS",
+        "S003-C09-14": "ANOMALOUS",
+        "S003-C11-13": "ANOMALOUS",
+        "S003-C11-14": "ANOMALOUS"
+      }
+    },
+    "4": {
+      "families": [
+        [
+          55
+        ],
+        [
+          84
+        ],
+        [
+          55
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [],
+        [],
+        [
+          46
+        ],
+        [
+          7,
+          26,
+          35
+        ],
+        [
+          46
+        ],
+        [
+          6,
+          35
+        ],
+        [
+          46
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          4,
+          67,
+          84
+        ]
+      ],
+      "differences": [
+        [
+          2,
+          4,
+          "LICENSED"
+        ],
+        [
+          2,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          2,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          4,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          4,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          6,
+          8,
+          "ANOMALOUS"
+        ],
+        [
+          8,
+          10,
+          "ANOMALOUS"
+        ],
+        [
+          8,
+          12,
+          "ANOMALOUS"
+        ],
+        [
+          9,
+          11,
+          "LICENSED"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S004-U02-04": "LICENSED",
+        "S004-U06-08": "ANOMALOUS",
+        "S004-U09-11": "LICENSED",
+        "S004-C04-13": "ANOMALOUS",
+        "S004-C04-14": "ANOMALOUS"
+      }
+    },
+    "5": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [
+          6,
+          7
+        ],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [
+          6,
+          35
+        ],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [],
+        [
+          16
+        ],
+        [],
+        [
+          16
+        ],
+        [
+          72
+        ],
+        [
+          72
+        ]
+      ],
+      "differences": [
+        [
+          5,
+          7,
+          "LICENSED"
+        ],
+        [
+          10,
+          12,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S005-U05-07": "LICENSED",
+        "S005-U10-12": "LICENSED"
+      }
+    },
+    "6": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [
+          84
+        ],
+        [
+          7,
+          26,
+          35
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          84
+        ],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [
+          11,
+          56,
+          57,
+          58
+        ]
+      ],
+      "differences": [
+        [
+          5,
+          7,
+          "LICENSED"
+        ],
+        [
+          5,
+          10,
+          "ANOMALOUS"
+        ],
+        [
+          5,
+          12,
+          "ANOMALOUS"
+        ],
+        [
+          6,
+          8,
+          "LICENSED"
+        ],
+        [
+          7,
+          10,
+          "ANOMALOUS"
+        ],
+        [
+          7,
+          12,
+          "ANOMALOUS"
+        ],
+        [
+          10,
+          12,
+          "LICENSED"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S006-U05-07": "LICENSED",
+        "S006-U06-08": "LICENSED",
+        "S006-U10-12": "LICENSED",
+        "S006-C07-10": "ANOMALOUS"
+      }
+    },
+    "7": {
+      "families": [
+        [],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [],
+        [
+          17,
+          84
+        ],
+        [],
+        [
+          52,
+          68
+        ],
+        [],
+        [
+          68
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          67
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          67
+        ],
+        [
+          27
+        ],
+        [
+          26,
+          27
+        ]
+      ],
+      "differences": [
+        [
+          2,
+          4,
+          "LICENSED"
+        ],
+        [
+          6,
+          8,
+          "LICENSED"
+        ],
+        [
+          13,
+          14,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S007-U02-04": "LICENSED",
+        "S007-U06-08": "LICENSED",
+        "S007-U13-14": "LICENSED"
+      }
+    },
+    "8": {
+      "families": [
+        [
+          84
+        ],
+        [],
+        [
+          84
+        ],
+        [],
+        [],
+        [
+          58
+        ],
+        [],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [],
+        [
+          83
+        ],
+        [],
+        [
+          83
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          26,
+          27
+        ]
+      ],
+      "differences": [
+        [
+          6,
+          8,
+          "LICENSED"
+        ],
+        [
+          10,
+          12,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S008-U06-08": "LICENSED",
+        "S008-U10-12": "LICENSED"
+      }
+    },
+    "9": {
+      "families": [
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          55
+        ],
+        [
+          60
+        ],
+        [
+          55
+        ],
+        [
+          60
+        ],
+        [],
+        []
+      ],
+      "differences": [],
+      "passes": true
+    },
+    "10": {
+      "families": [
+        [
+          84
+        ],
+        [
+          80
+        ],
+        [
+          84
+        ],
+        [
+          80
+        ],
+        [
+          54,
+          72
+        ],
+        [],
+        [
+          54,
+          72
+        ],
+        [],
+        [],
+        [
+          31
+        ],
+        [],
+        [
+          31
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          4,
+          67,
+          84
+        ]
+      ],
+      "differences": [
+        [
+          1,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          1,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          2,
+          4,
+          "LICENSED"
+        ],
+        [
+          3,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          10,
+          12,
+          "LICENSED"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S010-U02-04": "LICENSED",
+        "S010-U10-12": "LICENSED"
+      }
+    },
+    "11": {
+      "families": [
+        [],
+        [
+          14
+        ],
+        [],
+        [
+          14
+        ],
+        [],
+        [
+          67
+        ],
+        [],
+        [
+          67
+        ],
+        [
+          10
+        ],
+        [],
+        [
+          10
+        ],
+        [],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ]
+      ],
+      "differences": [
+        [
+          2,
+          4,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S011-U02-04": "LICENSED"
+      }
+    },
+    "12": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          37,
+          66
+        ],
+        [],
+        [
+          66
+        ],
+        [
+          69
+        ],
+        [
+          40
+        ],
+        [
+          69
+        ],
+        [
+          40
+        ],
+        [
+          79
+        ],
+        [
+          79
+        ]
+      ],
+      "differences": [
+        [
+          6,
+          8,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S012-U06-08": "LICENSED"
+      }
+    },
+    "13": {
+      "families": [
+        [
+          10,
+          11
+        ],
+        [
+          46
+        ],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [],
+        [],
+        [
+          56,
+          65
+        ],
+        [],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [
+          67
+        ],
+        [],
+        [
+          67
+        ],
+        [],
+        [
+          40
+        ],
+        [
+          40
+        ]
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "LICENSED"
+        ],
+        [
+          1,
+          8,
+          "ANOMALOUS"
+        ],
+        [
+          2,
+          4,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          6,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          8,
+          "ANOMALOUS"
+        ],
+        [
+          6,
+          8,
+          "LICENSED"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S013-U01-03": "LICENSED",
+        "S013-U02-04": "ANOMALOUS",
+        "S013-U06-08": "LICENSED",
+        "S013-C03-08": "ANOMALOUS"
+      }
+    },
+    "14": {
+      "families": [
+        [],
+        [
+          84
+        ],
+        [],
+        [
+          84
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          46
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          46
+        ],
+        [
+          9
+        ],
+        [
+          54,
+          72
+        ],
+        [
+          54,
+          72
+        ]
+      ],
+      "differences": [
+        [
+          2,
+          4,
+          "LICENSED"
+        ],
+        [
+          10,
+          12,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S014-U02-04": "LICENSED",
+        "S014-U10-12": "LICENSED"
+      }
+    },
+    "15": {
+      "families": [
+        [],
+        [
+          5,
+          80
+        ],
+        [],
+        [
+          5,
+          80
+        ],
+        [],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [],
+        [
+          43,
+          84
+        ],
+        [
+          67
+        ],
+        [],
+        [
+          67
+        ],
+        [],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          2,
+          4,
+          "LICENSED"
+        ],
+        [
+          6,
+          8,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S015-U02-04": "LICENSED",
+        "S015-U06-08": "LICENSED"
+      }
+    },
+    "16": {
+      "families": [
+        [
+          67
+        ],
+        [],
+        [
+          67
+        ],
+        [],
+        [],
+        [
+          60
+        ],
+        [],
+        [
+          60
+        ],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          6,
+          8,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S016-U06-08": "LICENSED"
+      }
+    },
+    "17": {
+      "families": [
+        [
+          25
+        ],
+        [
+          15
+        ],
+        [
+          25
+        ],
+        [
+          15
+        ],
+        [
+          2,
+          29
+        ],
+        [
+          70
+        ],
+        [
+          2,
+          29
+        ],
+        [
+          70
+        ],
+        [
+          52,
+          68
+        ],
+        [
+          28
+        ],
+        [
+          52,
+          68
+        ],
+        [
+          28
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "LICENSED"
+        ],
+        [
+          2,
+          4,
+          "LICENSED"
+        ],
+        [
+          6,
+          8,
+          "LICENSED"
+        ],
+        [
+          10,
+          12,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S017-U01-03": "LICENSED",
+        "S017-U02-04": "LICENSED",
+        "S017-U06-08": "LICENSED",
+        "S017-U10-12": "LICENSED"
+      }
+    },
+    "18": {
+      "families": [
+        [
+          67
+        ],
+        [
+          54
+        ],
+        [
+          67
+        ],
+        [
+          54,
+          72
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          48
+        ],
+        [],
+        [
+          48
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          4,
+          67,
+          84
+        ]
+      ],
+      "differences": [
+        [
+          1,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          1,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          2,
+          4,
+          "LICENSED"
+        ],
+        [
+          3,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          14,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S018-U02-04": "LICENSED"
+      }
+    },
+    "19": {
+      "families": [
+        [],
+        [
+          23
+        ],
+        [],
+        [
+          23
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          40
+        ],
+        [],
+        [
+          40
+        ],
+        [],
+        [
+          28
+        ],
+        [
+          28
+        ]
+      ],
+      "differences": [
+        [
+          2,
+          4,
+          "LICENSED"
+        ],
+        [
+          13,
+          14,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S019-U02-04": "LICENSED",
+        "S019-U13-14": "LICENSED"
+      }
+    },
+    "20": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [
+          83
+        ],
+        [],
+        [
+          83
+        ],
+        [],
+        [
+          73
+        ],
+        [
+          30,
+          83
+        ],
+        [
+          73
+        ],
+        [
+          30,
+          83
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          5,
+          10,
+          "ANOMALOUS"
+        ],
+        [
+          5,
+          12,
+          "ANOMALOUS"
+        ],
+        [
+          7,
+          10,
+          "ANOMALOUS"
+        ],
+        [
+          7,
+          12,
+          "ANOMALOUS"
+        ],
+        [
+          9,
+          11,
+          "LICENSED"
+        ],
+        [
+          10,
+          12,
+          "LICENSED"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S020-U09-11": "LICENSED",
+        "S020-U10-12": "LICENSED"
+      }
+    },
+    "21": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [],
+        [],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "ANOMALOUS"
+        ],
+        [
+          5,
+          10,
+          "ANOMALOUS"
+        ],
+        [
+          5,
+          12,
+          "ANOMALOUS"
+        ],
+        [
+          7,
+          10,
+          "ANOMALOUS"
+        ],
+        [
+          7,
+          12,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S021-U01-03": "ANOMALOUS",
+        "S021-C05-10": "ANOMALOUS",
+        "S021-C05-12": "ANOMALOUS",
+        "S021-C07-10": "ANOMALOUS",
+        "S021-C07-12": "ANOMALOUS"
+      }
+    },
+    "22": {
+      "families": [
+        [],
+        [
+          54,
+          72
+        ],
+        [],
+        [
+          54,
+          72
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          84
+        ],
+        [],
+        [
+          84
+        ],
+        [],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          5,
+          9,
+          "ANOMALOUS"
+        ],
+        [
+          5,
+          11,
+          "ANOMALOUS"
+        ],
+        [
+          7,
+          9,
+          "ANOMALOUS"
+        ],
+        [
+          7,
+          11,
+          "ANOMALOUS"
+        ],
+        [
+          9,
+          11,
+          "LICENSED"
+        ],
+        [
+          13,
+          14,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S022-U09-11": "LICENSED",
+        "S022-U13-14": "ANOMALOUS"
+      }
+    },
+    "23": {
+      "families": [
+        [
+          52,
+          68
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          52,
+          68
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          67
+        ],
+        [],
+        [
+          67
+        ],
+        [],
+        [
+          79
+        ],
+        [
+          59
+        ],
+        [
+          79
+        ],
+        [
+          59
+        ],
+        [
+          60
+        ],
+        [
+          60
+        ]
+      ],
+      "differences": [
+        [
+          9,
+          11,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S023-U09-11": "LICENSED"
+      }
+    },
+    "24": {
+      "families": [
+        [
+          53
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          53
+        ],
+        [
+          9,
+          13
+        ],
+        [],
+        [
+          2,
+          29
+        ],
+        [],
+        [
+          2,
+          29
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          9,
+          13
+        ]
+      ],
+      "differences": [
+        [
+          2,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          2,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          4,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          4,
+          14,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S024-C02-13": "ANOMALOUS",
+        "S024-C02-14": "ANOMALOUS",
+        "S024-C04-13": "ANOMALOUS",
+        "S024-C04-14": "ANOMALOUS"
+      }
+    },
+    "25": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [
+          47,
+          48
+        ],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [
+          47
+        ],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          32
+        ],
+        [
+          32
+        ]
+      ],
+      "differences": [
+        [
+          5,
+          7,
+          "LICENSED"
+        ],
+        [
+          13,
+          14,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S025-U05-07": "LICENSED",
+        "S025-U13-14": "LICENSED"
+      }
+    },
+    "26": {
+      "families": [
+        [
+          19
+        ],
+        [
+          60
+        ],
+        [
+          19
+        ],
+        [
+          60
+        ],
+        [],
+        [
+          60
+        ],
+        [],
+        [
+          60
+        ],
+        [
+          33,
+          83
+        ],
+        [
+          77
+        ],
+        [
+          33,
+          83
+        ],
+        [
+          77
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          4,
+          67,
+          84
+        ]
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "LICENSED"
+        ],
+        [
+          2,
+          6,
+          "ANOMALOUS"
+        ],
+        [
+          2,
+          8,
+          "ANOMALOUS"
+        ],
+        [
+          4,
+          6,
+          "ANOMALOUS"
+        ],
+        [
+          4,
+          8,
+          "ANOMALOUS"
+        ],
+        [
+          9,
+          11,
+          "LICENSED"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S026-U01-03": "LICENSED",
+        "S026-U09-11": "LICENSED",
+        "S026-C02-06": "ANOMALOUS",
+        "S026-C02-08": "ANOMALOUS",
+        "S026-C04-06": "ANOMALOUS",
+        "S026-C04-08": "ANOMALOUS"
+      }
+    },
+    "27": {
+      "families": [
+        [
+          47,
+          48
+        ],
+        [],
+        [
+          47,
+          48
+        ],
+        [],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          2,
+          4,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S027-U02-04": "ANOMALOUS"
+      }
+    },
+    "28": {
+      "families": [
+        [],
+        [
+          59
+        ],
+        [],
+        [
+          59
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          63
+        ],
+        [],
+        [
+          63
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          1,
+          9,
+          "ANOMALOUS"
+        ],
+        [
+          1,
+          11,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          9,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          11,
+          "ANOMALOUS"
+        ],
+        [
+          10,
+          12,
+          "LICENSED"
+        ],
+        [
+          13,
+          14,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S028-U10-12": "LICENSED",
+        "S028-U13-14": "ANOMALOUS",
+        "S028-C01-09": "ANOMALOUS",
+        "S028-C01-11": "ANOMALOUS",
+        "S028-C03-09": "ANOMALOUS",
+        "S028-C03-11": "ANOMALOUS"
+      }
+    },
+    "29": {
+      "families": [
+        [
+          2,
+          29
+        ],
+        [
+          54,
+          72
+        ],
+        [
+          2,
+          29
+        ],
+        [
+          54,
+          72
+        ],
+        [],
+        [
+          59
+        ],
+        [],
+        [
+          59
+        ],
+        [
+          83
+        ],
+        [
+          54,
+          72
+        ],
+        [
+          83
+        ],
+        [
+          54,
+          72
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          2,
+          10,
+          "ANOMALOUS"
+        ],
+        [
+          2,
+          12,
+          "ANOMALOUS"
+        ],
+        [
+          4,
+          10,
+          "ANOMALOUS"
+        ],
+        [
+          4,
+          12,
+          "ANOMALOUS"
+        ],
+        [
+          6,
+          8,
+          "LICENSED"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S029-U06-08": "LICENSED",
+        "S029-C02-10": "ANOMALOUS",
+        "S029-C02-12": "ANOMALOUS",
+        "S029-C04-10": "ANOMALOUS",
+        "S029-C04-12": "ANOMALOUS"
+      }
+    },
+    "30": {
+      "families": [
+        [],
+        [
+          20
+        ],
+        [],
+        [
+          20,
+          71
+        ],
+        [
+          40
+        ],
+        [],
+        [
+          40
+        ],
+        [],
+        [
+          6,
+          35
+        ],
+        [
+          10
+        ],
+        [
+          7,
+          26,
+          35
+        ],
+        [
+          10
+        ],
+        [
+          55
+        ],
+        [
+          55
+        ]
+      ],
+      "differences": [
+        [
+          2,
+          4,
+          "LICENSED"
+        ],
+        [
+          9,
+          11,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S030-U02-04": "LICENSED",
+        "S030-U09-11": "LICENSED"
+      }
+    },
+    "31": {
+      "families": [
+        [
+          15
+        ],
+        [
+          47,
+          48
+        ],
+        [
+          15
+        ],
+        [
+          47
+        ],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [
+          57,
+          65
+        ],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [
+          46
+        ],
+        [
+          6,
+          35
+        ],
+        [],
+        [
+          7,
+          26,
+          35
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          4,
+          67,
+          84
+        ]
+      ],
+      "differences": [
+        [
+          2,
+          4,
+          "LICENSED"
+        ],
+        [
+          5,
+          7,
+          "LICENSED"
+        ],
+        [
+          9,
+          11,
+          "ANOMALOUS"
+        ],
+        [
+          10,
+          12,
+          "LICENSED"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S031-U02-04": "LICENSED",
+        "S031-U05-07": "LICENSED",
+        "S031-U09-11": "ANOMALOUS",
+        "S031-U10-12": "LICENSED"
+      }
+    },
+    "32": {
+      "families": [
+        [
+          67
+        ],
+        [],
+        [
+          67
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          52,
+          68
+        ],
+        [],
+        [
+          52
+        ],
+        [
+          31
+        ],
+        [
+          31
+        ]
+      ],
+      "differences": [
+        [
+          10,
+          12,
+          "LICENSED"
+        ],
+        [
+          13,
+          14,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S032-U10-12": "LICENSED",
+        "S032-U13-14": "LICENSED"
+      }
+    },
+    "33": {
+      "families": [
+        [
+          74
+        ],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [
+          74
+        ],
+        [
+          18,
+          84
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          40
+        ],
+        [],
+        [
+          40
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          2,
+          4,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S033-U02-04": "LICENSED"
+      }
+    },
+    "34": {
+      "families": [
+        [
+          67
+        ],
+        [],
+        [
+          67
+        ],
+        [],
+        [
+          69
+        ],
+        [],
+        [
+          69
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          49
+        ],
+        [
+          49
+        ]
+      ],
+      "differences": [
+        [
+          5,
+          7,
+          "LICENSED"
+        ],
+        [
+          13,
+          14,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S034-U05-07": "LICENSED",
+        "S034-U13-14": "LICENSED"
+      }
+    },
+    "35": {
+      "families": [
+        [
+          26,
+          27
+        ],
+        [
+          23
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          23
+        ],
+        [
+          75
+        ],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [
+          75
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          79
+        ],
+        [],
+        [
+          79
+        ],
+        [
+          54,
+          72
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          4,
+          67,
+          84
+        ]
+      ],
+      "differences": [
+        [
+          6,
+          8,
+          "LICENSED"
+        ],
+        [
+          10,
+          12,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S035-U06-08": "LICENSED",
+        "S035-U10-12": "ANOMALOUS"
+      }
+    },
+    "36": {
+      "families": [
+        [],
+        [
+          26,
+          27
+        ],
+        [],
+        [
+          7,
+          26,
+          35
+        ],
+        [
+          77
+        ],
+        [],
+        [
+          77
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          2,
+          4,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S036-U02-04": "LICENSED"
+      }
+    },
+    "37": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [
+          60
+        ],
+        [
+          10
+        ],
+        [
+          60
+        ],
+        [
+          10
+        ],
+        [],
+        [],
+        [],
+        [
+          46
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          4,
+          67,
+          84
+        ]
+      ],
+      "differences": [
+        [
+          9,
+          11,
+          "ANOMALOUS"
+        ],
+        [
+          10,
+          12,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S037-U09-11": "ANOMALOUS",
+        "S037-U10-12": "ANOMALOUS"
+      }
+    },
+    "38": {
+      "families": [
+        [
+          80
+        ],
+        [],
+        [
+          80
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          39
+        ],
+        [
+          54,
+          72
+        ],
+        [
+          39
+        ],
+        [
+          54,
+          72
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "LICENSED"
+        ],
+        [
+          9,
+          11,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S038-U01-03": "LICENSED",
+        "S038-U09-11": "LICENSED"
+      }
+    },
+    "39": {
+      "families": [
+        [
+          83
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          83
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          46
+        ],
+        [
+          26,
+          27
+        ],
+        [],
+        [
+          7,
+          26,
+          35
+        ],
+        [
+          31
+        ],
+        [
+          46
+        ],
+        [
+          31
+        ],
+        [
+          46
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          5,
+          7,
+          "ANOMALOUS"
+        ],
+        [
+          5,
+          10,
+          "ANOMALOUS"
+        ],
+        [
+          5,
+          12,
+          "ANOMALOUS"
+        ],
+        [
+          6,
+          8,
+          "LICENSED"
+        ],
+        [
+          9,
+          11,
+          "LICENSED"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S039-U05-07": "ANOMALOUS",
+        "S039-U06-08": "LICENSED",
+        "S039-U09-11": "LICENSED"
+      }
+    },
+    "40": {
+      "families": [
+        [
+          34
+        ],
+        [
+          10
+        ],
+        [
+          34
+        ],
+        [
+          10
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          84
+        ],
+        [],
+        [
+          84
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          10,
+          12,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S040-U10-12": "LICENSED"
+      }
+    },
+    "41": {
+      "families": [
+        [],
+        [
+          9,
+          13
+        ],
+        [],
+        [
+          9,
+          13
+        ],
+        [
+          26,
+          27
+        ],
+        [],
+        [
+          26,
+          27
+        ],
+        [],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          4,
+          67,
+          84
+        ]
+      ],
+      "differences": [],
+      "passes": true
+    },
+    "42": {
+      "families": [
+        [],
+        [
+          84
+        ],
+        [],
+        [
+          84
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          56,
+          65
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          56,
+          65
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          26,
+          27
+        ],
+        [
+          7,
+          26,
+          35
+        ]
+      ],
+      "differences": [
+        [
+          2,
+          5,
+          "ANOMALOUS"
+        ],
+        [
+          2,
+          7,
+          "ANOMALOUS"
+        ],
+        [
+          4,
+          5,
+          "ANOMALOUS"
+        ],
+        [
+          4,
+          7,
+          "ANOMALOUS"
+        ],
+        [
+          13,
+          14,
+          "LICENSED"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S042-U13-14": "LICENSED"
+      }
+    },
+    "43": {
+      "families": [
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          51
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          51
+        ],
+        [],
+        [
+          40
+        ],
+        [],
+        [
+          40
+        ],
+        [
+          48
+        ],
+        [
+          67
+        ],
+        [
+          48
+        ],
+        [
+          67
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          4,
+          67,
+          84
+        ]
+      ],
+      "differences": [
+        [
+          1,
+          10,
+          "ANOMALOUS"
+        ],
+        [
+          1,
+          12,
+          "ANOMALOUS"
+        ],
+        [
+          1,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          1,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          2,
+          4,
+          "LICENSED"
+        ],
+        [
+          3,
+          10,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          12,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          10,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          10,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          12,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          12,
+          14,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S043-U02-04": "LICENSED",
+        "S043-C01-13": "ANOMALOUS",
+        "S043-C01-14": "ANOMALOUS",
+        "S043-C03-13": "ANOMALOUS",
+        "S043-C03-14": "ANOMALOUS"
+      }
+    },
+    "44": {
+      "families": [
+        [],
+        [
+          67
+        ],
+        [],
+        [
+          67
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          6,
+          35
+        ],
+        [],
+        [
+          7,
+          26,
+          35
+        ],
+        [
+          40
+        ],
+        [
+          40
+        ]
+      ],
+      "differences": [
+        [
+          1,
+          9,
+          "ANOMALOUS"
+        ],
+        [
+          1,
+          11,
+          "ANOMALOUS"
+        ],
+        [
+          2,
+          6,
+          "ANOMALOUS"
+        ],
+        [
+          2,
+          8,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          9,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          11,
+          "ANOMALOUS"
+        ],
+        [
+          4,
+          6,
+          "ANOMALOUS"
+        ],
+        [
+          4,
+          8,
+          "ANOMALOUS"
+        ],
+        [
+          10,
+          12,
+          "LICENSED"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S044-U10-12": "LICENSED",
+        "S044-C01-09": "ANOMALOUS",
+        "S044-C01-11": "ANOMALOUS",
+        "S044-C03-09": "ANOMALOUS",
+        "S044-C03-11": "ANOMALOUS"
+      }
+    },
+    "45": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [
+          6,
+          35
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          7,
+          26,
+          35
+        ],
+        [
+          4,
+          84
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          5,
+          7,
+          "LICENSED"
+        ],
+        [
+          6,
+          8,
+          "LICENSED"
+        ],
+        [
+          6,
+          10,
+          "ANOMALOUS"
+        ],
+        [
+          6,
+          12,
+          "ANOMALOUS"
+        ],
+        [
+          8,
+          10,
+          "ANOMALOUS"
+        ],
+        [
+          8,
+          12,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S045-U05-07": "LICENSED",
+        "S045-U06-08": "LICENSED",
+        "S045-C06-10": "ANOMALOUS",
+        "S045-C06-12": "ANOMALOUS"
+      }
+    },
+    "46": {
+      "families": [
+        [
+          10
+        ],
+        [],
+        [
+          10,
+          11
+        ],
+        [],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [
+          2,
+          29
+        ],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [
+          2,
+          29
+        ],
+        [],
+        [
+          9,
+          13
+        ],
+        [],
+        [
+          9,
+          13
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          9,
+          13
+        ]
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "LICENSED"
+        ],
+        [
+          9,
+          11,
+          "ANOMALOUS"
+        ],
+        [
+          10,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          10,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          12,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          12,
+          14,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S046-U01-03": "LICENSED",
+        "S046-U09-11": "ANOMALOUS",
+        "S046-C10-13": "ANOMALOUS",
+        "S046-C10-14": "ANOMALOUS",
+        "S046-C12-13": "ANOMALOUS",
+        "S046-C12-14": "ANOMALOUS"
+      }
+    },
+    "47": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [
+          59
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          59
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          31
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          31
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          5,
+          7,
+          "LICENSED"
+        ],
+        [
+          9,
+          11,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S047-U05-07": "LICENSED",
+        "S047-U09-11": "LICENSED"
+      }
+    },
+    "48": {
+      "families": [
+        [
+          67
+        ],
+        [],
+        [
+          67
+        ],
+        [],
+        [
+          10,
+          11
+        ],
+        [],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [],
+        [
+          59
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          59
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          57,
+          65
+        ],
+        [
+          57,
+          65
+        ]
+      ],
+      "differences": [
+        [
+          5,
+          7,
+          "LICENSED"
+        ],
+        [
+          7,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          7,
+          14,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S048-U05-07": "LICENSED"
+      }
+    },
+    "49": {
+      "families": [
+        [
+          25
+        ],
+        [
+          78
+        ],
+        [
+          25
+        ],
+        [
+          78
+        ],
+        [
+          16
+        ],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [
+          16
+        ],
+        [
+          22,
+          84
+        ],
+        [
+          58
+        ],
+        [
+          13
+        ],
+        [
+          57,
+          65
+        ],
+        [
+          9,
+          13
+        ],
+        [],
+        [
+          16
+        ]
+      ],
+      "differences": [
+        [
+          2,
+          4,
+          "LICENSED"
+        ],
+        [
+          5,
+          7,
+          "LICENSED"
+        ],
+        [
+          5,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          6,
+          8,
+          "LICENSED"
+        ],
+        [
+          7,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          9,
+          11,
+          "ANOMALOUS"
+        ],
+        [
+          10,
+          12,
+          "LICENSED"
+        ],
+        [
+          13,
+          14,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S049-U02-04": "LICENSED",
+        "S049-U05-07": "LICENSED",
+        "S049-U06-08": "LICENSED",
+        "S049-U09-11": "ANOMALOUS",
+        "S049-U10-12": "LICENSED",
+        "S049-U13-14": "ANOMALOUS",
+        "S049-C07-14": "ANOMALOUS"
+      }
+    },
+    "50": {
+      "families": [
+        [
+          67
+        ],
+        [
+          55
+        ],
+        [
+          67
+        ],
+        [
+          55
+        ],
+        [
+          40
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          40
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          6,
+          7
+        ],
+        [],
+        [
+          7,
+          26,
+          35
+        ],
+        [],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          1,
+          6,
+          "ANOMALOUS"
+        ],
+        [
+          1,
+          8,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          6,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          8,
+          "ANOMALOUS"
+        ],
+        [
+          9,
+          11,
+          "LICENSED"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S050-U09-11": "LICENSED"
+      }
+    },
+    "51": {
+      "families": [
+        [
+          79
+        ],
+        [],
+        [
+          79
+        ],
+        [],
+        [],
+        [
+          40
+        ],
+        [],
+        [
+          40
+        ],
+        [],
+        [
+          48
+        ],
+        [],
+        [
+          48
+        ],
+        [
+          40
+        ],
+        [
+          40
+        ]
+      ],
+      "differences": [
+        [
+          6,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          6,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          8,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          8,
+          14,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S051-C06-13": "ANOMALOUS",
+        "S051-C06-14": "ANOMALOUS",
+        "S051-C08-13": "ANOMALOUS",
+        "S051-C08-14": "ANOMALOUS"
+      }
+    },
+    "52": {
+      "families": [
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          67
+        ],
+        [],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [
+          60
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          60
+        ],
+        [
+          59
+        ],
+        [],
+        [
+          59
+        ],
+        [],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "LICENSED"
+        ],
+        [
+          5,
+          7,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S052-U01-03": "LICENSED",
+        "S052-U05-07": "LICENSED"
+      }
+    },
+    "53": {
+      "families": [
+        [
+          48
+        ],
+        [
+          55
+        ],
+        [
+          48
+        ],
+        [
+          55
+        ],
+        [
+          60
+        ],
+        [],
+        [
+          60
+        ],
+        [],
+        [
+          57,
+          65
+        ],
+        [
+          40
+        ],
+        [
+          57,
+          65
+        ],
+        [
+          40
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          9,
+          13
+        ]
+      ],
+      "differences": [
+        [
+          5,
+          7,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S053-U05-07": "LICENSED"
+      }
+    },
+    "54": {
+      "families": [
+        [],
+        [],
+        [],
+        [
+          46
+        ],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [],
+        [
+          36,
+          84
+        ],
+        [],
+        [
+          40
+        ],
+        [
+          48
+        ],
+        [
+          40
+        ],
+        [
+          48
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          2,
+          4,
+          "ANOMALOUS"
+        ],
+        [
+          5,
+          7,
+          "LICENSED"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S054-U02-04": "ANOMALOUS",
+        "S054-U05-07": "LICENSED"
+      }
+    },
+    "55": {
+      "families": [
+        [
+          81
+        ],
+        [],
+        [
+          81
+        ],
+        [],
+        [],
+        [
+          84
+        ],
+        [],
+        [
+          43,
+          84
+        ],
+        [
+          84
+        ],
+        [
+          25
+        ],
+        [
+          84
+        ],
+        [
+          25
+        ],
+        [
+          2,
+          29
+        ],
+        [
+          2,
+          29
+        ]
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "LICENSED"
+        ],
+        [
+          6,
+          8,
+          "LICENSED"
+        ],
+        [
+          6,
+          9,
+          "ANOMALOUS"
+        ],
+        [
+          6,
+          11,
+          "ANOMALOUS"
+        ],
+        [
+          8,
+          9,
+          "ANOMALOUS"
+        ],
+        [
+          8,
+          11,
+          "ANOMALOUS"
+        ],
+        [
+          9,
+          11,
+          "LICENSED"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S055-U01-03": "LICENSED",
+        "S055-U06-08": "LICENSED",
+        "S055-U09-11": "LICENSED"
+      }
+    },
+    "56": {
+      "families": [
+        [
+          47,
+          48
+        ],
+        [],
+        [
+          48
+        ],
+        [],
+        [],
+        [
+          24
+        ],
+        [],
+        [
+          24
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [
+          11,
+          56,
+          57,
+          58
+        ]
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "LICENSED"
+        ],
+        [
+          6,
+          8,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S056-U01-03": "LICENSED",
+        "S056-U06-08": "LICENSED"
+      }
+    },
+    "57": {
+      "families": [
+        [
+          55
+        ],
+        [],
+        [
+          55
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "differences": [],
+      "passes": true
+    },
+    "58": {
+      "families": [
+        [
+          21
+        ],
+        [],
+        [
+          21
+        ],
+        [],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          84
+        ],
+        [
+          28
+        ],
+        [],
+        [
+          28
+        ],
+        [],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          6,
+          8,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S058-U06-08": "LICENSED"
+      }
+    },
+    "59": {
+      "families": [
+        [
+          75
+        ],
+        [],
+        [
+          75
+        ],
+        [],
+        [],
+        [
+          26,
+          27
+        ],
+        [],
+        [
+          26,
+          27
+        ],
+        [
+          67
+        ],
+        [],
+        [
+          67
+        ],
+        [],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S059-U01-03": "LICENSED"
+      }
+    },
+    "60": {
+      "families": [
+        [
+          10
+        ],
+        [
+          55
+        ],
+        [
+          10
+        ],
+        [
+          55
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          40
+        ],
+        [],
+        [
+          40
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          10,
+          12,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S060-U10-12": "LICENSED"
+      }
+    },
+    "61": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          41,
+          84
+        ],
+        [
+          54,
+          72
+        ],
+        [
+          69
+        ],
+        [
+          72
+        ],
+        [
+          69
+        ],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [
+          57,
+          65
+        ]
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "ANOMALOUS"
+        ],
+        [
+          5,
+          8,
+          "ANOMALOUS"
+        ],
+        [
+          6,
+          8,
+          "LICENSED"
+        ],
+        [
+          7,
+          8,
+          "ANOMALOUS"
+        ],
+        [
+          9,
+          11,
+          "LICENSED"
+        ],
+        [
+          13,
+          14,
+          "LICENSED"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S061-U01-03": "ANOMALOUS",
+        "S061-U06-08": "LICENSED",
+        "S061-U09-11": "LICENSED",
+        "S061-U13-14": "LICENSED"
+      }
+    },
+    "62": {
+      "families": [
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          42,
+          84
+        ],
+        [
+          9,
+          13
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          84
+        ],
+        [
+          47,
+          48
+        ],
+        [
+          84
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "LICENSED"
+        ],
+        [
+          3,
+          10,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          12,
+          "ANOMALOUS"
+        ],
+        [
+          9,
+          11,
+          "ANOMALOUS"
+        ],
+        [
+          10,
+          12,
+          "LICENSED"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S062-U01-03": "LICENSED",
+        "S062-U09-11": "ANOMALOUS",
+        "S062-U10-12": "LICENSED"
+      }
+    },
+    "63": {
+      "families": [
+        [
+          40
+        ],
+        [],
+        [
+          40
+        ],
+        [],
+        [],
+        [
+          83
+        ],
+        [],
+        [
+          83
+        ],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [],
+        [
+          43,
+          84
+        ],
+        [],
+        [
+          74
+        ],
+        [
+          74
+        ]
+      ],
+      "differences": [
+        [
+          9,
+          11,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S063-U09-11": "LICENSED"
+      }
+    },
+    "64": {
+      "families": [
+        [
+          20,
+          71
+        ],
+        [
+          52,
+          68
+        ],
+        [
+          71
+        ],
+        [
+          52,
+          68
+        ],
+        [],
+        [
+          10
+        ],
+        [],
+        [
+          10
+        ],
+        [
+          54,
+          72
+        ],
+        [
+          67
+        ],
+        [
+          54,
+          72
+        ],
+        [
+          67
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S064-U01-03": "LICENSED"
+      }
+    },
+    "65": {
+      "families": [
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "differences": [],
+      "passes": true
+    },
+    "66": {
+      "families": [
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [],
+        [
+          3,
+          84
+        ],
+        [],
+        [
+          20,
+          71
+        ],
+        [],
+        [
+          20,
+          71
+        ],
+        [],
+        [
+          84
+        ],
+        [],
+        [
+          84
+        ],
+        [],
+        [
+          6,
+          35
+        ],
+        [
+          7,
+          26,
+          35
+        ]
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "LICENSED"
+        ],
+        [
+          3,
+          9,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          11,
+          "ANOMALOUS"
+        ],
+        [
+          6,
+          8,
+          "ANOMALOUS"
+        ],
+        [
+          9,
+          11,
+          "LICENSED"
+        ],
+        [
+          13,
+          14,
+          "LICENSED"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S066-U01-03": "LICENSED",
+        "S066-U06-08": "ANOMALOUS",
+        "S066-U09-11": "LICENSED",
+        "S066-U13-14": "LICENSED"
+      }
+    },
+    "67": {
+      "families": [
+        [
+          46
+        ],
+        [
+          84
+        ],
+        [
+          46
+        ],
+        [
+          84
+        ],
+        [
+          69
+        ],
+        [],
+        [
+          69
+        ],
+        [],
+        [
+          75
+        ],
+        [],
+        [
+          75
+        ],
+        [],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S067-U01-03": "LICENSED"
+      }
+    },
+    "68": {
+      "families": [
+        [],
+        [
+          40
+        ],
+        [],
+        [
+          40
+        ],
+        [
+          47,
+          48
+        ],
+        [
+          67
+        ],
+        [
+          47,
+          48
+        ],
+        [
+          67
+        ],
+        [
+          74
+        ],
+        [],
+        [
+          74
+        ],
+        [],
+        [
+          10
+        ],
+        [
+          10
+        ]
+      ],
+      "differences": [],
+      "passes": true
+    },
+    "69": {
+      "families": [
+        [],
+        [
+          55
+        ],
+        [],
+        [
+          55
+        ],
+        [],
+        [
+          7,
+          26,
+          35
+        ],
+        [],
+        [
+          7,
+          26,
+          35
+        ],
+        [],
+        [
+          49
+        ],
+        [],
+        [
+          49
+        ],
+        [
+          40
+        ],
+        [
+          40
+        ]
+      ],
+      "differences": [],
+      "passes": true
+    },
+    "70": {
+      "families": [
+        [
+          77
+        ],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [
+          77
+        ],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [
+          31
+        ],
+        [],
+        [
+          31
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          40
+        ],
+        [
+          40
+        ]
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "LICENSED"
+        ],
+        [
+          5,
+          7,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S070-U01-03": "LICENSED",
+        "S070-U05-07": "LICENSED"
+      }
+    },
+    "71": {
+      "families": [
+        [
+          47,
+          48
+        ],
+        [],
+        [
+          47,
+          48
+        ],
+        [],
+        [],
+        [
+          40
+        ],
+        [],
+        [
+          40
+        ],
+        [],
+        [
+          67
+        ],
+        [],
+        [
+          67
+        ],
+        [
+          7,
+          26,
+          35
+        ],
+        [
+          6,
+          35
+        ]
+      ],
+      "differences": [
+        [
+          13,
+          14,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S071-U13-14": "LICENSED"
+      }
+    },
+    "72": {
+      "families": [
+        [],
+        [
+          31
+        ],
+        [],
+        [
+          31
+        ],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [
+          13
+        ],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          75
+        ],
+        [],
+        [
+          75
+        ],
+        [],
+        [
+          39
+        ],
+        [
+          39
+        ]
+      ],
+      "differences": [
+        [
+          2,
+          4,
+          "LICENSED"
+        ],
+        [
+          6,
+          8,
+          "LICENSED"
+        ],
+        [
+          9,
+          11,
+          "LICENSED"
+        ],
+        [
+          13,
+          14,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S072-U02-04": "LICENSED",
+        "S072-U06-08": "LICENSED",
+        "S072-U09-11": "LICENSED",
+        "S072-U13-14": "LICENSED"
+      }
+    },
+    "73": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [
+          67
+        ],
+        [
+          59
+        ],
+        [
+          67
+        ],
+        [
+          59
+        ],
+        [],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [
+          28
+        ],
+        [
+          28
+        ]
+      ],
+      "differences": [
+        [
+          9,
+          11,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S073-U09-11": "ANOMALOUS"
+      }
+    },
+    "74": {
+      "families": [
+        [
+          59
+        ],
+        [
+          67
+        ],
+        [],
+        [
+          67
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          47,
+          48
+        ],
+        [],
+        [],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "ANOMALOUS"
+        ],
+        [
+          2,
+          6,
+          "ANOMALOUS"
+        ],
+        [
+          2,
+          8,
+          "ANOMALOUS"
+        ],
+        [
+          4,
+          6,
+          "ANOMALOUS"
+        ],
+        [
+          4,
+          8,
+          "ANOMALOUS"
+        ],
+        [
+          10,
+          12,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S074-U01-03": "ANOMALOUS",
+        "S074-U10-12": "ANOMALOUS"
+      }
+    },
+    "75": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [
+          6,
+          35
+        ],
+        [],
+        [
+          7,
+          26,
+          35
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          67
+        ],
+        [
+          67
+        ]
+      ],
+      "differences": [
+        [
+          5,
+          7,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S075-U05-07": "LICENSED"
+      }
+    },
+    "76": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          80
+        ],
+        [],
+        [
+          80
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          10,
+          12,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S076-U10-12": "LICENSED"
+      }
+    },
+    "77": {
+      "families": [
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [
+          20,
+          71
+        ],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [
+          20,
+          71
+        ],
+        [
+          40
+        ],
+        [
+          43,
+          84
+        ],
+        [
+          40
+        ],
+        [
+          84
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          6,
+          8,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S077-U06-08": "LICENSED"
+      }
+    },
+    "78": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [
+          83
+        ],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [
+          83
+        ],
+        [
+          17,
+          84
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          79
+        ]
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "ANOMALOUS"
+        ],
+        [
+          6,
+          8,
+          "LICENSED"
+        ],
+        [
+          8,
+          10,
+          "ANOMALOUS"
+        ],
+        [
+          8,
+          12,
+          "ANOMALOUS"
+        ],
+        [
+          13,
+          14,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S078-U01-03": "ANOMALOUS",
+        "S078-U06-08": "LICENSED",
+        "S078-U13-14": "ANOMALOUS"
+      }
+    },
+    "79": {
+      "families": [
+        [
+          48
+        ],
+        [],
+        [
+          48
+        ],
+        [],
+        [
+          80
+        ],
+        [],
+        [
+          80
+        ],
+        [],
+        [
+          37,
+          66
+        ],
+        [],
+        [
+          37
+        ],
+        [
+          46
+        ],
+        [
+          67
+        ],
+        [
+          67
+        ]
+      ],
+      "differences": [
+        [
+          5,
+          7,
+          "LICENSED"
+        ],
+        [
+          9,
+          11,
+          "LICENSED"
+        ],
+        [
+          10,
+          12,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S079-U05-07": "LICENSED",
+        "S079-U09-11": "LICENSED",
+        "S079-U10-12": "ANOMALOUS"
+      }
+    },
+    "80": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [
+          75
+        ],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [
+          75
+        ],
+        [
+          57,
+          65
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          67
+        ],
+        [
+          67
+        ]
+      ],
+      "differences": [
+        [
+          6,
+          8,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S080-U06-08": "LICENSED"
+      }
+    },
+    "81": {
+      "families": [
+        [
+          69
+        ],
+        [],
+        [
+          69
+        ],
+        [],
+        [
+          21
+        ],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [
+          21
+        ],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [],
+        [
+          47,
+          48
+        ],
+        [],
+        [
+          47,
+          48
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          5,
+          7,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S081-U05-07": "LICENSED"
+      }
+    },
+    "82": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          55
+        ],
+        [],
+        [
+          55
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S082-U01-03": "ANOMALOUS"
+      }
+    },
+    "83": {
+      "families": [
+        [],
+        [
+          60
+        ],
+        [],
+        [
+          60
+        ],
+        [],
+        [
+          40
+        ],
+        [],
+        [
+          40
+        ],
+        [],
+        [
+          25
+        ],
+        [],
+        [
+          25
+        ],
+        [
+          2,
+          29
+        ],
+        [
+          2,
+          29
+        ]
+      ],
+      "differences": [
+        [
+          10,
+          12,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S083-U10-12": "LICENSED"
+      }
+    },
+    "84": {
+      "families": [
+        [
+          10
+        ],
+        [],
+        [
+          10
+        ],
+        [],
+        [],
+        [
+          84
+        ],
+        [],
+        [
+          84
+        ],
+        [
+          60
+        ],
+        [
+          57,
+          65
+        ],
+        [
+          60
+        ],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          10,
+          12,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S084-U10-12": "LICENSED"
+      }
+    },
+    "85": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [
+          38
+        ],
+        [],
+        [
+          38
+        ],
+        [],
+        [],
+        [
+          10
+        ],
+        [],
+        [
+          10
+        ],
+        [
+          77
+        ],
+        [
+          77
+        ]
+      ],
+      "differences": [
+        [
+          5,
+          7,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S085-U05-07": "LICENSED"
+      }
+    },
+    "86": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          47,
+          48
+        ],
+        [],
+        [],
+        [],
+        [
+          79
+        ],
+        [],
+        [
+          79
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          6,
+          8,
+          "ANOMALOUS"
+        ],
+        [
+          10,
+          12,
+          "LICENSED"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S086-U06-08": "ANOMALOUS",
+        "S086-U10-12": "LICENSED"
+      }
+    },
+    "87": {
+      "families": [
+        [
+          83
+        ],
+        [],
+        [
+          83
+        ],
+        [
+          54,
+          72
+        ],
+        [
+          8,
+          83
+        ],
+        [
+          83
+        ],
+        [
+          8,
+          83
+        ],
+        [
+          83
+        ],
+        [
+          83
+        ],
+        [
+          83
+        ],
+        [
+          83
+        ],
+        [
+          83
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "LICENSED"
+        ],
+        [
+          1,
+          5,
+          "ANOMALOUS"
+        ],
+        [
+          1,
+          6,
+          "ANOMALOUS"
+        ],
+        [
+          1,
+          7,
+          "ANOMALOUS"
+        ],
+        [
+          1,
+          8,
+          "ANOMALOUS"
+        ],
+        [
+          1,
+          9,
+          "ANOMALOUS"
+        ],
+        [
+          1,
+          10,
+          "ANOMALOUS"
+        ],
+        [
+          1,
+          11,
+          "ANOMALOUS"
+        ],
+        [
+          1,
+          12,
+          "ANOMALOUS"
+        ],
+        [
+          2,
+          4,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          5,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          6,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          7,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          8,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          9,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          10,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          11,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          12,
+          "ANOMALOUS"
+        ],
+        [
+          5,
+          6,
+          "ANOMALOUS"
+        ],
+        [
+          5,
+          7,
+          "LICENSED"
+        ],
+        [
+          5,
+          8,
+          "ANOMALOUS"
+        ],
+        [
+          5,
+          9,
+          "ANOMALOUS"
+        ],
+        [
+          5,
+          10,
+          "ANOMALOUS"
+        ],
+        [
+          5,
+          11,
+          "ANOMALOUS"
+        ],
+        [
+          5,
+          12,
+          "ANOMALOUS"
+        ],
+        [
+          6,
+          7,
+          "ANOMALOUS"
+        ],
+        [
+          6,
+          9,
+          "ANOMALOUS"
+        ],
+        [
+          6,
+          10,
+          "ANOMALOUS"
+        ],
+        [
+          6,
+          11,
+          "ANOMALOUS"
+        ],
+        [
+          6,
+          12,
+          "ANOMALOUS"
+        ],
+        [
+          7,
+          8,
+          "ANOMALOUS"
+        ],
+        [
+          7,
+          9,
+          "ANOMALOUS"
+        ],
+        [
+          7,
+          10,
+          "ANOMALOUS"
+        ],
+        [
+          7,
+          11,
+          "ANOMALOUS"
+        ],
+        [
+          7,
+          12,
+          "ANOMALOUS"
+        ],
+        [
+          8,
+          9,
+          "ANOMALOUS"
+        ],
+        [
+          8,
+          10,
+          "ANOMALOUS"
+        ],
+        [
+          8,
+          11,
+          "ANOMALOUS"
+        ],
+        [
+          8,
+          12,
+          "ANOMALOUS"
+        ],
+        [
+          9,
+          10,
+          "ANOMALOUS"
+        ],
+        [
+          9,
+          12,
+          "ANOMALOUS"
+        ],
+        [
+          10,
+          11,
+          "ANOMALOUS"
+        ],
+        [
+          11,
+          12,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S087-U01-03": "LICENSED",
+        "S087-U02-04": "ANOMALOUS",
+        "S087-U05-07": "LICENSED"
+      }
+    },
+    "88": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          84
+        ],
+        [],
+        [
+          84
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          28
+        ],
+        [
+          28
+        ]
+      ],
+      "differences": [],
+      "passes": true
+    },
+    "89": {
+      "families": [
+        [],
+        [
+          79
+        ],
+        [],
+        [
+          79
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          28
+        ],
+        [],
+        [
+          28
+        ],
+        [],
+        [
+          54,
+          72
+        ],
+        [
+          54,
+          72
+        ]
+      ],
+      "differences": [
+        [
+          9,
+          11,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S089-U09-11": "LICENSED"
+      }
+    },
+    "90": {
+      "families": [
+        [
+          40
+        ],
+        [],
+        [
+          40
+        ],
+        [],
+        [],
+        [
+          40
+        ],
+        [],
+        [
+          40
+        ],
+        [
+          20
+        ],
+        [],
+        [
+          20,
+          71
+        ],
+        [],
+        [
+          40
+        ],
+        [
+          40
+        ]
+      ],
+      "differences": [
+        [
+          1,
+          6,
+          "ANOMALOUS"
+        ],
+        [
+          1,
+          8,
+          "ANOMALOUS"
+        ],
+        [
+          1,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          1,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          6,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          8,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          6,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          6,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          8,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          8,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          9,
+          11,
+          "LICENSED"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S090-U09-11": "LICENSED",
+        "S090-C06-13": "ANOMALOUS",
+        "S090-C06-14": "ANOMALOUS",
+        "S090-C08-13": "ANOMALOUS",
+        "S090-C08-14": "ANOMALOUS"
+      }
+    },
+    "91": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          59
+        ],
+        [],
+        [
+          59
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          69
+        ],
+        [
+          69
+        ]
+      ],
+      "differences": [
+        [
+          10,
+          12,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S091-U10-12": "ANOMALOUS"
+      }
+    },
+    "92": {
+      "families": [
+        [
+          67
+        ],
+        [],
+        [
+          67
+        ],
+        [],
+        [],
+        [
+          55
+        ],
+        [],
+        [
+          55
+        ],
+        [],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [],
+        []
+      ],
+      "differences": [],
+      "passes": true
+    },
+    "93": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [],
+        [
+          45,
+          84
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          40
+        ],
+        [
+          40
+        ]
+      ],
+      "differences": [
+        [
+          5,
+          7,
+          "LICENSED"
+        ],
+        [
+          7,
+          9,
+          "ANOMALOUS"
+        ],
+        [
+          7,
+          11,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S093-U05-07": "LICENSED"
+      }
+    },
+    "94": {
+      "families": [
+        [
+          26,
+          27
+        ],
+        [
+          40
+        ],
+        [
+          7,
+          26,
+          35
+        ],
+        [
+          40
+        ],
+        [
+          70
+        ],
+        [
+          79
+        ],
+        [
+          70
+        ],
+        [
+          79
+        ],
+        [
+          72
+        ],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [
+          72
+        ],
+        [
+          44,
+          84
+        ],
+        [
+          49
+        ],
+        [
+          49
+        ]
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "LICENSED"
+        ],
+        [
+          5,
+          7,
+          "LICENSED"
+        ],
+        [
+          6,
+          8,
+          "LICENSED"
+        ],
+        [
+          10,
+          12,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S094-U01-03": "LICENSED",
+        "S094-U05-07": "LICENSED",
+        "S094-U06-08": "LICENSED",
+        "S094-U10-12": "LICENSED"
+      }
+    },
+    "95": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          50
+        ],
+        [
+          50
+        ]
+      ],
+      "differences": [
+        [
+          13,
+          14,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S095-U13-14": "LICENSED"
+      }
+    },
+    "96": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [
+          74
+        ],
+        [],
+        [
+          74
+        ],
+        [],
+        [
+          67
+        ],
+        [
+          54,
+          72
+        ],
+        [
+          67
+        ],
+        [
+          54,
+          72
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "ANOMALOUS"
+        ],
+        [
+          2,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          2,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          4,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          4,
+          14,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S096-U01-03": "ANOMALOUS",
+        "S096-C02-13": "ANOMALOUS",
+        "S096-C02-14": "ANOMALOUS",
+        "S096-C04-13": "ANOMALOUS",
+        "S096-C04-14": "ANOMALOUS"
+      }
+    },
+    "97": {
+      "families": [
+        [
+          74
+        ],
+        [
+          57,
+          65
+        ],
+        [
+          74
+        ],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          57,
+          65
+        ],
+        [
+          57,
+          65
+        ]
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "LICENSED"
+        ],
+        [
+          2,
+          4,
+          "LICENSED"
+        ],
+        [
+          2,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          2,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          4,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          4,
+          14,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S097-U01-03": "LICENSED",
+        "S097-U02-04": "LICENSED",
+        "S097-C02-13": "ANOMALOUS",
+        "S097-C02-14": "ANOMALOUS"
+      }
+    },
+    "98": {
+      "families": [
+        [
+          83
+        ],
+        [],
+        [
+          83
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          67
+        ],
+        [
+          67
+        ]
+      ],
+      "differences": [],
+      "passes": true
+    },
+    "99": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          4,
+          67,
+          84
+        ]
+      ],
+      "differences": [],
+      "passes": false,
+      "constraints": {}
+    },
+    "100": {
+      "families": [
+        [
+          28
+        ],
+        [],
+        [
+          28
+        ],
+        [],
+        [],
+        [
+          80
+        ],
+        [],
+        [
+          80
+        ],
+        [
+          67
+        ],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [
+          67
+        ],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          6,
+          8,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S100-U06-08": "LICENSED"
+      }
+    },
+    "101": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [
+          67
+        ],
+        [],
+        [
+          67
+        ],
+        [],
+        [
+          25
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          25
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          40
+        ],
+        [
+          40
+        ]
+      ],
+      "differences": [
+        [
+          5,
+          10,
+          "ANOMALOUS"
+        ],
+        [
+          5,
+          12,
+          "ANOMALOUS"
+        ],
+        [
+          7,
+          10,
+          "ANOMALOUS"
+        ],
+        [
+          7,
+          12,
+          "ANOMALOUS"
+        ],
+        [
+          9,
+          11,
+          "LICENSED"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S101-U09-11": "LICENSED"
+      }
+    },
+    "102": {
+      "families": [
+        [
+          83
+        ],
+        [
+          57,
+          65
+        ],
+        [
+          83
+        ],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [
+          83
+        ],
+        [],
+        [
+          83
+        ],
+        [],
+        [
+          40
+        ],
+        [],
+        [
+          40
+        ],
+        [],
+        [
+          28
+        ],
+        [
+          28
+        ]
+      ],
+      "differences": [
+        [
+          1,
+          5,
+          "ANOMALOUS"
+        ],
+        [
+          1,
+          7,
+          "ANOMALOUS"
+        ],
+        [
+          2,
+          4,
+          "LICENSED"
+        ],
+        [
+          3,
+          5,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          7,
+          "ANOMALOUS"
+        ],
+        [
+          13,
+          14,
+          "LICENSED"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S102-U02-04": "LICENSED",
+        "S102-U13-14": "LICENSED"
+      }
+    },
+    "103": {
+      "families": [
+        [
+          39
+        ],
+        [],
+        [
+          39
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          55
+        ],
+        [],
+        [
+          55
+        ],
+        [],
+        [
+          60
+        ],
+        [
+          60
+        ]
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S103-U01-03": "LICENSED"
+      }
+    },
+    "104": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          74
+        ],
+        [],
+        [
+          74
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          47,
+          48
+        ],
+        [
+          47,
+          48
+        ]
+      ],
+      "differences": [],
+      "passes": true
+    },
+    "105": {
+      "families": [
+        [
+          84
+        ],
+        [
+          40
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          40
+        ],
+        [],
+        [
+          79
+        ],
+        [],
+        [
+          79
+        ],
+        [
+          80
+        ],
+        [
+          38
+        ],
+        [
+          80
+        ],
+        [
+          38
+        ],
+        [
+          7,
+          26,
+          35
+        ],
+        [
+          26,
+          27
+        ]
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "LICENSED"
+        ],
+        [
+          6,
+          8,
+          "LICENSED"
+        ],
+        [
+          9,
+          11,
+          "LICENSED"
+        ],
+        [
+          10,
+          12,
+          "LICENSED"
+        ],
+        [
+          13,
+          14,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S105-U01-03": "LICENSED",
+        "S105-U06-08": "LICENSED",
+        "S105-U09-11": "LICENSED",
+        "S105-U10-12": "LICENSED",
+        "S105-U13-14": "LICENSED"
+      }
+    },
+    "106": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [
+          59
+        ],
+        [
+          40
+        ],
+        [
+          59
+        ],
+        [
+          40
+        ],
+        [
+          2,
+          85
+        ],
+        [
+          83
+        ],
+        [
+          2,
+          29
+        ],
+        [
+          83
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          9,
+          11,
+          "LICENSED"
+        ],
+        [
+          10,
+          12,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S106-U09-11": "LICENSED",
+        "S106-U10-12": "LICENSED"
+      }
+    },
+    "107": {
+      "families": [
+        [],
+        [
+          25
+        ],
+        [],
+        [
+          25
+        ],
+        [],
+        [],
+        [],
+        [
+          52,
+          68
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          80
+        ],
+        [
+          80
+        ]
+      ],
+      "differences": [
+        [
+          2,
+          4,
+          "LICENSED"
+        ],
+        [
+          6,
+          8,
+          "ANOMALOUS"
+        ],
+        [
+          13,
+          14,
+          "LICENSED"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S107-U02-04": "LICENSED",
+        "S107-U06-08": "ANOMALOUS",
+        "S107-U13-14": "LICENSED"
+      }
+    },
+    "108": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          52,
+          68
+        ],
+        [],
+        [
+          52,
+          68
+        ],
+        [
+          47,
+          48
+        ],
+        [
+          47,
+          48
+        ]
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "ANOMALOUS"
+        ],
+        [
+          2,
+          4,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S108-U01-03": "ANOMALOUS",
+        "S108-U02-04": "ANOMALOUS"
+      }
+    },
+    "109": {
+      "families": [
+        [
+          9,
+          13
+        ],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          23
+        ],
+        [],
+        [],
+        [
+          34
+        ],
+        [
+          34
+        ]
+      ],
+      "differences": [
+        [
+          6,
+          8,
+          "ANOMALOUS"
+        ],
+        [
+          10,
+          12,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S109-U06-08": "ANOMALOUS",
+        "S109-U10-12": "ANOMALOUS"
+      }
+    },
+    "110": {
+      "families": [
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [],
+        [
+          57,
+          65
+        ],
+        [],
+        [],
+        [
+          31
+        ],
+        [],
+        [
+          31
+        ],
+        [
+          55
+        ],
+        [],
+        [
+          55
+        ],
+        [],
+        [
+          59
+        ],
+        [
+          59
+        ]
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S110-U01-03": "LICENSED"
+      }
+    },
+    "111": {
+      "families": [
+        [],
+        [
+          49
+        ],
+        [],
+        [
+          49
+        ],
+        [],
+        [
+          23
+        ],
+        [],
+        [
+          23
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          4,
+          67,
+          84
+        ]
+      ],
+      "differences": [],
+      "passes": true
+    },
+    "112": {
+      "families": [
+        [],
+        [
+          40
+        ],
+        [],
+        [
+          40
+        ],
+        [
+          46
+        ],
+        [
+          28
+        ],
+        [
+          46
+        ],
+        [
+          28
+        ],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [
+          79
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          79
+        ],
+        [
+          47,
+          48
+        ],
+        [
+          47,
+          48
+        ]
+      ],
+      "differences": [
+        [
+          6,
+          8,
+          "LICENSED"
+        ],
+        [
+          9,
+          11,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S112-U06-08": "LICENSED",
+        "S112-U09-11": "LICENSED"
+      }
+    },
+    "113": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [
+          9,
+          13
+        ],
+        [],
+        [
+          9,
+          13
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "differences": [],
+      "passes": true
+    },
+    "114": {
+      "families": [
+        [],
+        [
+          84
+        ],
+        [],
+        [
+          18,
+          84
+        ],
+        [
+          59
+        ],
+        [],
+        [
+          59
+        ],
+        [],
+        [
+          83
+        ],
+        [],
+        [
+          83
+        ],
+        [],
+        [
+          74
+        ],
+        [
+          74
+        ]
+      ],
+      "differences": [
+        [
+          2,
+          4,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S114-U02-04": "LICENSED"
+      }
+    },
+    "115": {
+      "families": [
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [],
+        [
+          81
+        ],
+        [],
+        [
+          81
+        ],
+        [],
+        [
+          84
+        ],
+        [
+          59
+        ],
+        [
+          84
+        ],
+        [
+          59
+        ],
+        [
+          40
+        ],
+        [
+          40
+        ]
+      ],
+      "differences": [
+        [
+          5,
+          7,
+          "LICENSED"
+        ],
+        [
+          9,
+          11,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S115-U05-07": "LICENSED",
+        "S115-U09-11": "LICENSED"
+      }
+    },
+    "116": {
+      "families": [
+        [],
+        [
+          31
+        ],
+        [],
+        [
+          31
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          25
+        ],
+        [],
+        [
+          25
+        ],
+        [
+          32
+        ],
+        [
+          32
+        ]
+      ],
+      "differences": [
+        [
+          2,
+          4,
+          "LICENSED"
+        ],
+        [
+          10,
+          12,
+          "LICENSED"
+        ],
+        [
+          13,
+          14,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S116-U02-04": "LICENSED",
+        "S116-U10-12": "LICENSED",
+        "S116-U13-14": "LICENSED"
+      }
+    },
+    "117": {
+      "families": [
+        [
+          34
+        ],
+        [
+          67
+        ],
+        [
+          34
+        ],
+        [
+          67
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          54,
+          72
+        ],
+        [],
+        [
+          54,
+          72
+        ],
+        [
+          31
+        ],
+        [
+          31
+        ]
+      ],
+      "differences": [
+        [
+          5,
+          7,
+          "ANOMALOUS"
+        ],
+        [
+          13,
+          14,
+          "LICENSED"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S117-U05-07": "ANOMALOUS",
+        "S117-U13-14": "LICENSED"
+      }
+    },
+    "118": {
+      "families": [
+        [
+          74
+        ],
+        [],
+        [
+          74
+        ],
+        [],
+        [],
+        [
+          83
+        ],
+        [],
+        [
+          83
+        ],
+        [
+          54,
+          72
+        ],
+        [],
+        [
+          54,
+          72
+        ],
+        [],
+        [],
+        []
+      ],
+      "differences": [],
+      "passes": true
+    },
+    "119": {
+      "families": [
+        [],
+        [
+          74
+        ],
+        [],
+        [
+          74
+        ],
+        [
+          76
+        ],
+        [
+          64
+        ],
+        [
+          76
+        ],
+        [
+          64
+        ],
+        [],
+        [
+          61
+        ],
+        [],
+        [
+          61
+        ],
+        [
+          80
+        ],
+        [
+          80
+        ]
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "ANOMALOUS"
+        ],
+        [
+          5,
+          7,
+          "LICENSED"
+        ],
+        [
+          6,
+          8,
+          "LICENSED"
+        ],
+        [
+          10,
+          12,
+          "LICENSED"
+        ],
+        [
+          13,
+          14,
+          "LICENSED"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S119-U01-03": "ANOMALOUS",
+        "S119-U05-07": "LICENSED",
+        "S119-U06-08": "LICENSED",
+        "S119-U10-12": "LICENSED",
+        "S119-U13-14": "LICENSED"
+      }
+    },
+    "120": {
+      "families": [
+        [
+          40
+        ],
+        [],
+        [
+          40
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          4,
+          67,
+          84
+        ]
+      ],
+      "differences": [
+        [
+          9,
+          11,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S120-U09-11": "ANOMALOUS"
+      }
+    },
+    "121": {
+      "families": [
+        [],
+        [
+          83
+        ],
+        [],
+        [
+          83
+        ],
+        [
+          2,
+          29
+        ],
+        [
+          23
+        ],
+        [
+          2,
+          29
+        ],
+        [],
+        [
+          62
+        ],
+        [
+          7,
+          26,
+          35
+        ],
+        [
+          62
+        ],
+        [
+          7,
+          26,
+          35
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          6,
+          8,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S121-U06-08": "ANOMALOUS"
+      }
+    },
+    "122": {
+      "families": [
+        [],
+        [
+          43,
+          84
+        ],
+        [],
+        [
+          84
+        ],
+        [
+          9,
+          13
+        ],
+        [],
+        [
+          9,
+          13
+        ],
+        [],
+        [],
+        [
+          10
+        ],
+        [],
+        [
+          10
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          4,
+          67,
+          84
+        ]
+      ],
+      "differences": [
+        [
+          2,
+          4,
+          "LICENSED"
+        ],
+        [
+          2,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          2,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          4,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          4,
+          14,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S122-U02-04": "LICENSED"
+      }
+    },
+    "123": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [
+          20
+        ],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [
+          20,
+          71
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          4,
+          67,
+          84
+        ]
+      ],
+      "differences": [
+        [
+          5,
+          7,
+          "ANOMALOUS"
+        ],
+        [
+          10,
+          12,
+          "LICENSED"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S123-U05-07": "ANOMALOUS",
+        "S123-U10-12": "LICENSED"
+      }
+    },
+    "124": {
+      "families": [
+        [
+          54,
+          72
+        ],
+        [
+          1
+        ],
+        [
+          54,
+          72
+        ],
+        [
+          1
+        ],
+        [
+          80
+        ],
+        [],
+        [
+          80
+        ],
+        [],
+        [
+          82
+        ],
+        [],
+        [
+          82
+        ],
+        [],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          2,
+          4,
+          "LICENSED"
+        ],
+        [
+          5,
+          7,
+          "LICENSED"
+        ],
+        [
+          9,
+          11,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S124-U02-04": "LICENSED",
+        "S124-U05-07": "LICENSED",
+        "S124-U09-11": "LICENSED"
+      }
+    },
+    "125": {
+      "families": [
+        [
+          84
+        ],
+        [
+          83
+        ],
+        [
+          84
+        ],
+        [
+          83
+        ],
+        [],
+        [
+          80
+        ],
+        [],
+        [
+          80
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "LICENSED"
+        ],
+        [
+          1,
+          10,
+          "ANOMALOUS"
+        ],
+        [
+          1,
+          12,
+          "ANOMALOUS"
+        ],
+        [
+          2,
+          4,
+          "LICENSED"
+        ],
+        [
+          3,
+          10,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          12,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S125-U01-03": "LICENSED",
+        "S125-U02-04": "LICENSED"
+      }
+    },
+    "126": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          4,
+          67,
+          84
+        ]
+      ],
+      "differences": [],
+      "passes": false,
+      "constraints": {}
+    },
+    "127": {
+      "families": [
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          40
+        ],
+        [
+          40
+        ]
+      ],
+      "differences": [],
+      "passes": true
+    },
+    "128": {
+      "families": [
+        [
+          20,
+          71
+        ],
+        [],
+        [
+          20,
+          71
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          54,
+          72
+        ],
+        [],
+        [
+          54,
+          72
+        ],
+        [],
+        [
+          75
+        ],
+        [
+          75
+        ]
+      ],
+      "differences": [],
+      "passes": true
+    },
+    "129": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [
+          54,
+          72
+        ],
+        [],
+        [
+          54,
+          72
+        ],
+        [],
+        [
+          40
+        ],
+        [],
+        [
+          40
+        ],
+        [],
+        [],
+        []
+      ],
+      "differences": [],
+      "passes": true
+    },
+    "130": {
+      "families": [
+        [
+          26,
+          27
+        ],
+        [
+          47,
+          48
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          47,
+          48
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          40
+        ],
+        [],
+        [
+          40
+        ],
+        [],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [
+          11,
+          56,
+          57,
+          58
+        ]
+      ],
+      "differences": [],
+      "passes": true
+    },
+    "131": {
+      "families": [
+        [
+          9,
+          13
+        ],
+        [],
+        [
+          9,
+          13
+        ],
+        [],
+        [],
+        [
+          7,
+          26,
+          35
+        ],
+        [],
+        [
+          7,
+          26,
+          35
+        ],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [],
+        [
+          49
+        ],
+        [
+          49
+        ]
+      ],
+      "differences": [],
+      "passes": true
+    },
+    "132": {
+      "families": [
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          63
+        ],
+        [
+          59
+        ],
+        [
+          63
+        ],
+        [
+          59
+        ],
+        [],
+        [
+          9,
+          13
+        ],
+        [],
+        [
+          9,
+          13
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          5,
+          7,
+          "LICENSED"
+        ],
+        [
+          6,
+          8,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S132-U05-07": "LICENSED",
+        "S132-U06-08": "LICENSED"
+      }
+    },
+    "133": {
+      "families": [
+        [
+          7,
+          26,
+          35
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          7,
+          26,
+          35
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          37
+        ],
+        [],
+        [],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          4,
+          67,
+          84
+        ]
+      ],
+      "differences": [
+        [
+          2,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          2,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          4,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          4,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          6,
+          8,
+          "ANOMALOUS"
+        ],
+        [
+          9,
+          11,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S133-U06-08": "ANOMALOUS",
+        "S133-U09-11": "ANOMALOUS",
+        "S133-C02-13": "ANOMALOUS",
+        "S133-C02-14": "ANOMALOUS",
+        "S133-C04-13": "ANOMALOUS",
+        "S133-C04-14": "ANOMALOUS"
+      }
+    },
+    "134": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          69
+        ],
+        [],
+        [
+          69
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          4,
+          67,
+          84
+        ]
+      ],
+      "differences": [
+        [
+          5,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          5,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          7,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          7,
+          14,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S134-C05-13": "ANOMALOUS",
+        "S134-C05-14": "ANOMALOUS",
+        "S134-C07-13": "ANOMALOUS",
+        "S134-C07-14": "ANOMALOUS"
+      }
+    },
+    "135": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          10
+        ],
+        [],
+        [
+          10
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          1,
+          9,
+          "ANOMALOUS"
+        ],
+        [
+          1,
+          11,
+          "ANOMALOUS"
+        ],
+        [
+          1,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          1,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          9,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          11,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          3,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          9,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          9,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          11,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          11,
+          14,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S135-C01-09": "ANOMALOUS",
+        "S135-C01-11": "ANOMALOUS",
+        "S135-C01-13": "ANOMALOUS",
+        "S135-C01-14": "ANOMALOUS",
+        "S135-C03-09": "ANOMALOUS",
+        "S135-C03-11": "ANOMALOUS",
+        "S135-C03-13": "ANOMALOUS",
+        "S135-C03-14": "ANOMALOUS",
+        "S135-C09-13": "ANOMALOUS",
+        "S135-C09-14": "ANOMALOUS",
+        "S135-C11-13": "ANOMALOUS",
+        "S135-C11-14": "ANOMALOUS"
+      }
+    },
+    "136": {
+      "families": [
+        [
+          57,
+          65
+        ],
+        [],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [],
+        [
+          31
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          31
+        ],
+        [
+          26,
+          27
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "LICENSED"
+        ],
+        [
+          2,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          2,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          4,
+          13,
+          "ANOMALOUS"
+        ],
+        [
+          4,
+          14,
+          "ANOMALOUS"
+        ],
+        [
+          5,
+          7,
+          "LICENSED"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S136-U01-03": "LICENSED",
+        "S136-U05-07": "LICENSED",
+        "S136-C02-13": "ANOMALOUS",
+        "S136-C02-14": "ANOMALOUS",
+        "S136-C04-13": "ANOMALOUS",
+        "S136-C04-14": "ANOMALOUS"
+      }
+    },
+    "137": {
+      "families": [
+        [
+          2,
+          29
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          2,
+          29
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          37,
+          66
+        ]
+      ],
+      "differences": [
+        [
+          13,
+          14,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S137-U13-14": "ANOMALOUS"
+      }
+    },
+    "138": {
+      "families": [
+        [],
+        [
+          2,
+          29
+        ],
+        [],
+        [
+          29,
+          85
+        ],
+        [
+          28
+        ],
+        [
+          59
+        ],
+        [
+          28
+        ],
+        [
+          59
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          4,
+          67,
+          84
+        ]
+      ],
+      "differences": [
+        [
+          2,
+          4,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S138-U02-04": "LICENSED"
+      }
+    },
+    "139": {
+      "families": [
+        [
+          28
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          28
+        ],
+        [
+          9,
+          13
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          85
+        ],
+        [],
+        [
+          85
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "LICENSED"
+        ],
+        [
+          10,
+          12,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S139-U01-03": "LICENSED",
+        "S139-U10-12": "LICENSED"
+      }
+    },
+    "140": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [
+          56,
+          65
+        ],
+        [
+          40
+        ],
+        [
+          57,
+          65
+        ],
+        [
+          40
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          5,
+          7,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S140-U05-07": "LICENSED"
+      }
+    },
+    "141": {
+      "families": [
+        [
+          2,
+          29
+        ],
+        [],
+        [
+          2,
+          29
+        ],
+        [],
+        [],
+        [
+          7,
+          26,
+          35
+        ],
+        [],
+        [
+          7,
+          26,
+          35
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        []
+      ],
+      "differences": [],
+      "passes": true
+    },
+    "142": {
+      "families": [
+        [
+          54,
+          72
+        ],
+        [
+          33,
+          83
+        ],
+        [
+          54,
+          72
+        ],
+        [
+          33,
+          83
+        ],
+        [],
+        [
+          81
+        ],
+        [],
+        [
+          81
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          2,
+          4,
+          "LICENSED"
+        ],
+        [
+          6,
+          8,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S142-U02-04": "LICENSED",
+        "S142-U06-08": "LICENSED"
+      }
+    },
+    "143": {
+      "families": [
+        [],
+        [
+          67
+        ],
+        [],
+        [
+          67
+        ],
+        [],
+        [
+          80
+        ],
+        [],
+        [
+          80
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [],
+        []
+      ],
+      "differences": [],
+      "passes": true
+    },
+    "144": {
+      "families": [
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [],
+        [
+          62
+        ],
+        [],
+        [
+          62
+        ],
+        [],
+        [
+          55
+        ],
+        [],
+        [
+          55
+        ],
+        [],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          5,
+          7,
+          "LICENSED"
+        ],
+        [
+          9,
+          11,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S144-U05-07": "LICENSED",
+        "S144-U09-11": "LICENSED"
+      }
+    },
+    "145": {
+      "families": [
+        [
+          69
+        ],
+        [
+          54,
+          72
+        ],
+        [
+          69
+        ],
+        [
+          54,
+          72
+        ],
+        [
+          25
+        ],
+        [
+          72
+        ],
+        [
+          25
+        ],
+        [
+          72
+        ],
+        [
+          55
+        ],
+        [
+          67
+        ],
+        [
+          55
+        ],
+        [
+          67
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          2,
+          6,
+          "ANOMALOUS"
+        ],
+        [
+          2,
+          8,
+          "ANOMALOUS"
+        ],
+        [
+          4,
+          6,
+          "ANOMALOUS"
+        ],
+        [
+          4,
+          8,
+          "ANOMALOUS"
+        ],
+        [
+          5,
+          7,
+          "LICENSED"
+        ],
+        [
+          9,
+          11,
+          "LICENSED"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S145-U05-07": "LICENSED",
+        "S145-U09-11": "LICENSED"
+      }
+    },
+    "146": {
+      "families": [
+        [
+          39
+        ],
+        [
+          67
+        ],
+        [
+          39
+        ],
+        [
+          67
+        ],
+        [],
+        [
+          55
+        ],
+        [],
+        [
+          55
+        ],
+        [],
+        [
+          10
+        ],
+        [],
+        [
+          10
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          5,
+          7,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S146-U05-07": "ANOMALOUS"
+      }
+    },
+    "147": {
+      "families": [
+        [],
+        [
+          85
+        ],
+        [],
+        [
+          85
+        ],
+        [
+          31
+        ],
+        [],
+        [
+          31
+        ],
+        [],
+        [
+          11,
+          56,
+          57,
+          58
+        ],
+        [
+          59
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          59
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          5,
+          7,
+          "LICENSED"
+        ],
+        [
+          9,
+          11,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S147-U05-07": "LICENSED",
+        "S147-U09-11": "LICENSED"
+      }
+    },
+    "148": {
+      "families": [
+        [
+          47,
+          48
+        ],
+        [],
+        [
+          47,
+          48
+        ],
+        [],
+        [],
+        [
+          40
+        ],
+        [],
+        [
+          40
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          10,
+          12,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S148-U10-12": "ANOMALOUS"
+      }
+    },
+    "149": {
+      "families": [
+        [],
+        [
+          69
+        ],
+        [],
+        [
+          69
+        ],
+        [
+          55
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          55
+        ],
+        [
+          7,
+          26,
+          35
+        ],
+        [
+          77
+        ],
+        [
+          2,
+          29
+        ],
+        [
+          77
+        ],
+        [
+          2,
+          29
+        ],
+        [],
+        []
+      ],
+      "differences": [
+        [
+          6,
+          8,
+          "LICENSED"
+        ],
+        [
+          9,
+          11,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S149-U06-08": "LICENSED",
+        "S149-U09-11": "LICENSED"
+      }
+    },
+    "150": {
+      "families": [
+        [],
+        [
+          67
+        ],
+        [],
+        [
+          67
+        ],
+        [],
+        [
+          49
+        ],
+        [],
+        [
+          49
+        ],
+        [
+          10
+        ],
+        [
+          54,
+          72
+        ],
+        [
+          10
+        ],
+        [
+          54,
+          72
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          4,
+          67,
+          84
+        ]
+      ],
+      "differences": [],
+      "passes": true
+    },
+    "151": {
+      "families": [
+        [
+          75
+        ],
+        [
+          31
+        ],
+        [
+          75
+        ],
+        [
+          31
+        ],
+        [
+          67
+        ],
+        [],
+        [
+          67
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          34
+        ],
+        [
+          34
+        ]
+      ],
+      "differences": [
+        [
+          1,
+          3,
+          "LICENSED"
+        ],
+        [
+          2,
+          4,
+          "LICENSED"
+        ],
+        [
+          5,
+          9,
+          "ANOMALOUS"
+        ],
+        [
+          5,
+          11,
+          "ANOMALOUS"
+        ],
+        [
+          7,
+          9,
+          "ANOMALOUS"
+        ],
+        [
+          7,
+          11,
+          "ANOMALOUS"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S151-U01-03": "LICENSED",
+        "S151-U02-04": "LICENSED"
+      }
+    },
+    "152": {
+      "families": [
+        [],
+        [
+          83
+        ],
+        [],
+        [
+          83
+        ],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [],
+        [],
+        [
+          84
+        ],
+        [],
+        [
+          4,
+          67,
+          84
+        ],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ]
+      ],
+      "differences": [
+        [
+          5,
+          10,
+          "ANOMALOUS"
+        ],
+        [
+          5,
+          12,
+          "ANOMALOUS"
+        ],
+        [
+          6,
+          8,
+          "ANOMALOUS"
+        ],
+        [
+          7,
+          10,
+          "ANOMALOUS"
+        ],
+        [
+          7,
+          12,
+          "ANOMALOUS"
+        ],
+        [
+          10,
+          12,
+          "LICENSED"
+        ]
+      ],
+      "passes": false,
+      "constraints": {
+        "S152-U06-08": "ANOMALOUS",
+        "S152-U10-12": "LICENSED",
+        "S152-C05-12": "ANOMALOUS",
+        "S152-C07-12": "ANOMALOUS"
+      }
+    },
+    "153": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [
+          31
+        ],
+        [],
+        [
+          31
+        ],
+        [],
+        [],
+        [
+          59
+        ],
+        [],
+        [
+          59
+        ],
+        [
+          2,
+          29
+        ],
+        [
+          2,
+          29
+        ]
+      ],
+      "differences": [
+        [
+          5,
+          7,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S153-U05-07": "LICENSED"
+      }
+    },
+    "154": {
+      "families": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          12
+        ],
+        [],
+        [
+          12
+        ],
+        [
+          3,
+          17,
+          18,
+          22,
+          36,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        [
+          34
+        ],
+        [
+          42,
+          84
+        ],
+        [
+          34
+        ],
+        [
+          31
+        ],
+        [
+          31
+        ]
+      ],
+      "differences": [
+        [
+          6,
+          8,
+          "LICENSED"
+        ],
+        [
+          9,
+          11,
+          "LICENSED"
+        ],
+        [
+          10,
+          12,
+          "LICENSED"
+        ],
+        [
+          13,
+          14,
+          "LICENSED"
+        ]
+      ],
+      "passes": true,
+      "constraints": {
+        "S154-U06-08": "LICENSED",
+        "S154-U09-11": "LICENSED",
+        "S154-U10-12": "LICENSED",
+        "S154-U13-14": "LICENSED"
+      }
+    }
+  }
+}

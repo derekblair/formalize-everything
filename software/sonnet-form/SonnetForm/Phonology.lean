@@ -91,9 +91,9 @@ abbrev readingsToScans (masks : List StressMask) : List Scan := scansFromMasks m
 /-- Convenience constructor that retains the original text verbatim. -/
 def lineFromMasks (text : String) (rhyme : Option String)
     (masks : List StressMask) (eligibleElisions : List Nat := [])
-    (starts : List Nat := []) (variants : List (List StressMask) := []) : Line :=
+    (starts : List Nat := []) (variants : List (List StressMask) := []) (keys : List Nat := []) : Line :=
   let readings := (masks :: variants).flatMap fun ms => scansFromMasks ms eligibleElisions
-  ⟨text, rhyme, readings.map fun s => { s with phraseStarts := starts }⟩
+  ⟨text, rhyme, readings.map fun s => { s with phraseStarts := starts }, keys⟩
 
 theorem flexible_pentameter_passes :
     lineMeterStrict (lineFromMasks "" none (List.replicate 10 none)) = true := by decide

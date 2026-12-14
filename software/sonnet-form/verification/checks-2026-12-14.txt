@@ -1,0 +1,64 @@
+python3 tools/import_corpus.py --check
+PASS: 154 sonnets; 2155 verse lines; source SHA-256 and every normalized verse line verified
+Line-count distribution: 152 × 14; sonnet 99 = 15; sonnet 126 = 12
+python3 tools/generate.py --check
+{
+  "sonnets": 154,
+  "lines": 2155,
+  "line_count": {
+    "pass": 152,
+    "fail": 2
+  },
+  "rhyme": {
+    "pass": 21,
+    "fail": 133
+  },
+  "strict_meter": {
+    "pass": 1,
+    "fail": 153
+  },
+  "licensed_meter": {
+    "pass": 25,
+    "fail": 129
+  },
+  "licensed_rhyme": {
+    "pass": 85,
+    "fail": 69
+  },
+  "line_strict": {
+    "pass": 1252,
+    "fail": 903
+  },
+  "line_licensed": {
+    "pass": 1855,
+    "fail": 300
+  },
+  "unresolved_lines": 0,
+  "licenses": {
+    "INITIAL_TROCHAIC_INVERSION": 90,
+    "INTERIOR_TROCHAIC_INVERSION": 18,
+    "FEMININE_ENDING": 161,
+    "PYRRHIC_SUBSTITUTION": 205,
+    "SPONDAIC_SUBSTITUTION": 223,
+    "UNSTRESSED_ELISION": 48
+  }
+}
+CHECKED 18 files
+python3 tools/validate_scansion.py --check
+Hand fixture: 11 complete sonnets, 154 lines
+Baseline syllable count: 137/154
+Any supplied reading: syllable count: 143/154
+Baseline complete stress sequence: 77/154
+Any supplied reading: complete stress sequence: 79/154
+Selected reading: complete stress sequence: 78/154
+Fixed lexical stresses compatible with hand reading: 128/154
+Licensed-meter verdict versus hand verse family: 144/154
+Whole-poem verdict agreement: 6/11
+python3 tools/check_model.py
+...................
+----------------------------------------------------------------------
+Ran 19 tests in 0.309s
+
+OK
+python3 tools/audit_axioms.py
+PASS: 224 theorems audited; axioms used: ['Quot.sound', 'propext']; no prohibited source tokens

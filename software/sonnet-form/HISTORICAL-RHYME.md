@@ -1,5 +1,16 @@
 # Historical rhyme review
 
+The following November evidence inventory is frozen. Its open questions
+concern historical attestation. For the December model decisions see
+[data/rhyme-dispositions.json](data/rhyme-dispositions.json) and
+[the executable license specification](SPEC.md#rhyme_correspondence).
+All original IDs now have formal dispositions. Direct scholarly support
+supplies global correspondence keys, leaving the base phonology untouched.
+The model tests every complete scheme under both strict and licensed rules.
+It cannot certify a single reconstructed historical dialect.
+
+## November baseline
+
 This author-side review accounts for **all 133 original modern-model rhyme failures** at rebased commit `cfdc1c78e8f12deb451df8ae8c2425a8de159a38`. It does **not** validate a historical pronunciation model or a complete historical rhyme scheme. The sources support some intended pair relations, identify some imperfect rhymes, and leave explicit questions elsewhere.
 
 The authoritative per-sonnet findings are in [data/historical-rhyme-review.json](data/historical-rhyme-review.json). [DEVIATIONS.md](DEVIATIONS.md) renders every original constraint with its evidence and current modern relation. A later pronunciation repair may change a current verdict; it does not change membership in this original 133-sonnet review.
@@ -46,4 +57,4 @@ Each JSON evidence ID gives a source URL, page or section locator, claim, and li
 
 The review records the original annotation SHA-256, corpus SHA-256, full baseline class vectors and ending tokens, and per-constraint line hashes. It separates `unequal_pairs`, `cross_class_collisions`, and `structure`, with explicit `evidence_ids`, `open_question`, `open_constraint_ids`, and `whole_historical_scheme_status` for every sonnet.
 
-[tools/rhyme_review.py](tools/rhyme_review.py) checks the fixed baseline projection, independently reconstructs every failed constraint from the class vectors, and verifies line/token bindings, status counts, and open lists. Generation renders the review but does not feed its claims into pronunciation selection or the Lean checker. No historical phonemes, rhyme-partner overrides, or sonnet-specific pronunciation fits are introduced by this review.
+[tools/rhyme_review.py](tools/rhyme_review.py) checks the fixed baseline projection, independently reconstructs every failed constraint from the class vectors, and verifies line/token bindings, status counts, and open lists. Generation checks the review before building the separate correspondence inventory. No historical phonemes, rhyme-partner overrides, or sonnet-specific pronunciation fits are introduced by this review.

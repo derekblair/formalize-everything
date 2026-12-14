@@ -17,6 +17,10 @@
     "pass": 25,
     "fail": 129
   },
+  "licensed_rhyme": {
+    "pass": 85,
+    "fail": 69
+  },
   "line_strict": {
     "pass": 1252,
     "fail": 903

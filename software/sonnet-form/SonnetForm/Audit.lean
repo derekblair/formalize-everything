@@ -186,7 +186,11 @@ theorem calibration_99 : sonnet099.lines.length = 15 ∧ lineCount sonnet099 = f
 theorem calibration_126 : sonnet126.lines.length = 12 ∧ lineCount sonnet126 = false := by decide
 
 theorem calibration_145 : sonnet145.lines.length = 14 ∧ meterLicensed sonnet145 = false ∧
-    sonnet145.lines.all (fun l => !lineMeterLicensed l && l.scans.any (fun s => (afterElision s).length == 8)) = true := by decide
+    sonnet145.lines.all (fun l => !lineMeterLicensed l && l.scans.any tetrameterReading) = true := by decide
+
+theorem count_licensed_rhyme_checked : (fullTable.filter (·.licensedRhyme)).length = 85 := by
+  rw [full_table_checked]
+  decide
 
 theorem count_line_count_checked : (fullTable.filter (fun r => r.components.lineCount)).length = 152 := by
   rw [full_table_checked]

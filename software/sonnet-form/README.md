@@ -1,12 +1,12 @@
 # Shakespeare sonnets: an executable form model and full-corpus audit
 
-**Draft milestone 1 for [ticket #45](https://github.com/derekblair/formalize-everything/issues/45).**
+**Milestone 1 model for [ticket #45](https://github.com/derekblair/formalize-everything/issues/45).**
 All 154 sonnets from one frozen Gutenberg edition are encoded, and all component
 verdicts and line diagnostics are kernel-checked. The linguistic model remains
 an explicitly limited baseline: the validation sample exposes syllabification,
 contextual stress, and substitution-scope failures. This does not establish
 historical poetic conformance. See [MILESTONE1-STATUS.md](MILESTONE1-STATUS.md)
-and the exact blockers below.
+for scope and limitations.
 
 Pure Lean, pinned to `leanprover/lean4:v4.34.1`, without Mathlib. Proofs use
 kernel `decide` and ordinary theorem composition. There are no proof holes,
@@ -44,7 +44,7 @@ make the model look more accurate.
 
 - Exactly 14 verse lines, with no repair license.
 - Exact phonetic equality signature ABAB CDCD EFEF GG, including distinct
-  A–G classes; no rhyme repair license.
+  A–G classes, plus a separate RHYME_CORRESPONDENCE check.
 - Strict iambic pentameter, and separately pentameter with named initial
   and third/fourth-foot interior inversion, feminine ending, pyrrhic/spondaic substitution, and eligible
   unstressed-elision rules. At least three of the five feet must be iambs.
@@ -58,10 +58,11 @@ make the model look more accurate.
 |---|---:|---:|
 | Line count | 152 | 2 |
 | Rhyme under the recorded phonology | 21 | 133 |
+| Rhyme including correspondence | 85 | 69 |
 | Strict meter | 1 | 153 |
-| Meter with licenses | 47 | 107 |
+| Meter with licenses | 25 | 129 |
 
-At line level, 1,248/2,155 pass strict meter and 1,960/2,155 pass with licenses.
+At line level, 1,252/2,155 pass strict meter and 1,855/2,155 pass with licenses.
 A failed check is catalogued as **ANOMALOUS under this model**, not automatically
 as a literary anomaly. Every strict meter failure rescued by a named rule is
 **LICENSED**, including licensed lines inside otherwise failing sonnets.
@@ -87,34 +88,14 @@ text was changed to obtain these results.
 - [verification/README.md](verification/README.md): dated build/check logs and
   the current exhaustive axiom census; older baseline records remain labeled.
 
-## Exact blockers to a completed linguistic milestone
+## Validation limits
 
-The eleven-sonnet sample was hand-scanned by an author-agent before examining
-machine output; it is not independent human validation. Baseline syllable
-counts agree on 137/154 lines; supplied alternatives raise this to 143/154.
-Exact selected stress agrees on 77/154, and any candidate on 79/154. Meter-family
-verdicts agree on 149/154 lines but only 8/11 complete poems. Genuine rhetorical
-ambiguity explains some stress differences, but it does not explain all errors:
-_temperate_ (18.2), _record_ (55.8), _fixed_ (116.5), _every/wandering_ (116.7),
-and _wires_ (130.4), plus _antique_ and _contents_, now have explicit sourced
-lexical/context annotations in PRONUNCIATION.md. Their improved agreement is
-development-sample regression evidence; it is not independent validation.
-
-Modern American phonemes with the documented lexical/context choices still
-reject 133 sonnets;
-these are not established historical rhyme anomalies. The named pronunciation annotations are implemented. The specific interior
-inversion at 19.14 is supported by Kiparsky and admitted by a bounded named
-license. General phrase/proclitic conditions remain unencoded; the 63 selected
-interior licenses are positional feasibility results. Historical rhyme review
-now records every original failed sonnet, its evidence and open constraints in
-[DEVIATIONS.md](DEVIATIONS.md) and [HISTORICAL-RHYME.md](HISTORICAL-RHYME.md).
-Full historical schemes have not been validated; milestone 1 remains incomplete.
-The global lexical choices also expose new licensed-meter failures at 53.12
-and 59.5, both documented in PRONUNCIATION.md and the full verdict-change log.
-The edition's `respose` at 27.2 is preserved and has an explicit, sourced
-pronunciation alias to _repose_; see PRONUNCIATION.md.
-The complete formal baseline is supplied for coordinator-appointed review;
-this author lane neither arranges that review nor merges.
+See [the status report](MILESTONE1-STATUS.md) for the 163 original
+dispositions and [the validation report](VALIDATION.md) for every measured
+disagreement. On the 154-line development fixture, 143 lines have a
+candidate with the hand syllable count, 78 match selected stress, and 144
+agree on meter family. Six of eleven complete poems agree. The published
+Folger quatrain overlaps that fixture and exposes four stress mismatches.
 
 ## What this does NOT show
 

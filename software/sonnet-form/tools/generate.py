@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 import re
 from pronunciations import resolve_in_context, tokenize
+from rhyme_families import inventory
 from rhyme_review import load_review, render_sources, render_sonnet
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -172,9 +173,13 @@ def generate():
                           'line_count': len(lines) == 14, 'rhyme': bool(rhyme),
                           'strict_meter': bool(lines) and all(l['strict'] for l in lines),
                           'licensed_meter': bool(lines) and all(l['licensed'] for l in lines)})
+    model = inventory(load_review(), annotated)
+    rows = model['sonnets']
     counts = {'sonnets': len(annotated), 'lines': sum(len(s['lines']) for s in annotated)}
     for key in ['line_count', 'rhyme', 'strict_meter', 'licensed_meter']:
         counts[key] = {'pass': sum(s[key] for s in annotated), 'fail': sum(not s[key] for s in annotated)}
+    n_pass = sum(row['passes'] for row in rows.values())
+    counts['licensed_rhyme'] = {'pass': n_pass, 'fail': len(rows) - n_pass}
     for key in ['strict', 'licensed']:
         counts['line_' + key] = {'pass': sum(l[key] for s in annotated for l in s['lines']),
                                  'fail': sum(not l[key] for s in annotated for l in s['lines'])}
@@ -189,7 +194,8 @@ def generate():
             if line['words'] and line['words'][-1]['phonemes'] is None:
                 normalized = line['words'][-1]['token'].lower().replace('’', "'")
                 ending_unknowns.setdefault(normalized, []).append([sonnet['number'], index])
-    outputs = {'data/annotations.json': json.dumps(annotated, ensure_ascii=False, indent=2) + '\n',
+    outputs = {'data/rhyme-dispositions.json': json.dumps(model, indent=2) + '\n',
+               'data/annotations.json': json.dumps(annotated, ensure_ascii=False, indent=2) + '\n',
                'data/pronunciation-unknowns.json': json.dumps(
                    {'unresolved_tokens': unknowns, 'unresolved_line_endings': ending_unknowns},
                    ensure_ascii=False, indent=2) + '\n',
@@ -206,9 +212,9 @@ def generate():
             masks = leanlist(['none' if v is None else 'some ' + boolstr(v) for v in l['masks']])
             starts = l['scans'][0].get('phrase_starts', []) if l['scans'] else []
             variants = l.get('variant_masks', [])
-            suffix = ' ' + leanlist(map(str, starts)) if starts or variants else ''
-            if variants:
-                suffix += ' ' + leanlist(leanlist('none' if v is None else 'some ' + boolstr(v) for v in ms) for ms in variants)
+            suffix = ' ' + leanlist(map(str, starts))
+            suffix += ' ' + leanlist(leanlist('none' if v is None else 'some ' + boolstr(v) for v in ms) for ms in variants)
+            suffix += ' ' + leanlist(map(str, model['classes'][l['rhyme']]))
             ll.append(f'    lineFromMasks {leanstr(l["text"])} {rhyme} {masks} {leanlist(map(str, l["eligible_elisions"]))}{suffix}')
         corpus.append(',\n'.join(ll) + '\n  ]⟩\n')
     corpus.append('\ndef corpus : List Sonnet := ' + leanlist(f'sonnet{s["number"]:03}' for s in annotated) + '\n\nend SonnetForm\n')
@@ -225,7 +231,9 @@ def generate():
             n = s['number']
             v = ', '.join([str(n)] + [boolstr(s[k]) for k in ['line_count', 'rhyme', 'strict_meter', 'licensed_meter']])
             ds = leanlist(diagnostic_literal(l) for l in s['lines'])
-            contents.append(f'\ndef expected{n:03} : AuditRow := ⟨⟨{v}⟩, {ds}⟩\n')
+            diffs = leanlist(f'⟨{i}, {j}, {boolstr(result == "LICENSED")}⟩'
+                             for i, j, result in rows[n]['differences'])
+            contents.append(f'\ndef expected{n:03} : AuditRow := ⟨⟨{v}⟩, {ds}, {boolstr(rows[n]["passes"])}, {diffs}⟩\n')
             name = f'sonnet{n:03}_checked'
             theorem_names.append(name)
             contents.append(f'theorem {name} : inspectSonnet sonnet{n:03} = expected{n:03} := by decide\n')
@@ -239,8 +247,9 @@ def generate():
               '\ntheorem corpus_complete : corpus.length = 154 ∧ (corpus.map (·.number)) = List.range\' 1 154 := by decide\n',
               '\ntheorem calibration_99 : sonnet099.lines.length = 15 ∧ lineCount sonnet099 = false := by decide\n',
               '\ntheorem calibration_126 : sonnet126.lines.length = 12 ∧ lineCount sonnet126 = false := by decide\n',
-              '\ntheorem calibration_145 : sonnet145.lines.length = 14 ∧ meterLicensed sonnet145 = false ∧\n    sonnet145.lines.all (fun l => !lineMeterLicensed l && l.scans.any (fun s => (afterElision s).length == 8)) = true := by decide\n',
+              '\ntheorem calibration_145 : sonnet145.lines.length = 14 ∧ meterLicensed sonnet145 = false ∧\n    sonnet145.lines.all (fun l => !lineMeterLicensed l && l.scans.any tetrameterReading) = true := by decide\n',
               ]
+    audit.append(f'\ntheorem count_licensed_rhyme_checked : (fullTable.filter (·.licensedRhyme)).length = {n_pass} := by\n  rw [full_table_checked]\n  decide\n')
     component_fields = [('line_count', 'lineCount'), ('rhyme', 'rhyme'),
                         ('strict_meter', 'strictMeter'), ('licensed_meter', 'licensedMeter')]
     for key, field in component_fields:
@@ -254,11 +263,12 @@ def generate():
         audit.append(f'\ntheorem count_{ctor}_checked : ((fullTable.flatMap (·.lines)).filter (fun l => l.licenses.contains .{ctor})).length = {counts["licenses"][name]} := by\n  rw [full_table_checked]\n  decide\n')
     audit.append('\nend SonnetForm\n')
     outputs['SonnetForm/Audit.lean'] = ''.join(audit)
-    outputs['DEVIATIONS.md'] = catalogue(annotated, counts)
+    outputs['DEVIATIONS.md'] = catalogue(annotated, counts, model)
     return outputs, counts
 
 
-def catalogue(sonnets, counts):
+def catalogue(sonnets, counts, model):
+    rows = model["sonnets"]
     review = load_review()
     historical = {s['number']: s for s in review['sonnets']}
     historical_evidence = {e['id']: e for e in review['evidence']}
@@ -270,17 +280,24 @@ def catalogue(sonnets, counts):
             'Modern American phonemes with sourced lexical choices, flexible monosyllabic stress, and a two-substitution budget produce additional failures. ',
             'See [SPEC.md](SPEC.md), [PRONUNCIATION.md](PRONUNCIATION.md), [PROVENANCE.md](PROVENANCE.md), and the separately measured [validation sample](VALIDATION.md).\n\n',
             '## Summary\n\n| Component | Pass | Fail |\n|---|---:|---:|\n']
-    for key in ['line_count', 'rhyme', 'strict_meter', 'licensed_meter', 'line_strict', 'line_licensed']:
+    for key in ['line_count', 'rhyme', 'licensed_rhyme', 'strict_meter', 'licensed_meter', 'line_strict', 'line_licensed']:
         text.append(f'| {key} | {counts[key]["pass"]} | {counts[key]["fail"]} |\n')
     text.append(f'\n{counts["sonnets"]} sonnets, {counts["lines"]} lines; {counts["unresolved_lines"]} lines have unresolved pronunciation tokens.\n\n')
     text.append('License usage counts lines using each rule (rules can co-occur): ' + '; '.join(f'{k}={v}' for k,v in counts['licenses'].items()) + '.\n\n')
-    text.append('## All 154 verdicts\n\nPASS means the component passes strictly; LICENSED means strict meter fails but the named meter rules succeed on every line. Rhyme and line count have no repair licenses.\n\n| Sonnet | Lines | Line count | Rhyme | Meter |\n|---:|---:|---|---|---|\n')
+    text.append('## All 154 verdicts\n\nPASS means the component passes strictly; LICENSED means a named rule repairs the strict failure. RHYME_CORRESPONDENCE requires the complete scheme, including cross-letter distinctions. Line count has no license.\n\n| Sonnet | Lines | Line count | Rhyme | Meter |\n|---:|---:|---|---|---|\n')
     for s in sonnets:
+        rhyme = 'PASS' if s['rhyme'] else 'LICENSED' if rows[s['number']]['passes'] else 'ANOMALOUS'
         meter = 'PASS' if s['strict_meter'] else 'LICENSED' if s['licensed_meter'] else 'ANOMALOUS'
-        text.append(f'| {s["number"]} | {len(s["lines"])} | {"PASS" if s["line_count"] else "ANOMALOUS"} | {"PASS" if s["rhyme"] else "ANOMALOUS"} | {meter} |\n')
+        text.append(f'| {s["number"]} | {len(s["lines"])} | {"PASS" if s["line_count"] else "ANOMALOUS"} | {rhyme} | {meter} |\n')
     text.append('\n## Full anomaly lists\n\n')
-    for key in ['line_count', 'rhyme', 'licensed_meter']:
+    for key in ['line_count', 'licensed_meter']:
         text.append(f'- {key}: ' + ', '.join(str(s['number']) for s in sonnets if not s[key]) + '.\n')
+    text.append('- licensed_rhyme: ' + ', '.join(str(n) for n,r in rows.items() if not r['passes']) + '.\n')
+    text.append('\nThe 163 originally open relations now have these model dispositions: ' +
+                ', '.join(f'{k} {v}' for k,v in model['original_open_dispositions'].items()) +
+                '. See [class keys, evidence links and decisions](data/rhyme-dispositions.json). '
+                'The historical evidence labels below describe the frozen review.\n')
+    text.append('\nStrict rhyme failures before licensing: ' + ', '.join(str(s['number']) for s in sonnets if not s['rhyme']) + '.\n')
     text.append(render_sources(review))
     text.append('\n## Every failing component and line\n\nLine numbers are one-based. Each strict meter failure is listed, including licensed ones inside a sonnet with other anomalous lines. Stress notation: `u` weak, `S` strong; the displayed stress is before any explicitly indexed elision.\n')
     for s in sonnets:
@@ -288,22 +305,21 @@ def catalogue(sonnets, counts):
         if not failed and s['number'] not in historical:
             continue
         text.append(f'\n### Sonnet {s["number"]}\n\n')
+        if s['number'] == 145:
+            text.append('Every line has a four-foot iambic tetrameter reading (calibration_145). Line 12 uses elision of the second syllable of heaven for this diagnostic. The failed pentameter scan below retains nine syllables.\n\n')
         if not s['line_count']:
-            text.append(f'- Line count: **ANOMALOUS**, {len(s["lines"])} rather than14.\n')
+            text.append(f'- Line count: **ANOMALOUS**, {len(s["lines"])} rather than 14.\n')
         if not s['rhyme']:
-            rs = [l['rhyme'] for l in s['lines']]
-            reasons = []
-            if len(rs) != 14:
-                reasons.append('requires exactly14 line endings')
-            else:
-                for i in range(14):
-                    for j in range(i+1,14):
-                        if (rs[i] == rs[j]) != (SCHEME[i] == SCHEME[j]):
-                            reasons.append(f'{i+1}/{j+1}: `{rs[i]}` / `{rs[j]}` ({"expected same" if SCHEME[i] == SCHEME[j] else "expected distinct"})')
-                reasons += [f'{i+1}: missing rhyme class' for i,r in enumerate(rs) if not r]
-            text.append('- Rhyme: **ANOMALOUS**; ' + '; '.join(reasons) + '.\n')
+            row = rows[s['number']]
+            status = 'LICENSED (RHYME_CORRESPONDENCE)' if row['passes'] else 'ANOMALOUS'
+            text.append(f'- Rhyme: **{status}**.\n')
+            for i, j, decision in row['differences']:
+                a, b = (s['lines'][k-1]['rhyme'] for k in (i,j))
+                keys = sorted(set(row['families'][i-1]) & set(row['families'][j-1]))
+                rule = 'RHYME_CORRESPONDENCE' if decision == 'LICENSED' else 'distinct required' if SCHEME[i-1] != SCHEME[j-1] else 'match required'
+                text.append(f'- {i}/{j} {decision} ({rule}), `{a}` / `{b}`, shared keys {keys}.\n')
         if s['number'] in historical:
-            text.append(render_sonnet(historical[s['number']], s, historical_evidence))
+            text.append(render_sonnet(historical[s['number']], historical_evidence, rows[s['number']]['constraints']))
         if not s['strict_meter']:
             text.append('- Meter: **' + ('LICENSED' if s['licensed_meter'] else 'ANOMALOUS') + '** at poem level.\n\n')
             text.append('| Line | Strict-meter failure classification | Evidence |\n|---:|---|---|\n')

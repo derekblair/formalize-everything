@@ -15,6 +15,8 @@ structure LineDiagnostic where
 structure AuditRow where
   components : Verdict
   lines : List LineDiagnostic
+  licensedRhyme : Bool
+  differences : List RhymeDifference
   deriving Repr, BEq, DecidableEq
 
 def inspectLine (l : Line) : LineDiagnostic :=
@@ -22,6 +24,6 @@ def inspectLine (l : Line) : LineDiagnostic :=
     (l.scans.find? scanLicensed).or l.scans.head?⟩
 
 def inspectSonnet (s : Sonnet) : AuditRow :=
-  ⟨verdict s, s.lines.map inspectLine⟩
+  ⟨verdict s, s.lines.map inspectLine, rhymeLicensed s, rhymeDifferences s⟩
 
 end SonnetForm

@@ -25,3 +25,13 @@ All source-changing model stages before it have separate successful six-command
 records. No Lean build failed. `phase2-final-retry/fidelity.json` verifies frozen
 file/pin identity, and `verdict-changes.json` records all affected lines, including
 two newly failing licensed-meter lines rather than concealing them in net counts.
+
+## 2026-12-14
+
+The current logs are clean-build-2026-12-14.txt and checks-2026-12-14.txt.
+The build used a fresh staging directory containing only the Lean sources,
+lakefile, manifest and pinned toolchain file, initially without .lake.
+The command was `lake --no-cache build` and exited 0. The five checks in
+the second log all exited 0. The axiom files above were refreshed.
+The inversion inventory compares the 63 selected scans at 051c13b790c8
+against the phrase offsets and licenses in the revised annotations.

@@ -190,6 +190,32 @@ class AnnotationBoundaryChecks(unittest.TestCase):
 
 
 class HistoricalEvidenceBoundaryChecks(unittest.TestCase):
+    def test_no_transitive_or_sonnet_specific_correspondences(self):
+        from rhyme_families import families
+        poems = [{'lines': [{'rhyme': r} for r in ['AA', 'EH', 'UW']]}]
+        pairs = [{'id': str(i), 'lines': [i, i+1], 'status': 'scholarly_pair_support',
+                  'evidence_ids': ['fixture']} for i in (1, 2)]
+        review = {'sonnets': [{'number': 1, 'unequal_pairs': pairs}]}
+        keys = families(review, poems)['classes']
+        self.assertTrue(set(keys['AA']).intersection(keys['EH']))
+        self.assertFalse(set(keys['AA']).intersection(keys['UW']))
+
+    def test_remainder_is_exhaustive(self):
+        import json
+        from rhyme_review import ROOT, load_review
+        from rhyme_families import inventory
+        review = load_review()
+        poems = json.loads((ROOT / 'data/annotations.json').read_text())
+        result = inventory(review, poems)
+        self.assertEqual(result['original_open_dispositions'], {'LICENSED': 60, 'ANOMALOUS': 103})
+        for s in review['sonnets']:
+            row = result['sonnets'][s['number']]
+            for pair in s['cross_class_collisions']:
+                self.assertEqual(row['constraints'][pair['id']], 'ANOMALOUS')
+            for pair in s['unequal_pairs']:
+                if pair['status'] == 'scholarly_pair_support':
+                    self.assertEqual(row['constraints'][pair['id']], 'LICENSED')
+
     def test_review_rejects_broken_provenance_and_unsupported_complete_claims(self):
         import copy
         import json
