@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Humphreys.Ch4.SolvableConjugacy16
 import Humphreys.Ch4.WeylAutomorphisms16
+import Mathlib.LinearAlgebra.RootSystem.BaseExists
 
 /-! # Borel and Cartan conjugacy lemmas for Humphreys §16.4 -/
 
+open scoped Cardinal
 open LieAlgebra LieSubalgebra LieModule Module Submodule
 noncomputable section
 namespace HumphreysCh4
@@ -176,5 +178,159 @@ theorem exists_map_standardBorel_of_normalizes_cartan [LieAlgebra.IsKilling F L]
         (TauCeti.mem_positiveNilradical_of_mem_rootSpace H b hpos_b hφu)
   have hB := isBorelSubalgebra_map_equiv φ (isBorelSubalgebra_standard H b₀)
   exact hB.2 _ (isBorelSubalgebra_standard H b).1 hle
+
+section RootFunctionals
+
+open IsAddIndecomposable
+
+/-- The roots on the positive side of a rational additive functional can all
+be made positive for one choice of base. The functional may vanish on roots. -/
+lemma exists_base_of_positive_functional {ι F M N : Type*} [Field F] [CharZero F]
+    [AddCommGroup M] [Module F M] [AddCommGroup N] [Module F N] [Finite ι]
+    (P : RootPairing ι F M N) [P.IsRootSystem] [P.IsCrystallographic] [P.IsReduced]
+    (f : M →+ ℚ) : ∃ b : P.Base, ∀ i, 0 < f (P.root i) → i ∈ TauCeti.posRoots P b := by
+  classical
+  let _ : Fintype ι := Fintype.ofFinite ι
+  let _ : Module ℚ M := Module.compHom M (algebraMap ℚ F)
+  obtain ⟨g, hg⟩ : ∃ g : Dual ℚ M, ∀ i, g (P.root i) ≠ 0 :=
+    exists_dual_forall_apply_ne_zero P.root (by simp [P.ne_zero])
+  let a : ℚ := (∑ i, |g (P.root i) / f (P.root i)|) + 1
+  let p : M →+ ℚ := a • f + g.toAddMonoidHom
+  have hpos (i : ι) : 0 < a + g (P.root i) / f (P.root i) := by
+    have hbound := Finset.single_le_sum (f := fun j : ι => |g (P.root j) / f (P.root j)|)
+      (fun j _ => abs_nonneg _) (Finset.mem_univ i)
+    have := neg_abs_le (g (P.root i) / f (P.root i))
+    dsimp only [a]
+    linarith
+  have hfactor (i : ι) (hi : f (P.root i) ≠ 0) :
+      p (P.root i) = (a + g (P.root i) / f (P.root i)) * f (P.root i) := by
+    change a * f (P.root i) + g (P.root i) = _
+    rw [add_mul a (g (P.root i) / f (P.root i)) _, div_mul_cancel₀ _ hi]
+  have hp (i : ι) : p (P.root i) ≠ 0 := by
+    by_cases hi : f (P.root i) = 0
+    · simpa [p, hi] using hg i
+    · rw [hfactor i hi]
+      exact mul_ne_zero (hpos i).ne' hi
+  let := P.indexNeg
+  let b := RootPairing.Base.mk' P (baseOf P.root p) (P.linearIndepOn_root_baseOf p hp)
+    (fun i => mem_or_neg_mem_closure_baseOf P.root p i (hp i) (by simp))
+  refine ⟨b, fun i hi => ?_⟩
+  apply (TauCeti.mem_posRoots_iff_root_mem_posRootCone P b).mpr
+  change P.root i ∈ AddSubmonoid.closure (P.root '' ((Set.toFinite (baseOf P.root p)).toFinset : Set ι))
+  rw [Set.Finite.coe_toFinset, AddSubmonoid.closure_image_isAddIndecomposable_baseOf]
+  exact AddSubmonoid.subset_closure ⟨i, by simpa [hfactor i hi.ne'] using mul_pos (hpos i) hi, rfl⟩
+
+/-- One standard Borel contains the whole generalized eigenspace for a nonzero
+eigenvalue of any element of the split Cartan subalgebra. -/
+theorem exists_standardBorel_ge_genWeightSpaceOf {F L : Type*} [Field F] [CharZero F]
+    [LieRing L] [LieAlgebra F L] [FiniteDimensional F L] [LieAlgebra.IsKilling F L]
+    (H : LieSubalgebra F L) [H.IsCartanSubalgebra] [LieModule.IsTriangularizable F H L]
+    (t : H) {μ : F} (hμ : μ ≠ 0) : ∃ b : (IsKilling.rootSystem H).Base,
+      (genWeightSpaceOf L μ t).toSubmodule ≤ (TauCeti.borelSubalgebra H b).toSubmodule := by
+  obtain ⟨g, hg⟩ := Module.Projective.exists_dual_eq_one ℚ hμ
+  let f : Module.Dual F H →+ ℚ := g.toAddMonoidHom.comp ((Module.Dual.eval F H) t).toAddMonoidHom
+  obtain ⟨b, hb⟩ := exists_base_of_positive_functional (IsKilling.rootSystem H) f
+  refine ⟨b, ?_⟩
+  rw [LieModule.eq_iSup_inf_genWeightSpace F H L (genWeightSpaceOf L μ t), LieSubmodule.iSup_toSubmodule]
+  refine iSup_le fun χ => ?_
+  by_cases hχ : χ t = μ
+  · have hχ₀ : χ.IsNonZero := fun h => hμ (hχ.symm.trans (congrFun h t))
+    let α : H.root := ⟨χ, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hχ₀⟩⟩
+    have hp : α ∈ TauCeti.posRoots (IsKilling.rootSystem H) b := by
+      apply hb
+      change 0 < g (χ t)
+      rw [hχ, hg]
+      decide
+    exact fun x hx => TauCeti.positiveNilradical_le_borelSubalgebra H b
+      (TauCeti.mem_positiveNilradical_of_mem_rootSpace H b hp hx.2)
+  · have hd := (LieModule.disjoint_genWeightSpaceOf F H L (x := t) (Ne.symm hχ)).mono_right
+        (LieModule.genWeightSpace_le_genWeightSpaceOf L t χ)
+    rw [hd.eq_bot]
+    exact bot_le
+
+/-- If an element of a subalgebra acts nontrivially on that subalgebra
+and lies in a Cartan, a standard Borel enlarges their intersection. -/
+theorem exists_standardBorel_inf_lt_of_bracket_ne_zero {F L : Type*} [Field F]
+    [CharZero F] [IsAlgClosed F] [LieRing L] [LieAlgebra F L] [FiniteDimensional F L]
+    [LieAlgebra.IsKilling F L] (H W : LieSubalgebra F L) [H.IsCartanSubalgebra]
+    [LieModule.IsTriangularizable F H L] {t u : L} (htH : t ∈ H) (htW : t ∈ W)
+    (huW : u ∈ W) (htu : ⁅t, u⁆ ≠ 0) :
+    ∃ b : (IsKilling.rootSystem H).Base, H ⊓ W < TauCeti.borelSubalgebra H b ⊓ W := by
+  let tH : H := ⟨t, htH⟩
+  have hstable (w : L) (hw : w ∈ W.toSubmodule) : ad F L t w ∈ W.toSubmodule :=
+    W.lie_mem htW hw
+  let A : Module.End F W := (ad F L t).restrict hstable
+  have hA : A ≠ 0 := fun hz => htu (congrArg (fun w : W => (w : L))
+    (LinearMap.congr_fun hz (⟨u, huW⟩ : W)))
+  have hss : A.IsSemisimple := (IsKilling.isSemisimple_ad_of_mem_isCartanSubalgebra htH).restrict hstable
+  have hnon := mt hss.eq_zero_iff_forall_eigenvalue.mpr hA
+  push Not at hnon
+  obtain ⟨μ, heig, hμ⟩ := hnon
+  obtain ⟨w, hw, hw₀⟩ := Submodule.exists_mem_ne_zero_of_ne_bot heig
+  have htw : ⁅t, (w : L)⁆ = μ • (w : L) :=
+    congrArg (fun w : W => (w : L)) (Module.End.mem_eigenspace_iff.mp hw)
+  obtain ⟨b, hb⟩ := exists_standardBorel_ge_genWeightSpaceOf H tH hμ
+  have hwB : (w : L) ∈ TauCeti.borelSubalgebra H b := by
+    apply hb
+    change (w : L) ∈ genWeightSpaceOf L μ tH
+    rw [LieModule.mem_genWeightSpaceOf]
+    refine ⟨1, ?_⟩
+    simp only [pow_one, LinearMap.sub_apply, LinearMap.smul_apply, one_apply_eq_self, sub_eq_zero]
+    exact htw
+  refine ⟨b, lt_of_le_of_ne (inf_le_inf_right _ (TauCeti.le_borelSubalgebra H b)) ?_⟩
+  intro he
+  have hwH : (w : L) ∈ H := (he.ge (show (w : L) ∈ TauCeti.borelSubalgebra H b ⊓ W from ⟨hwB, w.2⟩)).1
+  have haz : ⁅t, (w : L)⁆ = 0 := LieSubalgebra.lie_eq_zero_of_mem htH hwH
+  exact hw₀ (Subtype.ext ((smul_eq_zero.mp (htw.symm.trans haz)).resolve_left hμ))
+
+end RootFunctionals
+
+/-- A pairwise commuting family of elements with semisimple adjoint actions
+is contained in a Cartan subalgebra. -/
+theorem exists_cartan_ge_commuting_semisimple {F L : Type*} [Field F] [Infinite F] [LieRing L]
+    [LieAlgebra F L] [FiniteDimensional F L] (S : Set L)
+    (hc : ∀ x ∈ S, ∀ y ∈ S, ⁅x, y⁆ = 0)
+    (hs : ∀ x ∈ S, (ad F L x).IsSemisimple) :
+    ∃ H : LieSubalgebra F L, H.IsCartanSubalgebra ∧ S ⊆ H := by
+  let C : LieSubalgebra F L :=
+    { carrier := {z | ∀ t ∈ S, ⁅t, z⁆ = 0}
+      add_mem' := fun ha hb t ht => by rw [lie_add, ha t ht, hb t ht, add_zero]
+      zero_mem' := fun t _ => lie_zero t
+      smul_mem' := fun c _ ha t ht => by rw [lie_smul, ha t ht, smul_zero]
+      lie_mem' := fun {a b} ha hb t ht => by rw [leibniz_lie, ha t ht, hb t ht, zero_lie, lie_zero, add_zero] }
+  have hSC (t : L) (ht : t ∈ S) : t ∈ C := fun u hu => hc u hu t ht
+  have hcard : (Module.finrank F C : Cardinal) ≤ #F :=
+    Cardinal.natCast_le_aleph0.trans (Cardinal.infinite_iff.mp inferInstance)
+  obtain ⟨A, hA⟩ := (theorem_15_3 hcard).2
+  let H := A.map C.incl
+  have hHC : H ≤ C := by rintro _ ⟨x, _, rfl⟩; exact x.2
+  have hmem {x : C} : (x : L) ∈ H ↔ x ∈ A := by
+    refine ⟨?_, fun hx => ⟨x, hx, rfl⟩⟩
+    rintro ⟨y, hy, he⟩
+    exact (Subtype.ext he : y = x) ▸ hy
+  have hSH : S ⊆ H := by
+    intro t ht
+    apply (hmem (x := ⟨t, hSC t ht⟩)).mpr
+    rw [← hA.self_normalizing, LieSubalgebra.mem_normalizer_iff]
+    intro z _
+    have hz : ⁅(⟨t, hSC t ht⟩ : C), z⁆ = 0 := Subtype.ext (z.2 t ht)
+    rw [hz]; exact A.zero_mem
+  refine ⟨H, ⟨(A.equivMapOfInjective C.incl Subtype.val_injective).nilpotent_iff_equiv_nilpotent.mp
+    hA.nilpotent, le_antisymm ?_ (LieSubalgebra.le_normalizer _)⟩, hSH⟩
+  intro z hz
+  have hzC : z ∈ C := by
+    intro t ht
+    have htz : ⁅t,z⁆ ∈ H := (LieSubalgebra.mem_normalizer_iff' _ _).mp hz t (hSH ht)
+    have hzero : ⁅t, ⁅t,z⁆⁆ = 0 := hHC htz t ht
+    have hzgen : z ∈ (ad F L t).maxGenEigenspace 0 := by
+      rw [Module.End.mem_maxGenEigenspace]
+      exact ⟨2, by simpa [pow_two, mul_apply_eq_comp] using hzero⟩
+    rw [(hs t ht).isFinitelySemisimple.maxGenEigenspace_eq_eigenspace, Module.End.mem_eigenspace_iff,
+      zero_smul] at hzgen
+    exact hzgen
+  apply (hmem (x := ⟨z, hzC⟩)).mpr
+  rw [← hA.self_normalizing, LieSubalgebra.mem_normalizer_iff]
+  intro a ha
+  exact hmem.mp ((LieSubalgebra.mem_normalizer_iff _ _).mp hz a (hmem.mpr ha))
 
 end HumphreysCh4
