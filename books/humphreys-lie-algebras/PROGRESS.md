@@ -1,5 +1,7 @@
 # Progress — Humphreys, *Introduction to Lie Algebras and Representation Theory* (GTM 9, 1972)
 
+**Book complete.** Chapters I–VII have 42, 76, 81, 40, 33, 91 and 43 blocks done respectively. **406 done, 0 held, 0 open.**
+
 - **Source text:** J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Graduate Texts in Mathematics, vol. 9, Springer-Verlag, New York–Heidelberg–Berlin, 1972 (Third printing, revised, 1980; ISBN `0-387-90052-7`).
 - **Ticket:** `derekblair/formalize-everything#69`.
 - **Toolchain & dependency pins:**
@@ -17,7 +19,7 @@
 | Ch. IV — Isomorphism and Conjugacy Theorems (pp. 73–88) | §§14–16 | 19 / 0 / 0 / 19 | 21 / 0 / 0 / 21 | 40 / 0 / 0 / 40 | `Humphreys/Ch4/` (see declarations by section below) | Merged in PR #168. Exercise 15.1 closed by coordinator ruling 2026-12-14 with guard `¬ (ringChar F = 2 ∧ n = 2)`. |
 | Ch. V — Existence Theorem (pp. 89–106) | §§17–19 | 17 / 0 / 0 / 17 | 16 / 0 / 0 / 16 | 33 / 0 / 0 / 33 | `Humphreys/Ch5/` | Merged in PR #170. Exercise 19.6 closed by coordinator ruling 2026-12-14. |
 | Ch. VI — Representation Theory (pp. 107–144) | §§20–24 | 38 / 0 / 0 / 38 | 53 / 0 / 0 / 53 | 91 / 0 / 0 / 91 | `Humphreys/Ch6/` | Merged in PR #171. Exercise 24.2 closed by coordinator ruling 2026-12-14. |
-| Ch. VII — Chevalley Algebras and Groups (pp. 145–164) | §§25–27 | 19 / 0 / 0 / 19 | 23 / 1 / 0 / 24 | 42 / 1 / 0 / 43 | `Humphreys/Ch7/` | Draft PR #172. Exercise 26.1 pending coordinator ruling. |
+| Ch. VII — Chevalley Algebras and Groups (pp. 145–164) | §§25–27 | 19 / 0 / 0 / 19 | 24 / 0 / 0 / 24 | 43 / 0 / 0 / 43 | `Humphreys/Ch7/` | Merged in PR #172. Exercise 26.1 closed by coordinator ruling 2026-12-14. |
 
 ## Chapter I — Basic Concepts (§§1–3, pp. 1–14)
 
@@ -808,7 +810,7 @@ The contents on pp. xi–xii give §25 Chevalley basis of L (25.1–5), §26 Kos
 | `Lemma 26.3C` | §26, p. 155 | `dividedPower_mul_dividedPower_sub_comm_mem_lowDegSpan` | `done` | Lower height commutator |
 | `Lemma 26.3D` | §26, p. 155 | `translate_polynomial` | `done` | Polynomial translation |
 | `Theorem 26.4` | §26, p. 156 | `kostantSubringBasis` | `done` | Integral PBW basis |
-| `Ex. 26.1` | §26, p. 157 | `exercise_26_1_first` `exercise_26_1_counterexample` `exercise_26_1_guarded` | `held` | The two integral spans coincide for m = 0. For m > 0 the §22.2 rescaling uses the Killing dual f/4. Stability is tested on all root divided powers. Pending coordinator ruling. |
+| `Ex. 26.1` | §26, p. 157 | `exercise_26_1_first` `exercise_26_1_counterexample` `exercise_26_1_guarded` | `done` | Hold closed by coordinator ruling 2026-12-14. The first assertion holds for all weights. The second fails because the two integral spans coincide for m = 0. For m > 0 the §22.2 rescaling uses the Killing dual f/4. Stability is tested on all root divided powers. |
 | `Ex. 26.2` | §26, p. 157 | `integral_word` `word_shift` `multiplicity_matrix` `A2.zero_weight` | `done` | In the simple quotient using the primitive top line from §27.1. The weight shift and integrality of every balanced word are proved directly. The rank formula takes PBW spanning and the separation test from Exercise 20.9 as inputs. No automatic enumeration of PBW words. Adjoint A₂ at zero has matrix [[1,1],[-1,2]] of rank two. |
 | `Lemma 27.1` | §27, p. 158 | `exists_intValued_mvPolynomial_sep` | `done` | Integral weight separation |
 | `Theorem 27.1` | §27, p. 158 | `weightSpace_inter_directSum_of_isKostantInvariant` `exists_isAdmissibleLattice` | `done` | Weight splitting and existence |
