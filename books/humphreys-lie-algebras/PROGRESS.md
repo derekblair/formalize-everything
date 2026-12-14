@@ -545,7 +545,7 @@ The contents (pp. x–xi) give §17 Universal enveloping algebras (§§17.1–5)
 
 The contents on p. xi list §20 Weights and maximal vectors, §21 Finite dimensional modules, §22 Multiplicity formula, §23 Characters and §24 Formulas of Weyl, Kostant, and Steinberg. Chapter VII starts on p. 145. The §23 appendix has two headed results. The §24 appendix (pp. 143–144) outlines an alternative Casimir proof without additional headed results. The chapter assumes a semisimple Lie algebra over an algebraically closed field of characteristic zero. Infinite-dimensional modules are allowed unless restricted.
 
-**38 headed results and 53 exercises. 80 done, 0 held, 11 open.**
+**38 headed results and 53 exercises. 83 done, 0 held, 8 open.**
 
 Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(−δ). The partition function P(ν) equals Humphreys’s p(−ν). Infinite character identities are stated coefficientwise.
 
@@ -559,11 +559,11 @@ Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(�
 | `Ex. 20.1` | §20, p. 110 | `exercise_20_1` | `done` | Directness of the weight sum. |
 | `Ex. 20.2` | §20, pp. 110–111 | — | `open` | Simple modules, local finiteness and a weightless sl₂ quotient. |
 | `Ex. 20.3` | §20, p. 111 | — | `open` | Natural modules of types A–D. |
-| `Ex. 20.4` | §20, p. 111 | — | `open` | Compare sl₂ Verma constructions and classify finite quotients. |
+| `Ex. 20.4` | §20, p. 111 | `exercise_20_4` `exercise_20_4_finite` | `done` | Compare sl₂ Verma constructions and classify finite quotients. The PBW lowering string gives an explicit inverse to the universal map onto the module of Exercise 7.7. |
 | `Ex. 20.5` | §20, p. 111 | `exercise_20_5` `exercise_20_5_basis` `exercise_20_5_span` | `done` | PBW basis of a Verma weight space and partition count. |
 | `Ex. 20.6` | §20, p. 111 | `exercise_20_6` | `done` | Simple generators for I(λ). A system of simple triples supplies the generators. The Cartan relations are indexed by the simple coroot basis. |
 | `Ex. 20.7` | §20, p. 111 | `exercise_20_7` `exercise_20_7_proper` | `done` | PBW intersection with U(N⁻) without induction of modules. The PBW equivalence makes the restriction of the quotient map injective. |
-| `Ex. 20.8` | §20, p. 111 | — | `open` | Finiteness of isomorphism classes in bounded dimension. |
+| `Ex. 20.8` | §20, p. 111 | `exercise_20_8` `exercise_20_8_finite` `exercise_20_8_simple` | `done` | Finiteness of isomorphism classes in bounded dimension. The finite type Labels indexes all direct sums needed for dimensions at most d. Different labels may yield isomorphic modules. |
 | `Ex. 20.9` | §20, p. 111 | — | `open` | Positive monomial test for Y(λ). |
 | `Ex. 20.10` | §20, p. 111 | `exercise_20_10` | `done` | Injectivity of Verma maps from maximal vectors. Right multiplication by a nonzero element in U(N⁻) is injective. |
 | `Ex. 20.11` | §20, pp. 111–112 | — | `open` | Verma filtration of Z(λ) ⊗ V. |
@@ -615,7 +615,7 @@ Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(�
 | `Ex. 23.7` | §23, p. 134 | `exercise_23_7` | `done` | Commutators complementary to center. Uses local finiteness from Exercise 17.3 and complete reducibility on each finite piece. |
 | `Ex. 23.8` | §23, p. 134 | `exercise_23_8` `exercise_23_8_extension` | `done` | Zariski density of the lattice and extension of linkage. Vanishing on dominant integral weights alone suffices. The shifted projection is invariant for all weights. |
 | `Ex. 23.9` | §23, p. 134 | `exercise_23_9` | `done` | Realization of every central character. Type 0 scalar field as in Theorem 23.3. Extend the character by lying over and Zariski’s lemma. |
-| `Ex. 23.10` | §23, p. 134 | — | `open` | Base independence of the Harish-Chandra map. |
+| `Ex. 23.10` | §23, p. 134 | `exercise_23_10` | `done` | Base independence of the Harish-Chandra map. Compare central scalars on the same simple module, then use density after translation. |
 | `Lemma 24.1A` | §24, p. 136 | `lemma_24_1Aa` `lemma_24_1Ab` `lemma_24_1Ac` | `done` | Partition function product, geometric inverse and denominator factorization. Indicator convolution counts tuples from the supports. Part (c) restores the half-root factors. |
 | `Lemma 24.1B` | §24, p. 136 | `lemma_24_1B` | `done` | Alternation of the Weyl function. |
 | `Lemma 24.1C` | §24, p. 136 | `lemma_24_1C` | `done` | Shifted convolution inverse. |
