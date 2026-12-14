@@ -99,6 +99,8 @@ import Humphreys.Ch7.StabilizerLattice27_2
 import Humphreys.Ch7.LatticeVariation27_3
 import Humphreys.Ch7.ClosedSubsetBasis26_3B
 import Humphreys.Ch7.BinomialBasis26_1
+import Humphreys.Ch7.RootStrings25
+import Humphreys.Ch7.Commutation26
 
 /-!
 # J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory* (Springer GTM 9, 1972)
@@ -106,4 +108,3 @@ import Humphreys.Ch7.BinomialBasis26_1
 Root module importing formalized targets from Humphreys's *Introduction to Lie Algebras and
 Representation Theory* (Springer GTM 9, 1972; 3rd printing, revised, 1980).
 -/
-import Humphreys.Ch7.RootStrings25

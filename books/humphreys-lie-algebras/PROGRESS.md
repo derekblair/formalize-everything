@@ -17,7 +17,7 @@
 | Ch. IV — Isomorphism and Conjugacy Theorems (pp. 73–88) | §§14–16 | 19 / 0 / 0 / 19 | 21 / 0 / 0 / 21 | 40 / 0 / 0 / 40 | `Humphreys/Ch4/` (see declarations by section below) | Merged in PR #168. Exercise 15.1 closed by coordinator ruling 2026-12-14 with guard `¬ (ringChar F = 2 ∧ n = 2)`. |
 | Ch. V — Existence Theorem (pp. 89–106) | §§17–19 | 17 / 0 / 0 / 17 | 16 / 0 / 0 / 16 | 33 / 0 / 0 / 33 | `Humphreys/Ch5/` | Merged in PR #170. Exercise 19.6 closed by coordinator ruling 2026-12-14. |
 | Ch. VI — Representation Theory (pp. 107–144) | §§20–24 | 38 / 0 / 0 / 38 | 53 / 0 / 0 / 53 | 91 / 0 / 0 / 91 | `Humphreys/Ch6/` | Merged in PR #171. Exercise 24.2 closed by coordinator ruling 2026-12-14. |
-| Ch. VII — Chevalley Algebras and Groups (pp. 145–164) | §§25–27 | 16 / 0 / 3 / 19 | 4 / 0 / 20 / 24 | 20 / 0 / 23 / 43 | `Humphreys/Ch7/` | In progress. |
+| Ch. VII — Chevalley Algebras and Groups (pp. 145–164) | §§25–27 | 19 / 0 / 0 / 19 | 4 / 0 / 20 / 24 | 23 / 0 / 20 / 43 | `Humphreys/Ch7/` | In progress. |
 
 ## Chapter I — Basic Concepts (§§1–3, pp. 1–14)
 
@@ -802,11 +802,11 @@ The contents on pp. xi–xii give §25 Chevalley basis of L (25.1–5), §26 Kos
 | `Lemma 26.1` | §26, p. 152 | `intValuedBinomialBasis` | `done` | Integer-valued polynomial basis |
 | `Lemma 26.2` | §26, p. 153 | `LieHom.dividedPower_map_e_mul_dividedPower_map_f` | `done` | Rank one straightening |
 | `Corollary 26.2` | §26, p. 153 | `ringChoose_coroot_mem_rootSubring` | `done` | Cartan binomials in the root subring |
-| `Lemma 26.3A` | §26, p. 154 | — | `open` | Tensor stability |
-| `Corollary 26.3` | §26, p. 154 | — | `open` | Adjoint tensor powers |
+| `Lemma 26.3A` | §26, p. 154 | `tensor_stable` | `done` | Tensor stability |
+| `Corollary 26.3` | §26, p. 154 | `adjoint_tensor_step` | `done` | Adjoint tensor powers by base and induction step. |
 | `Lemma 26.3B` | §26, p. 154 | `closedSubsetSubringBasis` | `done` | Closed asymmetric subsets |
 | `Lemma 26.3C` | §26, p. 155 | `dividedPower_mul_dividedPower_sub_comm_mem_lowDegSpan` | `done` | Lower height commutator |
-| `Lemma 26.3D` | §26, p. 155 | — | `open` | Polynomial translation |
+| `Lemma 26.3D` | §26, p. 155 | `translate_polynomial` | `done` | Polynomial translation |
 | `Theorem 26.4` | §26, p. 156 | `kostantSubringBasis` | `done` | Integral PBW basis |
 | `Ex. 26.1` | §26, p. 157 | — | `open` | Compare the two rank one lattices |
 | `Ex. 26.2` | §26, p. 157 | — | `open` | Integral multiplicity matrix and worked example |
