@@ -25,6 +25,66 @@ I split the pipe rows starting with a chapter digit or appendix letter followed 
 
 **Plan for 503 chapter nodes, 544 with appendices.** Even excluding definitions leaves 394 chapter results. Chapters 1–5 alone total 293, a possible scale comparison for the screen's 290–310, with no evidence that the screen used that cutoff. Chapters 1–6 total 379. Exercises add at least 224 tasks if included, often multipart. Neither supporting lemmas nor splitting conjunctions are priced here.
 
+## Verdict on the screen
+
+**Hold Marker.** The distinctive opportunity is a connected treatment of types, categoricity and stable groups. There is no longer a defensible first-proof pitch for omitting types or uncountable categoricity. In particular, [Lean Eval recorded a passing solution on August 6](https://github.com/leanprover/lean-eval-submissions/issues/955#issuecomment-5201092762), before the November screen. A passing benchmark and a maintainable import are different deliverables.
+
+| Claim from #72 | Finding on December 14 |
+|---|---|
+| Whole book open | Plausible within the search below. No complete proof corpus keyed to the text surfaced. A transcription and exercise solutions do not establish one. |
+| 34 Mathlib files based directly on Marker | Count confirmed. Attribution unsupported. There are close semantic matches and representation changes. |
+| TauCeti closed §3.3 | Confirmed for real projection and parameter-definability. Uniform ordered-ring QE across real closed fields needs separate evidence. |
+| Chapters 4–7 completely open in every prover | False. Even the first-order family omission result alone refutes this. Additional work includes EM term models, saturation, isolated types and the categoricity benchmark. |
+| #7, up six, ahead of Cutland | 13 → 7 is six and 7 precedes 11 in the issue's ranking. These are historical judgments. No common costed scope or live comparative result establishes a best logic book. |
+
+The November v4 [review recorded in #72](https://github.com/derekblair/formalize-everything/issues/72) reports 41/503 and 43/544 as covered. These are historical figures from a different audit. This refresh independently recomputes the denominator and checks screen claims and selected dependencies. It neither imports the old classifications nor treats unexamined items as open.
+
+## Reproducible evidence
+
+Default GitHub HEAD snapshots below, UTC dates in 2026. Paths below each key are relative to its base and omit `.lean`. Source inspection checks signatures and proof routes, with no build, axiom audit, dependency compatibility test or licensing clearance. A **match** refers to the stated mathematical endpoint only. A **bridge** names a remaining translation or missing hypothesis. A **lead** gives no reuse credit.
+
+| Key | Repository and pinned tree | Date | Base |
+|---|---|---|---|
+| M | [leanprover-community/mathlib4 · d13cbaa0e93b11069dfc3646e04aa9e004ab2e54](https://github.com/leanprover-community/mathlib4/tree/d13cbaa0e93b11069dfc3646e04aa9e004ab2e54) | 12-14 | Mathlib |
+| T | [TauCetiProject/TauCeti · c365a176b613cdadbb97d3749a58b899f59b0512](https://github.com/TauCetiProject/TauCeti/tree/c365a176b613cdadbb97d3749a58b899f59b0512) | 12-14 | TauCeti |
+| N | [NoneMore/MorleyCategoricityTheorem · 14c8f9026a8599ac0e27127192d471a8a9a989db](https://github.com/NoneMore/MorleyCategoricityTheorem/tree/14c8f9026a8599ac0e27127192d471a8a9a989db) | 12-10 | MorleyCategoricityTheorem/ModelTheory |
+| F | [cameronfreer/infinitary-logic · 518a366cba97b1ae8c4dc64a297a396939bc3e0b](https://github.com/cameronfreer/infinitary-logic/tree/518a366cba97b1ae8c4dc64a297a396939bc3e0b) | 10-20 | InfinitaryLogic |
+| S | [Mathias-Stout/Many-sorted-model-theory · 72fe6a5f08d4e6a58b207132f82cc3de93e57131](https://github.com/Mathias-Stout/Many-sorted-model-theory/tree/72fe6a5f08d4e6a58b207132f82cc3de93e57131) | 11-18 | MultisortedLogic |
+| A | [facebookresearch/atlas-lean · 5d2bbea27beea4c52237341f01ad734ae807f723](https://github.com/facebookresearch/atlas-lean/tree/5d2bbea27beea4c52237341f01ad734ae807f723) | 12-14 | WantedExt |
+| I | [isabelle-prover/mirror-afp-devel · b839bf451c63c6d7645c9f2d514b2ad88934a2fd](https://github.com/isabelle-prover/mirror-afp-devel/tree/b839bf451c63c6d7645c9f2d514b2ad88934a2fd) | 12-10 | thys |
+| E | [leanprover/lean-eval · 063acb7e9c63ae1c1a6b40fcecd58c5406796994](https://github.com/leanprover/lean-eval/tree/063acb7e9c63ae1c1a6b40fcecd58c5406796994) | 12-05 | generated/morley_categoricity_theorem |
+
+M and T both specify Lean 4.37.0-rc2, N and S 4.36.0, F 4.36.0-rc1 in root `lean-toolchain`. A is a comparison only. Observe the ML-use caution raised in #72 for atlas before any proposed dependency. No atlas code is needed here.
+
+**Search boundary.** Web queries combined the book title, Marker, formalization, Lean, Coq, Isabelle and Agda, then Morley categoricity, Ryll–Nardzewski, omitting types and Ehrenfeucht–Mostowski separately with prover names. GitHub repository search `Marker "model theory"` returned the index project and [exercise solutions](https://github.com/jucaballero815/markers-model-theory-an-introduction-solutions). Code queries included `MorleyCategoricity`, `MorleyRank`, `RyllNardzewski categorical`, `indiscernible Ehrenfeucht`, `HasQuantifierElimination IsRealClosed` in Lean, `omitting_types` in Coq, `MorleyRank` in Agda and `indiscernibles` in Isabelle. I also checked I's path index. The tempting `Morley_Theorem` entry concerns triangles. These are discovery probes, sensitive to naming, visibility and indexing. No negative inference from a rate-limited query. The decisive Morley hit came via web and issue search, missed by code-only discovery.
+
+For closer comparison I searched M and T's ModelTheory sources (34 and 263 Lean files respectively, from pinned archives, also matched by path counts, T's **overall** recursive API tree was truncated), N, F and S for rank, categoricity and indiscernibility terms and read the declarations cited below. S `Basic` 471 indexes languages by sorts and `Satisfiability` 123 proves finite satisfiability suffices for formula sets. An alternative foundation would need a one-sort comparison. No claim of absence across all provers follows from this search.
+
+### What Mathlib supplies
+
+M paths in this table start at `ModelTheory/`. Neither a case-insensitive search for Marker in these sources and `docs/references.bib` at repository root nor the repository code query `Marker2002` substantiated the claimed attribution. T's semialgebraic QE module explicitly cites Marker §3.3.
+
+| Book anchors | Evidence and boundary |
+|---|---|
+| 1.1.1–6, 1.3.1 | `Basic` 62 `FirstOrder.Language` uses arity-indexed families of function and relation symbols. Use nullary functions for constants and supply nonempty domains. `Semantics` 250 `BoundedFormula.Realize` separates free assignments and finite bound slots. `Definability` 55,67 `Definable`, `definable_iff_exists_formula_sum` give the parameters-as-variables bridge. Named-variable substitution still needs transport. |
+| 2.5.19–20, 2.1.4 | `Ultraproducts` 149,157 `realize_formula_cast`, `sentence_realize` give Łoś via eventual truth for the ultrafilter product. `Satisfiability` 102 `isSatisfiable_iff_isFinitelySatisfiable` matches semantic compactness. Syntactic proof completeness in 2.1.2 is a separate target. |
+| 2.2.1,3,5,6 | `Satisfiability` 387,506,510 `IsComplete` includes satisfiability, `Categorical` asks for pairwise isomorphism at fixed size and can hold vacuously. `Categorical.isComplete` takes satisfiability, infinite models, infinite cardinal and language bound. `Algebra/Field/IsAlgClosed` 145,165 `ACF_categorical` works above ℵ₀ for `Theory.ACF p`, `ACF_isComplete` requires p prime or zero. Distinguish the existence check and the general transfer theorem. |
+| 2.3.1–7 | `ElementarySubstructures` 43,50,130 bundle agreement on finite tuples with a substructure and give the existential witness test `isElementary_of_exists`. `Skolem` 84,128 `skolem₁_reduct_isElementary`, `exists_elementarySubstructure_card_eq` give elementary reducts and a submodel containing s of prescribed infinite size between max(∣s∣,∣L∣) and ∣M∣. N `SkolemExpansion` 182,192,241,249 adds expansion and reduct model directions, size max(ℵ₀,∣L∣) and `Substructure.isElementary_reduct`. Check iterated witness closure before relying on full Skolemization. |
+| 4.1.1–4,8 | `Types` 86–92,188,204,242 `CompleteType` uses maximal theories with constants, `typeOf` evaluates tuples and `exists_modelType_is_realized_in` produces some realizing model. `Topology/Types` 57,74 supplies clopens and compactness. A partial type over A and an elementary extension of a **specified** model require further work with diagrams. |
+
+### The Morley evidence trail
+
+E [Challenge](https://github.com/leanprover/lean-eval/blob/063acb7e9c63ae1c1a6b40fcecd58c5406796994/generated/morley_categoricity_theorem/Challenge.lean) 5–11 states `morley_categoricity_theorem` with a placeholder. Comparing the [May 28](https://github.com/leanprover/lean-eval/blob/3d1b344903182d68871e836a0ea1607ce8ac280b/generated/morley_categoricity_theorem/Challenge.lean) and [August 17](https://github.com/leanprover/lean-eval/blob/a643dc66cf05e3495ec5f421585352e03708db26/generated/morley_categoricity_theorem/Challenge.lean) revisions with E shows only import changes. A `ModelTheory/MorleyCategoricityWanted` uses `theorem_wanted`. The evidence for solutions is instead the explicit per-problem result under each submission.
+
+| Result date and record | Submitted repository | Submitted revision reported there |
+|---|---|---|
+| [08-06 pass](https://github.com/leanprover/lean-eval-submissions/issues/955#issuecomment-5201092762) | Vilin97/lean-eval-ado | `2733cd5cc1030c952cf73690339631f54dbd0538` |
+| [08-16 pass](https://github.com/leanprover/lean-eval-submissions/issues/1065#issuecomment-5306987129) | humanfia/lean-eval | `043d98b3ca23a7139c2453bdc5c2e0d6ee62ed97` |
+| [08-29 pass](https://github.com/leanprover/lean-eval-submissions/issues/1481#issuecomment-5460883234) | AxiomMath/lean-eval-submissions-final | `b092f7455ac0cf0c405e42fbb669ef8144de9fd9` |
+| [09-05 pass](https://github.com/leanprover/lean-eval-submissions/issues/1686#issuecomment-5554058719) | lukerj00/tau-lean-eval-submission | `c1d991d8ed9d340e06ac50aa87cbe1985b646c4f` |
+
+GitHub commit lookups at HEAD and the recorded revisions returned 404 for all four in this session. These are submission identifiers, **not verified source pins**. [#955](https://github.com/leanprover/lean-eval-submissions/issues/955) also claims EM counting, rank, degree and prime models. The comparator result for categoricity does not certify those individual interfaces. N's public root import list `MorleyCategoricityTheorem.lean` and source search reveal substantial intermediate work, without a corresponding final categorical declaration located at N.
+
 ## Numbered inventory
 
 Read each line as ID, kind and search key derived from the index label. E = example, R = remarks, Q = conjecture. Every row starts unassessed for reuse unless compared explicitly in this dossier. No coverage percentage is inferred from the labels.
