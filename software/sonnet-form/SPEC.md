@@ -95,13 +95,12 @@ model**. The strict and licensed checks are both recorded so the impact of
 licenses is visible. A tetrameter cannot pass by invoking these licenses:
 deletion never creates the missing fifth foot.
 
-## MD-INTERIOR-INVERSION: bounded positional feasibility
+## MD-INTERIOR-INVERSION: phrase-gated inversion
 
 At most **one** noninitial foot may be a trochee, and it must be the third or
 fourth foot (zero-based index 2 or 3). An initial inversion may combine with
 it, still subject to the shared two-substitution budget. Positions are counted
-after the declared elision and removal of any feminine ending. Neither text,
-word identity, nor sonnet/line number enters this predicate.
+after the declared elision and removal of any feminine ending. The kernel requires a phrase start at the first surviving syllable of that foot, in pre-elision coordinates.
 
 [Bruce Hayes, “The Prosodic Hierarchy in Meter” (1989), pp. 256–257](https://brucehayes.org/201A/readings/HayesProsodicHierarchy1989.pdf#page=29),
 identifies the first, third, and fourth feet as preferred inversion positions
@@ -117,21 +116,21 @@ lists it among sentence-internal cases permitted after a phrase boundary
 without a preceding proclitic. This evidence supports the example independently
 of its passing the model; it does not define the executable rule by that line.
 
-`Scan` has no phrase-boundary or proclitic annotation. Consequently this rule
-is a **positional feasibility approximation**, not a complete implementation
-of either scholar's grammar. It can admit a stress sequence whose phrasing
-would not justify inversion. The specific *ever* reading is supported, but the
-general linguistic license is only partially modeled: phrase/proclitic
-annotation and validation remain outstanding. No new stress realization or
-pronunciation is inferred by this license, and a failed whole scan receives
-no license names. Sources consulted 2026-11-10 UTC.
+The external annotator marks word starts after punctuation (comma, colon,
+semicolon, sentence end, parenthesis or em dash) or before adverbial *ever*.
+A preceding word in the closed proclitic list in tools/generate.py vetoes
+either cue. This deliberately conservative proxy misses unpunctuated breaks
+and can misinterpret editorial punctuation. Of the original 63 selected
+inversions, 17 now have punctuation support and one has the documented
+*ever* onset at 19.14. The other 45 lose the inversion license.
+The kernel tests the supplied raw offsets, including the shift after elision.
 
 ## MD-MONOSYLLABLE-FLEX: context-sensitive stress masks
 
 A stress mask is `Option Bool`: `some false` or `some true` fixes a syllable's
 stress, while `none` is a **known syllable with flexible stress**. It is not an
 unknown word, an absent syllable, or permission to alter the syllable count.
-The corpus pronunciation policy marks known monosyllables flexible and fixes
+The corpus pronunciation policy marks nonfinal monosyllables flexible, fixes a final monosyllable strong to prevent automatic feminine overflow, and fixes
 multisyllabic stresses. This admits contextual promotion or demotion of
 monosyllables, including suppression of an emphasis a particular reader might
 prefer. Such choices are supplied as part of the annotation model, not silently

@@ -102,6 +102,9 @@ def resolve_in_context(tokens, index):
     previous = normalized[index - 1] if index else None
     following = normalized[index + 1] if index + 1 < len(tokens) else None
     cue = None
+    if (word == "blessed" and following and
+            previous in RECORD_NOUN_DETERMINERS | {"every", "this", "that", "whose"}):
+        return ["B", "L", "EH1", "S", "IH0", "D"], "attributive blessed (Folger 53, Cambridge)"
     if word == "record":
         if previous in RECORD_NOUN_DETERMINERS:
             cue = "noun_after_determiner"

@@ -49,8 +49,10 @@ def scan_verdict(scan):
     feminine = len(xs) == 11 and not xs[-1]
     core = xs[:10] if feminine else xs
     feet = list(zip(core[::2], core[1::2]))
+    starts = scan.get('phrase_starts', [])
     licensed = (valid_elision and len(core) == 10 and
-                all(pair != (True, False) or i in (0, 2, 3) for i, pair in enumerate(feet)) and
+                all(pair != (True, False) or i == 0 or
+                    (i in (2, 3) and 2*i + int(elision is not None and elision <= 2*i) in starts) for i, pair in enumerate(feet)) and
                 sum(pair == (True, False) for pair in feet[1:]) <= 1 and
                 sum(pair != (False, True) for pair in feet) <= 2)
     flags = [bool(feet) and feet[0] == (True, False),
@@ -69,10 +71,31 @@ def rhyme_class(phones):
     return ' '.join(re.sub('[012]', '', p) for p in phones[start:])
 
 
+PROCLITICS = set("a an the this that these those thy my his her our your their to of in on at by for from with and or but if as".split())
+
+
+def phrase_starts(text, words):
+    offset = cursor = 0
+    previous = ""
+    starts = []
+    for word in words:
+        token = word['token']
+        pos = text.index(token, cursor)
+        gap = text[cursor:pos]
+        if previous and previous not in PROCLITICS and (
+                re.search(r"[,;:!?.()—]", gap) or token.lower() == 'ever'):
+            starts.append(offset)
+        previous = token.lower().strip("’'")
+        offset += word['syllables']
+        cursor = pos + len(token)
+    return starts
+
+
 def annotate(text):
     words = []
     masks, eligible, unknown = [], [], []
     tokens = tokenize(text)
+    alternates = []
     for index, token in enumerate(tokens):
         answer = resolve_in_context(tokens, index)
         if answer is None:
@@ -82,6 +105,10 @@ def annotate(text):
         phones, derivation = answer
         stress = [p[-1] != '0' for p in phones if p[-1:] in ('0', '1', '2')]
         word_masks = [None] if len(stress) == 1 else stress
+        if index == len(tokens) - 1 and len(stress) == 1:
+            word_masks = [True]
+        if token.lower() == 'record' and derivation.startswith('contextual override'):
+            alternates.append(len(masks))
         normalized = token.lower().replace('’', "'").strip("'")
         if normalized in ELIDABLE and len(stress) == 2 and stress[1] is False:
             eligible.append(len(masks) + 1)
@@ -89,12 +116,18 @@ def annotate(text):
                       'syllables': len(stress), 'masks': word_masks})
         masks += word_masks
     # An incomplete word annotation must not silently become an omitted word.
-    candidates = scans(masks, eligible) if not unknown else []
+    starts = phrase_starts(text, words) if not unknown else []
+    variants = [masks[:i] + [False, True] + masks[i+2:] for i in alternates] if not unknown else []
+    candidates = [scan for ms in [masks] + variants for scan in scans(ms, eligible)] if not unknown else []
+    if starts:
+        for scan in candidates:
+            scan['phrase_starts'] = starts
     end = words[-1]['phonemes'] if words else None
     rhyme = rhyme_class(end) if end else None
     checks = [scan_verdict(s) for s in candidates]
     first = next((i for i, c in enumerate(checks) if c[1]), None)
-    return {'text': text, 'words': words, 'masks': masks if not unknown else [],
+    extra = {'variant_masks': variants} if variants else {}
+    return {**extra, 'text': text, 'words': words, 'masks': masks if not unknown else [],
             'eligible_elisions': eligible if not unknown else [], 'unknown': unknown,
             'rhyme': rhyme, 'scans': candidates,
             'strict': any(c[0] for c in checks), 'licensed': first is not None,
@@ -122,7 +155,7 @@ def diagnostic_literal(line):
         selected = 'none'
     else:
         elision = 'none' if scan['elision'] is None else '(some ' + str(scan['elision']) + ')'
-        selected = '(some ⟨' + leanlist(boolstr(v) for v in scan['stress']) + ', ' + elision + '⟩)'
+        selected = '(some ⟨' + leanlist(boolstr(v) for v in scan['stress']) + ', ' + elision + ', ' + leanlist(map(str, scan.get('phrase_starts', []))) + '⟩)'
     return '⟨' + ', '.join([boolstr(line['strict']), boolstr(line['licensed']),
                             leanlist('.' + license_map[name] for name in line['licenses']),
                             rhyme, selected]) + '⟩'
@@ -171,7 +204,12 @@ def generate():
         for l in s['lines']:
             rhyme = '(some ' + leanstr(l['rhyme']) + ')' if l['rhyme'] else 'none'
             masks = leanlist(['none' if v is None else 'some ' + boolstr(v) for v in l['masks']])
-            ll.append(f'    lineFromMasks {leanstr(l["text"])} {rhyme} {masks} {leanlist(map(str, l["eligible_elisions"]))}')
+            starts = l['scans'][0].get('phrase_starts', []) if l['scans'] else []
+            variants = l.get('variant_masks', [])
+            suffix = ' ' + leanlist(map(str, starts)) if starts or variants else ''
+            if variants:
+                suffix += ' ' + leanlist(leanlist('none' if v is None else 'some ' + boolstr(v) for v in ms) for ms in variants)
+            ll.append(f'    lineFromMasks {leanstr(l["text"])} {rhyme} {masks} {leanlist(map(str, l["eligible_elisions"]))}{suffix}')
         corpus.append(',\n'.join(ll) + '\n  ]⟩\n')
     corpus.append('\ndef corpus : List Sonnet := ' + leanlist(f'sonnet{s["number"]:03}' for s in annotated) + '\n\nend SonnetForm\n')
     outputs['SonnetForm/Corpus.lean'] = ''.join(corpus)

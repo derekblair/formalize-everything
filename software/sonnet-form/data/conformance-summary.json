@@ -14,24 +14,24 @@
     "fail": 153
   },
   "licensed_meter": {
-    "pass": 47,
-    "fail": 107
+    "pass": 25,
+    "fail": 129
   },
   "line_strict": {
-    "pass": 1248,
-    "fail": 907
+    "pass": 1252,
+    "fail": 903
   },
   "line_licensed": {
-    "pass": 1960,
-    "fail": 195
+    "pass": 1855,
+    "fail": 300
   },
   "unresolved_lines": 0,
   "licenses": {
-    "INITIAL_TROCHAIC_INVERSION": 98,
-    "INTERIOR_TROCHAIC_INVERSION": 63,
-    "FEMININE_ENDING": 261,
-    "PYRRHIC_SUBSTITUTION": 251,
-    "SPONDAIC_SUBSTITUTION": 230,
-    "UNSTRESSED_ELISION": 32
+    "INITIAL_TROCHAIC_INVERSION": 90,
+    "INTERIOR_TROCHAIC_INVERSION": 18,
+    "FEMININE_ENDING": 161,
+    "PYRRHIC_SUBSTITUTION": 205,
+    "SPONDAIC_SUBSTITUTION": 223,
+    "UNSTRESSED_ELISION": 48
   }
 }

@@ -15,6 +15,7 @@ namespace SonnetForm
 structure Scan where
   stress : List Bool
   elision : Option Nat := none
+  phraseStarts : List Nat := []
   deriving Repr, BEq, DecidableEq
 
 /-- `none` means that a line-ending rhyme class has not been established.
@@ -88,7 +89,7 @@ def isPyrrhic (f : Bool × Bool) : Bool := f == (false, false)
 def isSpondee (f : Bool × Bool) : Bool := f == (true, true)
 
 /-- MD-INTERIOR-INVERSION: third/fourth feet are the admitted interior
-positions. This positional approximation does not infer phrasal boundaries. -/
+positions. Require a non-proclitic phrase onset in raw syllable coordinates. -/
 def interiorInversionFoot (i : Nat) : Bool := i == 2 || i == 3
 
 /-- Trochees are allowed initially or in the third/fourth feet. The enclosing
@@ -101,6 +102,12 @@ def allowedFoot (i : Nat) (f : Bool × Bool) : Bool :=
 def scanStrict (s : Scan) : Bool :=
   s.elision == none && s.stress == pentameter
 
+def phraseAllowed (s : Scan) (i : Nat) (f : Bool × Bool) : Bool :=
+  if i == 0 || !isTrochee f then true else
+    let start := 2 * i
+    let raw := if s.elision.any (· ≤ start) then start + 1 else start
+    s.phraseStarts.contains raw
+
 /-- MD-METER-BUDGET: exactly five feet, at least three of them iambic,
 and at most one interior trochee. A feminine ending and a single annotated
 unstressed elision can combine with these substitutions. No deletion can turn
@@ -109,7 +116,7 @@ def scanLicensed (s : Scan) : Bool :=
   let core := meterCore s
   let fs := feet core
   elisionValid s && core.length == 10 &&
-    (fs.zipIdx.all fun (f, i) => allowedFoot i f) &&
+    (fs.zipIdx.all fun (f, i) => allowedFoot i f && phraseAllowed s i f) &&
     ((fs.drop 1).filter isTrochee).length ≤ 1 &&
     (fs.filter fun f => !isIamb f).length ≤ 2
 
@@ -206,90 +213,93 @@ def verdict (s : Sonnet) : Verdict :=
   ⟨s.number, lineCount s, rhymeScheme s, meterStrict s, meterLicensed s⟩
 
 /- Small boundary checks of the actual specification, checked by the kernel. -/
-theorem canonical_passes : scanStrict ⟨pentameter, none⟩ = true ∧
-    scanLicensed ⟨pentameter, none⟩ = true := by decide
+theorem canonical_passes : scanStrict ⟨pentameter, none, []⟩ = true ∧
+    scanLicensed ⟨pentameter, none, []⟩ = true := by decide
 
 theorem tetrameter_fails :
-    scanLicensed ⟨[false, true, false, true, false, true, false, true], none⟩ = false := by
+    scanLicensed ⟨[false, true, false, true, false, true, false, true], none, []⟩ = false := by
   decide
 
 theorem initial_inversion_passes : initialTrochaicInversion
-    ⟨[true, false, false, true, false, true, false, true, false, true], none⟩ = true := by
+    ⟨[true, false, false, true, false, true, false, true, false, true], none, []⟩ = true := by
   decide
 
-theorem feminine_ending_passes : feminineEnding ⟨pentameter ++ [false], none⟩ = true := by
+theorem feminine_ending_passes : feminineEnding ⟨pentameter ++ [false], none, []⟩ = true := by
   decide
 
 theorem pyrrhic_passes : pyrrhicSubstitution
-    ⟨[false, false, false, true, false, true, false, true, false, true], none⟩ = true := by
+    ⟨[false, false, false, true, false, true, false, true, false, true], none, []⟩ = true := by
   decide
 
 theorem spondaic_passes : spondaicSubstitution
-    ⟨[true, true, false, true, false, true, false, true, false, true], none⟩ = true := by
+    ⟨[true, true, false, true, false, true, false, true, false, true], none, []⟩ = true := by
   decide
 
-theorem elision_passes : unstressedElision ⟨false :: pentameter, some 0⟩ = true := by
+theorem elision_passes : unstressedElision ⟨false :: pentameter, some 0, []⟩ = true := by
   decide
 
 theorem stressed_elision_fails :
-    scanLicensed ⟨true :: pentameter, some 0⟩ = false := by decide
+    scanLicensed ⟨true :: pentameter, some 0, []⟩ = false := by decide
 
-theorem invalid_elision_fails : scanLicensed ⟨pentameter, some 99⟩ = false := by decide
+theorem invalid_elision_fails : scanLicensed ⟨pentameter, some 99, []⟩ = false := by decide
 
 theorem second_foot_trochee_fails : scanLicensed
-    ⟨[false, true, true, false, false, true, false, true, false, true], none⟩ = false := by
+    ⟨[false, true, true, false, false, true, false, true, false, true], none, []⟩ = false := by
   decide
+
+theorem unsupported_inversion_fails : scanLicensed
+    ⟨[false, true, false, true, true, false, false, true, false, true], none, [6]⟩ = false := by decide
 
 /-- Every permitted interior position has a named diagnostic. -/
 theorem third_foot_inversion_passes : scanLicenses
-    ⟨[false, true, false, true, true, false, false, true, false, true], none⟩ =
+    ⟨[false, true, false, true, true, false, false, true, false, true], none, [4]⟩ =
       [.interiorTrochaicInversion] := by decide
 
 theorem fourth_foot_inversion_passes : scanLicenses
-    ⟨[false, true, false, true, false, true, true, false, false, true], none⟩ =
+    ⟨[false, true, false, true, false, true, true, false, false, true], none, [6]⟩ =
       [.interiorTrochaicInversion] := by decide
 
 theorem final_foot_trochee_fails : scanLicensed
-    ⟨[false, true, false, true, false, true, false, true, true, false], none⟩ = false := by
+    ⟨[false, true, false, true, false, true, false, true, true, false], none, []⟩ = false := by
   decide
 
 /-- Two interior inversions violate their own bound, even within the total budget. -/
 theorem two_interior_inversions_fail : scanLicensed
-    ⟨[false, true, false, true, true, false, true, false, false, true], none⟩ = false := by
+    ⟨[false, true, false, true, true, false, true, false, false, true], none, [4, 6]⟩ = false := by
   decide
 
 theorem initial_and_interior_inversions_pass : scanLicenses
-    ⟨[true, false, false, true, false, true, true, false, false, true], none⟩ =
+    ⟨[true, false, false, true, false, true, true, false, false, true], none, [6]⟩ =
       [.initialTrochaicInversion, .interiorTrochaicInversion] := by decide
 
 theorem interior_and_pyrrhic_pass : scanLicenses
-    ⟨[false, true, false, false, false, true, true, false, false, true], none⟩ =
+    ⟨[false, true, false, false, false, true, true, false, false, true], none, [6]⟩ =
       [.interiorTrochaicInversion, .pyrrhicSubstitution] := by decide
 
 theorem interior_then_spondee_pass : scanLicenses
-    ⟨[false, true, false, true, false, true, true, false, true, true], none⟩ =
+    ⟨[false, true, false, true, false, true, true, false, true, true], none, [6]⟩ =
       [.interiorTrochaicInversion, .spondaicSubstitution] := by decide
 
 theorem three_substitutions_including_interior_fail : scanLicensed
-    ⟨[true, false, false, false, false, true, true, false, false, true], none⟩ = false := by
+    ⟨[true, false, false, false, false, true, true, false, false, true], none, [6]⟩ = false := by
   decide
 
 /-- Interior positions are counted on the core after elision and feminine ending. -/
 theorem interior_elision_and_feminine_ending_pass : scanLicenses
-    ⟨[false, false, true, false, true, false, true, true, false, false, true, false], some 0⟩ =
+    ⟨[false, false, true, false, true, false, true, true, false, false, true, false], some 0, [7]⟩ =
       [.interiorTrochaicInversion, .feminineEnding, .unstressedElision] := by decide
 
 theorem failed_interior_scan_has_no_licenses : scanLicenses
-    ⟨[false, true, false, true, true, false, true, false, false, true], none⟩ = [] := by
+    ⟨[false, true, false, true, true, false, true, false, false, true], none, []⟩ = [] := by
   decide
 
 theorem three_substitutions_fail : scanLicensed
-    ⟨[false, false, true, true, false, false, false, true, false, true], none⟩ = false := by
+    ⟨[false, false, true, true, false, false, false, true, false, true], none, []⟩ = false := by
   decide
 
 /- Rhyme boundary fixtures use arbitrary class names, not literary assertions. -/
 private def rhymeFixture (classes : List (Option String)) : Sonnet :=
-  ⟨0, classes.map fun c => ⟨"fixture", c, [⟨pentameter, none⟩]⟩⟩
+  ⟨0, classes.map fun c => ⟨"fixture", c, [⟨pentameter, none, []⟩]⟩⟩
 
 private def exactRhymeFixture : List (Option String) :=
   [some "a", some "b", some "a", some "b", some "c", some "d", some "c", some "d",

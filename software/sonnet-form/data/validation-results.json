@@ -1,6 +1,6 @@
 {
   "hand_source_sha256": "a6b57916618c23d9699c79c3e1fc5d2fed5b5e185ca7a497b1784e85d46fafbb",
-  "annotations_sha256": "a1ada37e538b2c4bd2ef1e8d4775f71068f6edbe43242a21fd6040acbe8c0269",
+  "annotations_sha256": "e49023813a0be9bf25135d5f6535770ac2672dce10999ec6beef8705f6eb5021",
   "counts": {
     "baseline_syllables": {
       "agree": 137,
@@ -19,7 +19,7 @@
       "total": 154
     },
     "selected_stress": {
-      "agree": 77,
+      "agree": 78,
       "total": 154
     },
     "fixed_stress_compatible": {
@@ -27,12 +27,12 @@
       "total": 154
     },
     "meter_family": {
-      "agree": 149,
+      "agree": 144,
       "total": 154
     }
   },
   "poem_verdict": {
-    "agree": 8,
+    "agree": 6,
     "total": 11
   },
   "sonnets": [
@@ -78,7 +78,7 @@
         "candidate_stress": 5,
         "selected_stress": 5,
         "fixed_stress_compatible": 12,
-        "meter_family": 13
+        "meter_family": 12
       },
       "expected_pentameter": true,
       "observed_licensed_meter": false,
@@ -110,11 +110,11 @@
         "candidate_stress": 5,
         "selected_stress": 5,
         "fixed_stress_compatible": 9,
-        "meter_family": 14
+        "meter_family": 13
       },
       "expected_pentameter": true,
-      "observed_licensed_meter": true,
-      "poem_verdict_agrees": true
+      "observed_licensed_meter": false,
+      "poem_verdict_agrees": false
     },
     {
       "number": 55,
@@ -126,7 +126,7 @@
         "candidate_stress": 5,
         "selected_stress": 5,
         "fixed_stress_compatible": 8,
-        "meter_family": 12
+        "meter_family": 10
       },
       "expected_pentameter": true,
       "observed_licensed_meter": false,
@@ -174,11 +174,11 @@
         "candidate_stress": 8,
         "selected_stress": 8,
         "fixed_stress_compatible": 11,
-        "meter_family": 14
+        "meter_family": 13
       },
       "expected_pentameter": true,
-      "observed_licensed_meter": true,
-      "poem_verdict_agrees": true
+      "observed_licensed_meter": false,
+      "poem_verdict_agrees": false
     },
     {
       "number": 130,
@@ -188,7 +188,7 @@
         "candidate_syllables": 14,
         "baseline_stress": 9,
         "candidate_stress": 10,
-        "selected_stress": 9,
+        "selected_stress": 10,
         "fixed_stress_compatible": 13,
         "meter_family": 14
       },
@@ -643,7 +643,7 @@
       "baseline_stress": "SSuSuSuSuS",
       "candidate_stresses": [
         "SSuSuSuSuS",
-        "SSuSuSuSu"
+        "SSuSuSuSS"
       ],
       "selected_stress": "SSuSuSuSuS",
       "model_meter_licensed": true,
@@ -875,11 +875,11 @@
       "text": "Devouring Time, blunt thou the lion’s paws,",
       "hand_stress": "uSuSSuuSuS",
       "hand_syllables": 10,
-      "baseline_stress": "uSuuuSuSSuu",
+      "baseline_stress": "uSuuuSuSSuS",
       "candidate_stresses": [
-        "uSuuuSuSSuu"
+        "uSuuuSuSSuS"
       ],
-      "selected_stress": "uSuuuSuSSuu",
+      "selected_stress": "uSuuuSuSSuS",
       "model_meter_licensed": false,
       "model_licenses": [],
       "agreement": {
@@ -898,15 +898,13 @@
       "text": "And make the earth devour her own sweet brood;",
       "hand_stress": "uSuSuSuSuS",
       "hand_syllables": 10,
-      "baseline_stress": "uSuSuSuSuSu",
+      "baseline_stress": "uSuSuSuSuSS",
       "candidate_stresses": [
-        "uSuSuSuSuSu"
+        "uSuSuSuSuSS"
       ],
-      "selected_stress": "uSuSuSuSuSu",
-      "model_meter_licensed": true,
-      "model_licenses": [
-        "FEMININE_ENDING"
-      ],
+      "selected_stress": "uSuSuSuSuSS",
+      "model_meter_licensed": false,
+      "model_licenses": [],
       "agreement": {
         "baseline_syllables": false,
         "candidate_syllables": false,
@@ -914,7 +912,7 @@
         "candidate_stress": false,
         "selected_stress": false,
         "fixed_stress_compatible": false,
-        "meter_family": true
+        "meter_family": false
       }
     },
     {
@@ -1061,15 +1059,15 @@
       "text": "O! carve not with thy hours my love’s fair brow,",
       "hand_stress": "uSuSuSuSSS",
       "hand_syllables": 10,
-      "baseline_stress": "uSuSuSuSuSu",
+      "baseline_stress": "uSuSuSuSuSS",
       "candidate_stresses": [
-        "uSuSuSuSuSu",
+        "uSuSuSuSuSS",
         "uSuSuSuSuS"
       ],
-      "selected_stress": "uSuSuSuSuSu",
+      "selected_stress": "uSuSuSuSuS",
       "model_meter_licensed": true,
       "model_licenses": [
-        "FEMININE_ENDING"
+        "UNSTRESSED_ELISION"
       ],
       "agreement": {
         "baseline_syllables": false,
@@ -1603,9 +1601,9 @@
       "text": "And trouble deaf heaven with my bootless cries,",
       "hand_stress": "uSuSSuuSuS",
       "hand_syllables": 10,
-      "baseline_stress": "uSuSSuuSSuu",
+      "baseline_stress": "uSuSSuuSSuS",
       "candidate_stresses": [
-        "uSuSSuuSSuu",
+        "uSuSSuuSSuS",
         "uSuSSSuSuS"
       ],
       "selected_stress": "uSuSSSuSuS",
@@ -1705,16 +1703,13 @@
       "text": "Desiring this man’s art, and that man’s scope,",
       "hand_stress": "uSuSuSuSuS",
       "hand_syllables": 10,
-      "baseline_stress": "uSuuuSuSuSu",
+      "baseline_stress": "uSuuuSuSuSS",
       "candidate_stresses": [
-        "uSuuuSuSuSu"
+        "uSuuuSuSuSS"
       ],
-      "selected_stress": "uSuuuSuSuSu",
-      "model_meter_licensed": true,
-      "model_licenses": [
-        "FEMININE_ENDING",
-        "PYRRHIC_SUBSTITUTION"
-      ],
+      "selected_stress": "uSuuuSuSuSS",
+      "model_meter_licensed": false,
+      "model_licenses": [],
       "agreement": {
         "baseline_syllables": false,
         "candidate_syllables": false,
@@ -1722,7 +1717,7 @@
         "candidate_stress": false,
         "selected_stress": false,
         "fixed_stress_compatible": false,
-        "meter_family": true
+        "meter_family": false
       }
     },
     {
@@ -1835,7 +1830,7 @@
       "baseline_stress": "uSuSuSuSuS",
       "candidate_stresses": [
         "uSuSuSuSuS",
-        "uSuSuSuSu"
+        "uSuSuSuSS"
       ],
       "selected_stress": "uSuSuSuSuS",
       "model_meter_licensed": true,
@@ -1927,17 +1922,13 @@
       "text": "Of princes, shall outlive this powerful rhyme;",
       "hand_stress": "uSuSuSuSuS",
       "hand_syllables": 10,
-      "baseline_stress": "uSuSSSuSuuu",
+      "baseline_stress": "uSuSSSuSuuS",
       "candidate_stresses": [
-        "uSuSSSuSuuu"
+        "uSuSSSuSuuS"
       ],
-      "selected_stress": "uSuSSSuSuuu",
-      "model_meter_licensed": true,
-      "model_licenses": [
-        "FEMININE_ENDING",
-        "PYRRHIC_SUBSTITUTION",
-        "SPONDAIC_SUBSTITUTION"
-      ],
+      "selected_stress": "uSuSSSuSuuS",
+      "model_meter_licensed": false,
+      "model_licenses": [],
       "agreement": {
         "baseline_syllables": false,
         "candidate_syllables": false,
@@ -1945,7 +1936,7 @@
         "candidate_stress": false,
         "selected_stress": false,
         "fixed_stress_compatible": false,
-        "meter_family": true
+        "meter_family": false
       }
     },
     {
@@ -2053,15 +2044,13 @@
       "text": "Nor Mars his sword, nor war’s quick fire shall burn",
       "hand_stress": "uSuSuSSSuS",
       "hand_syllables": 10,
-      "baseline_stress": "uSuSuSuSuSu",
+      "baseline_stress": "uSuSuSuSuSS",
       "candidate_stresses": [
-        "uSuSuSuSuSu"
+        "uSuSuSuSuSS"
       ],
-      "selected_stress": "uSuSuSuSuSu",
-      "model_meter_licensed": true,
-      "model_licenses": [
-        "FEMININE_ENDING"
-      ],
+      "selected_stress": "uSuSuSuSuSS",
+      "model_meter_licensed": false,
+      "model_licenses": [],
       "agreement": {
         "baseline_syllables": false,
         "candidate_syllables": false,
@@ -2069,7 +2058,7 @@
         "candidate_stress": false,
         "selected_stress": false,
         "fixed_stress_compatible": false,
-        "meter_family": true
+        "meter_family": false
       }
     },
     {
@@ -2080,7 +2069,8 @@
       "hand_syllables": 10,
       "baseline_stress": "uSuSuSuSuu",
       "candidate_stresses": [
-        "uSuSuSuSuu"
+        "uSuSuSuSuu",
+        "uSuuSSuSuu"
       ],
       "selected_stress": "uSuSuSuSuu",
       "model_meter_licensed": true,
@@ -2241,11 +2231,11 @@
       "text": "Like as the waves make towards the pebbled shore,",
       "hand_stress": "SuuSuSuSuS",
       "hand_syllables": 10,
-      "baseline_stress": "uSuSuuSSSuu",
+      "baseline_stress": "uSuSuuSSSuS",
       "candidate_stresses": [
-        "uSuSuuSSSuu"
+        "uSuSuuSSSuS"
       ],
-      "selected_stress": "uSuSuuSSSuu",
+      "selected_stress": "uSuSuuSSSuS",
       "model_meter_licensed": false,
       "model_licenses": [],
       "agreement": {
@@ -2264,9 +2254,9 @@
       "text": "So do our minutes hasten to their end;",
       "hand_stress": "uSuSuSuSuS",
       "hand_syllables": 10,
-      "baseline_stress": "uSSuSuSuuSu",
+      "baseline_stress": "uSSuSuSuuSS",
       "candidate_stresses": [
-        "uSSuSuSuuSu",
+        "uSSuSuSuuSS",
         "uSSSuSuSuS"
       ],
       "selected_stress": "uSSSuSuSuS",
@@ -2362,11 +2352,11 @@
       "text": "Crawls to maturity, wherewith being crown’d,",
       "hand_stress": "SuuSuuuSuS",
       "hand_syllables": 10,
-      "baseline_stress": "uSuSuuuSSuu",
+      "baseline_stress": "uSuSuuuSSuS",
       "candidate_stresses": [
-        "uSuSuuuSSuu"
+        "uSuSuuuSSuS"
       ],
-      "selected_stress": "uSuSuuuSSuu",
+      "selected_stress": "uSuSuuuSSuS",
       "model_meter_licensed": false,
       "model_licenses": [],
       "agreement": {
@@ -3141,15 +3131,15 @@
       "text": "Love alters not with his brief hours and weeks,",
       "hand_stress": "SSuSuSSSuS",
       "hand_syllables": 10,
-      "baseline_stress": "uSuSuSuSuSu",
+      "baseline_stress": "uSuSuSuSuSS",
       "candidate_stresses": [
-        "uSuSuSuSuSu",
+        "uSuSuSuSuSS",
         "uSuSuSuSuS"
       ],
-      "selected_stress": "uSuSuSuSuSu",
+      "selected_stress": "uSuSuSuSuS",
       "model_meter_licensed": true,
       "model_licenses": [
-        "FEMININE_ENDING"
+        "UNSTRESSED_ELISION"
       ],
       "agreement": {
         "baseline_syllables": false,
@@ -3167,16 +3157,13 @@
       "text": "But bears it out even to the edge of doom.",
       "hand_stress": "uSuSSuuSuS",
       "hand_syllables": 10,
-      "baseline_stress": "uSuSSuuSuSu",
+      "baseline_stress": "uSuSSuuSuSS",
       "candidate_stresses": [
-        "uSuSSuuSuSu"
+        "uSuSSuuSuSS"
       ],
-      "selected_stress": "uSuSSuuSuSu",
-      "model_meter_licensed": true,
-      "model_licenses": [
-        "INTERIOR_TROCHAIC_INVERSION",
-        "FEMININE_ENDING"
-      ],
+      "selected_stress": "uSuSSuuSuSS",
+      "model_meter_licensed": false,
+      "model_licenses": [],
       "agreement": {
         "baseline_syllables": false,
         "candidate_syllables": false,
@@ -3184,7 +3171,7 @@
         "candidate_stress": false,
         "selected_stress": false,
         "fixed_stress_compatible": false,
-        "meter_family": true
+        "meter_family": false
       }
     },
     {
@@ -3520,22 +3507,22 @@
       "text": "And yet by heaven, I think my love as rare,",
       "hand_stress": "uSuSuSuSuS",
       "hand_syllables": 10,
-      "baseline_stress": "uSuSuSuSuSu",
+      "baseline_stress": "uSuSuSuSuSS",
       "candidate_stresses": [
-        "uSuSuSuSuSu",
+        "uSuSuSuSuSS",
         "uSuSuSuSuS"
       ],
-      "selected_stress": "uSuSuSuSuSu",
+      "selected_stress": "uSuSuSuSuS",
       "model_meter_licensed": true,
       "model_licenses": [
-        "FEMININE_ENDING"
+        "UNSTRESSED_ELISION"
       ],
       "agreement": {
         "baseline_syllables": false,
         "candidate_syllables": true,
         "baseline_stress": false,
         "candidate_stress": true,
-        "selected_stress": false,
+        "selected_stress": true,
         "fixed_stress_compatible": true,
         "meter_family": true
       }

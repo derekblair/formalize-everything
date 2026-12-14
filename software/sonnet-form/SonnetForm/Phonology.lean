@@ -62,7 +62,7 @@ theorem realizeStress_length (masks : List StressMask) :
 
 /-- Baseline reading, with no elision. -/
 def scanFromMasks (masks : List StressMask) : Scan :=
-  ⟨realizeStress masks, none⟩
+  ⟨realizeStress masks, none, []⟩
 
 /-- Delete an annotated weak syllable, realize the remaining positions, and
 restore that weak syllable in the raw stress list so the Spec's elision operation
@@ -70,7 +70,7 @@ performs the deletion itself. Used only after `eligibleElision` succeeds. -/
 def elidedScanFromMasks (masks : List StressMask) (i : Nat) : Scan :=
   let shortened := masks.take i ++ masks.drop (i + 1)
   let realized := realizeStress shortened
-  ⟨realized.take i ++ false :: realized.drop i, some i⟩
+  ⟨realized.take i ++ false :: realized.drop i, some i, []⟩
 
 /-- A supplied eligible site must actually index a fixed unstressed syllable.
 Flexible stress is insufficient evidence for deleting a syllable. The textual
@@ -90,8 +90,10 @@ abbrev readingsToScans (masks : List StressMask) : List Scan := scansFromMasks m
 
 /-- Convenience constructor that retains the original text verbatim. -/
 def lineFromMasks (text : String) (rhyme : Option String)
-    (masks : List StressMask) (eligibleElisions : List Nat := []) : Line :=
-  ⟨text, rhyme, scansFromMasks masks eligibleElisions⟩
+    (masks : List StressMask) (eligibleElisions : List Nat := [])
+    (starts : List Nat := []) (variants : List (List StressMask) := []) : Line :=
+  let readings := (masks :: variants).flatMap fun ms => scansFromMasks ms eligibleElisions
+  ⟨text, rhyme, readings.map fun s => { s with phraseStarts := starts }⟩
 
 theorem flexible_pentameter_passes :
     lineMeterStrict (lineFromMasks "" none (List.replicate 10 none)) = true := by decide
@@ -106,12 +108,12 @@ theorem fixed_second_foot_inversion_not_overwritten :
 
 theorem fixed_third_foot_inversion_licensed :
     lineLicenses (lineFromMasks "" none
-      [none, none, none, none, some true, some false, none, none, none, none]) =
+      [none, none, none, none, some true, some false, none, none, none, none] [] [4]) =
         [.interiorTrochaicInversion] := by decide
 
 theorem fixed_fourth_foot_inversion_licensed :
     lineLicenses (lineFromMasks "" none
-      [none, none, none, none, none, none, some true, some false, none, none]) =
+      [none, none, none, none, none, none, some true, some false, none, none] [] [6]) =
         [.interiorTrochaicInversion] := by decide
 
 theorem fixed_initial_inversion_licensed :

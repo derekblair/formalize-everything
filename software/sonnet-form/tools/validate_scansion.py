@@ -98,14 +98,15 @@ def compare(fixture):
         selected = (stress_text(after_elision(model["selected_scan"]))
                     if model["selected_scan"] else None)
         compatible = False
-        for scan in model["scans"]:
-            masks = model["masks"]
-            at = scan["elision"]
-            if at is not None:
-                masks = masks[:at] + masks[at + 1:]
-            compatible |= (len(masks) == hand["syllables"] and
-                           all(m is None or m == (s == "S")
-                               for m, s in zip(masks, hand["stress"])))
+        for masks in [model["masks"]] + model.get("variant_masks", []):
+            for scan in model["scans"]:
+                ms = masks
+                at = scan["elision"]
+                if at is not None:
+                    ms = masks[:at] + masks[at + 1:]
+                compatible |= (len(ms) == hand["syllables"] and
+                               all(m is None or m == (s == "S")
+                                   for m, s in zip(ms, hand["stress"])))
         agreement = {
             "baseline_syllables": baseline is not None and len(baseline) == hand["syllables"],
             "candidate_syllables": any(len(s) == hand["syllables"] for s in candidates),
@@ -163,7 +164,7 @@ def report(fixture, result):
         "`python3 tools/validate_scansion.py --check` rejects stale fixtures, results, or this document. This Python comparison is a reproducible validation measurement, ",
         "not a Lean proof that a reading is linguistically correct. The conformance verdicts it consumes are separately checked by the Lean audit.\n\n",
         "Syllable and stress comparisons apply the candidate's explicitly indexed elision but retain a feminine ending. ",
-        "“Any supplied reading” means the finite baseline/elision candidates, not an unbounded search for a favorable reading. ",
+        "“Any supplied reading” means the finite lexical and elision candidates, not an unbounded search for a favorable reading. ",
         "“Selected” means the first licensed reading, or the baseline when none passes. Fixed-stress compatibility allows the supplied monosyllabic masks to take the hand stress, ",
         "but requires exact length and every fixed multisyllabic stress to agree. It is a sequence-level compatibility measurement; it does not certify word-by-word phonetics. ",
         "The meter-family comparison expects pentameter for the ten ordinary sonnets and rejects pentameter for every line of 145; ",
@@ -189,6 +190,19 @@ def report(fixture, result):
         values += ["PASS" if sonnet["observed_licensed_meter"] else "FAIL",
                    "agree" if sonnet["poem_verdict_agrees"] else "disagree"]
         text.append("| " + " | ".join(values) + " |\n")
+    folger = result["lines"][:4]
+    assert [r["hand_stress"] for r in folger] == ["uSuSuuuSuS", "uSSSuuuSuS", "uSSSuuuSSS", "uSuSuSuSSS"]
+    text.append("\n## Published human scansion check\n\n"
+                "I checked the first quatrain of 2 against the editors’ foot-by-foot analysis in "
+                "[Folger, Reading Shakespeare’s Language](https://www.folger.edu/explore/shakespeares-works/shakespeares-sonnets/reading-shakespeares-language-sonnets/). "
+                "These four lines overlap the development sample. The source is independent of the model, "
+                "but the selection is neither blind nor a new review. On 2.3 the editors group the three "
+                "unstressed syllables between the two runs of three stresses.\n\n"
+                "| Line | Folger | Selected |\n|---|---|---|\n")
+    for row in folger:
+        text.append(f"| 2.{row['line']} | {row['hand_stress']} | {row['selected_stress']} |\n")
+    for key in ['candidate_syllables', 'selected_stress', 'meter_family']:
+        text.append(f"\n{key} agreement {sum(r['agreement'][key] for r in folger)}/4.\n")
     text.extend([
         "\n## What the discrepancies establish\n\n",
         "The hand reading expands `temperate` (18.2) and `fixed` (116.5), contracts `every`/`wandering` (116.7), ",
@@ -196,7 +210,7 @@ def report(fixture, result):
         "The noun/verb ambiguity of `record` (55.8), the historical stress of `antique` (19.10), and the prosodic reading of `contents` (55.3) ",
         "are now treated by documented lexical/context rules rather than the unqualified first dictionary reading. ",
         "The interior inversion on `ever` in 19.14 now has the named third/fourth-foot license; Kiparsky directly discusses this example. ",
-        "The generic license still lacks phrase/proclitic annotation and checks only positional feasibility, as detailed in [SPEC.md](SPEC.md).\n\n",
+        "The license now requires a non-proclitic phrase onset, as detailed in [SPEC.md](SPEC.md).\n\n",
         "These findings support the implementation as an auditable **conditional baseline**, but do not establish that its extra failures are genuine exceptions to Shakespearean verse. ",
         "The original hand fixture remains frozen. This is now a development/regression sample because its named discrepancies informed the revisions, not a held-out estimate of generalization. ",
         "Remaining disagreements and restrictions are listed below; source evidence justifies specific annotations, not a unique performance of every line. ",
