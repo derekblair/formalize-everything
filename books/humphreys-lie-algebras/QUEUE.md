@@ -215,4 +215,4 @@ At m = 0 both bases are the same singleton. The second lattice is invariant, con
 - **Chapter IV (§§14–16, pp. 73–88):** Merged in PR #168. **40 done, 0 held, 0 open** (19 headed results and 21 exercises). Exercise 15.1 closed by coordinator ruling 2026-12-14 with guard `¬ (ringChar F = 2 ∧ n = 2)`, counterexample and characteristic-zero specialization. The separate §16.5 semidirect product claim is proved in `ConjugacyTheorems16.lean`.
 - **Chapter V — Existence Theorem (§§17–19, pp. 89–106)** has 33 done, 0 held, 0 open (17 headed results and 16 exercises). Exercise 19.6 closed by coordinator ruling 2026-12-14.
 - **Chapter VI — Representation Theory (§§20–24, pp. 107–144)** has 91 done, 0 held, 0 open (38 headed results and 53 exercises).
-- **Chapter VII — Chevalley Algebras and Groups (§§25–27, pp. 145–164)** has 25 / 1 / 17 / 43 (done / held / open / total). See the source inventory in `PROGRESS.md` for #69.
+- **Chapter VII — Chevalley Algebras and Groups (§§25–27, pp. 145–164)** has 26 / 1 / 16 / 43 (done / held / open / total). See the source inventory in `PROGRESS.md` for #69.

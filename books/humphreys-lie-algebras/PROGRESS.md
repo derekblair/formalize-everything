@@ -17,7 +17,7 @@
 | Ch. IV — Isomorphism and Conjugacy Theorems (pp. 73–88) | §§14–16 | 19 / 0 / 0 / 19 | 21 / 0 / 0 / 21 | 40 / 0 / 0 / 40 | `Humphreys/Ch4/` (see declarations by section below) | Merged in PR #168. Exercise 15.1 closed by coordinator ruling 2026-12-14 with guard `¬ (ringChar F = 2 ∧ n = 2)`. |
 | Ch. V — Existence Theorem (pp. 89–106) | §§17–19 | 17 / 0 / 0 / 17 | 16 / 0 / 0 / 16 | 33 / 0 / 0 / 33 | `Humphreys/Ch5/` | Merged in PR #170. Exercise 19.6 closed by coordinator ruling 2026-12-14. |
 | Ch. VI — Representation Theory (pp. 107–144) | §§20–24 | 38 / 0 / 0 / 38 | 53 / 0 / 0 / 53 | 91 / 0 / 0 / 91 | `Humphreys/Ch6/` | Merged in PR #171. Exercise 24.2 closed by coordinator ruling 2026-12-14. |
-| Ch. VII — Chevalley Algebras and Groups (pp. 145–164) | §§25–27 | 19 / 0 / 0 / 19 | 6 / 1 / 17 / 24 | 25 / 1 / 17 / 43 | `Humphreys/Ch7/` | In progress. |
+| Ch. VII — Chevalley Algebras and Groups (pp. 145–164) | §§25–27 | 19 / 0 / 0 / 19 | 7 / 1 / 16 / 24 | 26 / 1 / 16 / 43 | `Humphreys/Ch7/` | In progress. |
 
 ## Chapter I — Basic Concepts (§§1–3, pp. 1–14)
 
@@ -815,7 +815,7 @@ The contents on pp. xi–xii give §25 Chevalley basis of L (25.1–5), §26 Kos
 | `Lemma 27.2` | §27, p. 159 | `ad_dividedPower_apply_uea` | `done` | Adjoint divided power expansion |
 | `Proposition 27.2` | §27, p. 160 | `isAdmissibleLattice_stabilizerLattice_and_decomposition` `stabilizerLattice_eq_of_moduleWeightLattice_eq` | `done` | Faithful stabilizer decomposition and independence |
 | `Proposition 27.3` | §27, p. 162 | `minAdmissibleLattice_le_and_le_maxAdmissibleLattice` | `done` | Normalized lattice bounds |
-| `Ex. 27.1` | §27, p. 163 | — | `open` | Weight intersections |
+| `Ex. 27.1` | §27, p. 163 | `full_intersection` `weight_lattice` | `done` | Weight intersections |
 | `Ex. 27.2` | §27, p. 163 | — | `open` | Realize bracket-closed overlattices |
 | `Ex. 27.3` | §27, p. 163 | — | `open` | Tensor lattice and alternative stabilizer proof |
 | `Ex. 27.4` | §27, p. 163 | — | `open` | Parity of the stabilizer |
