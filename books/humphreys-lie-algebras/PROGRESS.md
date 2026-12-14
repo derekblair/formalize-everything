@@ -503,7 +503,7 @@ In §16.5, `HumphreysCh4.gradingAut_coroot_mem_elementaryAutGroup` and `Humphrey
 
 ## Chapter V — Existence Theorem (§§17–19, pp. 89–106)
 
-The contents (pp. x–xi) give §17 Universal enveloping algebras (§§17.1–5), §18 Generators and relations (§§18.1–4) and §19 The simple algebras (§§19.1–3). Chapter VI starts at §20 on p. 107. As in Chapter IV, a headed result counts once across all parts. The 17 headed results and 16 exercises give **32 done, 1 held, 0 open** out of 33 blocks. Section 17 allows arbitrary fields and dimension. Sections 18–19 assume algebraically closed fields of characteristic zero, with infinite dimension allowed in §18.
+The contents (pp. x–xi) give §17 Universal enveloping algebras (§§17.1–5), §18 Generators and relations (§§18.1–4) and §19 The simple algebras (§§19.1–3). Chapter VI starts at §20 on p. 107. As in Chapter IV, a headed result counts once across all parts. The 17 headed results and 16 exercises give **33 done, 0 held, 0 open** out of 33 blocks. Section 17 allows arbitrary fields and dimension. Sections 18–19 assume algebraically closed fields of characteristic zero, with infinite dimension allowed in §18.
 
 | Node | Source | Declarations | Status | Statement and fidelity |
 |---|---|---|---|---|
@@ -539,7 +539,107 @@ The contents (pp. x–xi) give §17 Universal enveloping algebras (§§17.1–5)
 | `Ex. 19.3` | §19, p. 106 | `HumphreysCh5.exercise_19_3`, `printed_coordinates` | `done` | Commutator space, printed basis, trace, complement and restriction of derivations. |
 | `Ex. 19.4` | §19, p. 106 | `HumphreysCh5.exercise_19_4` | `done` | The displayed sl₃ action is by Cayley derivations. `cayley_mul` verifies the conversion to TauCeti coordinates by negating the upper vector. |
 | `Ex. 19.5` | §19, p. 106 | `HumphreysCh5.exercise_19_5` | `done` | Cayley alternative laws and inner derivation identity in any alternative algebra. |
-| `Ex. 19.6` | §19, p. 106 | `HumphreysCh5.exercise_19_6_counterexample`, `frame_bijective`, `exercise_19_6_repaired`, `cayley_structure`, `cayley_type` | `held` | The printed basis fails for g₁. The repaired block action uses a rescaled first vector and three sign changes. See QUEUE.md. |
+| `Ex. 19.6` | §19, p. 106 | `HumphreysCh5.exercise_19_6_counterexample`, `frame_bijective`, `exercise_19_6_repaired`, `cayley_structure`, `cayley_type` | `done` | Hold closed by coordinator ruling 2026-12-14. The printed basis fails for g₁. The repaired block action uses a rescaled first vector and three sign changes. See QUEUE.md. |
+
+## Chapter VI — Representation Theory (§§20–24, pp. 107–144)
+
+The contents on p. xi list §20 Weights and maximal vectors, §21 Finite dimensional modules, §22 Multiplicity formula, §23 Characters and §24 Formulas of Weyl, Kostant, and Steinberg. Chapter VII starts on p. 145. The §23 appendix has two headed results. The §24 appendix (pp. 143–144) outlines an alternative Casimir proof without additional headed results. The chapter assumes a semisimple Lie algebra over an algebraically closed field of characteristic zero. Infinite-dimensional modules are allowed unless restricted.
+
+**38 headed results and 53 exercises. 0 done, 0 held, 91 open.**
+
+| Node | Source | Declarations | Status | Statement and fidelity |
+|---|---|---|---|---|
+| `Lemma 20.1` | §20, p. 107 | — | `open` | Root shifts, internal direct sum, stability and finite-dimensional exhaustion. |
+| `Theorem 20.2` | §20, p. 108 | — | `open` | Standard cyclic modules (a–f), PBW spanning through nonzero quotients. |
+| `Corollary 20.2` | §20, p. 109 | — | `open` | Uniqueness of a maximal vector up to scalar in a simple module. |
+| `Theorem 20.3A` | §20, p. 109 | — | `open` | Uniqueness of the simple module of given highest weight. |
+| `Theorem 20.3B` | §20, p. 110 | — | `open` | Existence for every highest weight. |
+| `Ex. 20.1` | §20, p. 110 | — | `open` | Directness of the weight sum. |
+| `Ex. 20.2` | §20, pp. 110–111 | — | `open` | Simple modules, local finiteness and a weightless sl₂ quotient. |
+| `Ex. 20.3` | §20, p. 111 | — | `open` | Natural modules of types A–D. |
+| `Ex. 20.4` | §20, p. 111 | — | `open` | Compare sl₂ Verma constructions and classify finite quotients. |
+| `Ex. 20.5` | §20, p. 111 | — | `open` | PBW basis of a Verma weight space and partition count. |
+| `Ex. 20.6` | §20, p. 111 | — | `open` | Simple generators for I(λ). |
+| `Ex. 20.7` | §20, p. 111 | — | `open` | PBW intersection with U(N⁻) without induction of modules. |
+| `Ex. 20.8` | §20, p. 111 | — | `open` | Finiteness of isomorphism classes in bounded dimension. |
+| `Ex. 20.9` | §20, p. 111 | — | `open` | Positive monomial test for Y(λ). |
+| `Ex. 20.10` | §20, p. 111 | — | `open` | Injectivity of Verma maps from maximal vectors. |
+| `Ex. 20.11` | §20, pp. 111–112 | — | `open` | Verma filtration of Z(λ) ⊗ V. |
+| `Theorem 21.1` | §21, p. 112 | — | `open` | Necessity of dominant integrality. |
+| `Theorem 21.2` | §21, p. 113 | — | `open` | Finite dimension and Weyl invariance of weights and multiplicities. |
+| `Corollary 21.2` | §21, p. 113 | — | `open` | Classification by dominant integral weights. |
+| `Lemma 21.2` | §21, p. 113 | — | `open` | Three commutator identities in U(L). |
+| `Proposition 21.3` | §21, p. 114 | — | `open` | Saturation and orbit criterion. |
+| `Theorem 21.4` | §21, p. 115 | — | `open` | Generators for J(λ). |
+| `Lemma 21.4` | §21, p. 116 | — | `open` | Associative algebra commutator expansion. |
+| `Ex. 21.1` | §21, p. 116 | — | `open` | Simple transitivity via representations. |
+| `Ex. 21.2` | §21, p. 116 | — | `open` | B₂ weight diagram. |
+| `Ex. 21.3` | §21, p. 116 | — | `open` | Zero weight criterion. |
+| `Ex. 21.4` | §21, p. 116 | — | `open` | Simple singular vectors in Z(λ). |
+| `Ex. 21.5` | §21, p. 116 | — | `open` | Intermediate lattices from faithful representations. |
+| `Ex. 21.6` | §21, p. 116 | — | `open` | Dual highest weight. |
+| `Ex. 21.7` | §21, p. 117 | — | `open` | Tensor product weights, multiplicities and top summand. |
+| `Ex. 21.8` | §21, p. 117 | — | `open` | Construction from fundamental modules. |
+| `Ex. 21.9` | §21, p. 117 | — | `open` | Prove Lemma 21.4 and deduce Lemma 21.2. |
+| `Ex. 21.10` | §21, p. 117 | — | `open` | Type A coordinates, reflections and fundamental weights. |
+| `Ex. 21.11` | §21, p. 117 | — | `open` | Fundamental modules via alternating tensors. |
+| `Lemma 22.1` | §22, p. 118 | — | `open` | Proportionality of invariant forms on a simple Lie algebra. |
+| `Theorem 22.3` | §22, p. 122 | — | `open` | Freudenthal recursion. |
+| `Proposition 22.5A` | §22, p. 125 | — | `open` | Irreducible characters form an integral basis of invariants. |
+| `Proposition 22.5B` | §22, p. 125 | — | `open` | Tensor product character. |
+| `Ex. 22.1` | §22, p. 125 | — | `open` | Multiplicity one on a simple string from the top. |
+| `Ex. 22.2` | §22, p. 125 | — | `open` | Centrality and basis independence of the Casimir. |
+| `Ex. 22.3` | §22, p. 125 | — | `open` | Weyl orbits in Example 1. |
+| `Ex. 22.4` | §22, p. 125 | — | `open` | Figure 1 multiplicities. |
+| `Ex. 22.5` | §22, p. 126 | — | `open` | A₂ diagram for (2,2). |
+| `Ex. 22.6` | §22, p. 126 | — | `open` | G₂ multiplicities and dimension 286. |
+| `Ex. 22.7` | §22, p. 126 | — | `open` | Clebsch–Gordan via characters. |
+| `Ex. 22.8` | §22, p. 126 | — | `open` | Uniqueness in Proposition 22.5A. |
+| `Theorem 23.1` | §23, p. 127 | — | `open` | Chevalley restriction surjectivity. |
+| `Lemma 23.2` | §23, p. 128 | — | `open` | Center equals G-invariants. |
+| `Proposition 23.2` | §23, p. 129 | — | `open` | Simple singular vector and weight. |
+| `Corollary 23.2` | §23, p. 129 | — | `open` | Central character under a shifted reflection. |
+| `Corollary′ 23.2` | §23, p. 130 | — | `open` | Linked integral weights have the same central character. |
+| `Theorem 23.3` | §23, p. 130 | — | `open` | Harish-Chandra linkage from equal central characters. |
+| `Lemma 23.3` | §23, p. 131 | — | `open` | Separation of distinct Weyl orbits. |
+| `Appendix Lemma 23` | §23, p. 133 | — | `open` | Irreducibility of affine space. |
+| `Appendix Corollary 23` | §23, p. 133 | — | `open` | Density of nonempty open sets. |
+| `Ex. 23.1` | §23, p. 134 | — | `open` | Rank-one trace polynomial. |
+| `Ex. 23.2` | §23, p. 134 | — | `open` | Rank-two invariants and lifts. |
+| `Ex. 23.3` | §23, p. 134 | — | `open` | Singular vector under one integral pairing. |
+| `Ex. 23.4` | §23, p. 134 | — | `open` | Casimir scalar via projection. |
+| `Ex. 23.5` | §23, p. 134 | — | `open` | Span by powers of linear forms. |
+| `Ex. 23.6` | §23, p. 134 | — | `open` | Linked weights of a dominant weight in Z(λ). |
+| `Ex. 23.7` | §23, p. 134 | — | `open` | Commutators complementary to center. |
+| `Ex. 23.8` | §23, p. 134 | — | `open` | Zariski density of the lattice and extension of linkage. |
+| `Ex. 23.9` | §23, p. 134 | — | `open` | Realization of every central character. |
+| `Ex. 23.10` | §23, p. 134 | — | `open` | Base independence of the Harish-Chandra map. |
+| `Lemma 24.1A` | §24, p. 136 | — | `open` | Partition function product, geometric inverse and denominator factorization. |
+| `Lemma 24.1B` | §24, p. 136 | — | `open` | Alternation of the Weyl function. |
+| `Lemma 24.1C` | §24, p. 136 | — | `open` | Shifted convolution inverse. |
+| `Lemma 24.1D` | §24, p. 136 | — | `open` | Verma character as translated partition function. |
+| `Lemma 24.1E` | §24, p. 136 | — | `open` | Denominator times Verma character. |
+| `Lemma 24.2` | §24, p. 137 | — | `open` | Maximal vector in a nonzero object of Mλ. |
+| `Proposition 24.2` | §24, p. 137 | — | `open` | Verma composition series, linkage and top multiplicity. |
+| `Corollary 24.2` | §24, p. 138 | — | `open` | Integral triangular expansion in Verma characters. |
+| `Theorem 24.2` | §24, p. 138 | — | `open` | Kostant multiplicity formula. |
+| `Lemma 24.3` | §24, p. 138 | — | `open` | Weyl denominator identity. |
+| `Theorem 24.3` | §24, p. 139 | — | `open` | Weyl character formula. |
+| `Corollary 24.3` | §24, p. 139 | — | `open` | Weyl dimension formula. |
+| `Theorem 24.4` | §24, p. 141 | — | `open` | Steinberg tensor multiplicity formula. |
+| `Ex. 24.1` | §24, p. 141 | — | `open` | Direct rank-one character formula. |
+| `Ex. 24.2` | §24, p. 141 | — | `open` | Smallest faithful simple module. |
+| `Ex. 24.3` | §24, p. 141 | — | `open` | Kostant and Weyl checks for Example 1. |
+| `Ex. 24.4` | §24, p. 141 | — | `open` | Rank-one Steinberg and Clebsch–Gordan. |
+| `Ex. 24.5` | §24, p. 141 | — | `open` | G₂ fundamental tensor product. |
+| `Ex. 24.6` | §24, p. 141 | — | `open` | A₂ natural times dual. |
+| `Ex. 24.7` | §24, p. 141 | — | `open` | Rank-two degrees, type C and coroot coefficients. |
+| `Ex. 24.8` | §24, p. 142 | — | `open` | Cancellation for singular weights. |
+| `Ex. 24.9` | §24, p. 142 | — | `open` | Racah–Speiser decomposition. |
+| `Ex. 24.10` | §24, p. 142 | — | `open` | Recompute Exercises 5 and 6. |
+| `Ex. 24.11` | §24, p. 142 | — | `open` | A₂ product (1,1) by (1,2). |
+| `Ex. 24.12` | §24, p. 142 | — | `open` | Tensor support, stable multiplicities and A₂ example. |
+| `Ex. 24.13` | §24, p. 142 | — | `open` | Stabilization near nδ. |
 
 ## Formalized Pin Milestones
 
