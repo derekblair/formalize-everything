@@ -545,7 +545,7 @@ The contents (pp. x–xi) give §17 Universal enveloping algebras (§§17.1–5)
 
 The contents on p. xi list §20 Weights and maximal vectors, §21 Finite dimensional modules, §22 Multiplicity formula, §23 Characters and §24 Formulas of Weyl, Kostant, and Steinberg. Chapter VII starts on p. 145. The §23 appendix has two headed results. The §24 appendix (pp. 143–144) outlines an alternative Casimir proof without additional headed results. The chapter assumes a semisimple Lie algebra over an algebraically closed field of characteristic zero. Infinite-dimensional modules are allowed unless restricted.
 
-**38 headed results and 53 exercises. 86 done, 1 held, 4 open.**
+**38 headed results and 53 exercises. 85 done, 1 held, 5 open.**
 
 Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(−δ). The partition function P(ν) equals Humphreys’s p(−ν). Infinite character identities are stated coefficientwise.
 
@@ -557,7 +557,7 @@ Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(�
 | `Theorem 20.3A` | §20, p. 109 | `theorem_20_3A` | `done` | Uniqueness of the simple module of given highest weight. |
 | `Theorem 20.3B` | §20, p. 110 | `theorem_20_3B` | `done` | Existence for every highest weight. |
 | `Ex. 20.1` | §20, p. 110 | `exercise_20_1` | `done` | Directness of the weight sum. |
-| `Ex. 20.2` | §20, pp. 110–111 | `exercise_20_2a` `exercise_20_2b` | `done` | Simple modules, local finiteness and a weightless sl₂ quotient. |
+| `Ex. 20.2` | §20, pp. 110–111 | — | `open` | Simple modules, local finiteness and a weightless sl₂ quotient. |
 | `Ex. 20.3` | §20, p. 111 | — | `open` | Natural modules of types A–D. |
 | `Ex. 20.4` | §20, p. 111 | `exercise_20_4` `exercise_20_4_finite` | `done` | Compare sl₂ Verma constructions and classify finite quotients. The PBW lowering string gives an explicit inverse to the universal map onto the module of Exercise 7.7. |
 | `Ex. 20.5` | §20, p. 111 | `exercise_20_5` `exercise_20_5_basis` `exercise_20_5_span` | `done` | PBW basis of a Verma weight space and partition count. |
