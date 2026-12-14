@@ -91,12 +91,12 @@ Each numbered row is one obligation. D denotes a definition, R a remark or proof
 | 1.08 | O | Independence of extension and image in the target tangent plane. |
 | 1.09 | M | Identity differential is identity. MFDeriv/SpecificFunctions 151. |
 | 1.10 | M | Chain rule at a point. MFDeriv/Basic 1247. |
-| 1.11 | O | Diffeomorphisms induce tangent isomorphisms, hence preserve dimension. |
+| 1.11 | M | Diffeomorphisms induce tangent isomorphisms, hence preserve dimension. LocalDiffeomorph 453, Diffeomorph.mfderivToContinuousLinearEquiv. |
 | 1.12 | T | Inverse function theorem, invertible differential between equal dimensions gives local diffeomorphism. RegularValue/Covering 55 and RegularValue 266. |
 | 1.13 | T | D Regular point has onto derivative, critical otherwise. RegularValue 131. |
 | 1.14 | T | D Regular value has only regular preimages, including empty fibre, versus critical value. RegularValue 134–161. |
 | 1.15 | T | Equal dimensions imply discrete regular fibre, finite for compact source. RegularValue/Fibre 60,73. |
-| 1.16 | T | For compact source, nearby fibres at a regular value consist of the same finite number of sheets. RegularValue/Open 68 and Covering 91, local trivialization. |
+| 1.16 | T | For compact source, nearby fibres at a regular value consist of the same finite number of sheets. RegularValue/Open 68 and Covering 78,91, covering including empty fibres and smooth trivialization at attained values. |
 | 1.17 | O | R Nonconstant polynomial extends smoothly over infinity on the Gauss sphere, with finitely many critical values. |
 | 1.18 | M | Fundamental theorem of algebra, positive degree complex polynomial has a root. Mathlib/Analysis/Complex/Polynomial/Basic 41, Complex.exists_root. Milnor's sphere argument remains separate. |
 
@@ -106,7 +106,7 @@ Each numbered row is one obligation. D denotes a definition, R a remark or proof
 |---|---|---|
 | 2.01 | O | D Measure zero by countable box covers of arbitrarily small total volume. |
 | 2.02 | A | Sard, critical image null for smooth maps on open Euclidean domains. Sard 1426. |
-| 2.03 | T | Brown corollary, regular values dense for manifold maps. Sard/Basic 237, ContMDiff.dense_isRegularValue. |
+| 2.03 | T | Brown corollary, regular values dense for manifold maps. Sard/Basic 237, ContMDiff.dense_isRegularValue. For a source with boundary see Sard/HalfSpace, ContMDiff.dense_isRegularValue_halfSpace. |
 | 2.04 | T | Lemma 1, m ≥ n and regular y imply embedded fibre of dimension m−n. RegularValue/ManifoldLevel 257, exists_regularFiber_smoothEmbedding. |
 | 2.05 | T | Lemma 2, tangent of this fibre equals derivative kernel. Same theorem, last conjunct. |
 | 2.06 | O | R Orthogonal complement in the source tangent maps isomorphically to the target tangent. |
@@ -134,3 +134,147 @@ For f on an open subset of ℝᵈ with values in ℝᵖ, p positive, write C for
 | 3.05 | A | R Assemble the strata by dimension induction. Sard 1308, sard_euclidean_aux. |
 | 3.06 | T | R Finite regularity suffices, r ≥ max(1,d−p+1). Sard/Basic 228, ContMDiff.isNullSet_image_criticalPoints. |
 | 3.07 | O | R Whitney obstruction to lowering regularity, C¹ real function on the plane with non-null critical image. A positive Sard theorem is insufficient. |
+
+### §4 · Degree modulo two · pp. 20–25 · uses §§1–3 and Appendix
+
+For the degree, M is closed, N connected without boundary, of the same dimension. For the Homotopy Lemma connectivity of N is unnecessary.
+
+| ID | Match | Obligation and evidence |
+|---|---|---|
+| 4.01 | O | D Smooth homotopy is a smooth cylinder map with prescribed ends. T Degree/Global 276 uses the data explicitly. |
+| 4.02 | O | D Smooth isotopy between diffeomorphisms requires diffeomorphic slices at every time. T SmoothIsotopy/Basic 57 only asks for embeddings. |
+| 4.03 | O | Both relations are equivalences, with smooth concatenation by flattening the parameter near the join. |
+| 4.04 | O | Homotopy Lemma, common regular fibres of smoothly homotopic maps have equal parity. T Degree/ModTwo 88 offers a homological route with extra inputs. |
+| 4.05 | O | R When y also regular for the homotopy, its compact 1-fibre pairs endpoints. Otherwise perturb y using 1.16. |
+| 4.06 | O | Homogeneity Lemma, a diffeomorphism isotopic to identity moves any interior point of a connected manifold to any other. T Homogeneity 135 covers the boundaryless case. |
+| 4.07 | O | Theorem, all regular fibres have equal parity. T Degree/ModTwo 109 requires supplied fundamental classes and compactness restrictions. |
+| 4.08 | O | D Mod-two degree as this common residue, with existence of a regular value. |
+| 4.09 | O | Mod-two degree is smooth-homotopy invariant. Homological comparison for noncompact targets remains to be supplied. |
+| 4.10 | O | R Identity on a connected closed positive-dimensional manifold has parity one, constants zero, hence no contraction. |
+
+### §5 · Oriented manifolds and Brouwer degree · pp. 26–31 · uses §§1–4
+
+Use §4 degree hypotheses with orientations on both manifolds. For the boundary argument X is compact oriented, M = ∂X with induced orientation.
+
+| ID | Match | Obligation and evidence |
+|---|---|---|
+| 5.01 | T | D Orientation as a consistent choice of tangent orientations. Orientation/Basic 41, Orientation. |
+| 5.02 | O | D Zero-dimensional orientation as a sign at each point, including the negative choice. Check the empty-basis convention separately. |
+| 5.03 | T | D Boundary orientation, outward normal first. Boundary/InducedOrientation, boundaryOrientation and boundaryOrientation_spec. |
+| 5.04 | O | D Product orientation by concatenating positive bases in factor order. |
+| 5.05 | T | D Local sign at a regular preimage and signed sum deg(f,y). Degree/Basic 112–129. |
+| 5.06 | T | Signed sum reduces to counting modulo two. Degree/Basic 336, degreeAtRegularValue_modEq_ncard. |
+| 5.07 | T | Local constancy near a regular value. Degree/LocallyConstant 71, eventually_isRegularValue_and_degreeAtRegularValue_eq. |
+| 5.08 | O | R Orient a regular 1-fibre of X → N by putting its tangent first, followed by lifts of a positive target basis. Relate endpoints to the local signs. |
+| 5.09 | T | Signed boundary count of a compact oriented 1-manifold vanishes. Boundary/SignedCount 82. |
+| 5.10 | T | Lemma 1, smooth extension over X forces signed count zero at each regular value of the boundary map. Degree/Cobordism 108. |
+| 5.11 | T | Lemma 2, smoothly homotopic maps give equal counts at any common regular value. Degree/Global 173,276 together. |
+| 5.12 | T | Theorem A, independence of regular value. Degree/Global 156. |
+| 5.13 | T | D Brouwer degree as the resulting integer. Degree/Basic 362 and Global 173. |
+| 5.14 | T | Theorem B, smooth homotopy invariance. Degree/Global 276. |
+| 5.15 | T | Identity has degree one and constant maps have degree zero in positive dimension. Degree/Basic 394,404. |
+| 5.16 | T | Circle powers have degree k, including negative powers. Degree/Circle 265, degree_zpow_id_circle. |
+| 5.17 | T | Antipodal degree on Sⁿ, n ≥ 1, is (−1)ⁿ⁺¹. Orientation/Sphere 398,408, degree_neg_sphere. |
+| 5.18 | T | Identity and antipodal map on even spheres are not homotopic. Degree/HairyBall 100, not_homotopic_id_neg_sphere. |
+| 5.19 | T | Nowhere-zero continuous tangent field exists on Sⁿ iff n odd. Degree/HairyBall 158, exists_continuousOn_inner_eq_zero_and_ne_zero_iff_odd. A HairyBall gives the even obstruction. The odd witness in T is linear, hence smooth. |
+
+The announcement of Hopf's converse has no separate row. Count it only at 7.16. In 5.17 the ambient dimension is n+1. The circle check gives +1. Do not apply a connected-target degree formula to S⁰.
+
+### §6 · Vector fields and the Euler number · pp. 32–41 · uses §§1–5 and the tube of P11–12
+
+| ID | Match | Obligation and evidence |
+|---|---|---|
+| 6.01 | O | D Smooth tangent field v(x) ∈ TₓM and isolated zero z. Compare T VectorField/PoincareHopf 81 for a section formulation. |
+| 6.02 | O | D Local index in Euclidean coordinates as degree of v/‖v‖ on a small positively oriented sphere around z. Include the signed endpoint interpretation in dimension one. |
+| 6.03 | O | R Independence of sufficiently small radius by annular homotopy. |
+| 6.04 | O | R Plane power and conjugate-power examples give k and −k for positive k. T Degree/Circle gives the power calculation only. |
+| 6.05 | O | Lemma 1, fields corresponding by a diffeomorphism of open sets have identical indices at corresponding isolated zeros, including orientation reversal. |
+| 6.06 | O | Lemma 2, every orientation-preserving diffeomorphism of ℝᵐ is smoothly isotopic to identity. T SmoothIsotopy/Euclidean 61, exists_smoothIsotopy_of_det_pos, gives embedding slices with a common centre, without asserting surjectivity. |
+| 6.07 | O | D Index on an arbitrary manifold via a local parametrization and inverse differential. |
+| 6.08 | O | D Outward field along the boundary and Gauss map by the outward unit normal of a compact smooth domain. |
+| 6.09 | O | Lemma 3 (Hopf), for such a domain in ℝᵐ an outward field with isolated zeros has index sum equal to boundary Gauss degree. |
+| 6.10 | O | D Nondegenerate zero, derivative at zero invertible on tangent space. Intrinsic derivative agrees with the ambient restriction. |
+| 6.11 | O | Lemma 4, at such a zero the sphere index is the determinant sign. Using a sign as the definition leaves this comparison unpaid. |
+| 6.12 | O | Theorem 1, closed embedded M ⊂ ℝᵏ, nondegenerate zeros, index sum equals Gauss degree on boundary of a sufficiently small tube in ℝᵏ. |
+| 6.13 | O | R Extend v to tube by adding normal displacement to v at nearest point. Zeros and signs agree, boundary field points out. |
+| 6.14 | O | D Euler number as alternating cell count, compare alternating Betti sum. |
+| 6.15 | O | Poincaré–Hopf, compact M, isolated zeros and outward on boundary, index sum equals Euler number. T VectorField/PoincareHopf 81 covers closed nondegenerate sign sums. |
+| 6.16 | T | Step 1 ingredient, sign sum for a Morse gradient on a closed manifold equals Euler characteristic. Morse/PoincareHopf, IsMorse.finsum_sign_det_vectorFieldChartDerivative_mgradient. |
+| 6.17 | O | Step 2, replace degenerate zeros locally by nondegenerate ones conserving total index. |
+| 6.18 | O | Step 3, extend over a thickening in the boundary case without adding zeros, preserving Euler number. |
+| 6.19 | O | R Hopf converse for connected closed M of vanishing index sum, a nowhere-zero field exists. |
+
+### §7 · Framed cobordism and Pontryagin construction · pp. 42–51 · uses §§1–5 and tubular geometry
+
+Unless stated otherwise M is closed of dimension m. N is closed embedded of codimension p. Use a regular value y of f into Sᵖ and a positive ordered basis b at y. The normal space here lies inside TM.
+
+| ID | Match | Obligation and evidence |
+|---|---|---|
+| 7.01 | O | D Embedded cobordism in M × [0,1], compact with prescribed products near the ends and no other boundary. |
+| 7.02 | O | D Framing as a smooth ordered basis of each normal complement. T PontryaginThom/NormalFraming uses a quotient bundle. |
+| 7.03 | O | D Framed cobordism with product frames on both end collars. |
+| 7.04 | O | R Reflexivity, reversal and gluing make this an equivalence relation. |
+| 7.05 | O | D Pontryagin manifold, fibre with frame obtained by inverting df on its normal space on b. |
+| 7.06 | O | Lemma 1, changing b through positive bases preserves framed class. |
+| 7.07 | O | Lemma 2, sufficiently near a regular value, nearby fibres are framed cobordant. |
+| 7.08 | O | Lemma 3, common regular fibres of smoothly homotopic maps are framed cobordant, even when the homotopy has critical points over y. |
+| 7.09 | O | Theorem A, class independent of regular value and positive basis. |
+| 7.10 | O | Product Neighborhood Theorem, N × ℝᵖ gives an open tube fixed on N with prescribed normal derivatives. T NormalFraming 419 controls the normal quotient. Verify actual vectors before credit. |
+| 7.11 | T | R Continuous collapse, tubular coordinates sent to their fibre coordinate in the one-point compactification, exterior to infinity. PontryaginThom/Basic, continuous_pontryaginThomCollapse. |
+| 7.12 | O | Theorem C, every compact framed N occurs exactly as a Pontryagin manifold of a smooth sphere map, including the frame. |
+| 7.13 | O | Lemma 4, equal framed fibres over y with the same b imply smooth homotopy. |
+| 7.14 | O | Theorem B, smooth homotopy iff framed cobordism of the Pontryagin manifolds. Requires a relative construction on the cylinder. |
+| 7.15 | O | R For M with boundary, maps and homotopies fixed at a basepoint on ∂M correspond to framed classes in its interior. |
+| 7.16 | O | Theorem of Hopf, connected oriented closed Mᵐ, m positive, maps to Sᵐ are smoothly homotopic iff degrees agree. T Degree/Circle 537, homotopic_circle_iff_continuousDegree_eq, handles continuous circle self-maps. |
+| 7.17 | O | R In the oriented case pair off opposite signs by disjoint framed arcs in the cylinder and move equal signs. |
+| 7.18 | O | Theorem, connected nonorientable closed Mᵐ, homotopy classes into Sᵐ distinguished exactly by degree mod two. |
+| 7.19 | O | R Orientation-reversing transport lets one cancel a pair without a global sign. |
+
+### §8 · Exercises · pp. 52–54 · all are theorem obligations
+
+Use the degree hypotheses of §§4–5 where applicable. Subletters outside printed P14 are editorial splits. The independent constructions in P8–12 should move earlier in execution.
+
+| ID | Match | Obligation and evidence |
+|---|---|---|
+| 8.01 | T | P1 Degree multiplies under composition. Degree/Global 254, degree_comp for proper smooth maps. |
+| 8.02 | O | P2 Degree-n complex polynomial induces smooth sphere map of degree n, including the chart at infinity. |
+| 8.03 | O | P3 Pointwise distance strictly below two between sphere maps implies homotopy, smooth if both smooth. |
+| 8.04a | O | P4 Uniform smooth approximation of continuous sphere maps on compact X. T SmoothApprox/Basic 309 gives a homotopic representative, which alone gives no prescribed error. |
+| 8.04b | T | P4 Continuously homotopic smooth maps from compact X to a sphere are smoothly homotopic. SmoothApprox/Basic 345, Homotopic.exists_contMDiff_homotopy_Icc. |
+| 8.05 | O | P5 Every map Mᵐ → Sᵖ with m < p is nullhomotopic. T Sard/Basic 109 gives the null-image ingredient for differentiable maps. |
+| 8.06 | O | P6 Sphere endomap of degree different from (−1)ⁿ⁺¹ has a fixed point. |
+| 8.07 | O | P7 Odd-degree sphere endomap takes some antipodal pair to an antipodal pair. |
+| 8.08 | O | P8 Tangent plane of an embedded product is the product of tangent planes. |
+| 8.09 | O | P9 Smooth graph is a manifold with tangent graph of df. |
+| 8.10a | O | P10 Embedded total tangent space is smooth and df induces a smooth bundle map. |
+| 8.10b | M | P10 Tangent map preserves identities and composition. MFDeriv/SpecificFunctions 160, tangentMap_id, and MFDeriv/Basic 1292, tangentMap_comp. |
+| 8.11a | O | P11 Orthogonal normal bundle is a smooth embedded manifold. |
+| 8.11b | O | P11 For compact boundaryless M, normal addition on the open ε-disc bundle is diffeomorphic onto the metric ε-neighborhood for small ε. |
+| 8.12a | O | P12 Footpoint strictly closer than every other point of M. A TubularNeighborhood 595 only gives a retraction. |
+| 8.12b | O | P12 Replace sphere in P4 by manifold using this retraction. T SmoothApprox/Basic 345 covers the homotopy part for boundaryless targets. |
+| 8.13a | O | P13 D For disjoint closed oriented Mᵐ,Nⁿ in ℝᵐ⁺ⁿ⁺¹, linking is the degree of normalized x−y on M × N. |
+| 8.13b | O | P13 Swapping factors multiplies linking by (−1)^((m+1)(n+1)). |
+| 8.13c | O | P13 Vanishes when M bounds an oriented compact manifold disjoint from N. |
+| 8.13d | O | P13 Define linking in Sᵐ⁺ⁿ⁺¹ independently of projection choices. |
+| 8.14a | O | P14 For f from S²ᵖ⁻¹ to Sᵖ, link oriented fibres at distinct regular y,z. Prove local constancy in y. |
+| 8.14b | O | P14 For common regular y,z and pointwise distance between f,g below distance y,z, replacing first fibre and then second preserves the linking number. |
+| 8.14c | O | P14 Independence of the pair and of homotopy representative defines H(f). |
+| 8.15a | O | P15 H vanishes for odd p. Check the low-dimensional linking convention before including p = 1. |
+| 8.15b | O | P15 Postcomposition by g multiplies H by deg(g)². |
+| 8.15c | O | P15 Hopf projection S³ → S² given by complex coordinate ratio followed by inverse stereographic projection has H = +1. |
+| 8.16a | O | P16 D Tangent spaces spanning the ambient tangent space at every common point define transversality. Slightly deform framed N transverse to given N′. |
+| 8.16b | O | P16 Smooth intersection in dimension n+n′−m, empty when negative. |
+| 8.17a | O | P17 D Πᵖ(M) consists of codimension-p framed classes. Transverse intersection gives well-defined pairing to Πᵖ⁺ᑫ(M). |
+| 8.17b | O | P17 Disjoint union gives abelian group when 2p ≥ m+2. Compare relative cohomotopy on p. 50. |
+
+### Appendix · Classifying 1-manifolds · pp. 55–58 · uses §1 and boundary definitions
+
+| ID | Match | Obligation and evidence |
+|---|---|---|
+| A.01 | O | D Arc-length parametrization is a unit-speed diffeomorphism from a nontrivial interval onto an open part of M. |
+| A.02 | O | R Integrate speed for local existence, changes of parameter are translations or reflections on connected overlaps. |
+| A.03 | O | Lemma, two such arcs overlap in at most two components. One allows extension over the union and two force a circle. |
+| A.04 | A | Theorem, connected boundaryless case gives circle or open interval. OneDimensional 3353, using ℝ. |
+| A.05 | A | Theorem, compact connected case gives circle or closed interval. OneDimensional 5419. |
+| A.06 | O | Theorem, connected noncompact with nonempty boundary gives half-open interval. Need maximal extension with one endpoint. |
+| A.07 | O | R Compact case without connectivity is a finite disjoint union of circles and closed intervals. Parity alone at 2.12 does not give the decomposition. |
