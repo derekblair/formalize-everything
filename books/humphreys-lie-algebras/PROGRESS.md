@@ -14,7 +14,7 @@
 | Ch. I — Basic Concepts (pp. 1–14) | §§1–3 | 8 / 0 / 0 / 8 (14 / 14 lettered parts) | 34 / 0 / 0 / 34 | 42 / 0 / 0 / 42 (48 / 0 / 0 / 48 lettered items) | `Humphreys/Ch1/Definitions1.lean`, `Humphreys/Ch1/Exercises1.lean`, `Humphreys/Ch1/IdealsAndHomomorphisms2.lean`, `Humphreys/Ch1/SolvableNilpotent3.lean` | Merged in PR #165 (`65f4fcdc`); 5 fidelity holds closed by coordinator ruling 2026-12-12 |
 | Ch. II — Semisimple Lie Algebras (pp. 15–41) | §§4–8 | 33 / 0 / 0 / 33 (54 / 54 lettered parts) | 43 / 0 / 0 / 43 | 76 / 0 / 0 / 76 (97 / 0 / 0 / 97 lettered items) | `Humphreys/Ch2/LieAndCartan4.lean`, `Humphreys/Ch2/KillingForm5.lean`, `Humphreys/Ch2/CompleteReducibility6.lean`, `Humphreys/Ch2/Sl2Representations7.lean`, `Humphreys/Ch2/RootSpaceDecomposition8.lean`, `Humphreys/Ch2/Exercises8.lean` | Merged in PR #166 (`c01ddd95`); 4 fidelity holds closed by coordinator ruling 2026-12-13 |
 | Ch. III — Root Systems (pp. 42–72) | §§9–13 | 30 / 0 / 0 / 30 (34 / 34 lettered parts) | 51 / 0 / 0 / 51 | 81 / 0 / 0 / 81 (85 / 0 / 0 / 85 lettered items) | `Humphreys/Ch3/Axiomatics9.lean`, `Humphreys/Ch3/Exercises9.lean`, `Humphreys/Ch3/SimpleRootsWeyl10.lean`, `Humphreys/Ch3/Exercises10.lean`, `Humphreys/Ch3/Classification11.lean`, `Humphreys/Ch3/Classical12.lean`, `Humphreys/Ch3/Constructions12.lean`, `Humphreys/Ch3/Automorphisms12.lean`, `Humphreys/Ch3/Exercises12.lean`, `Humphreys/Ch3/Weights13.lean`, `Humphreys/Ch3/Exercises13.lean` | Merged in PR #167 (`2c0107f8`); sole fidelity hold (`Ex. 13.5`) closed by coordinator ruling 2026-12-13 |
-| Ch. IV — Isomorphism and Conjugacy Theorems (pp. 73–88) | §§14–16 | 14 / 0 / 5 / 19 | 12 / 1 / 8 / 21 | 26 / 1 / 13 / 40 | `Humphreys/Ch4/IsomorphismTheorem14.lean`, `ChevalleyInvolution14_3.lean`, `Exercises14.lean`, `CartanSubalgebras15.lean`, `BorelSubalgebras16.lean` | Draft PR #168 covers §§14–15 and Lemmas 16.3A–B. Exercise 15.1 has a counterexample and guarded repair. |
+| Ch. IV — Isomorphism and Conjugacy Theorems (pp. 73–88) | §§14–16 | 14 / 0 / 5 / 19 | 12 / 1 / 8 / 21 | 26 / 1 / 13 / 40 | `Humphreys/Ch4/IsomorphismTheorem14.lean`, `ChevalleyInvolution14_3.lean`, `Exercises14.lean`, `CartanSubalgebras15.lean`, `StrongAdNilpotence16.lean`, `BorelSubalgebras16.lean` | Draft PR #168 covers §§14–15 and Lemmas 16.3A–B. Exercise 15.1 has a counterexample and guarded repair. |
 
 ## Chapter I — Basic Concepts (§§1–3, pp. 1–14)
 
@@ -470,6 +470,8 @@
 | `Ex. 15.6` | §15, p. 81 | `HumphreysCh4.exercise_15_6` | `done` | Literal (via `Ex. 6.9`). |
 
 ### §16 Conjugacy Theorems (pp. 81–88)
+
+The image assertion about the set of strongly ad-nilpotent elements on p. 82 precedes Lemma 16.1. The surjection from the two-by-two matrix Lie algebra onto zero is a counterexample for the literal definition. `StrongAdNilpotence16.lean` proves the equality when the target admits a nonzero adjoint eigenvalue, and proves it without that guard after adjoining zero to both sets. See `QUEUE.md` for the declarations.
 
 #### §16 Main-Text Headed Results & Constructions
 

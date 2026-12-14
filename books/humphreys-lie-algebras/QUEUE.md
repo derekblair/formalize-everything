@@ -9,7 +9,7 @@ Ticket: `derekblair/formalize-everything#69`.
 - **Proved, landed (merged in FE PR #150, `665faebc`):** Ch. VII, §26.3 Lemma B (`Humphreys/Ch7/ClosedSubsetBasis26_3B.lean`) — PBW `K`-linear independence of ordered `Ψ`-monomials, spanning and unique `ℤ`-expansion of `closedSubsetSubring H Ψ x` for arbitrary closed asymmetric root subsets `Ψ ⊆ Φ` and arbitrary orderings `ψOrd : Fin s ≃ ↥Ψ`, bundled `Module.Basis (Fin s → ℕ) ℤ (closedSubsetSubring H Ψ x)`, and Humphreys's canonical `Φ⁺` / two-root-cone examples (5 defs + 4 public theorems + 1 frozen private theorem, 0 `sorry`).
 - **Proved, landed (merged in FE PR #148, `a138dbbc`):** Ch. VII, §25.1(c) & §25.2(c) (`Humphreys/Ch7/SquareIdentity25_2c.lean`) — Proposition 25.1(c) (abstract `RootPairing.InvariantForm` & Killing-form `(L, H)` squared-length ratio), universal Proposition 25.2(c) (under `IsSl2System` + scalar `(b)`), `(r + 1)²` reduction, `IsChevalleySystem` specialization, and unconditional Proposition 25.2(a)–(b)–(c) (6 theorems, 0 `sorry`).
 - **Landed Ch. VII foundations:** Ch. VII, §25.2(a)–(b) (`Humphreys/Ch7/ChevalleyBasis25_2.lean`, PR #122), §25.1(c) & §25.2(c) (`Humphreys/Ch7/SquareIdentity25_2c.lean`, PR #148, `a138dbbc`), §25.4–25.5 (`Humphreys/Ch7/ChevalleyGroup25_5.lean`, PR #151, `a38edfc7`), §26.1 Lemma 26.1 (`Humphreys/Ch7/BinomialBasis26_1.lean`, PR #149, `086fc61`), §26.3 Lemma B (`Humphreys/Ch7/ClosedSubsetBasis26_3B.lean`, PR #150, `665faebc`), §26.4 (`Humphreys/Ch7/KostantTheorem26_4.lean`, PR #124), §27.1 (`Humphreys/Ch7/AdmissibleLattice27_1.lean`, PR #129, `a790602f`), §27.2 (`Humphreys/Ch7/StabilizerLattice27_2.lean`, PR #131, `b9b927dd`), and §27.3 (`Humphreys/Ch7/LatticeVariation27_3.lean`, PR #132).
-- **Fidelity holds:** `0` open in Chapter I (all 5 Ch. I holds closed by coordinator ruling 2026-12-12; plus 1 prose-level `char F = 2` caveat on §1.2 `B_ℓ`); **`0` open in Chapter II** (all 4 Ch. II holds `Ex. 6.5(b)`, `Ex. 7.1`, `Ex. 7.7(b)`, `Ex. 8.11` closed by coordinator ruling 2026-12-13; plus 2 prose-level slips noted on §4.2 p. 17 citation and §7.2 pp. 33–34 `τ` sign); **`0` open in Chapter III** (sole Ch. III hold `Ex. 13.5` closed by coordinator ruling 2026-12-13; plus 1 prose-level typo noted on §12.1 p. 65 `E₈` lattice `I''`); **1 pending in Chapter IV** (Ex. 15.1, with a characteristic-two counterexample and guarded repair); `0` in landed Pin Milestones.
+- **Fidelity holds:** `0` open in Chapter I (all 5 Ch. I holds closed by coordinator ruling 2026-12-12; plus 1 prose-level `char F = 2` caveat on §1.2 `B_ℓ`); **`0` open in Chapter II** (all 4 Ch. II holds `Ex. 6.5(b)`, `Ex. 7.1`, `Ex. 7.7(b)`, `Ex. 8.11` closed by coordinator ruling 2026-12-13; plus 2 prose-level slips noted on §4.2 p. 17 citation and §7.2 pp. 33–34 `τ` sign); **`0` open in Chapter III** (sole Ch. III hold `Ex. 13.5` closed by coordinator ruling 2026-12-13; plus 1 prose-level typo noted on §12.1 p. 65 `E₈` lattice `I''`); **1 pending in Chapter IV** (Ex. 15.1, with a characteristic-two counterexample and guarded repair), plus a prose correction in §16.1 on p. 82; `0` in landed Pin Milestones.
 
 ---
 
@@ -169,6 +169,18 @@ All **30 / 30** main-text headed theorem/proposition/lemma/corollary blocks (**3
   - `HumphreysCh4.exercise_15_1_repaired`: for algebraically closed `F` and any `n` with the explicit guard `¬ (ringChar F = 2 ∧ n = 2)`, a diagonalizable `s = P⁻¹ diag(d) P ∈ sl(n, F)` satisfies `IsRegularElem F s ↔ d injective ↔ charpoly s separable ↔ minpoly F s = charpoly s`.
   - `HumphreysCh4.exercise_15_1_charZero`: the same three equivalences under `[CharZero F]` (the literal reading if the exercise is taken in characteristic `0`).
 - **Status:** `held` pending coordinator ruling (proposed closing form: counterexample + guarded repair + `CharZero` specialization).
+
+---
+
+## Ch. IV, §16.1, p. 82 — image of the set of strongly ad-nilpotent elements
+
+Humphreys defines `N(L)` using an actual nonzero eigenvalue of an adjoint map, then asserts that every epimorphism maps `N(L)` onto `N(L′)`. If the target is the zero algebra, its set is empty. In `gl₂(F)`, the identity `[E₁₁, E₁₂] = E₁₂` supplies an adjoint eigenvalue of one. The image of its nonempty set under the zero epimorphism is therefore the singleton `{0}`.
+
+- `HumphreysCh4.stronglyAdNilpotentEigenvalueSet_image_counterexample` proves this counterexample over any field.
+- `HumphreysCh4.map_stronglyAdNilpotentEigenvalueSet_of_surjective` proves the printed equality when the target has an adjoint map with a nonzero eigenvalue, under the chapter's finite-dimensional and algebraically closed hypotheses.
+- `HumphreysCh4.stronglyAdNilpotentSet_eq_insert_zero` and `HumphreysCh4.map_stronglyAdNilpotentSet_of_surjective` give the unconditional image formula for the sets with zero adjoined. All four declarations are in `Humphreys/Ch4/StrongAdNilpotence16.lean`.
+
+The assertion is in the prose preceding the headed Lemma 16.1 on lifting elementary automorphisms. The chapter inventory counts that lemma separately.
 
 ---
 
