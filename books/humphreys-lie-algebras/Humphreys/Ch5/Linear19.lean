@@ -66,12 +66,14 @@ theorem rel : Initial (CartanMatrix.A n)ᵀ (H K) (E K) (F K) where
     apply Subtype.ext
     rw [LieSubalgebra.coe_bracket,diag]
     simp [E,sub_lie,CartanMatrix.A]
-    split_ifs <;> first | omega | (simp [two_smul,sub_neg_eq_add,neg_sub_left] <;> grind)
+    split_ifs <;> first | omega | simp [two_smul,sub_neg_eq_add,neg_sub_left]
+    all_goals grind
   hf i j := by
     apply Subtype.ext
     rw [LieSubalgebra.coe_bracket,diag]
     simp [F,sub_lie,CartanMatrix.A]
-    split_ifs <;> first | omega | (simp [two_smul,sub_neg_eq_add,neg_sub_left] <;> grind)
+    split_ifs <;> first | omega | simp [two_smul,sub_neg_eq_add,neg_sub_left]
+    all_goals grind
 
 def basisA := (rel K n).basis (K := K)
   (by rw [nondegenerate_iff_det_ne_zero,det_transpose,CartanMatrix.A_det]; omega)

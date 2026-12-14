@@ -501,6 +501,46 @@ In §16.5, `HumphreysCh4.gradingAut_coroot_mem_elementaryAutGroup` and `Humphrey
 | `Ex. 16.7` | §16, p. 88 | `HumphreysCh4.exercise_16_7` | `done` | In `sl(2, F)`, explicit matrices of `w(c)` and `h(c)` in `(x, h, y)`, diagonal automorphisms are inner, and `Aut L = Int L = E(L)`. |
 | `Ex. 16.8` | §16, p. 88 | `HumphreysCh4.exercise_16_8` | `done` | For semisimple `L`, the intersection of any two Borel subalgebras includes a CSA of `L` (via steps `(a)–(e)`). |
 
+## Chapter V — Existence Theorem (§§17–19, pp. 89–106)
+
+The contents (pp. x–xi) give §17 Universal enveloping algebras (§§17.1–5), §18 Generators and relations (§§18.1–4) and §19 The simple algebras (§§19.1–3). Chapter VI starts at §20 on p. 107. As in Chapter IV, a headed result counts once across all parts. The 17 headed results and 16 exercises give **32 done, 1 held, 0 open** out of 33 blocks. Section 17 allows arbitrary fields and dimension. Sections 18–19 assume algebraically closed fields of characteristic zero, with infinite dimension allowed in §18.
+
+| Node | Source | Declarations | Status | Statement and fidelity |
+|---|---|---|---|---|
+| `Lemma 17.3` | §17.3, p. 91 | `HumphreysCh5.lemma_17_3` | `done` | Tensor symbol map kills the commutativity ideal and descends onto gr U. |
+| `Theorem 17.3` | §17.3, p. 92 | `HumphreysCh5.theorem_17_3` | `done` | PBW canonical algebra isomorphism. |
+| `Corollary 17.3A` | §17.3, p. 92 | `HumphreysCh5.corollary_17_3A` | `done` | Any degree-m section gives a filtration complement. |
+| `Corollary 17.3B` | §17.3, p. 92 | `HumphreysCh5.corollary_17_3B` | `done` | Injectivity of the Lie inclusion. |
+| `Corollary 17.3C` | §17.3, p. 92 | `HumphreysCh5.corollary_17_3C` | `done` | Ordered monomial basis including the empty product. |
+| `Corollary 17.3D` | §17.3, p. 92 | `HumphreysCh5.corollary_17_3D` | `done` | Subalgebra embedding and free left module, expressed as unique finitely supported expansions. The single-coordinate formula places coefficients on the left. |
+| `Corollary 17.3E` | §17.3, p. 92 | `HumphreysCh5.corollary_17_3E` | `done` | Characteristic-zero symmetrization splits the filtration. |
+| `Lemma 17.4A` | §17.4, p. 93 | `HumphreysCh5.lemma_17_4A` | `done` | Curried maps on degree ≤ m, represented by restrictions of ambient linear maps. The proof establishes agreement for any two truncations on their common degrees. |
+| `Lemma 17.4B` | §17.4, p. 94 | `HumphreysCh5.lemma_17_4B` | `done` | Polynomial representation with ordered and leading terms. |
+| `Lemma 17.4C` | §17.4, p. 94 | `HumphreysCh5.lemma_17_4C` | `done` | The degree-m part maps to zero whenever its enveloping image has lower degree. This includes the top tensor of a defining relation. |
+| `Ex. 17.1` | §17, p. 95 | `HumphreysCh5.exercise_17_1` | `done` | No zero divisors, even without the printed finite-dimensionality assumption. |
+| `Ex. 17.2` | §17, p. 95 | `HumphreysCh5.exercise_17_2` | `done` | Direct injectivity for the nonabelian plane. |
+| `Ex. 17.3` | §17, p. 95 | `HumphreysCh5.exercise_17_3` | `done` | Local finiteness of the commutator action. |
+| `Ex. 17.4` | §17, p. 95 | `HumphreysCh5.exercise_17_4` | `done` | Enveloping algebra of a free Lie algebra is the tensor algebra. |
+| `Ex. 17.5` | §17, p. 95 | `HumphreysCh5.exercise_17_5` | `done` | Free Lie algebra on one generator. |
+| `Ex. 17.6` | §17, p. 95 | `HumphreysCh5.exercise_17_6` | `done` | PBW embeds the abstract free Lie algebra into the tensor algebra via Exercise 17.4. This reverses the construction on p. 95. |
+| `Proposition 18.1` | §18.1, p. 96 | `HumphreysCh5.proposition_18_1` | `done` | The positive and negative generators suffice. TauCeti indexes by acting coroot first, so the Cartan matrix is transposed. |
+| `Proposition 18.2` | §18.2, p. 97 | `HumphreysCh5.proposition_18_2` | `done` | The recursive action on finitely supported words kills S1–S3 for any integral matrix. Rows index acting coroots. |
+| `Theorem 18.2` | §18.2, pp. 97–98 | `HumphreysCh5.theorem_18_2` | `done` | The diagonal word action proves independence. The three summands are indexed Cartan, negative, positive. Only nonsingularity and diagonal 2 are required. |
+| `Lemma 18.3` | §18.3, p. 99 | `HumphreysCh5.lemma_18_3` | `done` | Positive generators kill negative Serre words in any S1–S3 system, including `PreSerre.initial`. Only the indicated Cartan entry conditions are used. |
+| `Theorem 18.3` | §18.3, p. 99 | `HumphreysCh5.theorem_18_3` | `done` | The Serre presentation has trivial radical and its Cartan subalgebra has the given based Cartan matrix. Matrix equality under reindexing allows different ground fields. |
+| `Theorem 18.4` | §18.4, p. 101 | `HumphreysCh5.theorem_18_4a`, `HumphreysCh5.theorem_18_4b` | `done` | Part (a) gives the root pairing equivalence over the same field. Across fields use Theorem 18.3. Part (b) reuses the semisimple form of §14.2. |
+| `Ex. 18.1` | §18, p. 101 | `HumphreysCh5.exercise_18_1` | `done` | Freeness of both triangular halves before Serre relations. |
+| `Ex. 18.2` | §18, p. 101 | `HumphreysCh5.exercise_18_2` | `done` | The length-n word maps to n! times the n-th basis vector of Z(0), intertwining all three generators. |
+| `Ex. 18.3` | §18, p. 101 | `HumphreysCh5.exercise_18_3` | `done` | Every finite-dimensional quotient of an S1–S3 system kills both families of Serre words, even when some generators vanish. |
+| `Ex. 18.4` | §18, p. 101 | `HumphreysCh5.exercise_18_4` | `done` | Inclusions of full oriented subdiagrams induce injective maps on presentations preserving all three families of generators. |
+| `Proposition 19.1` | §19.1, p. 102 | `HumphreysCh5.proposition_19_1a`, `HumphreysCh5.proposition_19_1b` | `done` | The zero algebra is allowed as semisimple. A faithful irreducible module represents the linear inclusion. Trace zero is imposed on its endomorphisms. |
+| `Ex. 19.1` | §19, p. 106 | `HumphreysCh5.exercise_19_1` | `done` | Trivial radical of the derived algebra implies central radical. This also covers zero and needs no dimension bound. |
+| `Ex. 19.2` | §19, p. 106 | `HumphreysCh5.exercise_19_2`, `associative_generation` | `done` | Irreducibility, full associative image, simplicity, trivial radical, Cartan rank, simple root vectors and actual based Cartan matrix for Aₙ, Bₙ₊₁, Cₙ₊₁, Dₙ in the printed rank ranges. For B the action uses the printed form and the type uses the explicit §1.2 isomorphism. See QUEUE.md for the proof route. |
+| `Ex. 19.3` | §19, p. 106 | `HumphreysCh5.exercise_19_3`, `printed_coordinates` | `done` | Commutator space, printed basis, trace, complement and restriction of derivations. |
+| `Ex. 19.4` | §19, p. 106 | `HumphreysCh5.exercise_19_4` | `done` | The displayed sl₃ action is by Cayley derivations. `cayley_mul` verifies the conversion to TauCeti coordinates by negating the upper vector. |
+| `Ex. 19.5` | §19, p. 106 | `HumphreysCh5.exercise_19_5` | `done` | Cayley alternative laws and inner derivation identity in any alternative algebra. |
+| `Ex. 19.6` | §19, p. 106 | `HumphreysCh5.exercise_19_6_counterexample`, `frame_bijective`, `exercise_19_6_repaired`, `cayley_structure`, `cayley_type` | `held` | The printed basis fails for g₁. The repaired block action uses a rescaled first vector and three sign changes. See QUEUE.md. |
+
 ## Formalized Pin Milestones
 
 | Target Contract | Book Location | Module | Pinned Declarations (proved / total) | Axioms | Review Status |
@@ -606,44 +646,3 @@ The module also proves the pinned `private theorem exists_intValuedBinomialBasis
 4. `Humphreys25_5.expAdRootPolyMatrix` and `Humphreys25_5.expAdRootEnd_toMatrix_eq_map_aeval_and_det_eq_one` — Humphreys §25.5 (p. 150): universal polynomial matrix `exp ad(T x_α)` over `ℤ[T]` of determinant `1`, specialization `T ↦ t ∈ F` matching `toMatrix (expAdRootEnd hx α F t)`, and `det = 1` over arbitrary `[CommRing F]`.
 5. `Humphreys25_5.chevalleyGroupAdjoint`, `Humphreys25_5.chevalleyGroupAdjoint_generation_and_lieAut`, `Humphreys25_5.chevalleyGroupAdjointLieEquiv`, `Humphreys25_5.chevalleyGroupAdjointToSL`, and `Humphreys25_5.chevalleyGroupAdjointToSL_injective` — Humphreys `D25.5` + Exercise 25.11 (pp. 150–151): adjoint Chevalley group `G(F) ≤ GL_F(L(F))` (with authorized coordinator erratum `[B-3]` adding `noncomputable`), unique root generators and subgroup universal property, `F`-Lie-algebra automorphism action `G(F) → Aut_F(L(F))`, and faithful matrix-group embedding `G(F) ↪ SL(H.root ⊕ b.support, F)` (with authorized coordinator erratum `[B-1]` on `map_mul'` and `[NB-1]` confirming injectivity in the 7-theorem contract).
 6. `Humphreys25_5.exists_chevalleyGroupAdjoint` — Unconditional existence of `(ω, x, hx)` and its adjoint Chevalley group `G(F)` for every finite-dimensional split Killing Lie algebra `(L, H)` over a characteristic-zero field `K` and every target field `F` of arbitrary characteristic (composing `Humphreys25_2.exists_isChevalleySystem`).
-
-
-## Chapter V — Existence Theorem (§§17–19, pp. 89–106)
-
-The contents (pp. x–xi) give §17 Universal enveloping algebras (§§17.1–5), §18 Generators and relations (§§18.1–4) and §19 The simple algebras (§§19.1–3). Chapter VI starts at §20 on p. 107. As in Chapter IV, a headed result counts once across all parts. Section 17 allows arbitrary fields and dimension. Sections 18–19 assume algebraically closed fields of characteristic zero, with infinite dimension allowed in §18.
-
-| Node | Source | Declarations | Status | Statement and fidelity |
-|---|---|---|---|---|
-| `Lemma 17.3` | §17.3, p. 91 | `HumphreysCh5.lemma_17_3` | `done` | Tensor symbol map kills the commutativity ideal and descends onto gr U. |
-| `Theorem 17.3` | §17.3, p. 92 | `HumphreysCh5.theorem_17_3` | `done` | PBW canonical algebra isomorphism. |
-| `Corollary 17.3A` | §17.3, p. 92 | `HumphreysCh5.corollary_17_3A` | `done` | Any degree-m section gives a filtration complement. |
-| `Corollary 17.3B` | §17.3, p. 92 | `HumphreysCh5.corollary_17_3B` | `done` | Injectivity of the Lie inclusion. |
-| `Corollary 17.3C` | §17.3, p. 92 | `HumphreysCh5.corollary_17_3C` | `done` | Ordered monomial basis including the empty product. |
-| `Corollary 17.3D` | §17.3, p. 92 | `HumphreysCh5.corollary_17_3D` | `done` | Subalgebra embedding and free left module, expressed as unique finitely supported expansions. The single-coordinate formula places coefficients on the left. |
-| `Corollary 17.3E` | §17.3, p. 92 | `HumphreysCh5.corollary_17_3E` | `done` | Characteristic-zero symmetrization splits the filtration. |
-| `Lemma 17.4A` | §17.4, p. 93 | `HumphreysCh5.lemma_17_4A` | `done` | Curried maps on degree ≤ m, represented by restrictions of ambient linear maps. The proof establishes agreement for any two truncations on their common degrees. |
-| `Lemma 17.4B` | §17.4, p. 94 | `HumphreysCh5.lemma_17_4B` | `done` | Polynomial representation with ordered and leading terms. |
-| `Lemma 17.4C` | §17.4, p. 94 | `HumphreysCh5.lemma_17_4C` | `done` | The degree-m part maps to zero whenever its enveloping image has lower degree. This includes the top tensor of a defining relation. |
-| `Ex. 17.1` | §17, p. 95 | `HumphreysCh5.exercise_17_1` | `done` | No zero divisors. |
-| `Ex. 17.2` | §17, p. 95 | `HumphreysCh5.exercise_17_2` | `done` | Direct injectivity for the nonabelian plane. |
-| `Ex. 17.3` | §17, p. 95 | `HumphreysCh5.exercise_17_3` | `done` | Local finiteness of the commutator action. |
-| `Ex. 17.4` | §17, p. 95 | `HumphreysCh5.exercise_17_4` | `done` | Enveloping algebra of a free Lie algebra is the tensor algebra. |
-| `Ex. 17.5` | §17, p. 95 | `HumphreysCh5.exercise_17_5` | `done` | Free Lie algebra on one generator. |
-| `Ex. 17.6` | §17, p. 95 | `HumphreysCh5.exercise_17_6` | `done` | PBW embeds the abstract free Lie algebra into the tensor algebra via Exercise 17.4. This reverses the construction on p. 95. |
-| `Proposition 18.1` | §18.1, p. 96 | `HumphreysCh5.proposition_18_1` | `done` | The positive and negative generators suffice. TauCeti indexes by acting coroot first, so the Cartan matrix is transposed. |
-| `Proposition 18.2` | §18.2, p. 97 | `HumphreysCh5.proposition_18_2` | `done` | The recursive action on finitely supported words kills S1–S3 for any integral matrix. Rows index acting coroots. |
-| `Theorem 18.2` | §18.2, pp. 97–98 | `HumphreysCh5.theorem_18_2` | `done` | The diagonal word action proves independence. The three summands are indexed Cartan, negative, positive. Only nonsingularity and diagonal 2 are required. |
-| `Lemma 18.3` | §18.3, p. 99 | `HumphreysCh5.lemma_18_3` | `done` | Positive generators kill negative Serre words in any S1–S3 system, including `PreSerre.initial`. Only the indicated Cartan entry conditions are used. |
-| `Theorem 18.3` | §18.3, p. 99 | `HumphreysCh5.theorem_18_3` | `done` | The Serre presentation has trivial radical and its Cartan subalgebra has the given based Cartan matrix. Matrix equality under reindexing allows different ground fields. |
-| `Theorem 18.4` | §18.4, p. 101 | `HumphreysCh5.theorem_18_4a`, `HumphreysCh5.theorem_18_4b` | `done` | Part (a) gives the root pairing equivalence over the same field. Across fields use Theorem 18.3. Part (b) reuses the semisimple form of §14.2. |
-| `Ex. 18.1` | §18, p. 101 | `HumphreysCh5.exercise_18_1` | `done` | Freeness of both triangular halves before Serre relations. |
-| `Ex. 18.2` | §18, p. 101 | `HumphreysCh5.exercise_18_2` | `done` | The length-n word maps to n! times the n-th basis vector of Z(0), intertwining all three generators. |
-| `Ex. 18.3` | §18, p. 101 | `HumphreysCh5.exercise_18_3` | `done` | Every finite-dimensional quotient of an S1–S3 system kills both families of Serre words, even when some generators vanish. |
-| `Ex. 18.4` | §18, p. 101 | `HumphreysCh5.exercise_18_4` | `done` | Inclusions of full oriented subdiagrams induce injective maps on presentations preserving all three families of generators. |
-| `Proposition 19.1` | §19.1, p. 102 | `HumphreysCh5.proposition_19_1a`, `HumphreysCh5.proposition_19_1b` | `done` | The zero algebra is allowed as semisimple. A faithful irreducible module represents the linear inclusion. Trace zero is imposed on its endomorphisms. |
-| `Ex. 19.1` | §19, p. 106 | `HumphreysCh5.exercise_19_1` | `done` | Trivial radical of the derived algebra implies central radical. This also covers zero and needs no dimension bound. |
-| `Ex. 19.2` | §19, p. 106 | `HumphreysCh5.exercise_19_2` | `done` | Irreducibility, simplicity, trivial radical, Cartan rank, simple root vectors and actual based Cartan matrix for Aₙ, Bₙ₊₁, Cₙ₊₁, Dₙ in the printed rank ranges. For B the action uses the printed form and the type uses the explicit §1.2 isomorphism. See QUEUE.md for the proof route. |
-| `Ex. 19.3` | §19, p. 106 | `HumphreysCh5.exercise_19_3` | `done` | Commutator space, trace, complement and restriction of derivations. |
-| `Ex. 19.4` | §19, p. 106 | `HumphreysCh5.exercise_19_4` | `done` | The displayed sl₃ action is by Cayley derivations. `cayley_mul` verifies the conversion to TauCeti coordinates by negating the upper vector. |
-| `Ex. 19.5` | §19, p. 106 | `HumphreysCh5.exercise_19_5` | `done` | Cayley alternative laws and inner derivation identity in any alternative algebra. |
-| `Ex. 19.6` | §19, p. 106 | `HumphreysCh5.exercise_19_6_counterexample`, `frame_bijective`, `exercise_19_6_repaired`, `cayley_structure` | `held` | The printed basis fails for g₁. The repaired block action uses a rescaled first vector and three sign changes. See QUEUE.md. |
