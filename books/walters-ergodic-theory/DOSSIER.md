@@ -106,3 +106,65 @@ GitHub default branches sampled 14 December. Dates are UTC head committer times.
 | 9.3 | 217 | Identify pressure with the supremum of entropy plus potential integral. Recover §8.2 at zero. |
 | 9.4 | 221 | Recover invariant probabilities from pressure inequalities. Check finite topological entropy assumptions. |
 | 9.5 | 223 | Characterize maximizing measures and check when equilibrium states exist or are unique. |
+
+## Mathlib readiness
+
+Search boundary as of 14 December. I inspected M's untruncated path list and searched the `Mathlib/Dynamics/` sources for pointwise ergodic, mixing, Halmos–von Neumann, decomposition, KS, SMB, pressure and variational principle terminology. Paths in column two are relative to that directory unless prefixed with `Mathlib/`. Gaps mean no matching end result located in this audit. They are not claims of nonexistence.
+
+| Ch. | Available in M | Remaining work and external evidence |
+|---|---|---|
+| 1 | `Ergodic/MeasurePreserving.lean`, `Conservative.lean` 159 and `Function.lean` 107 in that same folder. `BirkhoffSum/Maximal.lean` and `Mathlib/Analysis/InnerProductSpace/MeanErgodic.lean` 92. | Hilbert norm convergence differs from a.e. convergence. A, E and F cover the latter. R and A's `Mixing.lean` 76–111 cover strong mixing consequences. Still compare weak mixing, product criteria and strict implications. |
+| 2 | `Ergodic/MeasurePreserving.lean` 64–89 handles a.e. congruence, inverses and restrictions. | Need coherent transport between point, measure-algebra and unitary notions. A's `KolmogorovSinaiEntropy.lean` 293 has mod-zero isomorphism invariance for entropy. E's `Ergodic/EigenvalueMixing.lean` 142 assumes a pointwise eigenrelation. |
+| 3 | `Ergodic/AddCircleAdd.lean` 32–35 tests rotations. See also `Mathlib/MeasureTheory/Measure/Haar/Basic.lean` and `Mathlib/Topology/Algebra/PontryaginDual.lean`. | Need a multiplicative eigenbasis and spatial realization. A's `MathlibExt/Analysis/InnerProductSpace/DiscreteSpectrum.lean` defines a diverging nonnegative sequence, unrelated to Koopman pure point spectrum. |
+| 4 | `Mathlib/MeasureTheory/Function/ConditionalExpectation/Basic.lean` and `Mathlib/Analysis/SpecialFunctions/BinaryEntropy.lean` supply ingredients. | No upstream partition-to-system development located. E supplies finite generators and SMB. Reconcile E, A and R before porting. Pinsker, K, sequence and countable variants need separate checks. |
+| 5 | `Minimal.lean` 52, `Transitive.lean` 54–76, `PeriodicPts/Lemmas.lean`, `SymbolicDynamics/Basic.lean`. | Specialize action APIs to forward maps versus homeomorphisms. Develop nonwandering, expansivity and continuous eigenfunction arguments. |
+| 6 | `Ergodic/EmpiricalMeasure.lean` 111 and `Ergodic/Extreme.lean` 114. Also `Mathlib/Probability/Kernel/Disintegration/StandardBorel.lean`. | Extreme iff ergodic does not construct a measurable family of ergodic components. Need concentration, barycenter and uniqueness with precise space assumptions. [PR 45904](https://github.com/leanprover-community/mathlib4/pull/45904) on uniform averages was open at lookup. |
+| 7 | Under `TopologicalEntropy/`, `CoverEntropy.lean` 440, `NetEntropy.lean` 355 and `Semiconj.lean` 200 give uniform-space entropy, separated growth and factor control. | Compare entourages to Bowen metrics and the open-cover definition via compactness and Lebesgue numbers. Prove each example at the same normalization. |
+| 8 | Combine Chapters 6 and 7. No upstream system KS interface located. | R gives clopen fixed-observation semicontinuity. The entropy map, null-boundary partitions, both variational bounds and attainment under additional hypotheses remain distinct tasks. |
+| 9 | `BirkhoffSum/Basic.lean` and Chapter 7 support weighted sums. | R's fixed-partition bound and `ForMathlib/Dynamics/PressureTransfer.lean` 201 are partial. Need weighted separated growth, comparison, variational equality and equilibrium theory. |
+
+**Live upstream watch.** [PR 40178](https://github.com/leanprover-community/mathlib4/pull/40178) closed. [PR 42078](https://github.com/leanprover-community/mathlib4/pull/42078) was open on 14 December with head `7faca438446905e14ec3df858423c2f920cbb1a2`. Its proposed [Pointwise.lean 323](https://github.com/lua-vr/mathlib4/blob/7faca438446905e14ec3df858423c2f920cbb1a2/Mathlib/Dynamics/BirkhoffSum/Pointwise.lean#L323) has `ae_tendsTo_birkhoffAverage_condExp`. The file is absent from M. Refresh before budgeting a port.
+
+**Novelty boundary.** GitHub repository queries `ergodic theory language:Lean` and `"Walters" "ergodic" language:Lean`, the named projects and a web search for Walters, formalization, entropy and pressure yielded no matching chapter-by-chapter development. [Gouëzel's Isabelle AFP entry](https://isa-afp.org/entries/Ergodic_Theory.html) overlaps recurrence and ergodic theorems. The [Cambridge variational principle chapter](https://www.cambridge.org/core/books/abs/foundations-of-ergodic-theory/variational-principle/B529A8C14D263DC4FAD5654783DCF8C6) provides mathematical context for pressure specialization. Neither this search nor a missing filename can substantiate “never formalized in any assistant.” F shows direct textbook overlap even for a project organized by individual results.
+
+## Five candidate pins
+
+These are proposed theorem contracts. The page anchors above are for collation. Record exact edition, local result number, hypotheses, proof dependencies, imported revision, license, axiom closure and independent fidelity verdict per pin before freezing. No dependency changes here.
+
+**Compatibility.** Root `lean-toolchain` and `lake-manifest.json` at the listed heads give the following comparison. A and E share a starting point for a future compatibility check. Their pinned Mathlib predates this audit's M. A direct joint import has not been tested.
+
+| Source | Lean | Mathlib revision |
+|---|---|---|
+| M | 4.37.0-rc2 | M itself |
+| A and E | 4.36.0 | `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` |
+| R | 4.35.0-rc3 | `5e0c4e5239cb0a2d86d68a884bf52cfd963fce22` |
+| B | 4.37.0-rc2 | `c61cf71fac680970b165e18363185f4153f8ee0b` |
+
+**P1 · Birkhoff pointwise, §1.6.** For a probability-preserving measurable self-map T and real integrable f, the averages over 0 ≤ k < n tend a.e. to E(f ∣ invariant σ-algebra). Derive a.e. invariance and equality of integrals on invariant sets, then the constant integral limit for ergodic T. No inverse assumption. Check F's attribution to 1.14 against print. Prefer the upstream proposal if landed, else compare E's `tendsto_birkhoffAverage_ae` (finite measure) and A's conditional version. Control representative changes by intersecting the countably many conull pullbacks. Test identity with nonconstant f to catch an erroneously constant limit. Track L¹ convergence separately.
+
+**P2 · Halmos–von Neumann, §§2.3–3.3.** Start with an ergodic probability automorphism on a standard probability space with separable complex L² and dense span of Koopman eigenvectors. Target a mod-zero isomorphism to a Haar rotation by a dense cyclic generator on a compact metrizable abelian group. Separate eigenvalue classification, realization and the converse. Compare the [Oberwolfach formulation, Theorem 3](https://publications.mfo.de/bitstream/handle/mfo/3321/OWR_2012_50.pdf?page=8) for a distinct Markov-isomorphism formulation. Check whether Walters requires only measure-algebra conjugacy or allows endomorphisms. Normalize representatives simultaneously on a conull set for the countable eigenvalue group, enforce multiplication, push evaluation to the dual and prove Haar law by characters. Use density to recover the full σ-algebra and justify spatial realization separately. An arbitrary unitary need not preserve products. Test a finite cyclic rotation and an irrational circle rotation.
+
+**P3 · Kolmogorov–Sinai generator, §§4.4–4.6, 4.12.** On a standard Borel probability space take finite P with forward pullbacks generating modulo null sets. For preserving T require hμ(T) = hμ(T,P). For an automorphism use all integer translates instead. E's `Entropy/GeneratorTheorem.lean` 224 and `Krieger/GeneratorEntropy.lean` 63 are the mod-zero endpoints. The latter improves on the literal two-sided generation condition at `Entropy/GeneratorTheoremTwoSided.lean` 610. Compare any Q by conditioning on growing P windows, then let conditional entropy vanish. Test the two-sided shift's coordinate partition, which misses the past with forward observations alone. Do not extend the finite pin to countable finite-entropy partitions without a truncation proof.
+
+**P4 · Shannon–McMillan–Breiman, Chapter 4 companion.** For ergodic probability-preserving T on a standard Borel space and finite measurable P, let Pₙ(x) be the cell of the length-n name. Require −log μ(Pₙ(x))/n → hμ(T,P) a.e. and separately in L¹. E's `Krieger/SMB/BreimanTelescoping.lean` 306 and 359 prove the corresponding information-function statements. Check `Krieger/SMB/InfoFunction.lean` against the cell convention, exclude null names simultaneously and use the conditional information chain, tail estimate and P1. No generator needed until replacing the rate by system entropy. Test a biased iid shift and a trivial partition. Confirm whether the book states, cites or omits this result before counting it.
+
+**P5 · variational principle, §§8.2 and 9.3.** For continuous T on a nonempty compact metric space and continuous real φ, use natural logs and extended real values. Define pressure from the small-scale limit of limsup normalized log suprema of sums of exp(Sₙφ) over finite separated sets in the n-step max metric. Require
+
+P(T,φ) = sup over invariant Borel probabilities μ of (hμ(T) + ∫φ dμ).
+
+* For the measure-to-pressure bound, approximate partition cells by disjoint compact cores. Control the conditional entropy loss and potential oscillation when comparing names to separated sets. R 454 alone leaves the geometric comparison open.
+* For the opposite bound, normalize near-optimal orbit weights, average their pushforwards and extract an invariant weak limit at fixed scale. Choose a smaller-diameter partition with limit-null boundaries. Bound long names by averaged fixed-length blocks plus edge errors, pass to the weak limit for each block length, then take the infimum and finally shrink scale. No global upper semicontinuity assumption.
+* Check zero potential against M's cover entropy and constant shifts against additive translation. A one-point system with negative constant potential catches a wrong nonnegative codomain. Preserve infinite entropy and avoid claiming the supremum is attained.
+
+## Recommended order and decision
+
+1. **Chapters 1 and 5 foundations.** Set the conventions for measure preservation, a.e. equality, iterates and orbit metrics. Recheck P1 upstream. Use rotations and shifts as common examples.
+2. **Chapter 2 and the algebra of Chapter 4.** Define mod-zero transport once. Use E's `Entropy/Partition/Basic.lean` 69 as the candidate finite representation. Its cells cover exactly but overlap on null sets. Break ties measurably, then compare all iterated name masses with R's finite maps. Identify E's limit (`Entropy/KolmogorovSinai/Basic.lean` 226) with R's infimum (440 in `KolmogorovSinai.lean`) by subadditivity. Prove nonnegativity before comparing EReal and ENNReal suprema.
+3. **Chapters 6 and 7.** Establish invariant probabilities, weak-limit lemmas and equivalence of entropy definitions. Isolate ergodic decomposition as a separate milestone. P5 over all invariant probabilities can proceed without that decomposition.
+4. **Finish Chapter 4 and the mixing hierarchy.** Verify P3 and P4 on the common partition API. Keep the two-sided, countable and nonergodic variants separate.
+5. **Chapters 8 and 9.** Check the unweighted inequalities first, then share their block and compactness arguments with pressure. Deduce the zero-potential specialization without circular dependencies.
+6. **Finish Chapter 3 and spectral applications in 5.** P2 can proceed after step 2 independently of entropy. Its spatial realization risk warrants a separate estimate before committing to the book.
+
+**Do not pick Walters next on current evidence.** Retain it as a candidate. The strongest case for it is an integrated Lean treatment of Chapters 7–9, with substantial external assistance available for Chapter 4. The highest risks are the global pressure comparison, spatial realization and measurable decomposition. A failed partition translation would also invalidate much of the anticipated reuse. Reconsider after the coordinator checks the four existing Gate 4 prerequisites, a licensed statement census resolves the variants, and a single-revision feasibility assessment covers both the entropy translation and these three risks. The historical slot number is a screen rank. No ordinal selection, pin freeze or proof lane follows from this report.
+
+DOSSIER COMPLETE.
