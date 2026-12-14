@@ -1,6 +1,6 @@
 # Humphreys Chapter IV verification
 
-Draft PR [#168](https://github.com/derekblair/formalize-everything/pull/168) contains the verified work through commit `8dc46a0`. The coordinator authorized a project-local dependency restore. The fetch from the pinned remote succeeded, and Git verified a clean checkout at `83769e442d55cda9d85b3927a93b286831c595ff`. The §16.5 original-import check and full-book build are in progress.
+Draft PR [#168](https://github.com/derekblair/formalize-everything/pull/168) contains the verified work through commit `8dc46a0`. The coordinator authorized a project-local dependency restore. The fetch from the pinned remote succeeded, and Git verified a clean checkout at `83769e442d55cda9d85b3927a93b286831c595ff`. The original-import §16.5 build passed with 7,958 jobs. The clean full-book build is in progress.
 
 ## Chapter inventory
 
@@ -15,7 +15,7 @@ Exercise 15.1 is the held item. Its characteristic-two counterexample and repair
 
 Pinned Lean `v4.36.0-rc2` rebuilt the §16 exercise module, conjugacy proofs, diagram stabilizers, and their local book dependencies in a fresh output directory. All 30 source modules passed. Their 47 transitive TauCeti modules came from local source files matching the pinned Git blob IDs. The audit covered all 459 book constants in that environment, including 408 theorems. The axiom union was exactly `propext`, `Classical.choice`, and `Quot.sound`. The individual §16 exercise declarations also have exactly this axiom set. A source scan of Chapter IV found zero occurrences of `sorry`, `admit`, or `native_decide`.
 
-The committed §16.5 results include elementary innerness of diagonal automorphisms, equality of the elementary and inner groups, and the action of the Cartan–Borel stabilizer on the diagram. The final proof in the worktree's untracked `books/humphreys-lie-algebras/Humphreys/Ch4/ConjugacyTheorems16.lean` assembles these with Exercise 14.6 and the highest-weight existence and uniqueness theorems. Its two proof bodies passed separate checks with the unavailable library statements supplied as hypotheses. The complete file still requires a kernel check through its original imports.
+The committed §16.5 results include elementary innerness of diagonal automorphisms, equality of the elementary and inner groups, and the action of the Cartan–Borel stabilizer on the diagram. The final proof in `ConjugacyTheorems16.lean` now compiles through Exercise 14.6 and the pinned highest-weight existence and uniqueness results. Both new theorems have exactly the three allowed axioms.
 
 ## Original build blocker
 

@@ -23,6 +23,7 @@ import Humphreys.Ch4.ChevalleyInvolution14_3
 import Humphreys.Ch4.IsomorphismTheorem14
 import Humphreys.Ch4.Exercises14
 import Humphreys.Ch4.CartanSubalgebras15
+import Humphreys.Ch4.ConjugacyTheorems16
 import Humphreys.Ch4.BasedAutomorphisms16
 import Humphreys.Ch4.DiagramStabilizers16
 import Humphreys.Ch4.Intertwining16

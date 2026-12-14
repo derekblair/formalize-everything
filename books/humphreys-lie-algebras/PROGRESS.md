@@ -418,7 +418,7 @@
 - **Node counts (enumerated against `humphreys-uci.pdf`, 3rd printing revised 1980, PDF pp. 85–100 = printed pp. 73–88):**
   - **Main-text headed results:** **19 done, 0 held, 0 open** out of 19 blocks (5 in §14, 7 in §15, 7 in §16).
   - **Exercises:** **20 done, 1 held, 0 open** out of 21 (7 in §14, 6 in §15, 8 in §16). The held item is Exercise 15.1.
-  - **Combined:** **39 done, 1 held, 0 open** out of 40 blocks. The separate §16.5 prose claim on the semidirect product and the clean book build remain under verification.
+  - **Combined:** **39 done, 1 held, 0 open** out of 40 blocks. The additional §16.5 semidirect product claim is proved separately.
 
 ### §14 Isomorphism Theorem (pp. 73–78)
 
@@ -485,7 +485,7 @@ The image assertion about the set of strongly ad-nilpotent elements on p. 82 pre
 | **Theorem 16.4** | §16.4, p. 84 | `HumphreysCh4.theorem_16_4` | `done` | All Borel subalgebras of an arbitrary finite-dimensional Lie algebra `L` are conjugate under `E(L)`. |
 | **Corollary 16.4** | §16.4, p. 84 | `HumphreysCh4.corollary_16_4`, `HumphreysCh4.finrank_eq_lieRank`, `HumphreysCh4.lieRank_eq_card_root_base` | `done` | All Cartan subalgebras of an arbitrary finite-dimensional Lie algebra `L` are conjugate under `E(L)`; hence they have the same dimension. In the semisimple case this dimension equals the number of simple roots. |
 
-In §16.5, `HumphreysCh4.gradingAut_coroot_mem_elementaryAutGroup` and `HumphreysCh4.isDiagonalAut_mem_elementaryAutGroup` prove that diagonal automorphisms belong to `E(L)`. `HumphreysCh4.elementaryAutGroup_eq_innerAutSubgroup` proves `E(L) = Int(L)`. The semidirect product decomposition remains open. Its highest-weight argument uses `HumphreysCh4.innerAut_fixes_highestWeight`. The stabilizer action on the real root space and faithfulness on the Cartan are proved in `DiagramStabilizers16.lean`. The byproduct on Borels containing a prescribed Cartan is proved independently in `HumphreysCh4.isStandardBorel_of_le`.
+In §16.5, `HumphreysCh4.gradingAut_coroot_mem_elementaryAutGroup` and `HumphreysCh4.isDiagonalAut_mem_elementaryAutGroup` prove that diagonal automorphisms belong to `E(L)`. `HumphreysCh4.elementaryAutGroup_eq_innerAutSubgroup` proves `E(L) = Int(L)`. `HumphreysCh4.section_16_5_aut_decomp` proves the semidirect product decomposition using Exercise 14.6 and `HumphreysCh4.innerAut_fixes_cartan_of_stabilizes_borel`. Its highest-weight argument uses `HumphreysCh4.innerAut_fixes_highestWeight`. The stabilizer action on the real root space and faithfulness on the Cartan are proved in `DiagramStabilizers16.lean`. The byproduct on Borels containing a prescribed Cartan is proved independently in `HumphreysCh4.isStandardBorel_of_le`.
 
 #### §16 Exercises (pp. 87–88)
 
