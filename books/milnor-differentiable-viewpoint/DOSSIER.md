@@ -47,3 +47,90 @@ Root LICENSE files carry Apache 2.0 text. A also includes a prefatory ML-use not
 M's complete recursive tree yielded exactly 80 Lean files below the stated base. Reading those files and searching declaration names for Sard, regular value, degree and classification did not locate the four target developments there. The tree elsewhere has Pontryagin duality, a different subject. Useful starting points include IsManifold/Basic 777,1034 (`IsManifold`, `TangentSpace`), ContMDiff/Defs 216 (`ContMDiff`), MFDeriv/Defs 352 (`mfderiv`), LocalDiffeomorph 180 (`localInverse`) and Instances/Sphere 252 (`stereographic`). The ambient-extension convention in §1 still needs a comparison with charts.
 
 B's Ball 118,135 gives `exists_fixedPoint_closedBall_zero_one` and `exists_fixedPoint_closedBall`. SmoothFixedPoint 101 uses the ray construction, SmoothRetraction 120 proves `no_contDiffAt_retraction`, and Ball 65 supplies approximation. As the [v4 correction](https://github.com/derekblair/formalize-everything/issues/70#issuecomment-6796443486) explains, this is the later Jacobian-integral and convolution route, distinct from the 1965 parity argument.
+
+### Additional checks and corrections
+
+* [TauCetiProject/TauCetiRoadmap](https://github.com/TauCetiProject/TauCetiRoadmap/blob/c5d46a6023095209cb19981ffd34a97aecf26c0a/TauCetiRoadmap/DifferentialGeometry/Suggested.lean) (Dec 14 16:57:28) is a **separate repository**. See lines 98–114 and 738–862. In particular `bijective_integral_compactlySupportedDeRhamCohomology` and `bijective_poincarePairing` there end in sorry. The roadmap's discussion of pending degree invariance is superseded by T Global. Homogeneity 72 explicitly assumes boundarylessness. Extending the isotopy to a manifold with boundary needs support control inside the interior.
+* [urkud/SardMoreira](https://github.com/urkud/SardMoreira/blob/2786449df1be8e744079aec91b2fdc7e9715264b/SardMoreira/MainTheorem.lean#L607) (Nov 17 21:47:22) proves `dimH_image_le_sardMoreiraBound_of_finrank_le` for a derivative-rank bound and pointwise Hölder differentiability. A dimension bound at equality alone need not imply measure zero. [fpvandoorn/sard](https://github.com/fpvandoorn/sard/blob/77da83ff581fc9bf8af67e18ba8949cf555cc41c/README.md) (2024-10-07 13:51:21) describes a project toward Sard–Smale. Neither project status determines T's theorem.
+* [KitaKen1](https://github.com/KitaKen1/lean-eval-pi-succ-sphere-n-mulequiv-zmod-two/blob/de4d09ac3e86a17d4544c1c86839336ec03a4734/Submission.lean#L7) (Aug 9 12:31:22) states and proves `pi_succ_sphere_n_mulEquiv_zmod_two` for n ≥ 3. Its README explicitly describes a framed-cobordism proof. **CORRECTION** to any broad absence claim for this method. This computes πₙ₊₁(Sⁿ), a special family, without giving the classification for general M.
+* [Formalpedia](https://github.com/prove2me/formalpedia/blob/acf1cadf94817574ae8d3e7431e847c0685314b6/envs/0df444a/Solutions/Sol_HryniewiczCriterion_isLinkingNumber_of_gaussLinkingIntegral_eq.lean#L1026) at Nov 10 06:05 proves a Gauss integral criterion for disjoint periodic C² curves on the unit sphere in ℝ⁴. The same path returned 404 at head `4734b79fd81f40118e7bcbbe64c9451668554304` (Dec 14 14:03:34). Neither historical proof nor missing path settles arbitrary-dimensional Problem 13. The [older LeanPool path failures](https://github.com/derekblair/formalize-everything/issues/70#issuecomment-6773925537) remain historical only. A Lean-language repository search for LeanPool returned two Erdős projects and did not establish a current source for those paths.
+* Local text scan of the downloaded A manifold files, T degree, regular-value, Sard, boundary, PontryaginThom, Morse and tubular sources, Homogeneity, the additional Stokes, de Rham, PoincareHopf, orientation and smoothing files and B Brouwer files for standalone `sorry`, `admit`, `axiom`, `native_decide` found only English uses of “admit” in comments. This checks direct sources only. No claim of repository-wide freedom from placeholders follows.
+
+**[Palomar](https://palomar-registry.org/)** via [the site's JSON endpoint](https://data.palomar-registry.org/api/v1/results?q=Milnor), revision 2703, release `e8406ef670eecf96c60e9e9bdc7f76f33c10f53f732e1ad277972232d70c3891`, 2,748 results in 2,043 projects. Each query had null next cursor. Counts overlap.
+
+| q | Hits | Interpretation of returned metadata |
+|---|---:|---|
+| Milnor | 3 | B, genus-two quotients and Tate domains |
+| Sard | 2 | López CMC and Maxwell, PALOMAR-2026-12-07-000023 and 2026-11-29-000135 |
+| Brouwer | 8 | Includes **PALOMAR-2026-11-10-000001**, source commit exactly B, compact convex fixed point, balls and no retraction, analytic method |
+| Hopf | 8 | Includes Hopf algebras (2026-09-30-000037), no advertised §7 classification |
+| Pontryagin | 2 | Rationality and optimal control (2026-12-12-000026, 2026-11-21-000015) |
+| transversality | 2 | Maxwell and optimal control as above |
+
+**Other assistants.** [AFP mirror](https://github.com/isabelle-prover/mirror-afp-devel/tree/b839bf451c63c6d7645c9f2d514b2ad88934a2fd/thys/Smooth_Manifolds) (Dec 10 22:36:50), Tangent_Space.thy 1368 `dim_tangent_space` gives model dimension on the carrier for smooth manifolds, Sphere.thy 260 `c_manifold_atlas_sphere` supplies the smooth atlas, Partition_Of_Unity.thy 861 gives `extension_lemmaE`. Compare the [session index](https://www.isa-afp.org/entries/Smooth_Manifolds.html). **CORRECTION.** [Brouwer_Fixpoint.thy](https://github.com/isabelle-prover/mirror-isabelle/blob/bf809124b347c6493d207eddca6f82829ac9383b/src/HOL/Analysis/Brouwer_Fixpoint.thy#L1851) (Dec 10 22:02:20) belongs to HOL-Analysis. The Kuhn counting lemmas precede `brouwer_cube`, `brouwer_ball` and `brouwer` (continuous self-map of nonempty compact convex Euclidean set). No regular-value degree or framed classification identified in those developments.
+
+**Discovery limits.** On Dec 14, GitHub CLI repository searches restricted to Lean returned zero for “Differentiable Viewpoint” and seven for “Milnor”. The latter were [Milnor K-theory](https://github.com/adamtopaz/lean_milnor/blob/0b049f074f571317f09396d3053ad1815590e90f/LeanMilnor/ToMathlib/MilnorK/Basic.lean) (2025-05-16 03:08:45, size 3 but defines a ring quotient), [Švarc–Milnor](https://github.com/GregorSamsa42/svarc-milnor/blob/c80c9a2af9dd3b72def4c2a99dc3a1e4781fb8e0/src/svarcmilnor.lean) (2024-08-18 12:48:26), [Milnor–Witt](https://github.com/robin-carlier/KMilnorWitt/blob/b06348b508e46df7d67de7fd1a616a09bc9c19c3/KMilnorWitt/Basic.lean) (Jun 13 16:57:54), adamtopaz/MilnorAlgDep-lean, lzq49775-lgtm/milnor-heat-lean, daviddhilbert/diamond-integral and Guilhermefds/gieseking-lean. Last four screened by name or description only. Code search for Milnor reached the 1,000-result cap. After a 403 rate limit, the phrase retry returned 17 paths, 13 T, one roadmap, two competemath/tengoku Sard files and kim-em/exotic-s4's curve rounding. Web searches combined the exact title with Lean 4/GitHub and Coq/Isabelle/Mizar/Agda, then Pontryagin, framed cobordism, Lean and Hopf. No unified project identified. This supports the [partial novelty ruling](https://github.com/derekblair/formalize-everything/issues/70#issuecomment-6988528153) within the search scope. It cannot prove a universal negative.
+
+## Inventory and readiness
+
+**Book source.** J. W. Milnor, *Topology from the Differentiable Viewpoint*, notes by D. W. Weaver, University Press of Virginia (1965), revised Princeton Landmarks edition (1997), ISBN 9780691048338. [Publisher](https://press.princeton.edu/books/paperback/9780691048338/topology-from-the-differentiable-viewpoint), [bibliographic preview](https://books.google.com/books?id=BaQYYJp84cYC), [library contents](https://www.gbv.de/dms/goettingen/233916806.pdf). Page references below are printed pages. For theorem labels and subparts I also consulted publicly indexed text snippets under Eastern Illinois University's course listing (search key `site:ux1.eiu.edu MilnorTopDiffVpt`, contents ix, section names, lemma and problem numbers). No book scan was downloaded. This is a reconstruction for planning. Complete typographic collation of both editions and incidental unlabelled remarks remains **unverified**.
+
+Each numbered row is one obligation. D denotes a definition, R a remark or proof step, P a theorem posed as a problem. Other labels name results. Numbers before the status are local identifiers, never claims about printed numbering. Scope defaults to smooth embedded real manifolds, without boundary unless specified, and smooth maps. Closed means compact without boundary. M, A, T, B mean a corresponding definition or statement found at that key, allowing direct specialization and the intrinsic chart presentation. A private proof step counts as prior art but cannot be imported by name. **O** covers both gaps and partial matches, including cases where additional hypotheses need a substantial proof. Names in the audit above supply the paths for repeated citations. Each section heading scopes the book citation to every row beneath it.
+
+### §1 · Smooth manifolds and smooth maps · pp. 1–9
+
+| ID | Match | Obligation and evidence |
+|---|---|---|
+| 1.01 | O | D Smooth on arbitrary Euclidean subsets by local smooth ambient extensions, including at boundary points. |
+| 1.02 | M | D Diffeomorphism, bijective and smooth in both directions on manifolds. Diffeomorph 85. |
+| 1.03 | O | D Embedded m-manifold via local diffeomorphisms from open Euclidean sets, parametrizations and inverse coordinates. Compare IsManifold/Basic. |
+| 1.04 | M | R Unit sphere in ℝⁿ⁺¹ has smooth dimension n. Instances/Sphere, EuclideanSpace.instIsManifoldSphere. |
+| 1.05 | O | D Tangent plane as image of the parametrization derivative in ambient space. |
+| 1.06 | O | This image has dimension m and is independent of parametrization. |
+| 1.07 | O | D Differential by restricting any extension derivative to the tangent plane. |
+| 1.08 | O | Independence of extension and image in the target tangent plane. |
+| 1.09 | M | Identity differential is identity. MFDeriv/SpecificFunctions 151. |
+| 1.10 | M | Chain rule at a point. MFDeriv/Basic 1247. |
+| 1.11 | O | Diffeomorphisms induce tangent isomorphisms, hence preserve dimension. |
+| 1.12 | T | Inverse function theorem, invertible differential between equal dimensions gives local diffeomorphism. RegularValue/Covering 55 and RegularValue 266. |
+| 1.13 | T | D Regular point has onto derivative, critical otherwise. RegularValue 131. |
+| 1.14 | T | D Regular value has only regular preimages, including empty fibre, versus critical value. RegularValue 134–161. |
+| 1.15 | T | Equal dimensions imply discrete regular fibre, finite for compact source. RegularValue/Fibre 60,73. |
+| 1.16 | T | For compact source, nearby fibres at a regular value consist of the same finite number of sheets. RegularValue/Open 68 and Covering 91, local trivialization. |
+| 1.17 | O | R Nonconstant polynomial extends smoothly over infinity on the Gauss sphere, with finitely many critical values. |
+| 1.18 | M | Fundamental theorem of algebra, positive degree complex polynomial has a root. Mathlib/Analysis/Complex/Polynomial/Basic 41, Complex.exists_root. Milnor's sphere argument remains separate. |
+
+### §2 · Sard and Brown · pp. 10–15 · uses §1, §3 and Appendix
+
+| ID | Match | Obligation and evidence |
+|---|---|---|
+| 2.01 | O | D Measure zero by countable box covers of arbitrarily small total volume. |
+| 2.02 | A | Sard, critical image null for smooth maps on open Euclidean domains. Sard 1426. |
+| 2.03 | T | Brown corollary, regular values dense for manifold maps. Sard/Basic 237, ContMDiff.dense_isRegularValue. |
+| 2.04 | T | Lemma 1, m ≥ n and regular y imply embedded fibre of dimension m−n. RegularValue/ManifoldLevel 257, exists_regularFiber_smoothEmbedding. |
+| 2.05 | T | Lemma 2, tangent of this fibre equals derivative kernel. Same theorem, last conjunct. |
+| 2.06 | O | R Orthogonal complement in the source tangent maps isomorphically to the target tangent. |
+| 2.07 | M | D Closed model half-space and its hyperplane face. Instances/Real 65, EuclideanHalfSpace, up to coordinate permutation. |
+| 2.08 | M | D Manifold with boundary and boundary locus. IsManifold/Basic 777 and IsManifold/InteriorBoundary 118. |
+| 2.09 | T | Boundary is smooth of dimension m−1 for m positive. Boundary/Charts 311, isManifold_boundary. |
+| 2.10 | T | Lemma 3, regular zero of a scalar function gives manifold {g ≥ 0} with boundary {g = 0}. RegularValue/Scalar/Sublevel/Basic 668,726 on −g. |
+| 2.11 | O | Lemma 4, y regular for Xᵐ → Nⁿ and its boundary restriction gives smooth fibre with boundary exactly its intersection with ∂X. |
+| 2.12 | T | R Compact 1-manifold has evenly many endpoints. Boundary/OneDimensional 785, even_ncard_boundary_euclideanHalfSpace_one. |
+| 2.13 | O | Lemma 5, compact X with nonempty boundary has no smooth retraction onto that boundary. B only treats balls. |
+| 2.14 | B | Lemma 6, smooth self-map of the closed unit ball has a fixed point. SmoothFixedPoint 101. |
+| 2.15 | B | Brouwer fixed point theorem, continuous self-map of that ball. Ball 118. |
+| 2.16 | O | R Polynomial approximation with rescaling to stay in the ball. B's smoothing method differs. |
+
+### §3 · Proof of Sard · pp. 16–19 · uses §1 and the Euclidean definitions of §2
+
+For f on an open subset of ℝᵈ with values in ℝᵖ, p positive, write C for its critical set. Count the conclusion at 2.02 only.
+
+| ID | Match | Obligation and evidence |
+|---|---|---|
+| 3.01 | A | D Cᵢ requires derivatives of orders 1 through i to vanish. Sard 109, flatPtsOn. |
+| 3.02 | A | Step 1, image of C minus C₁ null by lower-dimensional induction. Sard 972, sard_step_one_aux. |
+| 3.03 | A | Step 2, image of Cᵢ minus Cᵢ₊₁ null for i ≥ 1 by lower-dimensional induction. Sard 1152, sard_step_two_aux. |
+| 3.04 | A | Step 3, image of Cₖ null when (k+1)p > d. Sard 954, sard_step_flat_very_flat_null. |
+| 3.05 | A | R Assemble the strata by dimension induction. Sard 1308, sard_euclidean_aux. |
+| 3.06 | T | R Finite regularity suffices, r ≥ max(1,d−p+1). Sard/Basic 228, ContMDiff.isNullSet_image_criticalPoints. |
+| 3.07 | O | R Whitney obstruction to lowering regularity, C¹ real function on the plane with non-null critical image. A positive Sard theorem is insufficient. |
