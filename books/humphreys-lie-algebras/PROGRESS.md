@@ -15,7 +15,7 @@
 | Ch. II — Semisimple Lie Algebras (pp. 15–41) | §§4–8 | 33 / 0 / 0 / 33 (54 / 54 lettered parts) | 43 / 0 / 0 / 43 | 76 / 0 / 0 / 76 (97 / 0 / 0 / 97 lettered items) | `Humphreys/Ch2/LieAndCartan4.lean`, `Humphreys/Ch2/KillingForm5.lean`, `Humphreys/Ch2/CompleteReducibility6.lean`, `Humphreys/Ch2/Sl2Representations7.lean`, `Humphreys/Ch2/RootSpaceDecomposition8.lean`, `Humphreys/Ch2/Exercises8.lean` | Merged in PR #166 (`c01ddd95`); 4 fidelity holds closed by coordinator ruling 2026-12-13 |
 | Ch. III — Root Systems (pp. 42–72) | §§9–13 | 30 / 0 / 0 / 30 (34 / 34 lettered parts) | 51 / 0 / 0 / 51 | 81 / 0 / 0 / 81 (85 / 0 / 0 / 85 lettered items) | `Humphreys/Ch3/Axiomatics9.lean`, `Humphreys/Ch3/Exercises9.lean`, `Humphreys/Ch3/SimpleRootsWeyl10.lean`, `Humphreys/Ch3/Exercises10.lean`, `Humphreys/Ch3/Classification11.lean`, `Humphreys/Ch3/Classical12.lean`, `Humphreys/Ch3/Constructions12.lean`, `Humphreys/Ch3/Automorphisms12.lean`, `Humphreys/Ch3/Exercises12.lean`, `Humphreys/Ch3/Weights13.lean`, `Humphreys/Ch3/Exercises13.lean` | Merged in PR #167 (`2c0107f8`); sole fidelity hold (`Ex. 13.5`) closed by coordinator ruling 2026-12-13 |
 | Ch. IV — Isomorphism and Conjugacy Theorems (pp. 73–88) | §§14–16 | 19 / 0 / 0 / 19 | 21 / 0 / 0 / 21 | 40 / 0 / 0 / 40 | `Humphreys/Ch4/` (see declarations by section below) | Merged in PR #168. Exercise 15.1 closed by coordinator ruling 2026-12-14 with guard `¬ (ringChar F = 2 ∧ n = 2)`. |
-| Ch. V — Existence Theorem (pp. 89–106) | §§17–19 | 15 / 0 / 2 / 17 | 13 / 0 / 3 / 16 | 28 / 0 / 5 / 33 | `Humphreys/Ch5/` | Draft PR #170 |
+| Ch. V — Existence Theorem (pp. 89–106) | §§17–19 | 15 / 0 / 2 / 17 | 13 / 1 / 2 / 16 | 28 / 1 / 4 / 33 | `Humphreys/Ch5/` | Draft PR #170 |
 
 ## Chapter I — Basic Concepts (§§1–3, pp. 1–14)
 
@@ -646,4 +646,4 @@ The contents (pp. x–xi) give §17 Universal enveloping algebras (§§17.1–5)
 | `Ex. 19.3` | §19, p. 106 | `HumphreysCh5.exercise_19_3` | `done` | Commutator space, trace, complement and restriction of derivations. |
 | `Ex. 19.4` | §19, p. 106 | `HumphreysCh5.exercise_19_4` | `done` | The displayed sl₃ action is by Cayley derivations. `cayley_mul` verifies the conversion to TauCeti coordinates by negating the upper vector. |
 | `Ex. 19.5` | §19, p. 106 | `HumphreysCh5.exercise_19_5` | `done` | Cayley alternative laws and inner derivation identity in any alternative algebra. |
-| `Ex. 19.6` | §19, p. 106 | — | `open` | Identify Cayley derivations with the displayed G₂ in dimension seven. |
+| `Ex. 19.6` | §19, p. 106 | `HumphreysCh5.exercise_19_6_counterexample`, `frame_bijective`, `exercise_19_6_repaired`, `cayley_structure` | `held` | The printed basis fails for g₁. The repaired block action uses a rescaled first vector and three sign changes. See QUEUE.md. |

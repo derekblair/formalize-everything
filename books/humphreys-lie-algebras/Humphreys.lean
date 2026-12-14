@@ -42,6 +42,7 @@ import Humphreys.Ch5.RankOne18
 import Humphreys.Ch5.Reductive19
 import Humphreys.Ch5.Cayley19
 import Humphreys.Ch5.Alternative19
+import Humphreys.Ch5.ShortRoots19
 import Humphreys.Ch7.ChevalleyBasis25_2
 import Humphreys.Ch7.SquareIdentity25_2c
 import Humphreys.Ch7.ChevalleyGroup25_5
