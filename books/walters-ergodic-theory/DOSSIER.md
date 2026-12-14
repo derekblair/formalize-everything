@@ -42,3 +42,67 @@ GitHub default branches sampled 14 December. Dates are UTC head committer times.
 **B · screen claim contradicted.** [6 November activity](https://github.com/mseri/bet/commit/c9f2b11e80732268751a41180cd06f27e3b57b9c) checks out. Despite the header, `BET/Birkhoff.lean` has active `sorry` at 431, 452, 454, 456 and 469. The final conditional expectation and ergodic steps are comments. The root README points elsewhere for another proof. Assign no completed pointwise theorem here.
 
 **E · relative to `ErgodicTheory/`.** `MultiplicativeErgodic.lean` 59, `oseledets_filtration`, takes an ergodic probability base, measurable pointwise invertible real matrices and log-norm integrability in both directions. Its measurable filtration concerns §10.2 outside scope. The screen's 62.7k line figure is stale under a physical line count. Summing newline counts over `ErgodicTheory/**/*.lean` in the pinned GitHub archive gives 110,751 including comments and blanks. Much more relevant are `Ergodic/Birkhoff.lean` 751, 776, `Entropy/GeneratorTheorem.lean` 224, `Entropy/GeneratorTheoremTwoSided.lean` 610 and `Krieger/SMB/BreimanTelescoping.lean` 306, 359. These change the Chapter 4 assessment substantially.
+
+**F · confirmed individual Walters reference.** The `MANIFEST.json` default environment is 0df444a (Lean 4.33.1). Its `envs/0df444a/index-000.jsonl` lists [Birkhoff1931.tendsto_birkhoffAverage_condExp](https://prove2.me/theorems/9af0260a-d09d-49f8-acd2-527b7042a0cc) as proved and explicitly cites Walters 1.14 alongside other sources. [Accepted solution of 31 October, line 326](https://github.com/prove2me/formalpedia/blob/4734b79fd81f40118e7bcbbe64c9451668554304/envs/0df444a/Solutions/hex_9a/hex_f0/Sol_Birkhoff1931_tendsto_birkhoffAverage_condExp.lean#L326) gives a.e. convergence to conditional expectation for a probability-preserving map and real integrable function. Omitting the six export header lines reproduces the index SHA-256 `5184280ded82401fe51220ee6d9b6983b43b34021a01d8ca5087e18114642733`. This is a positive lookup, not a census.
+
+## Statement inventory by section
+
+**Source and counting.** The [German National Library contents scan](https://d-nb.info/820372315/04), PDF sheets 2–4, SHA-256 `fb3a4de8628f247520ff741757fcb355a4963da953cc8917d3d8ba5b2de48293`, supplies the numbering, start pages and topic boundaries below. Of 71 sections, 10 in the preliminaries and 6 in Chapter 10 are outside scope. The 55 remaining rows are paraphrased groups of prospective statements and checks. The contents do not enumerate theorems or exercises. Mathematical targets are inferred from the headings, #68 and the declarations above. In particular the placement of SMB and decomposition is provisional. No full text was downloaded. The screen's 275–290 nodes and its per-gap estimates remain unverified. Before numbering nodes, collate a licensed copy for hypotheses, proofs versus mentions, examples, dependencies and exercises. Keep each exercise and each independent conclusion separately traceable.
+
+| Section | Start | Candidate obligations |
+|---|---:|---|
+| 1.1 | 19 | Characterize preservation by preimages and pushforward. Verify iterates, rotations and shifts. |
+| 1.2 | 23 | Separate classification, orbit and statistical questions. Flag problems versus asserted results. |
+| 1.3 | 24 | Pullback preserves L² norms. Identify the adjoint or inverse in the automorphism case. |
+| 1.4 | 26 | Show almost every point of a measurable set returns infinitely often. |
+| 1.5 | 26 | Compare invariant sets, invariant functions and ergodicity. Test circle rotations. |
+| 1.6 | 34 | Pass from maximal estimates to a.e. convergence and invariant integrals. Identify the ergodic limit. |
+| 1.7 | 39 | Compare mixing, weak mixing, product ergodicity and ergodicity of powers. Find separating examples. |
+| 2.1 | 53 | Descend point maps to Boolean maps on sets modulo null sets. Specify realization hypotheses. |
+| 2.2 | 57 | Construct inverses and composites of intertwining maps on conull sets. |
+| 2.3 | 59 | Transport dynamics to measure algebras and compare conjugacy with spatial isomorphism. |
+| 2.4 | 62 | Identify effective obstructions to isomorphism and which converses are questions. |
+| 2.5 | 63 | Induce a unitary intertwiner on L² and distinguish it from a spatial map. |
+| 2.6 | 66 | Transport eigenvalues, multiplicities and invariant subspaces through intertwiners. |
+| 3.1 | 68 | Normalize eigenfunctions, multiply and conjugate them, prove simplicity in the ergodic case. |
+| 3.2 | 69 | Use dense eigenfunction span to classify discrete-spectrum systems by eigenvalue data. |
+| 3.3 | 72 | Realize the data by a compact group rotation and check Haar ergodicity and character completeness. |
+| 4.1 | 75 | Form joins, refinements and generated σ-algebras modulo null sets. |
+| 4.2 | 77 | Prove nonnegativity, the log-cardinality bound and equality cases for partition entropy. |
+| 4.3 | 80 | Establish conditional chain rules, monotonicity under conditioning and convergence along refinements. |
+| 4.4 | 86 | Prove block subadditivity and the rate limit. Take the system supremum. |
+| 4.5 | 89 | Compare factors, powers and conjugates. Track partition dependence separately. |
+| 4.6 | 94 | Reduce to generating partitions or refining families. Check information convergence against SMB. |
+| 4.7 | 100 | Compute independent symbol rates and contrast zero entropy examples. |
+| 4.8 | 103 | Use entropy to separate systems and examine the limits of classification by one number. |
+| 4.9 | 105 | Relate independent generators, Bernoulli automorphisms, K systems and mixing implications. |
+| 4.10 | 113 | Construct the maximal invariant zero-entropy σ-algebra and check its factor property. |
+| 4.11 | 114 | Sample names at selected times and compare sequence entropy with the ordinary rate. |
+| 4.12 | 115 | Recheck generator and extension arguments for endomorphisms without inverse iterates. |
+| 4.13 | 116 | Separate historical comments and references from proof obligations. |
+| 5.1 | 118 | Build compact dynamical examples and check continuity, invertibility and orbit structure. |
+| 5.2 | 120 | Compare dense orbits with absence of proper nonempty closed invariant subsets. |
+| 5.3 | 123 | Prove closedness and invariance properties of the nonwandering locus. |
+| 5.4 | 127 | Compare open-set hitting and dense orbit criteria with countability and Baire hypotheses. |
+| 5.5 | 133 | Transport continuous eigenfunctions under conjugacy and test separation of points. |
+| 5.6 | 137 | Find expansive constants and compare finite orbit windows for homeomorphisms. |
+| 6.1 | 146 | Establish regularity, weak convergence and compactness of probabilities on compact metric spaces. |
+| 6.2 | 150 | Obtain invariant measures by orbit averages. Show compactness and convexity of the invariant set. |
+| 6.3 | 154 | Characterize extreme points, express mixing by correlations and check the scope of decomposition. |
+| 6.4 | 156 | Locate invariant supports, build periodic orbit measures and relate full support to transitivity under ergodicity. |
+| 6.5 | 158 | Compare unique invariance with uniform convergence of continuous time averages. |
+| 6.6 | 162 | Test uniqueness and multiplicity on rotations and periodic systems. |
+| 7.1 | 164 | Join iterated open covers, minimize cardinality, prove the rate exists and is conjugacy invariant. |
+| 7.2 | 168 | Compare separated and spanning sets in orbit metrics with cover growth on compact spaces. |
+| 7.3 | 176 | Compute model rates and track entropy under powers, products and factors. |
+| 8.1 | 182 | Prove affinity or concavity at the correct level and isolate conditions for upper semicontinuity. |
+| 8.2 | 187 | Bound each invariant rate by topological entropy and construct measures approaching the opposite bound. |
+| 8.3 | 191 | Give sufficient conditions for attainment. Separate existence and uniqueness. |
+| 8.4 | 196 | Compare Haar and topological rates for affine systems under the stated group hypotheses. |
+| 8.5 | 203 | Relate periodic point growth and weak limits of periodic measures to entropy under additional hypotheses. |
+| 8.6 | 205 | Compare measure-covering counts in orbit metrics with partition rates, checking ergodicity. |
+| 9.1 | 207 | Weight orbit names by exponential potential sums and compare pressure definitions. |
+| 9.2 | 214 | Check monotonicity, constant shifts, coboundary invariance and convexity. |
+| 9.3 | 217 | Identify pressure with the supremum of entropy plus potential integral. Recover §8.2 at zero. |
+| 9.4 | 221 | Recover invariant probabilities from pressure inequalities. Check finite topological entropy assumptions. |
+| 9.5 | 223 | Characterize maximizing measures and check when equilibrium states exist or are unique. |
