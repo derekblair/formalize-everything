@@ -545,7 +545,7 @@ The contents (pp. x–xi) give §17 Universal enveloping algebras (§§17.1–5)
 
 The contents on p. xi list §20 Weights and maximal vectors, §21 Finite dimensional modules, §22 Multiplicity formula, §23 Characters and §24 Formulas of Weyl, Kostant, and Steinberg. Chapter VII starts on p. 145. The §23 appendix has two headed results. The §24 appendix (pp. 143–144) outlines an alternative Casimir proof without additional headed results. The chapter assumes a semisimple Lie algebra over an algebraically closed field of characteristic zero. Infinite-dimensional modules are allowed unless restricted.
 
-**38 headed results and 53 exercises. 55 done, 0 held, 36 open.**
+**38 headed results and 53 exercises. 59 done, 0 held, 32 open.**
 
 Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(−δ). The partition function P(ν) equals Humphreys’s p(−ν). Infinite character identities are stated coefficientwise.
 
@@ -581,8 +581,8 @@ Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(�
 | `Ex. 21.5` | §21, p. 116 | — | `open` | Intermediate lattices from faithful representations. |
 | `Ex. 21.6` | §21, p. 116 | `exercise_21_6` | `done` | Dual highest weight. |
 | `Ex. 21.7` | §21, p. 117 | `exercise_21_7` `exercise_21_7_multiplicity` `exercise_21_7_sums` `exercise_21_7_weights` | `done` | Tensor product weights, multiplicities and top summand. |
-| `Ex. 21.8` | §21, p. 117 | — | `open` | Construction from fundamental modules. |
-| `Ex. 21.9` | §21, p. 117 | — | `open` | Prove Lemma 21.4 and deduce Lemma 21.2. |
+| `Ex. 21.8` | §21, p. 117 | `exercise_21_8` | `done` | Construction from fundamental modules. The inductive construction retains a multiplicity-one summand at every tensor step, starting at the empty product. |
+| `Ex. 21.9` | §21, p. 117 | `exercise_21_9_linear` `exercise_21_9_quadratic` | `done` | Prove Lemma 21.4 and deduce Lemma 21.2. The linear and quadratic truncations of Lemma 21.4 now prove the three parts of Lemma 21.2. |
 | `Ex. 21.10` | §21, p. 117 | — | `open` | Type A coordinates, reflections and fundamental weights. |
 | `Ex. 21.11` | §21, p. 117 | — | `open` | Fundamental modules via alternating tensors. |
 | `Lemma 22.1` | §22, p. 118 | `lemma_22_1` | `done` | Proportionality of invariant forms on a simple Lie algebra. Apply to the simple adjoint module (Chapter II, isIrreducible_ad_of_isSimple). Nonzero invariant forms suffice. |
@@ -616,7 +616,7 @@ Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(�
 | `Ex. 23.8` | §23, p. 134 | `exercise_23_8` `exercise_23_8_extension` | `done` | Zariski density of the lattice and extension of linkage. Vanishing on dominant integral weights alone suffices. The shifted projection is invariant for all weights. |
 | `Ex. 23.9` | §23, p. 134 | `exercise_23_9` | `done` | Realization of every central character. Type 0 scalar field as in Theorem 23.3. Extend the character by lying over and Zariski’s lemma. |
 | `Ex. 23.10` | §23, p. 134 | — | `open` | Base independence of the Harish-Chandra map. |
-| `Lemma 24.1A` | §24, p. 136 | — | `open` | Partition function product, geometric inverse and denominator factorization. |
+| `Lemma 24.1A` | §24, p. 136 | `lemma_24_1Aa` `lemma_24_1Ab` `lemma_24_1Ac` | `done` | Partition function product, geometric inverse and denominator factorization. Indicator convolution counts tuples from the supports. Part (c) restores the half-root factors. |
 | `Lemma 24.1B` | §24, p. 136 | `lemma_24_1B` | `done` | Alternation of the Weyl function. |
 | `Lemma 24.1C` | §24, p. 136 | `lemma_24_1C` | `done` | Shifted convolution inverse. |
 | `Lemma 24.1D` | §24, p. 136 | `lemma_24_1D` | `done` | Verma character as translated partition function. |
@@ -641,7 +641,7 @@ Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(�
 | `Ex. 24.10` | §24, p. 142 | — | `open` | Recompute Exercises 5 and 6. |
 | `Ex. 24.11` | §24, p. 142 | — | `open` | A₂ product (1,1) by (1,2). |
 | `Ex. 24.12` | §24, p. 142 | — | `open` | Tensor support, stable multiplicities and A₂ example. |
-| `Ex. 24.13` | §24, p. 142 | — | `open` | Stabilization near nδ. |
+| `Ex. 24.13` | §24, p. 142 | `exercise_24_13` | `done` | Stabilization near nδ. Bound every coordinate of every partition of γ. The conclusion holds for arbitrary γ. |
 
 ## Formalized Pin Milestones
 

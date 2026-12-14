@@ -79,3 +79,6 @@ import Humphreys.Ch7.BinomialBasis26_1
 Root module importing formalized targets from Humphreys's *Introduction to Lie Algebras and
 Representation Theory* (Springer GTM 9, 1972; 3rd printing, revised, 1980).
 -/
+import Humphreys.Ch6.Geometric
+import Humphreys.Ch6.Stable
+import Humphreys.Ch6.Fundamental
