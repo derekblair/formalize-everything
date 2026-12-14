@@ -112,7 +112,7 @@ Needs 4–5 · 20 tasks · 79 cumulative
 
 |Item|Page|Statement|Text|
 |---|---|---|---|
-|1.1|100|Diagonal membership `'x ∈ W_x'` ($K$) is undecidable|✓|
+|1.1|101 (section start)|Diagonal membership `'x ∈ W_x'` ($K$) is undecidable|✓|
 |1.4|103|`'φ_x = 0'` (constant-zero index problem) is undecidable|✓|
 |1.5|103|Cor: `'φ_x = φ_y'` equivalence problem is undecidable|✓|
 |1.6|104|`'c ∈ W_x'` / `'c ∈ E_x'` undecidable|✓|
@@ -161,7 +161,7 @@ Needs 4–6 · 26 tasks · 105 cumulative
 |3.10|137|Lemma: $\exists$ total computable $k$ with $W_{k(x)} = W_x \cup \{p(x)\}$|✓|
 |3.11|137|Every productive set contains an infinite r.e. subset|✓|
 |3.12|138|Cor: every creative set has an infinite r.e. subset in its complement|✓|
-|4.1|139|Def: simple set ($A$ r.e., $\bar{A}$ infinite, $\bar{A}$ contains no infinite r.e. set)|✓|
+|4.1|140 (section start)|Def: simple set ($A$ r.e., $\bar{A}$ infinite, $\bar{A}$ contains no infinite r.e. set)|✓|
 |4.2|140|Simple $\Rightarrow$ neither recursive nor creative|✓|
 |4.3|141|Post: a simple set exists ($>2e$ witness construction)|✓|
 
@@ -173,12 +173,12 @@ Needs 6–7 · 14 tasks · 119 cumulative
 |---|---|---|---|
 |1.2|**145**|Lemma: decidable $M(\mathbf{x}) \Rightarrow$ constructible $\mathscr{L}$-statement $\sigma(\mathbf{x})$ with $M(\mathbf{a}) \iff \sigma(\mathbf{a}) \in \mathscr{T}$|⚠|
 |1.3|**145**|Lemma: `(a)` $n \in K \iff \mathsf{n \in K} \in \mathscr{T}$; `(b)` $n \notin K \iff \mathsf{n \notin K} \in \mathscr{T}$ (sans-serif $\mathsf{n \in K} \equiv \exists y\,\sigma_R(\mathbf{n},y)$, no bar)|✓|
-|1.4|146|Lemma: $\exists$ total computable $g$ such that $g(n)$ is the statement-number of $\mathsf{n \notin K}$ (**syntactic only**, )|✓|
+|1.4|146|Lemma: $\exists$ total computable $g$ such that $g(n)$ is the statement-number of $\mathsf{n \notin K}$ (**syntactic only**)|✓|
 |1.5|146|Theorem: $\mathscr{T}$ is not r.e.; in fact $\mathscr{T}$ is **productive**|✓|
 |2.3|**147**|**Lemma**: $(\mathscr{A},\mathscr{D})$ recursively axiomatised (`(2.1)–(2.2)`) $\Rightarrow$ provable set $\mathscr{Pr}$ is r.e.|✓|
 |2.4|**147–148**|Theorem: $(\mathscr{A},\mathscr{D})$ recursively axiomatised + **all provable statements true** ($\mathscr{Pr} \subseteq \mathscr{T}$) $\Rightarrow \exists \sigma \in \mathscr{T} \setminus \mathscr{Pr}$|✓|
 |3.1|150|Lemma: decidable $M(\mathbf{x})$ represented in PA: `(a)` $M(\mathbf{a}) \Rightarrow \vdash_{\mathrm{PA}} \sigma(\mathbf{a})$; `(b)` $\neg M(\mathbf{a}) \Rightarrow \vdash_{\mathrm{PA}} \neg\sigma(\mathbf{a})$|⚠|
-|3.2|150|Cor: $n \in K \Rightarrow \mathsf{n \in K}$ provable in PA (**forward only**, )|✓|
+|3.2|150|Cor: $n \in K \Rightarrow \mathsf{n \in K}$ provable in PA (**forward only**)|✓|
 |3.3|150|Lemma: PA $\omega$-consistent and $\mathsf{n \in K}$ provable in PA $\Rightarrow n \in K$|✓|
 |3.4|151|Theorem (Gödel [1931]): $\exists \sigma$, `(a)` PA consistent $\Rightarrow \nvdash_{\mathrm{PA}} \sigma$; `(b)` PA $\omega$-consistent $\Rightarrow \nvdash_{\mathrm{PA}} \neg\sigma$|✓|
 |3.5|153|Lemma: Rosser lemma for disjoint r.e. $K_0, K_1$ in PA (`(a)`–`(c)` witness comparison)|⚠|
@@ -231,13 +231,13 @@ Needs 4–7, with 11 for 3.5 · 46 tasks · 165 cumulative
 |5.11|**178**|**Post's problem** (named header): does there exist an r.e. degree $\mathbf{a}$ with $\mathbf{0} < \mathbf{a} < \mathbf{0}'$?|—|
 |5.12|**179**|Theorem (Dekker): given any non-recursive r.e. degree $\mathbf{a}$, there is a simple set of degree $\mathbf{a}$|○|
 |5.13|**179**|**Theorem (Friedberg, Muchnik)**: $\exists$ r.e. $A, B$ with $A \nleq_T B, B \nleq_T A$ ($\mathbf{0} < \mathbf{a}, \mathbf{b} < \mathbf{0}'$)|⚠|
-|5.14|**179**|Theorem: for any r.e. degree $\mathbf{a} > \mathbf{0}$ there is an r.e. degree $\mathbf{b}$ with $\mathbf{b} \mid \mathbf{a}$|⚠|
+|5.14|**179**|**False as printed, see below.** Theorem: for any r.e. degree $\mathbf{a} > \mathbf{0}$ there is an r.e. degree $\mathbf{b}$ with $\mathbf{b} \mid \mathbf{a}$|⚠|
 |5.15|**179**|Sacks' Density theorem: r.e. $\mathbf{a} < \mathbf{b} \Rightarrow \exists$ r.e. $\mathbf{c}$ with $\mathbf{a} < \mathbf{c} < \mathbf{b}$|⚠|
 |5.16|**179**|**Sacks' Splitting theorem**: r.e. $\mathbf{a} > \mathbf{0} \Rightarrow \exists$ r.e. $\mathbf{b}, \mathbf{c} < \mathbf{a}$ with $\mathbf{a} = \mathbf{b} \cup \mathbf{c}$|⚠|
-|5.17|**180**|Theorem (Lachlan, Yates): `(a)` minimal pair of r.e. degrees $> \mathbf{0}$ with glb $\mathbf{0}$; `(b)` r.e. degrees do not form a lattice|⚠|
+|5.17|**180**|Theorem (Lachlan, Yates): `(a)` minimal pair of r.e. degrees $> \mathbf{0}$ with glb $\mathbf{0}$; `(b)` some pair of r.e. degrees has no greatest lower bound either among all degrees or among r.e. degrees|⚠|
 |5.18|**180**|Theorem (Shoenfield): $\exists$ non-r.e. degree $\mathbf{a} < \mathbf{0}'$|⚠|
 |5.19|**180**|Theorem (Spector): minimal degree existence ($\mathbf{a} > \mathbf{0}$ with no $\mathbf{0} < \mathbf{b} < \mathbf{a}$)|⚠|
-|5.20|**180**|Cor (to `5.14`): for any r.e. m-degree $\mathbf{a} > \mathbf{0}_m$ there is an r.e. m-degree $\mathbf{b}$ with $\mathbf{b} \mid \mathbf{a}$ (proved `✓` in 6 lines on p. 180)|✓|
+|5.20|**180**|**Proof requires repair.** Cor (to `5.14`): for any r.e. m-degree $\mathbf{a} > \mathbf{0}_m$ there is an r.e. m-degree $\mathbf{b}$ with $\mathbf{b} \mid \mathbf{a}$ (proved `✓` in 6 lines on p. 180)|✓|
 
 ### 10 — Effective operations on partial functions
 
@@ -291,7 +291,7 @@ Needs 1–5 and 11 · 20 tasks · 201 cumulative
 |4.4|227|$\mathscr{E}$ closed under bounded primitive recursion ($h(\mathbf{x},y) \le j(\mathbf{x},y)$ with $j \in \mathscr{E}$)|✓|
 |4.5|227|Cor: URM step-configuration functions $\sigma_e, c_n, j_n$ (`5-App.`) are elementary|✓|
 |4.6|228|Cor: total $\phi_e$ with $t_e(\mathbf{x}) \le b(\mathbf{x})\text{ a.e.}$ for $b \in \mathscr{E}$ is elementary|✓|
-|4.7|230|$f \in \mathscr{E} \Rightarrow \exists k\,\forall \mathbf{x},\, f(\mathbf{x}) \le b_k(\max(\mathbf{x}))$ (**fixed-height exponential value bound**, )|✓|
+|4.7|230|$f \in \mathscr{E} \Rightarrow \exists k\,\forall \mathbf{x},\, f(\mathbf{x}) \le b_k(\max(\mathbf{x}))$ (**fixed-height exponential value bound**)|✓|
 |4.8|231|Cor: diagonal $b_x(x)$ is primitive recursive but not elementary ($\mathscr{E} \subsetneq \mathcal{PR}$)|✓|
 |4.9|231|$f \in \mathscr{E} \Rightarrow \exists$ URM program $P$ computing $f$ in elementary time $t_P \in \mathscr{E}$|✓|
 |4.10|231|Lemma: $h \in \mathscr{E}$ defined by recursion from elementarily-time-computable $f,g \Rightarrow h$ computable in elementary time|✓|
@@ -300,3 +300,68 @@ Needs 1–5 and 11 · 20 tasks · 201 cumulative
 ### 13 — Further study
 
 Survey following 1–12 · 0 tasks · 201 cumulative
+
+### Checks on the item boundaries
+
+The archived v2 `book-ocr-item-census.txt` (SHA-256 `2da86e71d8d190b3ceb3af7bbf1978f9c537a74e8c1fa28aaf47bea49dcde457`, 11 November) is a partial header index. All its definition, lemma, theorem and corollary keys occur above, counting composite keys. Cambridge places the Ch. 5 appendix at 95, 6 §1 at 101 and 7 §4 at 140. These section anchors supersede the earlier page estimates. Exercise headers in that index for further checking are 1-3.3, 2-3.4/4.16/5.4, 3-4.6/5.4/6.3, 4-2.3, 6-1.8, 7-1.4/2.18/3.13/4.4, 8-1.6/4.3, 10-1.7/3.4, 11-3.4 and 12-1.8/2.3. Header detection alone cannot classify their contents.
+
+**CORRECTION to the inherited proof obligations.** I also checked the project's archived v3 page extracts 156, 166, 179, 180 and 210 by OCR and inspected 179 visually (image SHA-256 `6aece27e1378e6b17f818022f84f516d3b4661ee92a33254faa870b34a7a4f9b`). Page 179 makes 7-2.18(7) (injective enumeration), 7-4.4(2) (simplicity of deficiency positions) and 9-5.21(6) (degree equivalence) proof dependencies for 9-5.12. It prints only positivity in 5.14. Substitute the complete r.e. degree from 5.6. Every r.e. degree is below it, so incomparability is impossible. Record the literal text as refuted and propose **positive and incomplete** for the repaired theorem. T below has exactly that restriction. Likewise 5.20 fails for the complete r.e. m-degree by 9-3.2. Even m-incompleteness alone would not justify applying repaired 5.14 to a representative's T-degree. A sufficient restricted case assumes its T-degree incomplete. Keep these two rows for scope and require an explicit errata decision before freezing.
+
+## 2. Live screen audit
+
+Checked 14 December 2026 UTC using GitHub default HEAD commits, recursive trees and raw files at the recorded SHA. Dates are commit timestamps. Paths below are relative to the indicated repository or stated directory, with .lean understood for Lean modules. A, T and P returned truncated global trees. Positive evidence is from file bodies. Counts there are observed paths, with no global absence inference. Reading theorem hypotheses and proof bodies and searching for placeholders do not verify builds, transitive axioms, independence or license compatibility.
+
+|Key|Repository at revision|UTC|
+|---|---|---|
+|C|[leanprover/cslib · `131fe0f921d4eefd1ba65be460cd4036ded60763`](https://github.com/leanprover/cslib/tree/131fe0f921d4eefd1ba65be460cd4036ded60763)|2026-12-12T07:29:24Z|
+|A|[facebookresearch/atlas-lean · `5d2bbea27beea4c52237341f01ad734ae807f723`](https://github.com/facebookresearch/atlas-lean/tree/5d2bbea27beea4c52237341f01ad734ae807f723)|2026-12-14T16:37:31Z|
+|T|[TauCetiProject/TauCeti · `8e79718bb615237855c8662226bfb51ab981f149`](https://github.com/TauCetiProject/TauCeti/tree/8e79718bb615237855c8662226bfb51ab981f149)|2026-12-14T18:33:09Z|
+|M|[leanprover-community/mathlib4 · `dee8aebd1fb112149d288e7514efd6949189b4e1`](https://github.com/leanprover-community/mathlib4/tree/dee8aebd1fb112149d288e7514efd6949189b4e1)|2026-12-14T19:10:39Z|
+|P|[prove2me/formalpedia · `f7bed7c14aa7174f65312f707cdda705203403d5`](https://github.com/prove2me/formalpedia/tree/f7bed7c14aa7174f65312f707cdda705203403d5)|2026-12-14T20:00:52Z|
+|R|[optpku/ReasBook · `2cf184aa6d275408afeca1e27df7c6080559aaed`](https://github.com/optpku/ReasBook/tree/2cf184aa6d275408afeca1e27df7c6080559aaed)|2026-12-06T07:51:34Z|
+|Q|[uds-psl/coq-library-undecidability · `c7257b736763d7b2bc3bd25ac47d5fb7ce749c9c`](https://github.com/uds-psl/coq-library-undecidability/tree/c7257b736763d7b2bc3bd25ac47d5fb7ce749c9c)|2026-06-24T19:36:29Z|
+|I|[isabelle-prover/mirror-afp-devel · `b839bf451c63c6d7645c9f2d514b2ad88934a2fd`](https://github.com/isabelle-prover/mirror-afp-devel/tree/b839bf451c63c6d7645c9f2d514b2ad88934a2fd)|2026-12-10T22:36:50Z|
+|H|[HOL-Theorem-Prover/HOL · `558dc9286c5b07947e012b56b26f89ead93fb265`](https://github.com/HOL-Theorem-Prover/HOL/tree/558dc9286c5b07947e012b56b26f89ead93fb265)|2026-12-13T05:50:15Z|
+|F|[cslib-community/cslib-frontier · `9fa87aceb7efb657efa404e412125c99c6eadcb3`](https://github.com/cslib-community/cslib-frontier/tree/9fa87aceb7efb657efa404e412125c99c6eadcb3)|2026-12-14T20:13:00Z|
+|G|[FormalizedFormalLogic/Foundation · `14119ba5988abb0b18853362c94f7cde76673b50`](https://github.com/FormalizedFormalLogic/Foundation/tree/14119ba5988abb0b18853362c94f7cde76673b50)|2026-12-12T09:43:56Z|
+|S|[uds-psl/coq-synthetic-computability · `7e019a047314a75d90f33899a6ff023a22e9d618`](https://github.com/uds-psl/coq-synthetic-computability/tree/7e019a047314a75d90f33899a6ff023a22e9d618)|2026-09-09T13:36:44Z|
+|D|[TauCetiProject/TauCetiRoadmap · `c50442ce80884ad452675e5f1d6aafe99a275355`](https://github.com/TauCetiProject/TauCetiRoadmap/tree/c50442ce80884ad452675e5f1d6aafe99a275355)|2026-12-14T18:55:31Z|
+
+### Historical controls
+
+These are re-resolved revisions from the screen and #75 spot checks. Counts use recursive Lean files under the directories below. All seven historical trees returned complete.
+
+|Source|Revision|UTC|Count|
+|---|---|---|---:|
+|leanprover/cslib|`4c9eeed7ba5135e60a43279597c2bd0983f7f8c3`|2026-11-09T23:37:49Z|6|
+|facebookresearch/atlas-lean|`18d1aa399b6ebaa8cd9c4a48795b43f6734c3785`|2026-11-05T21:17:41Z|40|
+|facebookresearch/atlas-lean|`f2bb5a9fa39dfd10dd48cbaa633fcefb9d702c60`|2026-11-10T17:25:23Z|40|
+|TauCetiProject/TauCeti|`0b0a51c7049a5cbf3eecb0d409ac35c6fe8ee15b`|2026-11-10T06:51:03Z|67|
+|TauCetiProject/TauCeti|`83769e442d55cda9d85b3927a93b286831c595ff`|2026-11-10T12:06:22Z|67|
+|leanprover-community/mathlib4|`3881f16c6c9bbbe83591e92c29c629835717ef99`|2026-11-10T08:47:21Z|29|
+|leanprover-community/mathlib4|`e00dcc4752b2c8447f8a84856518360859099662`|2026-11-10T16:49:25Z|29|
+
+**CORRECTION on dates and counts.** C's e76f1cf gave 422. The six files already exist at 4c9eeed, whose commit date is Nov 9. A already had 40 at 18d1aa3. T had 67 at both November pins. M still has 29 under Mathlib/Computability, with exactly the same paths as 3881f16c6c. The screen's list omits Language, StateTransition and AkraBazzi/{AkraBazzi,GrowsPolynomially,SumTransform}. The [path history](https://github.com/leanprover-community/mathlib4/commits/master/Mathlib/Computability/) from Oct 21 through Nov 10 UTC gives #45066, #45063, #44348, #44345 and #42316 (set notation/API change) plus #45741, docstrings at 14:11 UTC Nov 10, after the screen's M pin. Five is snapshot-dependent.
+
+### Register machines and indices
+
+* **C** Cslib/Computability/URM (6). Defs:24,43–47,102,132,159 credits Cutland and defines Z/S/T/J, total register maps, lists of instructions and state. Its header credits Jesse Alama under Apache 2.0. Execution:174–214 distinguishes halting from output and relates evaluation to execution. Computable:35–40 requires equality of partial outputs on every finite input vector. StandardForm:196–225 preserves halting and evaluation. StraightLine.straight_line_halts covers jump-free programs. Basic completes the directory. This settles the model question. The chapter still needs program composition and recursion with disjoint scratch registers.
+* **A** CSLibExt/Computability/Decidability (68 direct Lean files, 69 recursive). No literal sorry found in the 69 bodies. LICENSE begins with an ML-use notice before Apache text. Do not infer unrestricted reuse or repository-wide proof status. URMBridge:839 proves unary URM to Partrec. ChurchTuring imports that file and MathlibExt/Computability/TuringMachine/Recursive/Equiv:51, which equates **total** computability with inhabited binary-encoded TM2 computations. CounterMachines:249,260 simulates increment and conditional jump steps. RAMMachines:192–224 stabilizes halted executions and gives evaluation membership. None supplies the reverse compiler.
+* **CORRECTION on wanted files.** At f2bb5a9 the four cited routes were missing. At A, WantedExt/TheoryOfComputation/{PartrecToURM,BlumSpeedup,FriedbergMuchnik} contain `theorem_wanted` declarations. MyhillBackAndForth was not located there. See the actual isomorphism proof below. Wanted declarations contribute zero.
+* **M** Partrec:157,231–247 defines unary recursion and encoded partial and total maps. PartrecBasis:151–161 connects vector and unary presentations. TuringMachine/ToPartrec describes PartrecToTM2.tr in the direction **from** recursive codes. Its machine construction cannot be used backwards by name. PartrecCode:509–530 gives primitive recursive specialization, injectivity, s-m-n and code existence. Lines 649,702,938,1006,1011 prove bounded soundness, completeness, primitive recursiveness, unbounded search and universal partial evaluation. These are Code facts. No equality with Cutland's program numbering follows automatically.
+
+### Sets, arithmetic and operators
+
+* **M** RE:132,160,167,228,245 defines decidability and semidecidability, gives r.e. domains and both versions of Post's criterion. Halting:32,42,60–67 proves Rice for extensional properties and fixed-input halting r.e., undecidable and not co-r.e. **A** Undecidable:63–102 transfers halting and Rice to TM2. TuringReducible:105–107 uses input **zero**, while Cutland uses self-application. REComplete:73,87,111–137 gives r.e. membership and one-one and many-one completeness. Totality:68,110 excludes recognition on both sides. RiceApplications studies emptiness and domain equality, insufficient by itself for all finiteness claims.
+* **CORRECTION.** Rice–Shapiro is 7-2.16. Item 7-3.2 transfers productivity. A SpecialSets:42–59 uses a partial productive witness defined on eligible indices, weaker on its face than 7-3.1. Lines 82–145 exclude r.e. productivity and computable simple or creative sets. SimpleExistence:253 supplies a simple predicate. For a **total** productive witness use A CSLibExt/TheoryOfComputation/MyhillCreative:312–319. This newer theorem changes v5's treatment of 9-3.5. See §4.
+* **G** Foundation/FirstOrder/Arithmetic/R0/Representation:463,474 connects r.e. and decidable predicates with Σ₁ and Δ₁ representations. Under Foundation/FirstOrder/Incompleteness, First:59–66 assumes r.e., extension of R₀ and Σ₁ soundness. RosserProvability:161 assumes r.e., extension of IΣ₁ and consistency. Halting:96 derives incompleteness via halting. Church:24 addresses first-order undecidability. These give real Lean overlap. Check language, coding, PA instances and sentence strength separately. For 8-4.1 use the positive map taking n to the code of the assertion n ∈ K, obtaining K ≤ₘ Pr by the argument of 8-3.4 (p. 156). Add REPred Pr from 8-2.3 and transfer productivity to complements. Incompleteness alone supplies no such reduction.
+* **T** TauCeti/Algebra/Polynomial/Sturm now shows 15 Lean files (14 at 83769e44). Tarski:300 counts distinct roots on the **open** interval via sturmSeq with nonzero endpoints. That gives the closed count in 6-4.1 by endpoint exclusion. HalfLine.card_roots_toFinset_Ici and Iic handle rays for nonzero polynomials. For 6-4.2 still implement rational arithmetic and handle endpoint roots, empty intervals and the identically zero case.
+* **CORRECTION.** PCP is outside Ch. 8. A PCP:456,500,524 reduces modified PCP and proves recognizability. PCPBinary:173 proves Boolean PCP undecidable. F CslibFrontier/Computability/PostCorrespondence (7 files) Undecidable.not_computablePred_solvable generalizes to alphabets with two distinct symbols. This does not implement the Post/Markov model equivalences of 3 §5.
+
+### Degrees, priority and complexity
+
+* **M** RecursiveIn supplies oracle recursion. TuringDegree:72–109 constructs the partial-function preorder and quotient order. Reduce:354,370,407,431 treats many-one degrees, their order and sum join. **A** Degrees:1315–1331 builds predicate degrees and reflexivity/transitivity. TuringReducible:126 transfers many-one reductions. Minimal:77–107 concerns least **indices** and their nonrecognizability, unrelated to Spector minimal degrees. ArithmeticalHierarchy:261 identifies Σ₁ with r.e. predicates. Neither this identification nor a code fixed point proves Ch. 10's unique extension to arbitrary partial inputs.
+* **D** TauCetiRoadmap/ComputabilityTheory/STATUS.md tracks an earlier Dec 6 snapshot. **T** TauCeti/Computability has 150 observed Lean files. SingleOracle/Code:831,904,955 embeds ordinary recursive functions and specializes oracle codes at the constant-zero oracle. Approximation/CEOracle:155 characterizes computability in a c.e. oracle via approximations with relative modulus. Approximation/Jump:162,171 characterizes jump computation by convergent approximations. Jump/Basic:120,135,174,222,232 gives relative domain reduction, the c.e. upper bound, strict nonreduction, monotonicity and equivalence preservation. TuringDegree:162,179,562,572 gives bottom, computability and join tests. Build the c.e. representative predicate and identify the complete degree explicitly for 9-5.4/5.6.
+* **T** Simple/Post:171 proves simplicity, Simple/Low.simple_lowSimpleSet and Simple/Lowness:117 prove simplicity and lowness of the same set. FriedbergMuchnik/Basic:364–405 proves incomparability and both strict bounds, answering 9-5.11 via 9-5.13. SacksSplitting/Degree:185 gives low incomparable halves strictly below a noncomputable c.e. degree with exactly that supremum (9-5.16). Line 272 additionally requires that the empty jump does **not** reduce to the given set for the repaired 5.14.
+* **P** envs/0df444a/index-002.jsonl:7629 still identifies f8667d51-9f79-4281-aa2c-9b64f99087eb. Solutions/hex_f8/hex_66/Sol_Computability_friedberg_muchnik.lean:14–16 proves CEnumerable A and B with TuringIncomparable A B ([accepted solution](https://prove2.me/submissions/bc70d5ac-4c92-4145-b9bb-ae32091ae48f)). Checked the eight solution bodies corresponding to index-003.jsonl:3786–3793 under Solutions/hex_{3c,53,88,83,56,d2,a0,50} in row order, covering finite evaluation, exactness, stabilization, follower safety, requirements and enumeration. No sorry, unsafe or axiom tokens found there. Check the local predicates against T before combining. Only these two shards queried for statements. MANIFEST.json lists multiple environments. No full-index negative.
+* **CORRECTION.** A Blum:44,67,78,96 supplies domain agreement, decidable cost graph, eventual classes and monotonicity. BlumGap:87 gives equal classes under computable stretch ≥ identity without an increasing-bound conclusion. **F** CslibFrontier/Computability/BlumComplexity (10 files) Gap:181 provides a strictly increasing bound above an arbitrary computable floor. Speedup:424,512,521 gives a binary-valued total computable function, eventual strict improvement for computable stretch and no fastest program. The faster program computes the same function. This existential theorem alone cannot supply the effective index map in 12-2.1 with almost-everywhere agreement. Check concrete URM costs and the class's totality convention. F is a separate community repository requiring provenance and independence review.
