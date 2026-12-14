@@ -2,7 +2,7 @@
 
 [FE #71 and review history](https://github.com/derekblair/formalize-everything/issues/71) · 2nd edition, AMS GSM 14 (2001) · Research refresh, 14 December 2026 UTC
 
-**Hold the whole book.** The best reason to revisit it is the link between three-function rearrangement and sharp HLS. Several proposed first proofs would duplicate existing Lean results. In particular TauCeti already has radial rearrangement, general nonsharp HLS, power splitting for every positive exponent, and a sharp gradient inequality with attainment. The screen rank is a research priority only.
+**Hold the whole book.** The best reason to revisit it is the link between three-function rearrangement and the sharp Hardy–Littlewood–Sobolev (HLS) inequality. Several proposed first proofs would duplicate existing Lean results. In particular TauCeti already has radial rearrangement, general nonsharp HLS, power splitting for every positive exponent, and a sharp gradient inequality with attainment. The screen rank is a research priority only.
 
 ## Source audit
 
@@ -13,7 +13,7 @@ Default heads sampled 14 December. Each key fixes a GitHub tree. Dates are UTC i
 | M | [leanprover-community/mathlib4](https://github.com/leanprover-community/mathlib4/tree/d13cbaa0e93b11069dfc3646e04aa9e004ab2e54) | 12-14 | Mathlib | 4.37.0-rc2 |
 | T | [TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti/tree/12b68760e4bb6a1b77c50bfda4370eb41e9e4dc6) | 12-14 | TauCeti | 4.37.0-rc2 |
 | A | [facebookresearch/atlas-lean](https://github.com/facebookresearch/atlas-lean/tree/5d2bbea27beea4c52237341f01ad734ae807f723) | 12-14 | MathlibExt | 4.36.0 |
-| F | [prove2me/formalpedia](https://github.com/prove2me/formalpedia/tree/eee3e402d49b55c0598ee76165c35d003f093b42) | 12-14 | envs/0df444a | per environment |
+| F | [prove2me/formalpedia](https://github.com/prove2me/formalpedia/tree/eee3e402d49b55c0598ee76165c35d003f093b42) | 12-14 | envs/0df444a | unverified |
 | I | [isabelle-prover/mirror-afp-devel](https://github.com/isabelle-prover/mirror-afp-devel/tree/b839bf451c63c6d7645c9f2d514b2ad88934a2fd) | 12-10 | thys | Isabelle |
 | L | [scottnarmstrong/LiebThirring](https://github.com/scottnarmstrong/LiebThirring/tree/8bf4656f07f5aaa227b0b850d77b16976915bbd4) | 10-07 | LiebThirring | 4.35.0-rc2 |
 | C | [fpvandoorn/carleson](https://github.com/fpvandoorn/carleson/tree/3778cdb71233370b1f651dbb138ce27e058be476) | 12-09 | Carleson/ToMathlib | 4.36.0-rc1 |
@@ -53,12 +53,12 @@ Three more T results explicitly cite the book. They illustrate why an attributio
 * **C** `Rearrangement` 30,138,725,1097. The distribution inverse on the extended half-line preserves the distribution and positive moments. `lintegral_rearrangement_add_rearrangement_le_add_lintegral` proves subadditivity after integration up to t under σ-finiteness. The eight textual sorry occurrences fall inside block comments at 714–723, 749–770, 1071–1094, 1133–1152 and 1155–1159, checked with nesting. In contrast `RealInterpolation/LorentzInterpolation` 23,28,44 has active holes. The half-line and Euclidean radial constructions have different domains.
 * **I** [Lp/Lp.thy](https://github.com/isabelle-prover/mirror-afp-devel/blob/b839bf451c63c6d7645c9f2d514b2ad88934a2fd/thys/Lp/Lp.thy#L1850) 160,276,1497,1850. Hölder controls integrability and product integral for finite conjugate exponents, Minkowski gives the triangle bound, Lp_complete gives completeness. Lp_Lq_duality recovers the real function norm by a supremum of integral pairings over the q-unit ball, 1/p + 1/q = 1, with σ-finiteness if p = ∞. Surjectivity onto the Banach dual would be an additional assertion.
 * **L** `Variational/RellichLocal` 55 gives strong convergence after finite-measure restriction for bounded weakly convergent form-graph sequences. `ThomasFermi/RelaxedMinimizer` 21 `exists_unique_tfRelaxedMinimizer` gives a unique density under a mass **upper bound** ν for finite nuclei and positive kinetic parameter. The head has 18 Lean files under ThomasFermi. Distinguish unconstrained and exact-mass problems. `Theorems/KineticLiebThirring` 28 `kinetic_lieb_thirring` bounds the kinetic energy of a normalized antisymmetric three-dimensional N-particle state below by the Rumin constant times q^(−2/3) ∫ρ^(5/3), q ≥ 1 spin states. Strong §12.5 overlap, no automatic large-N asymptotic.
-* **LeanPool provenance.** The [issue record](https://github.com/derekblair/formalize-everything/issues/71) excludes Thomas–Fermi from the historical import. GitHub repository search for LeanPool and commit search for 52652ae4b1 did not recover that tree. No present import credit. Independently checked [scottnarmstrong/CaffarelliKohnNirenberg](https://github.com/scottnarmstrong/CaffarelliKohnNirenberg/tree/c26903f8e38b7b5a4594c80892e51b0599e8fd82) (head Sep 29), `CKN/Foundation/Euclidean/HLS` 244 `rieszPotentialOne_hls_of_zero_or_good`. Measurable real data with finite 5/2 moment give a 5/2 → 15 order-one bound. `Parabolic/Basic` 33 under the same Foundation defines Vec3 as Fin 3 → ℝ (sup metric), `Euclidean/Hedberg` 46–49 uses dist⁻². HLS 32 defines an extended constant. Line 244 alone does not certify its finiteness.
+* **LeanPool provenance.** The [issue record](https://github.com/derekblair/formalize-everything/issues/71) excludes Thomas–Fermi from the historical import. GitHub repository search for LeanPool and commit search for 52652ae4b1 did not recover that tree. No present import credit. Independently checked [scottnarmstrong/CaffarelliKohnNirenberg](https://github.com/scottnarmstrong/CaffarelliKohnNirenberg/tree/c26903f8e38b7b5a4594c80892e51b0599e8fd82) (head Sep 29), `CKN/Foundation/Euclidean/HLS` 244 `rieszPotentialOne_hls_of_zero_or_good`. Measurable real data with finite 5/2 moment give a 5/2 → 15 order-one bound. `Parabolic/Basic` 33 under the same Foundation defines Vec3 as Fin 3 → ℝ (sup metric), `Euclidean/Hedberg` 46–49 uses dist⁻². HLS 31–34 defines an extended constant. Line 244 alone does not certify its finiteness.
 * **[Palomar API](https://data.palomar-registry.org/api/v1/results?q=Lieb)** revision 2705, release `e0ebf5583009134352fd061f352a8799fc414dcd4597ad441546aa079739dc5d`, 2,750 results in 2,044 projects. All next cursors null. Hanner, Meyers, Hardy-Littlewood-Sobolev, Riesz potential and Schwarz symmetrization returned zero each. Rearrangement 7, Sobolev 12, Rellich 1, Brezis 1, Lieb 5, Lieb Loss 1, overlapping. Checked returned descriptions. The Brezis hit is a torus remainder constant. The two-name hit is a four-row permanent bound (entries/PALOMAR-2026-10-08-000007-v1.json). The adjacent 000006 stability record leads to L at exactly the commit above. Registry metadata cannot certify proofs.
 
 **Search limits.** Recursive GitHub root trees for T, A and F truncated. To go beyond them I scanned the pinned T, A and I archives (69,922, 56,287 and 10,651 Lean or thy files respectively) line by line for Hanner, Brézis/Brezis–Lieb, Riesz within 25 characters of rearrang in either order, Hardy–Littlewood–Sobolev, schwarzRearrangement, symmetric decreasing, sharp Sobolev, Aubin–Talenti, Lieb near Loss, Meyers–Serrin, Rellich–Kond and bathtub principle, ignoring case and allowing separator variants. The AFP scan returned no matches. For F I enumerated all 256 nontruncated Solutions subtrees in the named environment (1,366,754 Lean paths). No solution name matched Hanner, BrezisLieb, HardyLittlewoodSobolev, SchwarzRearrangement, Riesz with rearrang, sharpSobolev, symmetricDecreasing or AubinTalenti with optional separators. F is a name screen plus the body check above. Unnamed equivalents remain possible.
 
-Web searches combining Lieb and Loss, Analysis, textbook, Lean, Coq and Isabelle, plus rearrangement/HLS/Sobolev with Lean and GitHub, and GitHub repository searches for Lieb Loss Analysis and Hardy Littlewood Sobolev in Lean did not identify a whole-book development. This is bounded negative evidence. The earlier Heilmann–Lieb matching-polynomial lead in #71 is outside the inventory. **Partial** is defensible. The universal chapter negatives and the zero-external-work claim fail on T and L alone. No full three-function Riesz or sharp symmetric HLS with rigidity was identified. The evidence gives no direction of correction to the screen's 50% Mathlib estimate.
+Web searches combining Lieb and Loss, Analysis, textbook, Lean, Coq and Isabelle, plus rearrangement/HLS/Sobolev with Lean and GitHub, and GitHub repository searches for Lieb Loss Analysis and Hardy Littlewood Sobolev in Lean did not identify a whole-book development. This is bounded negative evidence. Checked the [Heilmann–Lieb lead](https://github.com/karlesmarin/godsil-gutman-lean/blob/9614b005907e423a34cf61c4f71411a341ca30ce/MSS/HeilmannLiebBound.lean#L430) from #71 at its Oct 27 head. MSS/HeilmannLiebBound 430 matchingPoly_bounded controls the matching polynomial under a degree bound Δ ≥ 2, outside this inventory. **Partial** is defensible. The universal chapter negatives and the zero-external-work claim fail on T and L alone. No full three-function Riesz or sharp symmetric HLS with rigidity was identified. The evidence gives no direction of correction to the screen's 50% Mathlib estimate.
 
 
 ## Inventory and Mathlib readiness
@@ -71,7 +71,7 @@ The [university library front matter](https://unina2.on-line.it/sebina/repositor
 |---|---:|---:|---:|---|
 | 1 | 19 | 18 | 24 | Strong. M Bochner and Layercake give the integral interface. Compare the occupation version of 1.14 with T's set theorem. |
 | 2 | 21 | 21 | 26 | Strong for norms via M LpSeminorm. Separate the dual representation and Hanner from norm estimates. |
-| 3 | 9 | 8 | 10 | Partial. M layer cake supplies superlevels. Use T 373 for equimeasurability, 648 and 788 for 3.4–5. The three-input comparison remains the boundary. |
+| 3 | 9 | 8 | 10 | Partial. M layer cake supplies superlevels. Use T SchwarzRearrangement 373 for equimeasurability, 648 and 788 for 3.4–5. The three-input comparison remains the boundary. |
 | 4 | 8 | 6 | 10 | Limited. M integration handles positive kernels. T 897 supplies boundedness. A finite matrix interpolation theorem cannot supply the best constant. |
 | 5 | 10 | 10 | 10 | Strong for L². M Analysis/Fourier/Convolution 176 proves fourier_convolution for Schwartz inputs. The singular kernel and sharp Lp constant need separate analysis. |
 | 6 | 24 | 23 | 27 | Partial. M smooth testing addresses 6.5. Analysis/Calculus/ContDiff/Convolution 423 transfers smoothness from a compactly supported factor against locally integrable data. Compare local density with T's global Wᵏᵖ norm result. |
@@ -312,3 +312,74 @@ Apply the [second-edition corrections](https://loss.math.gatech.edu/other/2ndedi
 | 202–205, 210, 218, 220 | Use radial distance in the bubble and check the corrected gamma factor on p. 205. Restrict one-dimensional uniform convergence to bounded sets. At p = 1 use the replacement compactness argument. Nash's factor is (1+n/2)^(1+2/n). |
 | 250–251, 259, 281 | Restore the Newton normalization 1/((n−2) area(Sⁿ⁻¹)), restrict §9.7(2) to n ≥ 3, localize the regularity comparison to the indicated ball, and use §7.8's positivity convention in uniqueness. |
 | 301, 306, 319, 326 | Normalize the min–max test vector, use n ≥ 3 in p. 306 (4), square the transform modulus in §12.9. Replace §12.12(4) and its proof using truncation of the negative potential and coherent states. Do not freeze the original upper bound. |
+
+## Five candidate pins
+
+These are mathematical contracts for comparison, subject to a licensed printing check. They separate useful specializations from any stronger textbook formulation. Use Lebesgue measure and Euclidean norm on ℝⁿ, n ≥ 1, unless another measure is specified. Identify functions up to a.e. equality. Keep extended nonnegative integrals until finiteness is established. In particular an undefined real integral defaulting to zero cannot witness equality.
+
+### R · §§3.6–3.9, pp. 84–93
+
+[Frank, equations (1), (2), (10) and Theorem 8](https://arxiv.org/pdf/2207.05153), printed pp. 2, 4 and 10. For nonnegative Borel f,g,h with every strictly positive superlevel of finite measure, define f* by replacing the superlevels with centered balls of equal volume and integrating their indicators in the level variable. For
+
+$$I(f,g,h)=\iint f(x)g(x-y)h(y)\,dx\,dy$$
+
+prove $I(f,g,h)\le I(f^*,g^*,h^*)$. The decay condition includes ball indicators. Use T's superlevel identity to compare representatives, then reduce to three sets by layer cake and Tonelli. The missing input is the geometric three-set bound. Theorem 3 on p. 4 gives the wider multilinear direction for §3.8.
+
+**Separate rigidity pin.** Require a strictly decreasing radial representative of g and $0<I(f,g,h)=I(f^*,g^*,h^*)<\infty$. Then for one common a, f and h agree a.e. with their rearrangements translated by a. Testing at $(|x|+1)e_1$ gives a strictly larger radius in positive dimension. Zero h would otherwise allow arbitrary f. Do not infer this conclusion for flat kernels or from two-factor comparison.
+
+### H · §§4.3–4.8, pp. 106–120
+
+[Frank, Theorem 9, p. 11](https://arxiv.org/pdf/2207.05153#page=11). For $0<\lambda<n$, $p=2n/(2n-\lambda)$ and nonnegative $f,h\in L^p$, prove
+
+$$I(f,|\cdot|^{-\lambda},h)\le
+\pi^{\lambda/2}\frac{\Gamma((n-\lambda)/2)}{\Gamma(n-\lambda/2)}
+\left(\frac{\Gamma(n)}{\Gamma(n/2)}\right)^{1-\lambda/n}
+\|f\|_p\|h\|_p.$$
+
+For both norms positive, equality iff f and h are positive multiples of the same $(\gamma^2+|x-a|^2)^{-(2n-\lambda)/2}$, γ > 0. A zero input gives trivial equality. Treat phases separately for a complex absolute-value formulation. T Basic 897 with α = n−λ and q′ = p handles finiteness. Fix the diagonal null set, compute the quotient on a bubble, then prove optimality and exhaust equality via the conformal argument. A test bubble alone supplies only a lower bound on the operator norm. Scaling gives 2n/p + λ = 2n.
+
+### S · §§8.3, 8.9, pp. 202, 214
+
+For n ≥ 3 take real u in the homogeneous completion of smooth compact tests under the L² gradient norm, represented in $L^{2n/(n-2)}$. With $|S^n|$ the area of the unit n-sphere, the T Yamabe normalization gives
+
+$$\int |\nabla u|^2\ge \frac{n(n-2)}4 |S^n|^{2/n}\,\|u\|_{2n/(n-2)}^2.$$
+
+Divide T's sphere constant by its conformal coefficient. Pin the inequality and best constant with attainment separately from the proposed converse that every nonzero optimizer is a translate, dilation and nonzero scalar multiple of $(1+|x|^2)^{-(n-2)/2}$. Compare [Burchard, Theorem 5.4 and Exercise 5.5](https://www.math.toronto.edu/almut/rearrange.pdf) for the homogeneous gradient hypothesis and family. The exercise gives inclusion. A converse needs independent proof and an edition check. The bubble's squared radial tail behaves as r^(3−n), excluding L² in dimensions 3 and 4. Do not impose inhomogeneous H¹. Keep general 1 < p < n and the half-derivative §8.4 distinct from this p = 2 pin.
+
+**Compactness companion.** On a bounded Lipschitz open U take 1 ≤ p ≤ ∞, 1 ≤ q < ∞ and 1/p − 1/q < 1/n. Every bounded real W¹ᵖ(U) sequence has an Lq-convergent subsequence by T's compact inclusion. Compare the printing's domain, order and target before generalizing. At critical equality with p < n, rescaled compact bumps concentrating inside U keep their critical norms while converging a.e. to zero. They rule out an unrestricted extension.
+
+### B · §1.9, p. 21
+
+[Brézis and Lieb, Theorem 1 and equation (1)](https://sites.math.rutgers.edu/~brezis/PUBlications/99-journal.pdf). On any measure space let measurable complex fⱼ converge a.e. to measurable f, with $0<p<\infty$ and $\sup_j\int |f_j|^p<\infty$. Then f belongs to Lp and
+
+$$\lim_j\left(\int |f_j|^p-\int |f_j-f|^p\right)=\int |f|^p.$$
+
+Use Fatou and the finite moment to eLpNorm conversion, then T 164. For p < 1 use powers directly without a normed Lp triangle inequality. Retain the stronger absolute-defect conclusion at T 114 as a check. The article's Theorem 2 concerns general integrands. Its exact relation to the printed chapter is unverified.
+
+### N · §2.5, p. 49
+
+[Kato, Takahashi and Yamada, p. 98, H1–H2](https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1484-13.pdf). For real f,g in Lp on the same measure space and $1<p\le2$ require
+
+$$\|f+g\|_p^p+\|f-g\|_p^p\ge
+(\|f\|_p+\|g\|_p)^p+\big|\|f\|_p-\|g\|_p\big|^p.$$
+
+Reverse for $2\le p<\infty$. Complex extension and endpoint conventions need separate comparison. For the lower range, investigate convexity of the sum of the two scalar p-powers as a function of the two input p-powers. Use concavity for the upper range and handle zero inputs separately. Substitution of f+g and f−g for the inputs yields the companion with factor $2^p$ multiplying the sum of the original norm powers. Check equality at p = 2 and f = g. For a uniform convexity corollary take unit inputs separated by at least ε with 0 < ε < 2. M's uniform convexity interface does not by itself supply the displayed bound.
+
+## Formalization order and decision
+
+**Dependency test before scheduling.** [Humphreys' configuration](../humphreys-lie-algebras/lakefile.toml) at FE 9cffff21 uses Lean 4.36.0-rc2, Mathlib `1b1ccf4b088b32fa3f23f2de1127433254a81e1e` and [TauCeti Nov 10](https://github.com/TauCetiProject/TauCeti/tree/83769e442d55cda9d85b3927a93b286831c595ff). At that older T revision the same SchwarzRearrangement file already gives superlevel equality, product comparison and contraction at 271,409,568. MeyersSerrin 306 gives smooth approximation. LipschitzDomain/RellichKondrachov 106 uses the explicit product model and Lipschitz constant. The current BrezisLieb, RieszPotential/Basic and Yamabe/SharpSobolev paths returned HTTP 404 there. This establishes path drift only. T's current [lake-manifest.json](https://github.com/TauCetiProject/TauCeti/blob/12b68760e4bb6a1b77c50bfda4370eb41e9e4dc6/lake-manifest.json) selects Mathlib `a7bad5ae42e320dcf36ebf887120108d5239c727`, different even from M. Evaluate one compatible dependency set before assuming reuse. Preserve existing books' pins.
+
+| Rank | Scope | Decision point |
+|---|---|---|
+| 1 | Chapters 1–2, B then N | B tests transport of measurable representatives and powers. N tests a genuine gap with little dependence on PDEs. Stop claiming novelty if an equivalent is found. |
+| 2 | Chapter 3 through R | Identify the radial construction a.e., then settle the one-dimensional three-set lemma. Without a dimension-lifting plan, defer the general and strict cases. |
+| 3 | Chapter 4, H | Separate general boundedness from conformal normalization, maximizing sequences and rigidity. The equality argument is the largest uncertainty. |
+| 4 | Chapters 5–8, S and compactness | Match Fourier conventions, weak gradients, domains and homogeneous completions before using T. Reassess the fractional and magnetic branches separately. |
+| 5 | Chapters 9–10 | Reconcile Newton kernels and singular differentiation. Test the planar logarithmic case independently. |
+| 6 | Chapters 11–12 | Reconcile L's density constraints, spin and kinetic normalization with the book. Require the corrected asymptotics and a variational spectral interface. |
+
+**Do not pick Lieb & Loss next or reserve sixth place.** The strongest distinctive pair R and H still needs geometric and conformal work, while B and much of S have substantial external proofs. Unlike [Apostol](../apostol-analytic-number-theory/DOSSIER.md), no coordinated book development surfaced here. [Walters](../walters-ergodic-theory/DOSSIER.md) and [Milnor](../milnor-differentiable-viewpoint/DOSSIER.md) are also held. Their unresolved comparisons supply no positive reason to prioritize this book. The useful next research comparison is the cost and novelty of R through H versus the entropy bridge in Walters and framed cobordism in Milnor.
+
+Keep #71's prior review gates in force. Before selection, obtain a printing-specific statement and exercise inventory, reconcile errata, map exact declarations and licenses, demonstrate dependency compatibility, test the geometric and optimizer proof routes, refresh novelty across assistants, and freeze a dependency and statement manifest for independent crossed review. These are necessary checks. A positive comparative coordinator decision is still required. This report authorizes no proof lane.
+
+DOSSIER COMPLETE.
