@@ -26,7 +26,7 @@ class MeterBoundaryChecks(unittest.TestCase):
         ]
         for raw, elision, license_name in examples:
             with self.subTest(license=license_name):
-                strict, licensed, names = scan_verdict({'stress': raw, 'elision': elision})
+                strict, licensed, names = scan_verdict({'stress': raw, 'elision': elision, 'phrase_starts': [4, 6]})
                 self.assertFalse(strict)
                 self.assertTrue(licensed)
                 self.assertIn(license_name, names)
@@ -47,7 +47,7 @@ class MeterBoundaryChecks(unittest.TestCase):
         ]
         for raw, elision in examples:
             with self.subTest(raw=raw, elision=elision):
-                self.assertEqual(scan_verdict({'stress': raw, 'elision': elision}),
+                self.assertEqual(scan_verdict({'stress': raw, 'elision': elision, 'phrase_starts': [4, 6]}),
                                  (False, False, []))
 
     def test_interior_inversion_composes_with_existing_licenses(self):
@@ -65,7 +65,7 @@ class MeterBoundaryChecks(unittest.TestCase):
         ]
         for stress, elision, names in examples:
             with self.subTest(stress=stress, elision=elision):
-                self.assertEqual(scan_verdict({'stress': stress, 'elision': elision}),
+                self.assertEqual(scan_verdict({'stress': stress, 'elision': elision, 'phrase_starts': [6 + int(elision == 0)]}),
                                  (False, True, names))
 
     def test_interior_inversion_keeps_the_total_substitution_budget(self):
@@ -84,8 +84,15 @@ class MeterBoundaryChecks(unittest.TestCase):
                 masks = [None] * offset + [True, False] + [None] * (8 - offset)
                 raw = realize(masks)
                 self.assertEqual(raw[offset:offset + 2], [True, False])
-                self.assertEqual(scan_verdict({'stress': raw, 'elision': None}),
+                self.assertEqual(scan_verdict({'stress': raw, 'elision': None})[1], False)
+                self.assertEqual(scan_verdict({'stress': raw, 'elision': None, 'phrase_starts': [offset]}),
                                  (False, True, ['INTERIOR_TROCHAIC_INVERSION']))
+
+    def test_phrase_gate(self):
+        from generate import phrase_starts
+        for left, expected in [('love,', [1]), ('the,', []), ('love', [])]:
+            words = [{'token': left.rstrip(','), 'syllables': 1}, {'token': 'sweet', 'syllables': 1}]
+            self.assertEqual(phrase_starts(left + ' sweet', words), expected)
 
     def test_realization_preserves_fixed_stress_and_count(self):
         masks = [None, False, True, None, False, None]
@@ -160,7 +167,7 @@ class AnnotationBoundaryChecks(unittest.TestCase):
         with patch('pronunciations.resolve', self.fake_lookup):
             result = annotate(original)
         self.assertEqual(result['text'], original)
-        self.assertEqual(result['masks'], [None, True, False, None])
+        self.assertEqual(result['masks'], [None, True, False, True])
         self.assertEqual(result['eligible_elisions'], [2])
         self.assertEqual(len(result['scans']), 2)
 
@@ -183,6 +190,32 @@ class AnnotationBoundaryChecks(unittest.TestCase):
 
 
 class HistoricalEvidenceBoundaryChecks(unittest.TestCase):
+    def test_no_transitive_or_sonnet_specific_correspondences(self):
+        from rhyme_families import families
+        poems = [{'lines': [{'rhyme': r} for r in ['AA', 'EH', 'UW']]}]
+        pairs = [{'id': str(i), 'lines': [i, i+1], 'status': 'scholarly_pair_support',
+                  'evidence_ids': ['fixture']} for i in (1, 2)]
+        review = {'sonnets': [{'number': 1, 'unequal_pairs': pairs}]}
+        keys = families(review, poems)['classes']
+        self.assertTrue(set(keys['AA']).intersection(keys['EH']))
+        self.assertFalse(set(keys['AA']).intersection(keys['UW']))
+
+    def test_remainder_is_exhaustive(self):
+        import json
+        from rhyme_review import ROOT, load_review
+        from rhyme_families import inventory
+        review = load_review()
+        poems = json.loads((ROOT / 'data/annotations.json').read_text())
+        result = inventory(review, poems)
+        self.assertEqual(result['original_open_dispositions'], {'LICENSED': 60, 'ANOMALOUS': 103})
+        for s in review['sonnets']:
+            row = result['sonnets'][s['number']]
+            for pair in s['cross_class_collisions']:
+                self.assertEqual(row['constraints'][pair['id']], 'ANOMALOUS')
+            for pair in s['unequal_pairs']:
+                if pair['status'] == 'scholarly_pair_support':
+                    self.assertEqual(row['constraints'][pair['id']], 'LICENSED')
+
     def test_review_rejects_broken_provenance_and_unsupported_complete_claims(self):
         import copy
         import json

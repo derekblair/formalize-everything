@@ -43,10 +43,49 @@ a weaker check of seven expected pairs would express a different specification.
 A class must be present and nonempty. The list must have exactly 14 entries.
 Consequently, a 15- or 12-line poem fails both line count and this rhyme
 specification, even when its actual line endings follow a coherent alternate
-scheme. There is no rhyme license. Pronunciation-dictionary classes may
+scheme. Licensing is a separate check. Pronunciation-dictionary classes may
 misclassify historical, dialectal, or approximate rhymes; a failed dictionary
 class check is not by itself a discovery of a literary anomaly. The corpus
 annotation documentation records the concrete class construction.
+
+## RHYME_CORRESPONDENCE
+
+Try the complete strict signature first. If that fails, require 14 nonempty
+classes and check **all 91 unordered pairs** again. Two lines now match if
+their strict classes are equal or their annotated key lists intersect.
+Every same-letter pair must match and every cross-letter pair must remain
+distinct. This is conservative. Even an unused alternative shared across
+letters blocks a licensed scheme. An exact scheme needs no alternatives.
+
+The resulting relation need not be transitive over English. A successful
+table restricts it to exactly the signature equivalence relation on these
+fourteen positions. In particular, no path through a third word licenses a
+pair. The generator assigns identical key lists to identical modern classes
+throughout the corpus. The three sources of keys are as follows.
+
+* Each directly supported correspondence in the frozen scholarly review
+  supplies an unordered pair of current sound tails. All occurrences of
+  either tail receive that key. Neither a sonnet number nor an intended
+  partner enters lookup. Reuse outside the cited pair is an explicit
+  generalization, potentially overbroad across senses and homophones.
+* Limited final-syllable correspondence allows tails ending in the same
+  complete suffix from `IY`, `IY Z`, `IH NG`, `IH K`, `EH N T`, `EH K T`,
+  `EH K T S`, including the standalone class. Also group a preceding
+  weak `AH` before final `N T`, `N T S` or `N S` with the corresponding
+  standalone `EH` class. A terminal group requires its standalone anchor
+  in the inventory. This permits final prominence on selected suffixes.
+* With the rest of the tail unchanged, permit final `AH` versus `IH`
+  before `Z` or `D` in multisyllabic tails.
+
+These are finite model choices. They can admit imperfect rhymes. For
+example, *possessing/releasing* share a suffix despite differing stressed
+vowels. No claim about historical exactness follows. See the reproducible
+[key dictionary and witnesses](data/rhyme-dispositions.json). The kernel
+checks the supplied annotations, the strict and licensed scheme verdicts
+and the ordered difference list. Key derivation and source assessment are
+external. The list records each unequal intended pair as LICENSED when
+repaired or ANOMALOUS otherwise, and every collision as ANOMALOUS.
+An individual repair survives in the diagnostic even if the poem fails.
 
 ## MD-STRESS: binary annotated syllables
 
@@ -66,7 +105,7 @@ pattern somewhere in an otherwise failed scan does not grant a license.
 | Rule / predicate | Exact condition |
 | --- | --- |
 | `initialTrochaicInversion` | The first foot is strong–weak. |
-| `interiorTrochaicInversion` | Exactly one interior foot is strong–weak, in the third or fourth foot of the ten-syllable core. |
+| `interiorTrochaicInversion` | Exactly one interior foot is strong–weak, at an annotated phrase onset in the third or fourth foot of the ten-syllable core. |
 | `feminineEnding` | After any elision, an eleventh syllable is weak; remove it before checking the five feet. |
 | `pyrrhicSubstitution` | At least one two-syllable foot is weak–weak. |
 | `spondaicSubstitution` | At least one two-syllable foot is strong–strong. |
@@ -95,13 +134,12 @@ model**. The strict and licensed checks are both recorded so the impact of
 licenses is visible. A tetrameter cannot pass by invoking these licenses:
 deletion never creates the missing fifth foot.
 
-## MD-INTERIOR-INVERSION: bounded positional feasibility
+## MD-INTERIOR-INVERSION: phrase-gated inversion
 
 At most **one** noninitial foot may be a trochee, and it must be the third or
 fourth foot (zero-based index 2 or 3). An initial inversion may combine with
 it, still subject to the shared two-substitution budget. Positions are counted
-after the declared elision and removal of any feminine ending. Neither text,
-word identity, nor sonnet/line number enters this predicate.
+after the declared elision and removal of any feminine ending. The kernel requires a phrase start at the first surviving syllable of that foot, in pre-elision coordinates.
 
 [Bruce Hayes, “The Prosodic Hierarchy in Meter” (1989), pp. 256–257](https://brucehayes.org/201A/readings/HayesProsodicHierarchy1989.pdf#page=29),
 identifies the first, third, and fourth feet as preferred inversion positions
@@ -117,21 +155,21 @@ lists it among sentence-internal cases permitted after a phrase boundary
 without a preceding proclitic. This evidence supports the example independently
 of its passing the model; it does not define the executable rule by that line.
 
-`Scan` has no phrase-boundary or proclitic annotation. Consequently this rule
-is a **positional feasibility approximation**, not a complete implementation
-of either scholar's grammar. It can admit a stress sequence whose phrasing
-would not justify inversion. The specific *ever* reading is supported, but the
-general linguistic license is only partially modeled: phrase/proclitic
-annotation and validation remain outstanding. No new stress realization or
-pronunciation is inferred by this license, and a failed whole scan receives
-no license names. Sources consulted 2026-11-10 UTC.
+The external annotator marks word starts after punctuation (comma, colon,
+semicolon, sentence end, parenthesis or em dash) or before adverbial *ever*.
+A preceding word in the closed proclitic list in tools/generate.py vetoes
+either cue. This deliberately conservative proxy misses unpunctuated breaks
+and can misinterpret editorial punctuation. Of the original 63 selected
+inversions, 17 retain the license with punctuation support and one with the
+documented *ever* onset at 19.14. See [all onset decisions](verification/inversions.md). Of the other 45, two pass via different elided readings and 43 fail.
+The kernel tests the supplied raw offsets, including the shift after elision.
 
 ## MD-MONOSYLLABLE-FLEX: context-sensitive stress masks
 
 A stress mask is `Option Bool`: `some false` or `some true` fixes a syllable's
 stress, while `none` is a **known syllable with flexible stress**. It is not an
 unknown word, an absent syllable, or permission to alter the syllable count.
-The corpus pronunciation policy marks known monosyllables flexible and fixes
+The corpus pronunciation policy marks nonfinal monosyllables flexible, fixes a final monosyllable strong to prevent automatic feminine overflow, and fixes
 multisyllabic stresses. This admits contextual promotion or demotion of
 monosyllables, including suppression of an emphasis a particular reader might
 prefer. Such choices are supplied as part of the annotation model, not silently
@@ -226,7 +264,7 @@ PRONUNCIATION.md; this heuristic is not a general syntactic parser.
 
 These are explicit lexical choices before scansion, separate from the single
 indexed unstressed-elision license. Multiple selected contracted lexical words
-may coexist without granting multiple scan elisions. No choice reads a sonnet
+may coexist without granting multiple scan elisions. The additional attributive blessed and alternative noun record readings are specified in PRONUNCIATION.md. No choice reads a sonnet
 number, metrical target, syllable-count deficit, or rhyme partner. Text and pins
 remain fixed. All sources above were consulted 2026-11-10. The development
 sample motivated these revisions, so its improved agreement is regression
@@ -241,8 +279,7 @@ Sources include David Crystal's
 [study of sonnet rhymes in original pronunciation](https://www.davidcrystal.com/Files/BooksAndArticles/-4836.pdf).
 Per-pair citations, limitations and unresolved questions appear in DEVIATIONS.md.
 
-This layer does not change MD-RHYME-EXACT or supply favorable pronunciation
-classes. Historical support for an individual pair is not a complete check of
+This layer supplies correspondence evidence separately from MD-RHYME-EXACT. Historical support for an individual pair is not a complete check of
 all seven classes, their 21 pairwise distinctions, or a single consistent
 pronunciation model. Repeated identical tokens can obstruct the distinct-class
 policy independently of vowel reconstruction. Such an obstruction is a fact
@@ -254,3 +291,11 @@ of the original failed-sonnet/class projection binds the baseline without
 requiring Git at verification time. These checks establish data consistency;
 the kernel does not validate the scholarship. Full historical scheme validation
 remains open, and no historical-rhyme completeness theorem is asserted.
+
+
+## Four-foot calibration
+
+The independent tetrameter diagnostic requires eight syllables after a
+valid optional elision, at least three iambs and only an initial or
+phrase-initial third-foot trochee as the possible substitution. It never
+licenses a failed pentameter. Every line of 145 has such a reading.

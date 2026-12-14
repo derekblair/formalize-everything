@@ -1,5 +1,5 @@
 {
-  "theorems_audited": 219,
+  "theorems_audited": 224,
   "method": "Lean #print axioms for every theorem declared in SonnetForm/*.lean",
   "axioms_used": [
     "Quot.sound",
@@ -25,6 +25,9 @@
       "propext"
     ],
     "SonnetForm.calibration_145": [
+      "propext"
+    ],
+    "SonnetForm.count_licensed_rhyme_checked": [
       "propext"
     ],
     "SonnetForm.count_line_count_checked": [
@@ -614,6 +617,9 @@
     "SonnetForm.second_foot_trochee_fails": [
       "propext"
     ],
+    "SonnetForm.unsupported_inversion_fails": [
+      "propext"
+    ],
     "SonnetForm.third_foot_inversion_passes": [
       "propext"
     ],
@@ -663,6 +669,15 @@
       "propext"
     ],
     "SonnetForm.twelve_line_rhyme_fails": [
+      "propext"
+    ],
+    "SonnetForm.correspondence_repairs_pair": [
+      "propext"
+    ],
+    "SonnetForm.correspondence_collision_fails": [
+      "propext"
+    ],
+    "SonnetForm.correspondence_needs_complete_data": [
       "propext"
     ],
     "SonnetForm.empty_poem_fails_all_components": [

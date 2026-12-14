@@ -180,7 +180,7 @@ can all create model-specific deviations.
 
 Each ARPAbet vowel with a final `0`, `1`, or `2` contributes one lexical
 syllable. In a word with more than one syllable, `0` becomes weak and both
-`1` (primary stress) and `2` (secondary stress) become strong. Every
+`1` (primary stress) and `2` (secondary stress) become strong. Every nonfinal
 monosyllabic word contributes one flexible stress mask instead. This applies
 to content words as well as function words; it is a broad, explicit metrical
 modeling decision. The Lean realization procedure places those flexible
@@ -224,27 +224,26 @@ against cited scholarship, including
 The review is bound to a frozen baseline; later lexical choices may change a
 modern rhyme suffix, so both baseline evidence and current modern relations are
 visible. No review finding feeds into `resolve`, `resolve_in_context`, the rhyme
-suffix extraction, or the Lean predicate. A documented historical or imperfect
+suffix extraction, or the strict predicate. The licensed check uses separate correspondence keys. A documented historical or imperfect
 rhyme relation is evidence to assess, not permission to fit a word to its partner.
 The remaining per-pair and whole-scheme uncertainties stay explicit.
 
-## Collateral corpus effects requiring follow-up
+## Additional contextual readings (2026-12-14)
 
-The full-corpus comparison retains two newly failing licensed-meter lines rather
-than selecting a different reading by metrical fit:
+The terminal monosyllable carries fixed strong stress, so the alternating
+template cannot demote it to create a feminine ending. This conservative
+restriction can miss genuine weak function-word endings.
 
-- **53.12:** the globally selected two-syllable `every`, combined with the
-  unchanged one-syllable CMU `blessed`, leaves nine syllables. The prior model's
-  three-syllable `every` happened to supply ten. A sourced treatment of syllabic
-  `blessed` or a principled finite lexical-alternative policy remains necessary.
-- **59.5:** the local noun phrase `that record could` now receives noun stress.
-  It produces a second-foot trochee, outside the stated license set. Historical
-  noun-stress alternatives or a more complete syntactic/prosodic policy need
-  independent justification. The old verb reading happened to pass strictly.
+After a noun determiner (the existing record set plus every, this, that,
+whose) with another token following, use two syllables for attributive
+*blessed*. [Folger 53.12](https://www.folger.edu/explore/shakespeares-works/shakespeares-sonnets/read/53/)
+marks the vowel and [Cambridge](https://dictionary.cambridge.org/us/pronunciation/english/blessed)
+gives the adjective pronunciation. The rule also applies to key and wood.
 
-These are additional annotation/model questions, not established literary
-exceptions. No metrical failure is used to override the sourced lexical rule.
-All seven lines containing the eight specifically requested annotations pass
-strict or licensed meter; that targeted success does not settle these other
-contexts or full-corpus historical accuracy. The final verification records
-include every changed line and both regressions.
+For every contextual noun *record*, keep the initial stress first and also
+supply the final stress documented for Shakespeare in
+[A peculiarity of accentuation, p. 5](https://scispace.com/pdf/a-peculiarity-of-accentuation-on-the-stressing-of-disyllabic-4wl2sw2d7q.pdf#page=5).
+This is a stress alternative only. The base segments and ending classes
+remain fixed. Each alternate changes one occurrence, preserving syllable
+count and elision sites. Try all base readings before variants in token order.
+Both 53.12 and 59.5 now have strict readings.
