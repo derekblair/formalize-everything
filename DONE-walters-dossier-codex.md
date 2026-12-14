@@ -1,6 +1,6 @@
 # Walters research handoff · 14 December 2026 UTC
 
-Branch  · [draft PR #174](https://github.com/derekblair/formalize-everything/pull/174) · [FE #68](https://github.com/derekblair/formalize-everything/issues/68). Clean base . Dossier branch head before this report-only commit is .
+Branch `walters-dossier-codex` · [draft PR #174](https://github.com/derekblair/formalize-everything/pull/174) · [FE #68](https://github.com/derekblair/formalize-everything/issues/68). Clean base `0532a845e653988e3d851415c86edd9508d3e2b8`. Final dossier commit is `51f1cba61f6fe0d68b030ac11e643c840f25ccea`. Branch head immediately before this handoff correction is `ce0c463297d44a9f8b9c02ff16d61b1c5fb93733`.
 
 [The dossier](books/walters-ergodic-theory/DOSSIER.md) maps all 55 in-scope sections to start pages and prospective obligations, audits six dated GitHub heads, and records nine chapter assessments, five candidate theorem contracts and a ranked order. The contents scan cannot establish the projected 275–290 nodes. Exact results and exercises require licensed collation.
 
