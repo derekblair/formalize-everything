@@ -545,7 +545,7 @@ The contents (pp. x–xi) give §17 Universal enveloping algebras (§§17.1–5)
 
 The contents on p. xi list §20 Weights and maximal vectors, §21 Finite dimensional modules, §22 Multiplicity formula, §23 Characters and §24 Formulas of Weyl, Kostant, and Steinberg. Chapter VII starts on p. 145. The §23 appendix has two headed results. The §24 appendix (pp. 143–144) outlines an alternative Casimir proof without additional headed results. The chapter assumes a semisimple Lie algebra over an algebraically closed field of characteristic zero. Infinite-dimensional modules are allowed unless restricted.
 
-**38 headed results and 53 exercises. 87 done, 1 held, 3 open.**
+**38 headed results and 53 exercises. 88 done, 1 held, 2 open.**
 
 Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(−δ). The partition function P(ν) equals Humphreys’s p(−ν). Infinite character identities are stated coefficientwise.
 
@@ -607,7 +607,7 @@ Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(�
 | `Appendix Lemma 23` | §23, p. 133 | `appendix_23_lemma` | `done` | Irreducibility of affine space. |
 | `Appendix Corollary 23` | §23, p. 133 | `appendix_23_corollary` | `done` | Density of nonempty open sets. |
 | `Ex. 23.1` | §23, p. 134 | `exercise_23_1` | `done` | Rank-one trace polynomial. The normalization is half the trace of the square, giving h*² on the Cartan. |
-| `Ex. 23.2` | §23, p. 134 | — | `open` | Rank-two invariants and lifts. |
+| `Ex. 23.2` | §23, p. 134 | `exercise_23_2` `exercise_23_2_lifts` | `done` | Rank-two invariants and lifts. Long node first. The two simple reflections act in fundamental coordinates. The rotation average gives explicit generators of degrees 2 and 3, 4 or 6. Under the Killing identification the filtered lifting theorem gives central preimages in those PBW degrees. |
 | `Ex. 23.3` | §23, p. 134 | `proposition_23_2` | `done` | Singular vector under one integral pairing. The proposition retains m ≥ 0. Only the chosen pairing must be integral. |
 | `Ex. 23.4` | §23, p. 134 | `exercise_23_4` `exercise_23_4_scalar` | `done` | Casimir scalar via projection. The scalar is evaluated on the cyclic generator and extended by centrality. |
 | `Ex. 23.5` | §23, p. 134 | `exercise_23_5` | `done` | Span by powers of linear forms. The symmetric algebra statement applies to the space of linear forms. |

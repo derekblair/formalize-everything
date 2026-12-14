@@ -85,6 +85,7 @@ import Humphreys.Ch6.Pair
 import Humphreys.Ch6.Lattices
 import Humphreys.Ch6.Weightless
 import Humphreys.Ch6.Natural
+import Humphreys.Ch6.RankTwo
 import Humphreys.Ch7.ChevalleyBasis25_2
 import Humphreys.Ch7.SquareIdentity25_2c
 import Humphreys.Ch7.ChevalleyGroup25_5
