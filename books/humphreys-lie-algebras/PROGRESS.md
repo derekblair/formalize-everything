@@ -14,7 +14,7 @@
 | Ch. I — Basic Concepts (pp. 1–14) | §§1–3 | 8 / 0 / 0 / 8 (14 / 14 lettered parts) | 34 / 0 / 0 / 34 | 42 / 0 / 0 / 42 (48 / 0 / 0 / 48 lettered items) | `Humphreys/Ch1/Definitions1.lean`, `Humphreys/Ch1/Exercises1.lean`, `Humphreys/Ch1/IdealsAndHomomorphisms2.lean`, `Humphreys/Ch1/SolvableNilpotent3.lean` | Merged in PR #165 (`65f4fcdc`); 5 fidelity holds closed by coordinator ruling 2026-12-12 |
 | Ch. II — Semisimple Lie Algebras (pp. 15–41) | §§4–8 | 33 / 0 / 0 / 33 (54 / 54 lettered parts) | 43 / 0 / 0 / 43 | 76 / 0 / 0 / 76 (97 / 0 / 0 / 97 lettered items) | `Humphreys/Ch2/LieAndCartan4.lean`, `Humphreys/Ch2/KillingForm5.lean`, `Humphreys/Ch2/CompleteReducibility6.lean`, `Humphreys/Ch2/Sl2Representations7.lean`, `Humphreys/Ch2/RootSpaceDecomposition8.lean`, `Humphreys/Ch2/Exercises8.lean` | Merged in PR #166 (`c01ddd95`); 4 fidelity holds closed by coordinator ruling 2026-12-13 |
 | Ch. III — Root Systems (pp. 42–72) | §§9–13 | 30 / 0 / 0 / 30 (34 / 34 lettered parts) | 51 / 0 / 0 / 51 | 81 / 0 / 0 / 81 (85 / 0 / 0 / 85 lettered items) | `Humphreys/Ch3/Axiomatics9.lean`, `Humphreys/Ch3/Exercises9.lean`, `Humphreys/Ch3/SimpleRootsWeyl10.lean`, `Humphreys/Ch3/Exercises10.lean`, `Humphreys/Ch3/Classification11.lean`, `Humphreys/Ch3/Classical12.lean`, `Humphreys/Ch3/Constructions12.lean`, `Humphreys/Ch3/Automorphisms12.lean`, `Humphreys/Ch3/Exercises12.lean`, `Humphreys/Ch3/Weights13.lean`, `Humphreys/Ch3/Exercises13.lean` | Merged in PR #167 (`2c0107f8`); sole fidelity hold (`Ex. 13.5`) closed by coordinator ruling 2026-12-13 |
-| Ch. IV — Isomorphism and Conjugacy Theorems (pp. 73–88) | §§14–16 | 12 / 0 / 7 / 19 | 12 / 1 / 8 / 21 | 24 / 1 / 15 / 40 | `Humphreys/Ch4/IsomorphismTheorem14.lean`, `ChevalleyInvolution14_3.lean`, `Exercises14.lean`, `CartanSubalgebras15.lean` | §§14–15 on draft PR #168. Exercise 15.1 has a counterexample and guarded repair. §16 is open. |
+| Ch. IV — Isomorphism and Conjugacy Theorems (pp. 73–88) | §§14–16 | 14 / 0 / 5 / 19 | 12 / 1 / 8 / 21 | 26 / 1 / 13 / 40 | `Humphreys/Ch4/IsomorphismTheorem14.lean`, `ChevalleyInvolution14_3.lean`, `Exercises14.lean`, `CartanSubalgebras15.lean`, `BorelSubalgebras16.lean` | Draft PR #168 covers §§14–15 and Lemmas 16.3A–B. Exercise 15.1 has a counterexample and guarded repair. |
 
 ## Chapter I — Basic Concepts (§§1–3, pp. 1–14)
 
@@ -416,9 +416,9 @@
   - **§15 (pp. 78–81):** $L$ is an arbitrary finite-dimensional Lie algebra over an algebraically closed field $\mathsf{F}$ of **arbitrary characteristic**, except where otherwise specified (`char F = 0` in `Lem. 15.1` final clause, `Cor. 15.3`, `Ex. 15.2`, `Ex. 15.3`, `Ex. 15.6`; `|F| > dim L` in `Ex. 15.5`).
   - **§16 (pp. 81–88):** $\mathsf{F}$ is algebraically closed of characteristic $0$, and $L$ is an arbitrary finite-dimensional Lie algebra over $\mathsf{F}$ (semisimple where specified).
 - **Node counts (enumerated against `humphreys-uci.pdf`, 3rd printing revised 1980, PDF pp. 85–100 = printed pp. 73–88):**
-  - **Main-text headed results:** **12 done, 0 held, 7 open** out of 19 blocks (5 in §14, 7 in §15, 7 in §16).
+  - **Main-text headed results:** **14 done, 0 held, 5 open** out of 19 blocks (5 in §14, 7 in §15, 7 in §16).
   - **Exercises:** **12 done, 1 held, 8 open** out of 21 (7 in §14, 6 in §15, 8 in §16). The held item is Exercise 15.1.
-  - **Combined:** **24 done, 1 held, 15 open** out of 40 blocks. All 15 open items are in §16.
+  - **Combined:** **26 done, 1 held, 13 open** out of 40 blocks. All 13 open items are in §16.
 
 ### §14 Isomorphism Theorem (pp. 73–78)
 
@@ -477,8 +477,8 @@
 |---|---|---|---|---|
 | **Lemma 16.1** | §16.1, p. 82 | *(open)* | `open` | Strongly ad-nilpotent elements `N(L)`, normal subgroup `E(L) ≤ Int L`, `E(L; K)` restricting onto `E(K)`, and epimorphism lifting `φ ∘ σ = σ' ∘ φ`. |
 | **Theorem 16.2** | §16.2, p. 82 | *(open)* | `open` | In solvable `L`, any two CSAs are conjugate under `E(L)`. |
-| **Lemma 16.3A** | §16.3, p. 83 | *(open)* | `open` | Every Borel subalgebra `B` of `L` is self-normalizing (`B = N_L(B)`). |
-| **Lemma 16.3B** | §16.3, p. 83 | *(open)* | `open` | If `Rad L ≠ L`, Borel subalgebras of `L` correspond 1–1 with those of `L / Rad L`. |
+| **Lemma 16.3A** | §16.3, p. 83 | `HumphreysCh4.lemma_16_3A` | `done` | Every maximal solvable subalgebra is self-normalizing. The proof works over any field and in any dimension. |
+| **Lemma 16.3B** | §16.3, p. 83 | `HumphreysCh4.lemma_16_3B` | `done` | Each Borel contains the solvable radical. Quotient image and inverse image give mutually inverse bijections on Borels for any finite-dimensional Lie algebra over a field, including when `Rad L = L`. |
 | **Lemma 16.3C** | §16.3, p. 84 | *(open)* | `open` | For semisimple `L`, CSA `H`, base `Δ`, `B(Δ) = H + ⨁_{α > 0} L_α` is a Borel subalgebra (standard relative to `H`), and all standard Borels relative to `H` are conjugate under `E(L)`. |
 | **Theorem 16.4** | §16.4, p. 84 | *(open)* | `open` | All Borel subalgebras of an arbitrary finite-dimensional Lie algebra `L` are conjugate under `E(L)`. |
 | **Corollary 16.4** | §16.4, p. 84 | *(open)* | `open` | All Cartan subalgebras of an arbitrary finite-dimensional Lie algebra `L` are conjugate under `E(L)` (plus `rank L`, byproduct that any Borel containing `H` is standard, and §16.5 automorphism-group decomposition). |
