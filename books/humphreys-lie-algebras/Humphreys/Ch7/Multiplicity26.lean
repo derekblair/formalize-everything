@@ -93,7 +93,7 @@ theorem multiplicity_matrix (hx : TauCeti.IsChevalleySystem ω x)
 
 open TauCeti.Associative
 
-noncomputable local instance : Algebra ℚ (UniversalEnvelopingAlgebra K L) :=
+private noncomputable local instance multiplicityRatUEA : Algebra ℚ (UniversalEnvelopingAlgebra K L) :=
   Algebra.compHom _ (algebraMap ℚ K)
 
 /-- Each pair specifies a root (of either sign) and its divided exponent. -/
