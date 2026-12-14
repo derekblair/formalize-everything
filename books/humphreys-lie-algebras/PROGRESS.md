@@ -545,7 +545,7 @@ The contents (pp. x–xi) give §17 Universal enveloping algebras (§§17.1–5)
 
 The contents on p. xi list §20 Weights and maximal vectors, §21 Finite dimensional modules, §22 Multiplicity formula, §23 Characters and §24 Formulas of Weyl, Kostant, and Steinberg. Chapter VII starts on p. 145. The §23 appendix has two headed results. The §24 appendix (pp. 143–144) outlines an alternative Casimir proof without additional headed results. The chapter assumes a semisimple Lie algebra over an algebraically closed field of characteristic zero. Infinite-dimensional modules are allowed unless restricted.
 
-**38 headed results and 53 exercises. 88 done, 1 held, 2 open.**
+**38 headed results and 53 exercises. 89 done, 1 held, 1 open.**
 
 Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(−δ). The partition function P(ν) equals Humphreys’s p(−ν). Infinite character identities are stated coefficientwise.
 
@@ -584,7 +584,7 @@ Declarations are in `HumphreysCh6`. In §24 the denominator is normalized by e(�
 | `Ex. 21.8` | §21, p. 117 | `exercise_21_8` | `done` | Construction from fundamental modules. The inductive construction retains a multiplicity-one summand at every tensor step, starting at the empty product. |
 | `Ex. 21.9` | §21, p. 117 | `exercise_21_9_linear` `exercise_21_9_quadratic` | `done` | Prove Lemma 21.4 and deduce Lemma 21.2. The linear and quadratic truncations of Lemma 21.4 now prove the three parts of Lemma 21.2. |
 | `Ex. 21.10` | §21, p. 117 | `exercise_21_10_base` `exercise_21_10_basis` `exercise_21_10_fundamental` `exercise_21_10_pairing` `exercise_21_10_positive` `exercise_21_10_reflection` `exercise_21_10_roots` `exercise_21_10_sum` | `done` | Type A coordinates, reflections and fundamental weights. The simple reflection formula on the coordinate basis realizes the adjacent transpositions, which generate the permutations. |
-| `Ex. 21.11` | §21, p. 117 | — | `open` | Fundamental modules via alternating tensors. |
+| `Ex. 21.11` | §21, p. 117 | `exercise_21_11_basis` `exercise_21_11_distinct` `exercise_21_11_embedding` `exercise_21_11_expansion` `exercise_21_11_highest` `exercise_21_11_irreducible` `exercise_21_11_natural` `exercise_21_11_orbit` `exercise_21_11_stable` `exercise_21_11_weight` | `done` | Fundamental modules via alternating tensors. The alternating embedding from the exterior power intertwines the tensor derivation. Its range has the signed basis indexed by subsets. The special linear action is irreducible, with highest vector killed by each strictly upper matrix unit. Conjugacy uses coordinate permutations. |
 | `Lemma 22.1` | §22, p. 118 | `lemma_22_1` | `done` | Proportionality of invariant forms on a simple Lie algebra. Apply to the simple adjoint module (Chapter II, isIrreducible_ad_of_isSimple). Nonzero invariant forms suffice. |
 | `Theorem 22.3` | §22, p. 122 | `theorem_22_3` `theorem_22_3_weight_spaces` | `done` | Freudenthal recursion. The generalized weight spaces are ordinary weight spaces in finite dimension. |
 | `Proposition 22.5A` | §22, p. 125 | `proposition_22_5A` | `done` | Irreducible characters form an integral basis of invariants. Existence by orbit subtraction and triangular induction. Uniqueness by Exercise 22.8. Integrality is imposed on the support in the full dual. |
