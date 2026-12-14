@@ -1,6 +1,6 @@
 # Humphreys Chapter IV verification
 
-Draft PR [#168](https://github.com/derekblair/formalize-everything/pull/168) contains the verified work through commit `8dc46a0`. The full-book Lake build and verification of the §16.5 semidirect product through its original imports are blocked on the pinned TauCeti checkout.
+Draft PR [#168](https://github.com/derekblair/formalize-everything/pull/168) contains the verified work through commit `8dc46a0`. The coordinator authorized a project-local dependency restore. The fetch from the pinned remote succeeded, and Git verified a clean checkout at `83769e442d55cda9d85b3927a93b286831c595ff`. The §16.5 original-import check and full-book build are in progress.
 
 ## Chapter inventory
 
@@ -17,10 +17,8 @@ Pinned Lean `v4.36.0-rc2` rebuilt the §16 exercise module, conjugacy proofs, di
 
 The committed §16.5 results include elementary innerness of diagonal automorphisms, equality of the elementary and inner groups, and the action of the Cartan–Borel stabilizer on the diagram. The final proof in the worktree's untracked `books/humphreys-lie-algebras/Humphreys/Ch4/ConjugacyTheorems16.lean` assembles these with Exercise 14.6 and the highest-weight existence and uniqueness theorems. Its two proof bodies passed separate checks with the unavailable library statements supplied as hypotheses. The complete file still requires a kernel check through its original imports.
 
-## Build blocker
+## Original build blocker
 
 The worktree's original Lake package path points into a deleted worktree. Mathlib `1b1ccf4b088b32fa3f23f2de1127433254a81e1e` and its eight supporting packages were restored from local caches. Searches of existing sources, Git objects, compiled modules, build archives and previous CI caches did not recover the full TauCeti checkout at `83769e442d55cda9d85b3927a93b286831c595ff`.
 
 A fresh full-book `lake --keep-toolchain --no-cache build` using the locked manifest, installed packages and disabled network retrieval exited **1** while Lake tried to materialize TauCeti. Direct Lean imports also stopped at missing modules, including `TauCeti.Algebra.Lie.GeneralLinear.Borel` and `TauCeti.Algebra.Lie.HighestWeight.FiniteDimensional`.
-
-Permission to restore the exact pinned TauCeti checkout into the ignored project-local `.lake` directory is pending. Once that checkout is available, the remaining checks are the original-import §16.5 compilation, its axiom audit, and the clean full-book build. The PR remains a draft.
