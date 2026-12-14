@@ -14,7 +14,7 @@
 | Ch. I — Basic Concepts (pp. 1–14) | §§1–3 | 8 / 0 / 0 / 8 (14 / 14 lettered parts) | 34 / 0 / 0 / 34 | 42 / 0 / 0 / 42 (48 / 0 / 0 / 48 lettered items) | `Humphreys/Ch1/Definitions1.lean`, `Humphreys/Ch1/Exercises1.lean`, `Humphreys/Ch1/IdealsAndHomomorphisms2.lean`, `Humphreys/Ch1/SolvableNilpotent3.lean` | Merged in PR #165 (`65f4fcdc`); 5 fidelity holds closed by coordinator ruling 2026-12-12 |
 | Ch. II — Semisimple Lie Algebras (pp. 15–41) | §§4–8 | 33 / 0 / 0 / 33 (54 / 54 lettered parts) | 43 / 0 / 0 / 43 | 76 / 0 / 0 / 76 (97 / 0 / 0 / 97 lettered items) | `Humphreys/Ch2/LieAndCartan4.lean`, `Humphreys/Ch2/KillingForm5.lean`, `Humphreys/Ch2/CompleteReducibility6.lean`, `Humphreys/Ch2/Sl2Representations7.lean`, `Humphreys/Ch2/RootSpaceDecomposition8.lean`, `Humphreys/Ch2/Exercises8.lean` | Merged in PR #166 (`c01ddd95`); 4 fidelity holds closed by coordinator ruling 2026-12-13 |
 | Ch. III — Root Systems (pp. 42–72) | §§9–13 | 30 / 0 / 0 / 30 (34 / 34 lettered parts) | 51 / 0 / 0 / 51 | 81 / 0 / 0 / 81 (85 / 0 / 0 / 85 lettered items) | `Humphreys/Ch3/Axiomatics9.lean`, `Humphreys/Ch3/Exercises9.lean`, `Humphreys/Ch3/SimpleRootsWeyl10.lean`, `Humphreys/Ch3/Exercises10.lean`, `Humphreys/Ch3/Classification11.lean`, `Humphreys/Ch3/Classical12.lean`, `Humphreys/Ch3/Constructions12.lean`, `Humphreys/Ch3/Automorphisms12.lean`, `Humphreys/Ch3/Exercises12.lean`, `Humphreys/Ch3/Weights13.lean`, `Humphreys/Ch3/Exercises13.lean` | Merged in PR #167 (`2c0107f8`); sole fidelity hold (`Ex. 13.5`) closed by coordinator ruling 2026-12-13 |
-| Ch. IV — Isomorphism and Conjugacy Theorems (pp. 73–88) | §§14–16 | 1 / 0 / 18 / 19 (1 / 19 lettered parts) | 0 / 0 / 21 / 21 | 1 / 0 / 39 / 40 (1 / 0 / 39 / 40 lettered items) | `Humphreys/Ch4/ChevalleyInvolution14_3.lean` *(in progress on `humphreys-ch4-neon`)* | Inventory enumerated from source; `Prop. 14.3` landed (`PIN-CHEVALLEY-14-3`), remaining §§14–16 open |
+| Ch. IV — Isomorphism and Conjugacy Theorems (pp. 73–88) | §§14–16 | 12 / 0 / 7 / 19 | 12 / 1 / 8 / 21 | 24 / 1 / 15 / 40 | `Humphreys/Ch4/IsomorphismTheorem14.lean`, `ChevalleyInvolution14_3.lean`, `Exercises14.lean`, `CartanSubalgebras15.lean` | §§14–15 on draft PR #168. Exercise 15.1 has a counterexample and guarded repair. §16 is open. |
 
 ## Chapter I — Basic Concepts (§§1–3, pp. 1–14)
 
@@ -416,9 +416,9 @@
   - **§15 (pp. 78–81):** $L$ is an arbitrary finite-dimensional Lie algebra over an algebraically closed field $\mathsf{F}$ of **arbitrary characteristic**, except where otherwise specified (`char F = 0` in `Lem. 15.1` final clause, `Cor. 15.3`, `Ex. 15.2`, `Ex. 15.3`, `Ex. 15.6`; `|F| > dim L` in `Ex. 15.5`).
   - **§16 (pp. 81–88):** $\mathsf{F}$ is algebraically closed of characteristic $0$, and $L$ is an arbitrary finite-dimensional Lie algebra over $\mathsf{F}$ (semisimple where specified).
 - **Node counts (enumerated against `humphreys-uci.pdf`, 3rd printing revised 1980, PDF pp. 85–100 = printed pp. 73–88):**
-  - **Main-text headed results:** **19 blocks** (**19 lettered parts**: `5` in §14, `7` in §15, `7` in §16) — **1 `done`** (`Prop. 14.3` via `Humphreys/Ch4/ChevalleyInvolution14_3.lean`), **0 `held`**, **18 `open`**.
-  - **Exercises:** **21 total** (`7` in §14, `6` in §15, `8` in §16) — **0 `done`**, **0 `held`**, **21 `open`**.
-  - **Combined:** **1 `done` / 0 `held` / 39 `open`** out of **40** blocks (**1 `done` / 0 `held` / 39 `open`** out of **40** lettered items).
+  - **Main-text headed results:** **12 done, 0 held, 7 open** out of 19 blocks (5 in §14, 7 in §15, 7 in §16).
+  - **Exercises:** **12 done, 1 held, 8 open** out of 21 (7 in §14, 6 in §15, 8 in §16). The held item is Exercise 15.1.
+  - **Combined:** **24 done, 1 held, 15 open** out of 40 blocks. All 15 open items are in §16.
 
 ### §14 Isomorphism Theorem (pp. 73–78)
 
