@@ -36,6 +36,7 @@ import Humphreys.Ch5.Polynomial17
 import Humphreys.Ch5.Generators18
 import Humphreys.Ch5.Words18
 import Humphreys.Ch5.Relations18
+import Humphreys.Ch5.Triangular18
 import Humphreys.Ch5.Reductive19
 import Humphreys.Ch5.Cayley19
 import Humphreys.Ch5.Alternative19
