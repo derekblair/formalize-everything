@@ -40,6 +40,8 @@ import Humphreys.Ch5.Triangular18
 import Humphreys.Ch5.FreeHalves18
 import Humphreys.Ch5.Separation18
 import Humphreys.Ch5.Finite18
+import Humphreys.Ch5.Rigidity18
+import Humphreys.Ch5.Existence18
 import Humphreys.Ch5.RankOne18
 import Humphreys.Ch5.Reductive19
 import Humphreys.Ch5.Cayley19

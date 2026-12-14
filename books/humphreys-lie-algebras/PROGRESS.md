@@ -15,7 +15,7 @@
 | Ch. II — Semisimple Lie Algebras (pp. 15–41) | §§4–8 | 33 / 0 / 0 / 33 (54 / 54 lettered parts) | 43 / 0 / 0 / 43 | 76 / 0 / 0 / 76 (97 / 0 / 0 / 97 lettered items) | `Humphreys/Ch2/LieAndCartan4.lean`, `Humphreys/Ch2/KillingForm5.lean`, `Humphreys/Ch2/CompleteReducibility6.lean`, `Humphreys/Ch2/Sl2Representations7.lean`, `Humphreys/Ch2/RootSpaceDecomposition8.lean`, `Humphreys/Ch2/Exercises8.lean` | Merged in PR #166 (`c01ddd95`); 4 fidelity holds closed by coordinator ruling 2026-12-13 |
 | Ch. III — Root Systems (pp. 42–72) | §§9–13 | 30 / 0 / 0 / 30 (34 / 34 lettered parts) | 51 / 0 / 0 / 51 | 81 / 0 / 0 / 81 (85 / 0 / 0 / 85 lettered items) | `Humphreys/Ch3/Axiomatics9.lean`, `Humphreys/Ch3/Exercises9.lean`, `Humphreys/Ch3/SimpleRootsWeyl10.lean`, `Humphreys/Ch3/Exercises10.lean`, `Humphreys/Ch3/Classification11.lean`, `Humphreys/Ch3/Classical12.lean`, `Humphreys/Ch3/Constructions12.lean`, `Humphreys/Ch3/Automorphisms12.lean`, `Humphreys/Ch3/Exercises12.lean`, `Humphreys/Ch3/Weights13.lean`, `Humphreys/Ch3/Exercises13.lean` | Merged in PR #167 (`2c0107f8`); sole fidelity hold (`Ex. 13.5`) closed by coordinator ruling 2026-12-13 |
 | Ch. IV — Isomorphism and Conjugacy Theorems (pp. 73–88) | §§14–16 | 19 / 0 / 0 / 19 | 21 / 0 / 0 / 21 | 40 / 0 / 0 / 40 | `Humphreys/Ch4/` (see declarations by section below) | Merged in PR #168. Exercise 15.1 closed by coordinator ruling 2026-12-14 with guard `¬ (ringChar F = 2 ∧ n = 2)`. |
-| Ch. V — Existence Theorem (pp. 89–106) | §§17–19 | 15 / 0 / 2 / 17 | 13 / 1 / 2 / 16 | 28 / 1 / 4 / 33 | `Humphreys/Ch5/` | Draft PR #170 |
+| Ch. V — Existence Theorem (pp. 89–106) | §§17–19 | 17 / 0 / 0 / 17 | 14 / 1 / 1 / 16 | 31 / 1 / 1 / 33 | `Humphreys/Ch5/` | Draft PR #170 |
 
 ## Chapter I — Basic Concepts (§§1–3, pp. 1–14)
 
@@ -634,12 +634,12 @@ The contents (pp. x–xi) give §17 Universal enveloping algebras (§§17.1–5)
 | `Proposition 18.2` | §18.2, p. 97 | `HumphreysCh5.proposition_18_2` | `done` | The recursive action on finitely supported words kills S1–S3 for any integral matrix. Rows index acting coroots. |
 | `Theorem 18.2` | §18.2, pp. 97–98 | `HumphreysCh5.theorem_18_2` | `done` | The diagonal word action proves independence. The three summands are indexed Cartan, negative, positive. Only nonsingularity and diagonal 2 are required. |
 | `Lemma 18.3` | §18.3, p. 99 | `HumphreysCh5.lemma_18_3` | `done` | Positive generators kill negative Serre words in any S1–S3 system, including `PreSerre.initial`. Only the indicated Cartan entry conditions are used. |
-| `Theorem 18.3` | §18.3, p. 99 | — | `open` | Serre presentation, finite dimension, semisimplicity, Cartan and root identification. |
-| `Theorem 18.4` | §18.4, p. 101 | `HumphreysCh5.theorem_18_4b` (part b only) | `open` | Existence for each root system and unique extension with prescribed root vectors. |
+| `Theorem 18.3` | §18.3, p. 99 | `HumphreysCh5.theorem_18_3` | `done` | The Serre presentation has trivial radical and its Cartan subalgebra has the given based Cartan matrix. Matrix equality under reindexing allows different ground fields. |
+| `Theorem 18.4` | §18.4, p. 101 | `HumphreysCh5.theorem_18_4a`, `HumphreysCh5.theorem_18_4b` | `done` | Part (a) gives the root pairing equivalence over the same field. Across fields use Theorem 18.3. Part (b) reuses the semisimple form of §14.2. |
 | `Ex. 18.1` | §18, p. 101 | `HumphreysCh5.exercise_18_1` | `done` | Freeness of both triangular halves before Serre relations. |
 | `Ex. 18.2` | §18, p. 101 | `HumphreysCh5.exercise_18_2` | `done` | The length-n word maps to n! times the n-th basis vector of Z(0), intertwining all three generators. |
 | `Ex. 18.3` | §18, p. 101 | `HumphreysCh5.exercise_18_3` | `done` | Every finite-dimensional quotient of an S1–S3 system kills both families of Serre words, even when some generators vanish. |
-| `Ex. 18.4` | §18, p. 101 | — | `open` | Diagram inclusions induce Lie embeddings. |
+| `Ex. 18.4` | §18, p. 101 | `HumphreysCh5.exercise_18_4` | `done` | Inclusions of full oriented subdiagrams induce injective maps on presentations preserving all three families of generators. |
 | `Proposition 19.1` | §19.1, p. 102 | `HumphreysCh5.proposition_19_1a`, `HumphreysCh5.proposition_19_1b` | `done` | The zero algebra is allowed as semisimple. A faithful irreducible module represents the linear inclusion. Trace zero is imposed on its endomorphisms. |
 | `Ex. 19.1` | §19, p. 106 | `HumphreysCh5.exercise_19_1` | `done` | Trivial radical of the derived algebra implies central radical. This also covers zero and needs no dimension bound. |
 | `Ex. 19.2` | §19, p. 106 | — | `open` | Classical types and their natural representations (§19.2). |
