@@ -87,3 +87,165 @@ Paths below start at TauCeti/Combinatorics/ for T and CslibFrontier/ for C.
 
 * [Du](https://github.com/math-optimization-problems/c10c-spencer-discrepancy-constant/tree/af8d1c489abcba19db9866d7e9a878679e2b49cd/upper-bound-lean), Dec 11 HEAD `af8d1c489abcba19db9866d7e9a878679e2b49cd`, upper-bound-lean/Solution.lean c10c_spencer_upper_bound explicitly quantifies over all square real matrices with entries of absolute value ≤1 and produces a signing bounded by (1157/400)√n per row. **CORRECTION** — the square six-sigma conclusion is already implied at statement level. Root LICENSE is CC BY-NC-SA 4.0. Exclude from the reuse count.
 * [Eriksson](https://github.com/lluiseriksson/spencer-c10c-coupled-pde/tree/2ca392be7447cbe9582c32e127a458e37cb6aa1c), Dec 10 HEAD `2ca392be7447cbe9582c32e127a458e37cb6aa1c`, README Theorem 1 reports 1423/500. lean/C10cCoupledSpencer.lean:1301,1336,1809 contains scalar_capped_trace_signed, minimizer_boundary_contradiction and thm2_bridge_n_le_400. I did not locate the fully quantified signing theorem in that file. No credit from the README alone.
+
+## Statement inventory and recount
+
+Wiley supplies section identities and starts. The statements below are my proposed proof obligations **inferred from those topics**, with exact external comparison statements as specified above and below. A contents page cannot establish that a particular proof step, constant or even choice of example occurs in the text. In particular the numbered slots for illustrations, games and lenses are estimates. Use the author excerpt for §13.2 and check the remaining text against a licensed copy before freezing anything.
+
+**311 proposed nodes, 57/311 (18.3%) with a direct Lean statement witness in this audit**, of which 16/311 (5.1%) in M. This is a conservative count of scoped matches. It measures neither progress in FE nor importable licensed coverage. No FE implementations were attempted. A label credits exactly the restricted version stated here, even if the general book version still needs work. Each unlabelled item is uncredited, including plausible corollaries, Du's restricted source and items outside the detailed search. No global absence inferred.
+
+Recount by splitting the last column at each middle dot. The stable research ID is row key plus one-based position. L denotes the following lens. Each bold letter credits that source only, P denotes Palomar solutions. Totals M16 C14 E10 P7 T4 J3 F2 A1, uncredited 254. Pages were checked against the publisher contents. 99 substantive numbered sections in 1–17, two in A, plus 19 lenses = 120 rows. Chapters including their lenses contribute 304, appendix material seven. Collapsing each numbered section to two items and each lens to one gives 221. Allowing four per section and two per lens gives 442. This wide sensitivity is why the screen's 270–290 should not be used as an acceptance count.
+
+For comparison, the **reported** v4 census in #74 (artifact SHA-256 `5371c3dd1844ccdb8d6f65a4e9b391571af802778ebec673b43005a4a979fc6f`) reconciles as 203+163=366, then +4=370 core or +27=393 full. The comment reports 56+35+5=96 exercises. I could verify the arithmetic, not the underlying desk ledger. No exercise, biographical B section, hints in C, reference or index is counted here. Keep the independent planning estimate separate from that earlier itemization. Neither the failed 159/365 headline nor a percentage using different denominators is defensible.
+
+|Key|Start|Proposed statements in dependency order within each row|
+|---|---:|---|
+|1.1|3|**E** normalize biased powerset weights · **E** extract outcome at most the mean · **E** avoid events with sum below one|
+|1.2|5|**E** simultaneous clique and anticlique exclusion if b<1 · **E** diagonal bound n²≤2^k · count witnesses in a random tournament|
+|1.3|9|bound expected monochromatic edges · deduce two-colorability below first-moment cutoff|
+|1.4|11|average a dilate over residues · extract a large sum-free subset|
+|1.5|12|encode disjoint pairs by permutations · prove separation events disjoint · bound reciprocal binomial sum by one|
+|1.6|13|sample an independent set · bound missed lists · extract a proper list assignment|
+|1L|18|**M** bound intersecting k-families by C(n−1,k−1) for n≥2k>0|
+|2.1|19|**E** sum expectations of filtered counts on biased cube · **F** factor Boolean assignment sums · convert average to maximum|
+|2.2|20|random cut separates each edge with probability half · find cut of size ≥m/2 · handle balanced partition|
+|2.3|22|count local minima under random order · use expected count to select independent vertices|
+|2.4|23|cancel mixed sign terms · bound expected squared norm · extract signing with norm ≤√n for n unit vectors|
+|2.5|25|estimate absolute random row sum · optimize remaining signs · obtain order n^(3/2) imbalance|
+|2.6|26|replace random bits by conditional choices · show objective never drops|
+|2L|29|**C** bound permanent by row factorial product|
+|3.1|31|**E** retain ≥n−b vertices after deletion · optimize p and starting order · derive asymmetric Ramsey consequence|
+|3.2|33|average sampled vertices minus edges · delete one endpoint per edge · optimize independence bound|
+|3.3|34|count small-area triples · remove one point per bad triple · convert to separation bound|
+|3.4|35|estimate conflicting blocks · extract packing from excess of blocks over collisions|
+|3.5|36|analyze first monochromatic edge · bound recoloring failures · sharpen property B criterion|
+|3.6|38|assign continuous priorities · exclude ties almost surely · integrate over critical times|
+|3L|43|remove short cycles while preserving large chromatic number|
+|4.1|45|**M** expand finite variance into covariances · **M** Chebyshev for square-integrable variable · deduce positivity from small relative variance|
+|4.2|46|sum prime divisibility indicators · bound truncated variance · deduce normal order for distinct prime factors|
+|4.3|49|bound probability of positivity by squared mean over second moment from below · restrict covariance sum to dependencies|
+|4.4|51|**M** realize G(V,p) as edge-set pushforward · **E** compute fixed clique probability · bound overlapping copy pairs|
+|4.5|55|estimate expected clique count · control overlap ratio · localize clique number|
+|4.6|57|count equal subset sums · estimate collisions by overlap · extract distinct sums|
+|4.7|58|track surviving degrees after small random matching · bound codegrees · iterate to near-cover|
+|4L|65|count directed Hamilton paths in random tournaments by moments|
+|5.1|69|**P** general product avoidance bound · **P** symmetric ep(d+1)≤1 · **E** lopsided finite weighted version|
+|5.2|72|**P** property B under bounded edge intersections · **P** vertex degree ≤k for k≥9 · transfer coloring to translates on reals|
+|5.3|73|**T** local-lemma Ramsey criterion · extract asymptotic improvement|
+|5.4|75|bound geometric obstruction probabilities · count neighbourhood overlaps · select simultaneous avoidance|
+|5.5|76|decompose edges into paths · control long cycles · obtain linear forest cover bound|
+|5.6|80|count bad equal-color pairs in a permutation · establish lopsided dependence · extract Latin transversal|
+|5.7|81|**P** bound finite-horizon expected count per event · **P** sum counts · **P** bound survival at t · **C** almost sure termination under selector assumptions|
+|5L|88|force a short directed cycle by random partition|
+|6.1|90|**M** lift four pointwise factors to finite lattice sums · derive set-family specialization|
+|6.2|93|**M** nonnegative increasing functions correlate under log-supermodular weights · **J** positive association of increasing biased-cube events|
+|6.3|94|reverse sign for opposite monotonicities · compare conditional increasing probabilities · deduce product lower bound|
+|6.4|97|encode order constraints · compare extension counts by correlation · translate to pair order probabilities|
+|6L|100|**M** Turán edge upper bound|
+|7.1|103|define exposure filtration · **M** prove conditional expectation process is martingale · bound increments|
+|7.2|105|**M** one-sided conditional subgaussian sum estimate · specialize bounded differences · derive two tails|
+|7.3|107|control effect of vertex exposure · concentrate chromatic number · refine typical range|
+|7.4|109|derive coordinate Lipschitz bound · transfer to permutations · bound transposition increments|
+|7.5|113|bound exposure for graph parameters · control certificate sizes · compare two concentration scales · optimize deviation level|
+|7.6|116|define convex distance via disagreement hull · **C** prove finite product moment at θ=0 · **C** derive two-set separation|
+|7.7|119|lower-bound convex distance from certificate · derive median tails · compare mean and median|
+|7.8|121|define expected partial derivative maxima · **A** positive weighted Kim–Vu tail · specialize to copy counts|
+|7L|124|**M** uniform convergence of Bernstein approximants on unit interval|
+|8.1|127|define ordered overlap sum · **J** homogeneous exponential avoidance · **J** homogeneous extended bound|
+|8.2|129|control conditional deficits with unequal biases · prove multiplicative lower estimate · thin events for extended regime|
+|8.3|132|prove factorial moment sieve · truncate alternating sums · deduce Poisson point probabilities|
+|8.4|135|tilt lower tail · optimize exponent · isolate zero-overlap case|
+|8.5|137|compute rooted extension mean · bound dependent extensions · make estimate simultaneous over roots|
+|8.6|139|enumerate additive representations · bound shared summands · establish coverage threshold|
+|8.7|142|compare dependency corrections · bound avoidance under weaker overlap assumptions|
+|8L|144|obtain local coloring bound by controlling bad neighbourhoods|
+|9.1|148|prove residue orientation for primes 3 mod 4 · estimate character sums · bound tournament bias|
+|9.2|151|split off constant eigenvector · bound mixing error · infer expansion|
+|9.3|157|convert spectral control to cut counts · derive small pattern counts · recover spectral control from four-cycles|
+|9.4|165|**M** bounded regular equipartition · count embeddings across regular pairs · derive general removal consequence|
+|9.5|170|**T** weak step approximation · **T** compact graphon quotient on atomless standard spaces · identify limits by densities|
+|9L|174|bound random walk mixing by spectral gap|
+|10.1|180|identify densest subgraph obstruction · vanishing below threshold · existence above by overlaps|
+|10.2|183|locate first-moment root · establish lower window · prove narrow concentration|
+|10.3|184|infer lower bound via independence · cover vertices by independent sets · match leading constant|
+|10.4|186|**C** fixed-p first-order zero–one law · **C** Rado characterization · sparse irrational power law · rational obstruction|
+|10L|195|estimate subgraph counts by controlled exposures|
+|11.1|197|define ranked component sizes · separate phase regimes|
+|11.2|199|couple edge order to binomial graph · encode queue exploration · identify unseen neighbours law|
+|11.3|201|construct branching tree · derive extinction fixed point · characterize survival|
+|11.4|202|compute Poisson total progeny · estimate tail · expand survival near one|
+|11.5|204|relate explored vertices to component size · bound depletion|
+|11.6|205|dominate exploration by branching · quantify collision error · derive reverse comparison|
+|11.7|207|normalize drift and fluctuations · identify n^(−1/3) mean-degree window|
+|11.8|208|bound subcritical tail · control maximum over roots · obtain matching lower scale|
+|11.9|209|prove linear giant · prove uniqueness · bound second component|
+|11.10|212|upper tightness at n^(2/3) · lower tightness away from zero · joint ranked-size limit|
+|11.11|214|compare susceptibility to mean progeny · estimate critical exponents · isolate finite-size scaling assumptions|
+|11L|220|obtain a linear path above criticality|
+|12.1|223|define gates and depth · normalize negations · relate formula leaves to size|
+|12.2|225|**C** count bad DNF extensions · convert counts to restriction probabilities · iterate depth reduction|
+|12.3|229|approximate gates by low-degree polynomials · control agreement with parity · **C** exclude parity from AC0Mod odd prime|
+|12.4|232|construct monotone approximators · estimate positive and negative sample errors · deduce clique lower bound|
+|12.5|235|estimate shrinkage under restrictions · derive formula size lower bound|
+|12L|237|**M** bound antichain size by middle layer|
+|13.1|239|define signing optimum · translate sets to incidence matrices · obtain random coloring bound|
+|13.2|241|**C** partial signing on >30 percent under entropy budget · **C** rectangular 29√(n log(2m/n+e)) bound · square six-sigma conclusion · round arbitrary fractional starting vector with absolute K|
+|13.3|245|compare fractional and hereditary discrepancy · round dyadic coordinates · pass to real weights|
+|13.4|248|determinant obstruction · volume estimate · construct large-discrepancy families|
+|13.5|250|**T** frequency t≥1 implies ≤2t−1 · round floating variables|
+|13L|253|bound two-sided switching gain for lights|
+|14.1|256|estimate spherical cap probability · select directions · control largest angle|
+|14.2|257|count empty triples · bound expected number via conditioning|
+|14.3|259|encode sign realizations · count low-dimensional patterns · force high dimension|
+|14.4|261|**M** bound shatterer size by VC binomial sum · analyze double sampling · **C** countable-domain VC sample failure ≤δ|
+|14.5|266|pack ranges by separation · build low-crossing matching · derive dual-shatter discrepancy estimate|
+|14L|270|select a dense geometric packing|
+|15.1|273|**M** Hamming triangle inequality · count decoding balls · derive packing bound|
+|15.2|276|weight candidate states · prove conservation across answers · derive liar capacity obstruction|
+|15.3|278|define tenure potential · bound adversarial change · select strategy|
+|15.4|279|track signed vector norm · compare online and offline choices|
+|15.5|281|encode responses as words · require distance under lies · extract nonadaptive scheme|
+|15.6|282|restrict allowed lies · estimate asymmetric balls · derive strategy bound|
+|15.7|284|prove entropy chain rule · prove conditioning reduces entropy · bound projection entropy|
+|15L|291|derive extremal edge bound using entropy|
+|16.1|293|**C** split scaled uncut potential at a vertex · preserve conditional average · **C** extract deterministic half-weight cut · bound running time|
+|16.2|297|sample polynomial coefficients · **C** prove finite-field d-point uniformity · bound seed length · enumerate small support|
+|16L|303|deduce incidence and sum-product bounds from crossing inequality|
+|17.1|307|define edit distance · model induced samples · amplify rejection|
+|17.2|308|bound sample complexity for colorability · lift approximate partition · prove soundness|
+|17.3|312|**M** count triangles far from triangle-free · sample witness · get one-sided test|
+|17.4|314|reduce to forbidden induced patterns · prove uniform induced removal · characterize oblivious one-sided testing|
+|17L|317|**E** select common-neighbour-rich subset · embed forbidden bipartite graph|
+|A.1|321|**M** independent subgaussian sum bound · **F** centered unit bounded tail · optimize binomial Chernoff exponent|
+|A.2|330|lower-bound binomial tail by local mass · match exponent under moderate deviations|
+|AL|336|prove logarithmic independence improvement for triangle-free graphs|
+|BL|346|derive preferential growth recurrence|
+
+## Readiness and hardest residual by chapter
+
+The middle column is total / M / all witnessed (including M). High means a plausible short path to a first result. Low signals missing representation or asymptotic machinery, even when isolated theorems exist. M paths start at Mathlib/. SG = Combinatorics/SimpleGraph, SF = Combinatorics/SetFamily, PM = Probability/Moments. All named files use the .lean extension.
+
+|Chapter|Counts|Mathlib entry point and external leverage|Hardest residual in this scope|
+|---|---|---|---|
+|1|17 / 1 / 6|High. M setBernoulli and SF/KruskalKatona:352 erdos_ko_rado for uniform intersecting families on Fin n. E handles b.|List coloring with simultaneous constraints.|
+|2|17 / 0 / 3|High. M setBernoulli_apply with E expectation_card_filter and F Boolean products.|Optimize both signs in the lights example.|
+|3|18 / 0 / 1|Medium. M binomialRandom_eq_map and E deletion return an induced witness set. Reindex before comparing Ramsey numbers.|Continuous priority analysis of greedy recoloring.|
+|4|21 / 3 / 4|Medium. PM/Variance:320,437 variance_sum sums covariances, meas_ge_le_variance_div_sq gives Chebyshev. E fixes clique marginals.|Iterated nibble with conditional near-regularity.|
+|5|22 / 0 / 10|High for the lemma. M setBernoulli_eq_map, P for measurable events, E for finite avoidance, C for termination.|Linear arboricity decomposition, including cycle control.|
+|6|11 / 3 / 4|High. SF/FourFunctions:308,375 four_functions_theorem and fkg for nonnegative functions on distributive lattices. SG/Extremal/Turan:435 CliqueFree.card_edgeFinset_le.|Transport correlations to linear extensions.|
+|7|26 / 3 / 6|Medium. Probability/Martingale/Basic:153 martingale_condExp for sigma-finite filtration. PM/SubGaussian:925 measure_sum_ge_le_of_hasCondSubgaussianMGF uses adapted increments. Analysis/SpecialFunctions/Bernstein:186 bernsteinApproximation_uniform.|Unify product distance and certificate tails without losing constants.|
+|8|21 / 0 / 2|Medium. M finite subset mass, J homogeneous results. Track ordered versus unordered overlaps.|Nonuniform extension counts with shared roots.|
+|9|16 / 1 / 3|Medium. SG/Regularity/Lemma:78 szemeredi_regularity returns bounded uniform equipartition for ε>0 and l≤n. T treats graphon limits.|Equivalence of density and spectral tests, then uniqueness in cut metric.|
+|10|14 / 0 / 2|Low beyond fixed p. M graph measure is already used by C for sentences.|Sparse closure and back-and-forth.|
+|11|31 / 0 / 0|Low. M graph measure and martingale_condExp start the exploration. C connectivity uses a different centering.|Joint critical-window scaling.|
+|12|15 / 1 / 3|Medium. SF/LYM:238 IsAntichain.sperner gives middle layer. C supplies two circuit bounds.|Monotone clique approximation under both input distributions.|
+|13|16 / 0 / 3|Medium. M subgaussian tail for random signs. C partial signing, T floating-variable endpoint.|Fractional starting vector and quantitative iteration.|
+|14|15 / 1 / 2|Medium. SF/Shatter:117,200 card_le_card_shatterer and card_shatterer_le_sum_vcDim. SF/DualVC:162 vcDim_dualFamily_le gives ≤2^(d+1)−1.|Low-crossing matching from dual growth.|
+|15|21 / 1 / 1|Low. InformationTheory/Hamming:62 hammingDist_triangle starts the ball argument.|Adaptive liar-game strategy with integer rounding.|
+|16|9 / 0 / 3|High. LinearAlgebra/Lagrange:321 eval_interpolate_at_node on distinct nodes. C supplies the hash and cut examples below.|Bound deterministic evaluation cost under a fixed computation model.|
+|17|14 / 1 / 2|Medium for triangles. SG/Triangle/Removal:143,167 FarFromTriangleFree.le_card_cliqueFinset and triangle_removal relate εn² edits to a cubic triangle count.|Uniform induced removal for an unbounded forbidden family.|
+|A|6 / 1 / 2|High for upper tails. PM/SubGaussian:780 measure_sum_ge_le_of_iIndepFun yields exp(−ε²/(2Σcᵢ)) under independent MGF bounds.|Matching lower tails with prefactors.|
+|B lens|1 / 0 / 0|Low. M conditional expectation process is only a starting point.|Identify and control the time-dependent growth law.|
+|Total|311 / 16 / 57|Source matches only.|254 uncredited.|
+
+For §16.1 the specific C witness is Algorithms/Lean/MaxCut/Derandomized.lean:200,321 scaledUncut_assignVertex_add (two branches sum to twice the old potential for a fresh vertex) and nonLoopWeight_le_two_mul_cutWeight_derandomizedCutSide (half the non-loop weight). For §16.2 it is Probability/KWiseIndependent/Polynomial.lean:56 isKWiseIndependentHash_polynomialHash on a finite field with uniform coefficients. Neither proves the general efficiency claim. The cut application in §2.2 remains uncredited there to avoid counting the same guarantee twice.
