@@ -28,6 +28,7 @@ import Humphreys.Ch4.BasedAutomorphisms16
 import Humphreys.Ch4.DiagramStabilizers16
 import Humphreys.Ch4.Intertwining16
 import Humphreys.Ch4.Exercises16
+import Humphreys.Ch5.Enveloping17
 import Humphreys.Ch7.ChevalleyBasis25_2
 import Humphreys.Ch7.SquareIdentity25_2c
 import Humphreys.Ch7.ChevalleyGroup25_5
