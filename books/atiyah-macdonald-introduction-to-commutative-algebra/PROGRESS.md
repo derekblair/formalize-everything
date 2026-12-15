@@ -265,7 +265,7 @@ of a localized submodule. Comparing those contractions proves equality
 for any two decompositions. The lower set is relative to the associated
 primes and is finite by 4.5.
 
-Chapter 4 has 11 end exercises proved, 1 with a counterexample and 11 queued.
+Chapter 4 has 12 end exercises proved, 1 with a counterexample and 10 queued.
 Exercise 13(iv) on p. 56 has a false equivalence. See [the counterexample](QUEUE.md#chapter-4-exercises).
 
 # Chapter 5 · Integral dependence and valuations
