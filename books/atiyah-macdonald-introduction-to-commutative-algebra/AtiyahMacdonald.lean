@@ -20,3 +20,4 @@ public import AtiyahMacdonald.Chapter04
 public import AtiyahMacdonald.Chapter04Localization
 public import AtiyahMacdonald.Chapter04Exercises
 public import AtiyahMacdonald.Chapter04Symbolic
+public import AtiyahMacdonald.Chapter05
