@@ -49,9 +49,18 @@ Maps are unital. Only 1.2 and 1.3 assume a nonzero source explicitly.
 ## Exercises and source exceptions
 
 [QUEUE.md](QUEUE.md) tracks all 3 inline exercises and 28 exercises in the
-final block. All 3 inline and 16 final exercises are proved as printed.
-10 final exercises remain queued. Two more final exercises have both
+final block. All 3 inline and 26 final exercises are proved as printed.
+No exercises remain queued. Two more final exercises have both
 formal counterexamples and proofs under a nonzero-ring hypothesis.
+
+For end exercise 13, `Artin.relations_proper` evaluates any proposed
+finite expression for 1 in the splitting field of the product of the
+polynomials involved. `Artin.step_spec` gives roots in every maximal
+quotient above the relations. `Artin.select` supplies one choice, and
+`Artin.exercise13` works for any sequence of choices. The directed limit
+identifies the stages along their field embeddings. Every polynomial over
+the union descends to a stage, so a monic irreducible has a root at the
+next stage. The elements algebraic over the base form an algebraic closure.
 
 Page 1 permits the zero ring. On p. 11, Exercise 10(ii) holds there since
 every element is nilpotent, while no prime exists and the reduced quotient
@@ -63,7 +72,7 @@ results explicitly require `Nontrivial R`.
 
 ## Verification
 
-Run `lake build` here. The three chapter modules contain 60 explicit
+Run `lake build` here. The original three chapter modules contain 60 explicit
 declarations (24 core, 9 inline, 27 final exercise declarations).
 A separate `#print axioms` check of each found only `propext`,
 `Classical.choice` and `Quot.sound`.
@@ -78,7 +87,7 @@ continue through p. 35. Names are relative to `AtiyahMacdonald.Chapter02`.
 separately) and 3 corollaries. Of these, 17 follow the printed statements
 and one requires a documented correction to a codomain. No mathematical
 result is pending. The [queue](QUEUE.md#chapter-2-exercises) covers all
-3 inline exercises and all 28 end exercises.
+3 inline exercises and all 28 end exercises. All are proved.
 
 | Item | Statement | Lean name | Status |
 |---|---|---|---|
@@ -140,10 +149,25 @@ result is pending. The [queue](QUEUE.md#chapter-2-exercises) covers all
   homomorphism and restricted action. In 2.19 the definition using all
   exact pairs is explicitly related to Mathlib's finite submodule test.
 
+Exercises 24 and 26 compute Tor by resolving the test module in the
+ring universe and tensoring on the right by M in any universe.
+`FreeResolution.exactChain` proves exactness of the spliced resolution.
+`FreeResolution.Tor M Q n` is the quotient of cycles by boundaries in
+degree n + 1 after tensoring. `FreeResolution.tor_zero_iff` uses
+`homologyTest` to reduce vanishing to injectivity on the corresponding
+syzygy. `FreeResolution.positiveTorZero_iff` proves that the recursive
+presentation test is equivalent to trivial homology for every such
+resolution. The reverse implication extends a prescribed presentation
+by free covers or by a given resolution of its kernel.
+
+Exercise 25 uses the equational criterion directly. In 27 the definition
+tests modules in the ring universe and `flatOfSummands` gives the result
+in any universe.
+
 ## Package verification
 
-A clean `lake build` with the pinned compiler and cached dependencies
-passed (4848 jobs). The imported namespace contains 60 explicit Chapter 1
+At the original Chapter 2 milestone, a clean `lake build`
+passed (4848 jobs). The imported namespace contained 60 explicit Chapter 1
 declarations, 70 explicit Chapter 2 declarations and 17 generated proofs.
 All 147 passed `#print axioms` with only `propext`, `Classical.choice` and
 `Quot.sound`. The worktree report includes a replay command.
@@ -189,6 +213,19 @@ isomorphisms in 3.11 and 3.13 go from local primes to contractions.
 For 3.15 we compare contractions and multiply finitely many denominators
 on generators. Taking zero and the whole module gives 3.14. For 3.16
 we lift a minimal prime over the contraction of the extended ideal.
+
+Chapter 3 has 28 end exercises proved as printed, 2 with counterexamples
+and proved corrections, and none queued. Exercise 2 uses the module radical
+acting on a finite localized module. Exercise 25 uses the canonical map
+to the tensor product and the criterion that a fiber be nonzero.
+
+Exercise 24 indexes the basic open cover by a set of ring elements.
+For 26, ideal membership in the direct limit descends to a stage.
+For 27–29, we generate the topology by principal opens and their complements.
+We prove that its closed sets are exactly the spectral images, with a witness
+algebra in the universe of the base ring. The identity homeomorphism
+identifies this topology with any topology defined by those images.
+Exercise 30 then applies the Hausdorff criterion of Exercise 11.
 
 # Chapter 4 · Primary decomposition
 
