@@ -9,3 +9,5 @@ public import AtiyahMacdonald.Chapter02Tensor
 public import AtiyahMacdonald.Chapter02Flat
 public import AtiyahMacdonald.Chapter02Exercises
 public import AtiyahMacdonald.Chapter02Limits
+public import AtiyahMacdonald.Chapter02Bimodule
+public import AtiyahMacdonald.Chapter02RingLimits
