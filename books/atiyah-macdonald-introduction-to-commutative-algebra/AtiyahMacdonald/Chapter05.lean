@@ -46,8 +46,8 @@ theorem finiteAdjoin {s : Set B} (hs : s.Finite) (h : ∀ x ∈ s, IsIntegral A 
 
 /-- 5.3 -/
 theorem closureSubring (A : Type*) [CommRing A] (B : Type*) [CommRing B] [Algebra A B] :
-    ∃ C : Subring B, ∀ x, x ∈ C ↔ IsIntegral A x :=
-  ⟨(integralClosure A B).toSubring, fun _ ↦ Iff.rfl⟩
+    ∃ C : Subring B, (∀ a, algebraMap A B a ∈ C) ∧ ∀ x, x ∈ C ↔ IsIntegral A x :=
+  ⟨(integralClosure A B).toSubring, fun _ ↦ isIntegral_algebraMap, fun _ ↦ Iff.rfl⟩
 
 /-- 5.4 -/
 theorem transitive (A B C : Type*) [CommRing A] [CommRing B] [CommRing C]
