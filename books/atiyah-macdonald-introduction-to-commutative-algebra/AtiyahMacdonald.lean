@@ -50,3 +50,5 @@ public import AtiyahMacdonald.Chapter09Exercises
 public import AtiyahMacdonald.Chapter10
 public import AtiyahMacdonald.Chapter10Affine
 public import AtiyahMacdonald.Chapter10Completion
+public import AtiyahMacdonald.Chapter10Filtration
+public import AtiyahMacdonald.Chapter10Hilbert
