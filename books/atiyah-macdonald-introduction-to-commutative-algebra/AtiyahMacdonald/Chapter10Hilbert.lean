@@ -4,7 +4,7 @@ public import Mathlib.RingTheory.Polynomial.HilbertPoly
 public import Mathlib.RingTheory.PowerSeries.Trunc
 public import Mathlib.RingTheory.Noetherian.Basic
 
-public section
+@[expose] public section
 
 namespace AtiyahMacdonald.Chapter10
 
@@ -33,7 +33,7 @@ structure AdditiveWeight (R M : Type*) [CommRing R] [AddCommGroup M] [Module R M
 
 namespace GradedData
 
-variable (D : GradedData R M ι) (w : AdditiveWeight R M)
+variable (D : GradedData R M ι) (w : Submodule R M → ℤ)
 
 def Stable (P : ℕ → Submodule R M) : Prop :=
   P ≤ D.part ∧ ∀ i n, (P n).map (D.op i) ≤ P (n + D.wt i)
@@ -44,7 +44,7 @@ def GradedACC : Prop :=
     ∃ b, ∀ j ≥ b, C j = C b
 
 noncomputable def series (P Q : ℕ → Submodule R M) : PowerSeries ℤ :=
-  PowerSeries.mk fun n => w.val (P n) - w.val (Q n)
+  PowerSeries.mk fun n => w (P n) - w (Q n)
 
 private theorem bounded {P Q : ℕ → Submodule R M} (acc : D.GradedACC)
     (hp : D.Stable P) (hq : D.Stable Q) (le : Q ≤ P)
@@ -108,34 +108,40 @@ private theorem kernel_stable {P Q : ℕ → Submodule R M} (hp : D.Stable P)
   rw [D.comm, add_right_comm]
   exact hq.2 j _ ⟨_, hy, rfl⟩
 
-variable [IsNoetherianRing R]
+/-- Conditions on a subquotient of the graded family. Only weights inside
+the interval between B and the ambient family are needed. -/
+structure IntervalLaw (B : ℕ → Submodule R M) : Prop where
+  base : ∀ P Q, D.Stable P → D.Stable Q → Q ≤ P → B ≤ Q →
+    (∀ i n, (P n).map (D.op i) ≤ Q (n + D.wt i)) →
+    ∃ p : Polynomial ℤ, series w P Q = p
+  step : ∀ P Q, D.Stable P → D.Stable Q → Q ≤ P → B ≤ Q →
+    ∀ i n, w (P n) - w (P n ⊓ (Q (n + D.wt i)).comap (D.op i)) =
+      w (Q (n + D.wt i) ⊔ (P n).map (D.op i)) - w (Q (n + D.wt i))
 
-private theorem recurrence {P Q : ℕ → Submodule R M} (hp : D.Stable P)
-    (hq : D.Stable Q) (i : ι) :
+variable {B : ℕ → Submodule R M}
+
+private theorem recurrence (law : D.IntervalLaw w B) {P Q : ℕ → Submodule R M} (hp : D.Stable P)
+    (hq : D.Stable Q) (le : Q ≤ P) (bl : B ≤ Q) (i : ι) :
     series w P Q * (1 - X ^ D.wt i) =
       series w P (Q ⊔ D.image i P) - series w (D.kernel i P Q) Q * X ^ D.wt i := by
   ext n
   simp only [mul_sub, mul_one, map_sub, coeff_mul_X_pow', series, coeff_mk, Pi.sup_apply, image]
   split
   · next h =>
-    have fg (k : ℕ) : IsNoetherian R (D.part k) := isNoetherian_of_fg_of_noetherian _ (D.finite k)
-    have := fg (n - D.wt i)
-    have := fg n
-    have eq := w.exact (D.op i) (P (n - D.wt i)) (Q n)
-      (.of_le_of_isNoetherian (hp.1 _)) (.of_le_of_isNoetherian (hq.1 _))
+    have eq := law.step P Q hp hq le bl i (n - D.wt i)
     unfold kernel
-    rw [Nat.sub_add_cancel h]
+    rw [Nat.sub_add_cancel h] at eq ⊢
     omega
   · simp
 
-private theorem rational (acc : D.GradedACC) (s : Finset ι)
-    {P Q : ℕ → Submodule R M} (hp : D.Stable P) (hq : D.Stable Q) (le : Q ≤ P)
+theorem rational (law : D.IntervalLaw w B) (s : Finset ι)
+    {P Q : ℕ → Submodule R M} (hp : D.Stable P) (hq : D.Stable Q) (le : Q ≤ P) (bl : B ≤ Q)
     (kill : ∀ i ∉ s, ∀ n, (P n).map (D.op i) ≤ Q (n + D.wt i)) :
     ∃ p : Polynomial ℤ, series w P Q * ∏ i ∈ s, (1 - X ^ D.wt i) = p := by
   classical
   induction s using Finset.induction_on generalizing P Q with
   | empty =>
-    simpa using D.bounded w acc hp hq le (fun i => kill i (by simp))
+    simpa using law.base P Q hp hq le bl (fun i => kill i (by simp))
   | @insert i s hi ih =>
     obtain ⟨kl, hk⟩ := D.kernel_stable hp hq le i
     obtain ⟨il, him⟩ := D.image_stable hp i
@@ -143,31 +149,38 @@ private theorem rational (acc : D.GradedACC) (s : Finset ι)
       refine ⟨sup_le hq.1 him.1, fun j n => ?_⟩
       rw [Pi.sup_apply, Pi.sup_apply, Submodule.map_sup]
       exact sup_le_sup (hq.2 j n) (him.2 j n)
-    obtain ⟨p, ep⟩ := ih hp hl (sup_le le il) (by
+    obtain ⟨p, ep⟩ := ih hp hl (sup_le le il) (bl.trans le_sup_left) (by
       intro j hj n
       by_cases h : j = i
       · subst j
         apply le_sup_of_le_right
         simp [image]
       · exact le_sup_of_le_left (kill j (by simp [h, hj]) n))
-    obtain ⟨q, eq⟩ := ih hk hq kl (by
+    obtain ⟨q, eq⟩ := ih hk hq kl bl (by
       intro j hj n
       by_cases h : j = i
       · subst j
         exact Submodule.map_le_iff_le_comap.mpr inf_le_right
       · exact (Submodule.map_mono inf_le_left).trans (kill j (by simp [h, hj]) n))
     refine ⟨p - q * Polynomial.X ^ D.wt i, ?_⟩
-    rw [Finset.prod_insert hi, ← mul_assoc, recurrence D w hp hq, sub_mul,
+    rw [Finset.prod_insert hi, ← mul_assoc, recurrence D w law hp hq le bl, sub_mul,
       mul_right_comm (series w (D.kernel i P Q) Q), ep, eq]
     simp
 
 /-- 11.1. Hilbert–Serre, with the equality cleared in the integral power series ring. -/
-theorem hilbertSerre [Fintype ι] (acc : D.GradedACC) :
+theorem hilbertSerre [IsNoetherianRing R] (w : AdditiveWeight R M) [Fintype ι] (acc : D.GradedACC) :
     ∃ p : Polynomial ℤ, (PowerSeries.mk fun n => w.val (D.part n)) *
       ∏ i, (1 - X ^ D.wt i) = p := by
   have bot : D.Stable ⊥ := ⟨bot_le, by simp⟩
-  simpa [series, w.zero] using D.rational w acc Finset.univ
-    (P := D.part) ⟨le_rfl, D.action⟩ bot bot_le (by simp)
+  have law : D.IntervalLaw w.val ⊥ := by
+    refine ⟨fun P Q hp hq le _ => D.bounded w.val acc hp hq le, ?_⟩
+    intro P Q hp hq _ _ i n
+    have fg (k : ℕ) : IsNoetherian R (D.part k) := isNoetherian_of_fg_of_noetherian _ (D.finite k)
+    have := fg n
+    have := fg (n + D.wt i)
+    exact w.exact _ _ _ (.of_le_of_isNoetherian (hp.1 _)) (.of_le_of_isNoetherian (hq.1 _))
+  simpa [series, w.zero] using D.rational w.val law Finset.univ
+    (P := D.part) ⟨le_rfl, D.action⟩ bot bot_le bot_le (by simp)
 
 end GradedData
 
