@@ -23,3 +23,4 @@ public import AtiyahMacdonald.Chapter04Symbolic
 public import AtiyahMacdonald.Chapter05
 public import AtiyahMacdonald.Chapter05Chains
 public import AtiyahMacdonald.Chapter05Closure
+public import AtiyahMacdonald.Chapter05Valuations
