@@ -58,3 +58,9 @@ public import AtiyahMacdonald.Chapter10Parameters
 public import AtiyahMacdonald.Chapter10Regular
 public import AtiyahMacdonald.Chapter10Pole
 public import AtiyahMacdonald.Chapter10Grading
+public import AtiyahMacdonald.Completions
+public import AtiyahMacdonald.CompletionsLimits
+public import AtiyahMacdonald.CompletionsIdeals
+public import AtiyahMacdonald.CompletionsGraded
+public import AtiyahMacdonald.CompletionsRees
+public import AtiyahMacdonald.CompletionsExercises

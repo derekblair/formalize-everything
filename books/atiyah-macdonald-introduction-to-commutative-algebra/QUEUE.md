@@ -408,6 +408,27 @@ case. Extension induces a surjection on class groups even without the
 additional restriction on the set in the second part. Contracting a
 nonzero integral representative gives a preimage.
 
+# Completions exercises · printed Chapter 10 · FE #202
+
+S1 pp. 113–115, PDF 122–124. **5 proved, 7 queued** out of 12.
+Names are relative to `AtiyahMacdonald.Completions`. Each row covers
+the entire numbered exercise.
+
+| Exercise | Topic | Status | Lean names or remaining work |
+|---|---|---|---|
+| 10.1 | Failure of right exactness | Queued | Compute both completions of the direct sum of cyclic groups, including the product arising from the induced filtration. |
+| 10.2 | Derived inverse limit | Queued | Requires the tower from 10.1 and a cokernel calculation for the difference map on its product. |
+| 10.3 | Krull intersection and support | Proved | exercise10_3_kernel, exercise10_3_support |
+| 10.4 | Regular elements and domains | Proved | exercise10_4, exercise10_4_counterexample. The class of 3 modulo 6 lifts to a nontrivial idempotent in the completion of ℤ. |
+| 10.5 | Successive completions | Queued | Construct the comparison through the two-index quotient system and prove cofinality for the sum ideal. |
+| 10.6 | Closed maximal ideals | Proved | exercise10_6 |
+| 10.7 | Faithfully flat completion | Proved | exercise10_7 |
+| 10.8 | Convergent series | Queued | Needs the convergent local algebra, its completion comparison and flat descent along the analytic inclusion. |
+| 10.9 | Hensel factorization | Queued | The simple-root API used in 10.4 does not supply lifts of arbitrary coprime monic factors. A polynomial correction argument is needed. |
+| 10.10 | Root lifting and formal branches | Queued | Requires the simple-root specialization, a 7-adic square root and a two-variable evaluation argument in formal series. |
+| 10.11 | Converse to 10.26 | Queued | Needs a non-Noetherian local example with both Noetherian completion and module finiteness of that completion. |
+| 10.12 | Faithful flatness of power series | Proved | exercise10_12. Flatness passes through the polynomial completion and constant coefficients detect proper extended ideals. |
+
 # Dimension Theory exercises · FE #200 · Chapter10 modules
 
 The brief names Dimension Theory, which is Chapter 11 in S1. These are
