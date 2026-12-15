@@ -334,7 +334,9 @@ SHA-256. **24 stated and proved**, comprising **9 propositions, 8 corollaries,
   field, then clear denominators for finitely many generators. The witness
   precedes the quantifier over target fields.
 
-Chapter 5 has 31 end exercises proved, 2 with counterexamples and 2 queued.
+Chapter 5 has 32 end exercises proved, 2 with counterexamples and 1 queued.
+Exercise 32 identifies the ordered groups by their nonnegative cones.
+The localization gives Γ/Δ and the quotient gives Δ.
 Exercise 26 proves the three topological tests and uses the strict
 prime intersection test of Exercise 23 for the spectral converse.
 Exercise 20 descends a normalization of the generic fiber to one
