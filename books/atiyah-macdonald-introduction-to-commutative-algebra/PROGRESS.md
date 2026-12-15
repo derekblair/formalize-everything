@@ -422,3 +422,71 @@ isomorphisms. This uniqueness argument only needs locality and finiteness.
 For 8.8 Mathlib's cotangent criterion applies by Noetherianity. To
 pass from a principal maximal ideal to all ideals, 8.1 and locality
 make every prime principal, so `IsPrincipalIdealRing.of_prime` applies.
+
+# Chapter 9 · Discrete valuation rings and Dedekind domains
+
+Checked S1, printed pp. 93–98 (PDF 102–107), against the SHA-256 in
+[the inventory](EXERCISE_INVENTORY.md). The nine numbered results comprise
+**4 propositions, 3 theorems, 2 corollaries and 0 lemmas**. Eight have
+proofs under the conventions below. Proposition 9.7 has a proved
+counterexample and a proved nonfield version. Names are relative to
+`AtiyahMacdonald.Chapter09`.
+
+| Item | Statement | Lean name | Status |
+|---|---|---|---|
+| Proposition 9.1 | In a one-dimensional Noetherian domain every nonzero ideal has a unique product decomposition into primary ideals with distinct radicals | primaryProduct, primaryProductOfBound | Proved |
+| Proposition 9.2 | For a one-dimensional Noetherian local domain, the DVR condition, integral closure, principal maximal ideal, cotangent dimension one, maximal-ideal powers and powers of a single generator are equivalent | dvrCriteria | Proved |
+| Theorem 9.3 | In a one-dimensional Noetherian domain, integral closure, primary ideals being prime powers and DVR localizations at all nonzero primes are equivalent | dedekindCriteria, dedekindCriteriaOfBound | Proved |
+| Corollary 9.4 | Each nonzero ideal in a Dedekind domain factors uniquely into prime ideals | primeProduct | Proved |
+| Theorem 9.5 | The integers of a number field form a Dedekind domain of dimension one | integersDedekind | Proved |
+| Proposition 9.6 | For a fractional ideal, invertibility is equivalent to finite generation and invertibility at all primes, or finite generation and invertibility at all maximals | invertibilityCriteria | Proved |
+| Proposition 9.7 | A local domain is a DVR iff every nonzero fractional ideal is invertible | fieldObstruction, localFractionalCriterion | False for fields. Proved for nonfields |
+| Theorem 9.8 | A domain is Dedekind iff every nonzero fractional ideal is invertible | fractionalCriterion, strictFractionalCriterion | Proved with the prime criterion on p. 93. See field case below |
+| Corollary 9.9 | Nonzero fractional ideals of a Dedekind domain form a multiplicative group | fractionalGroup | Proved |
+
+## Dimension and fields
+
+Page 93 glosses dimension one for domains as maximality of every
+nonzero prime. Mathlib calls that property `Ring.DimensionLEOne`.
+It includes fields, whereas numerical equality to one excludes them.
+The two versions of 9.1 and 9.3 cover both readings. In 9.2 we use
+numerical equality, since a field is integrally closed but has cotangent
+dimension zero and cannot support the surjective discrete valuation of
+p. 94. Mathlib's DVR equivalences take a nonfield hypothesis and omit
+the single generator clause. We derive the hypothesis from dimension
+and prove the clause with one generator independent of the ideal.
+
+In 9.7 take any field, for instance ℚ. It is local and its only
+nonzero fractional ideal is the unit ideal, yet its maximal ideal is
+zero. No nonfield assumption occurs in the statement. For 9.8,
+`IsDedekindDomain` uses the prime criterion, so the equivalence holds
+for every domain. If the definition following 9.3 requires numerical
+dimension one, the same field refutes that reading of 9.8.
+`dimensionOne` and `strictFractionalCriterion` give the exact distinction.
+The proof of 9.5 includes numerical equality.
+
+## Proof representations
+
+For 9.1 the factors form a finite set with injective radical map.
+Pairwise comaximality turns the product into an intersection. Every
+factor is essential and isolated, so Chapter 4 gives uniqueness.
+For 9.4 a multiset records repetitions. The empty product covers the
+unit ideal in both results. In 9.3 the Mathlib localization criterion
+omits primary ideals. We identify the prime factors of a nonzero
+primary ideal via its radical. Conversely, every nonzero proper ideal
+in the localization has maximal radical. Contracting it gives a primary
+ideal whose prime power expression extends back to the required power.
+
+For 9.6, `localize p M` represents the extended module inside the
+original fraction field by clearing one denominator outside p.
+`stable` proves closure under the local ring. Products of these
+modules may be computed over the base ring since local scalars can
+be absorbed into either factor. `locallyInvertible` asks for an inverse
+with product the extended unit ideal. Every local submodule is its
+own extension after restriction of scalars. Finite generation lets
+`clear` choose a common denominator for each local inverse element.
+The result includes the zero ideal. For global units Mathlib's
+`FractionalIdeal.unitsMulEquivSubmodule` identifies the two notions of
+invertibility. In 9.8 we convert Mathlib's inverse identity to unit
+membership. In 9.9 the canonical homomorphism from the unit group is
+injective with image precisely the nonzero fractional ideals.

@@ -381,3 +381,29 @@ question has two readings. With finite type retained, integrality
 already implies finiteness. Without finite type, an algebraic closure
 of a finite field gives an integral extension with singleton spectrum
 and infinite vector space dimension. Both readings are formalized.
+
+# Chapter 9 exercises
+
+S1, printed p. 99 (PDF 108). Of the [nine exercises](EXERCISE_INVENTORY.md#chapter-9-discrete-valuation-rings-and-dedekind-domains),
+**7 are proved as printed, 1 has a proved correction and obstruction,
+and 1 is queued**. Names are relative to `AtiyahMacdonald.Chapter09.Exercises`.
+
+| Exercise | Topic | Status | Lean names or remaining work |
+|---|---|---|---|
+| 1 | Localization and class groups | Proved with correction | localizationCases, classSurjection, zeroDenominator |
+| 2 | Multiplication of polynomial content ideals | Proved | gauss |
+| 3 | Noetherian valuation rings other than fields | Proved | valuationCriterion |
+| 4 | Principal maximal ideal and separated powers in a local nonfield domain | Proved | separated |
+| 5 | Flatness and torsion-freeness of finite modules | Proved | flatCriterion |
+| 6 | Classification of finite torsion modules | Queued | Decompose into primary summands, transport the local PID decompositions back to the base ring and prove uniqueness of the multiset of prime powers. The local PID result alone does not supply these steps. |
+| 7 | Principal quotient ideals and two generators | Proved | quotientPrincipal, twoGenerators |
+| 8 | Both ideal distributivity laws | Proved | distributivity |
+| 9 | Pairwise compatibility criterion for simultaneous congruences | Proved | compatible |
+
+Exercise 1 uses a multiplicatively closed set. Chapter 3 allows such a
+set to contain zero. Taking the whole ring gives the zero localization,
+which is neither a domain nor a field. For sets avoiding zero,
+`localizationCases` separates the fraction field from the dimension-one
+case. Extension induces a surjection on class groups even without the
+additional restriction on the set in the second part. Contracting a
+nonzero integral representative gives a preimage.
