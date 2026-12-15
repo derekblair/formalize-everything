@@ -15,3 +15,4 @@ public import AtiyahMacdonald.Chapter03
 public import AtiyahMacdonald.Chapter03Modules
 public import AtiyahMacdonald.Chapter03Ideals
 public import AtiyahMacdonald.Chapter03Exercises
+public import AtiyahMacdonald.Chapter03Sets

@@ -14,7 +14,7 @@ open TensorProduct IsLocalization
 namespace AtiyahMacdonald.Chapter03
 
 variable {A : Type*} [CommRing A] (S : Submonoid A)
-  (M N : Type*) [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N]
+  (M : Type*) [AddCommGroup M] [Module A M]
 
 variable (B : Type*) [CommRing B] [Algebra A B]
 
@@ -121,7 +121,8 @@ theorem exercise22 (p : PrimeSpectrum A) :
 
 universe a b
 /-- 17. Compare the two scalar extensions inside the extension to C. -/
-theorem exercise17 (A : Type a) (B : Type b) [CommRing A] [CommRing B] [Algebra A B] (C : Type*) [CommRing C] [Algebra A C] [Algebra B C]
+theorem exercise17 (A : Type a) (B : Type b) [CommRing A] [CommRing B] [Algebra A B]
+    (C : Type*) [CommRing C] [Algebra A C] [Algebra B C]
     [IsScalarTower A B C] [Module.Flat A C] [Module.FaithfullyFlat B C] :
     Module.Flat A B := by
   apply Module.Flat.iff_lTensor_preserves_injective_linearMap.mpr
@@ -169,5 +170,13 @@ theorem exercise16 (R : Type u) (D : Type v) [CommRing R] [CommRing D] [Algebra 
     have := (Module.FaithfullyFlat.iff_flat_and_lTensor_faithful R D).mpr ⟨inferInstance,h⟩
     exact fun I => Ideal.comap_map_eq_self_of_faithfullyFlat I
   tfae_finish
+
+/-- 25 as printed fails for the two identity homomorphisms of ℤ. -/
+theorem exercise25Obstruction :
+    ¬ ∃ h : ℤ →+* ℤ ⊗[ℤ] ℤ, ∀ x : ℤ, h x = x ⊗ₜ[ℤ] x := by
+  rintro ⟨h, e⟩
+  have bad := congrArg (TensorProduct.lid ℤ ℤ) (h.map_add 1 1)
+  simp only [e, map_add, TensorProduct.lid_tmul, smul_eq_mul] at bad
+  exact absurd bad (by decide)
 
 end AtiyahMacdonald.Chapter03

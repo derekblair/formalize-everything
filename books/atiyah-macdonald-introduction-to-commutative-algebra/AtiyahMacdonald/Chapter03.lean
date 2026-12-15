@@ -13,6 +13,17 @@ open IsLocalization
 variable {A B : Type*} [CommRing A] [CommRing B] (S : Submonoid A)
   (g : A →+* B) (units : ∀ s : S, IsUnit (g s))
 
+/-- Unnumbered exercise, p. 37. Both formulas compute operations of the
+commutative ring on equivalence classes, hence respect representatives. -/
+theorem fractionOperations :
+    Nonempty (CommRing (Localization S)) ∧
+    ∀ (a b : A) (s t : S),
+      Localization.mk a s + Localization.mk b t =
+        Localization.mk (a * t.val + b * s.val) (s*t) ∧
+      Localization.mk a s * Localization.mk b t = Localization.mk (a*b) (s*t) := by
+  refine ⟨⟨inferInstance⟩, fun a b s t => ⟨?_, Localization.mk_mul ..⟩⟩
+  rw [Localization.add_mk, mul_comm a, mul_comm b, add_comm]
+
 include units
 
 /-- 3.1 -/
