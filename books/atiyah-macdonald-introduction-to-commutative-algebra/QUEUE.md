@@ -16,8 +16,8 @@ All **3 proved** in `Chapter01Inline.lean`, namespace `Inline`.
 
 ## Exercises on pp. 10–16
 
-Of **28** exercises, **18 proved as printed**, **2 with counterexamples and nonzero versions proved**, **8 queued**.
-The namespace is `Exercises` in `Chapter01Exercises.lean` and `Chapter01Stone.lean`.
+Of **28** exercises, **21 proved as printed**, **2 with counterexamples and nonzero versions proved**, **5 queued**.
+The namespace is `Exercises` in `Chapter01Exercises.lean`, `Chapter01Stone.lean`, `Chapter01Functions.lean` and `Chapter01Affine.lean`.
 
 | No. | Topic | Status | Proof or remaining work |
 |---|---|---|---|
@@ -46,9 +46,9 @@ The namespace is `Exercises` in `Chapter01Exercises.lean` and `Chapter01Stone.le
 | 23 | Boolean spectra | Proved | exercise23 |
 | 24 | Boolean lattices | Proved | exercise24 |
 | 25 | Stone representation | Proved | stoneIso, exercise25 |
-| 26 | Continuous functions | Queued | Prove the maximal ideal classification and recover the topology |
-| 27 | Affine varieties | Queued | Develop the coordinate ring and point correspondence for the given base field |
-| 28 | Regular maps | Queued | Build on 27 to compare maps with homomorphisms of coordinate rings |
+| 26 | Continuous functions | Proved | pointIdeal, exercise26 |
+| 27 | Affine varieties | Proved | value_coord, evalIdeal, exercise27 |
+| 28 | Regular maps | Proved | regularOfHom_bijective, exercise28 |
 
 # Chapter 2 exercises
 
