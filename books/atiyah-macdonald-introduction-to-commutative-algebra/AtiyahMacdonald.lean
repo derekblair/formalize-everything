@@ -39,6 +39,7 @@ public import AtiyahMacdonald.Chapter03Sets
 public import AtiyahMacdonald.Chapter04
 public import AtiyahMacdonald.Chapter04Localization
 public import AtiyahMacdonald.Chapter04Exercises
+public import AtiyahMacdonald.Chapter04Examples
 public import AtiyahMacdonald.Chapter04Symbolic
 public import AtiyahMacdonald.Chapter05
 public import AtiyahMacdonald.Chapter05Chains

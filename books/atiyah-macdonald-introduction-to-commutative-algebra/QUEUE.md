@@ -195,7 +195,7 @@ f(x) ⊗ 1 = 1 ⊗ g(x).
 # Chapter 4 exercises
 
 [Inventory](EXERCISE_INVENTORY.md#chapter-4-primary-decomposition), pp. 55–58.
-Of **23** exercises, **8 proved**, **1 with a counterexample**, **14 queued**.
+Of **23** exercises, **9 proved**, **1 with a counterexample**, **13 queued**.
 Names are relative to `AtiyahMacdonald.Chapter04.Exercises`.
 For exercises 1 and 12, use `Chapter04.reduceDecomposition` first if the
 given decomposition is redundant.
@@ -205,7 +205,7 @@ given decomposition is redundant.
 | 1 | Irreducible components | Proved | exercise01 transfers finiteness through quotient primes |
 | 2 | Radical ideals | Proved | exercise02 excludes embedded primes directly |
 | 3 | Absolute flatness | Proved | exercise03 uses the equational criterion on a residue field |
-| 4 | Primary ideal in ℤ[t] | Queued | Separate the proposed ideal from every maximal ideal power by coefficient tests |
+| 4 | Primary ideal in ℤ[t] | Proved | exercise04 in Chapter04Examples.lean |
 | 5 | Three-variable example | Queued | Compute the monomial intersection and supply witnesses for irredundancy |
 | 6 | Continuous functions | Queued | Construct arbitrarily large families of disjointly supported nonzero functions |
 | 7 | Polynomial extension | Queued | Lift the zero-divisor criterion through polynomial quotients and reflect irredundancy |
