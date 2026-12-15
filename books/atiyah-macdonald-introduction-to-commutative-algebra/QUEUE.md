@@ -239,7 +239,7 @@ the **ordinary** power for positive exponents.
 
 # Chapter 5 exercises
 
-Source S1, printed pp. 67–73. Of **35 units, 25 proved, 9 queued and 1
+Source S1, printed pp. 67–73. Of **35 units, 26 proved, 7 queued and 2
 refuted as printed**. The corrected version of 31 is separate. All names
 are relative to `AtiyahMacdonald.Chapter05`.
 
@@ -248,13 +248,13 @@ are relative to `AtiyahMacdonald.Chapter05`.
 | 1 | Closed spectral map | Proved | exercise01 |
 | 2 | Extending maps to algebraically closed fields | Proved | exercise02, liftQuotient |
 | 3 | Base change along an algebra map | Proved | exercise03 uses induction on tensors for the actual map f ⊗ id |
-| 4 | Localization at one maximal ideal upstairs | Queued | Verify the proposed polynomial example with distinct points and exclude integrality of the extra inverse |
+| 4 | Localization at one maximal ideal upstairs | Proved | exercise04 and TwoPoints.obstruction in Chapter05TwoPoints.lean |
 | 5 | Reflection of units and contraction of the Jacobson radical | Proved | exercise05 |
 | 6 | Finite products | Proved | exercise06 multiplies a finite family of monic witnesses |
 | 7 | Multiplicatively closed complement | Proved | exercise07 |
 | 8 | Monic factors, both cases | Proved | exercise08 works for arbitrary commutative rings |
 | 9 | Polynomial extension of the closure | Proved | exercise09 gives the coefficientwise criterion |
-| 10 | Going up and down versus topology | Queued | Prove both implications from closed or open maps and both equivalences with surjectivity on the specified spectra |
+| 10 | Going up and down versus topology | Counterexample | exercise10up, exercise10imageUp, exercise10imageDown, exercise10obstruction and corrected exercise10down in Chapter05Spectral.lean |
 | 11 | Flat maps | Proved | exercise11 uses the one-step going-down property, iterated by extendChain |
 | 12 | Finite group invariants | Queued | Mathlib gives integrality via Algebra.IsInvariant.isIntegral. The extended action and localization isomorphism remain |
 | 13 | Prime orbits and finiteness | Proved | exercise13 identifies each orbit with the whole fiber over the invariant ring |
@@ -280,6 +280,17 @@ are relative to `AtiyahMacdonald.Chapter05`.
 | 33 | Prescribed value groups | Queued | Prove the least-support multiplication rule for the group algebra and extend uniquely to fractions |
 | 34 | Closed spectral maps to a valuation base | Proved | exercise34 contracts a maximal ideal containing the kernel |
 | 35 | Universal closedness | Proved | exercise35 uses polynomial base change for the converse with no restriction on minimal primes |
+
+## Exercise 10(ii)
+
+Page 68 defines going down for the inclusion of the image f(A) in B.
+For ℤ → ℤ/(2), this inclusion is an isomorphism. The zero prime of ℤ
+lies below (2) and has no lift. Thus (b′) does not imply (c′).
+The corrected equivalence uses going down over A. The open-map
+implication holds for both definitions. Going up is equivalent for
+the two definitions because every prime containing a contraction
+also contains the kernel. `exercise10lifting` identifies the two
+specialization conditions with the algebraic lifting properties.
 
 ## Exercises 30 and 31
 

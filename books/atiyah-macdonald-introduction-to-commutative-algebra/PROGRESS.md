@@ -266,6 +266,11 @@ for any two decompositions. The lower set is relative to the associated
 primes and is finite by 4.5.
 
 Chapter 4 has 22 end exercises proved, 1 with a counterexample and none queued.
+Exercise 17 uses maximal overideals omitting individual elements.
+Exercise 18 uses maximal complementary ideals and finite prime avoidance.
+In Exercise 20 the sum formula for scalar ideals is an equality. The
+corresponding comparison with the radical of a submodule sum is an
+inclusion. Exercise 23 works for arbitrary modules.
 Exercise 13(iv) on p. 56 has a false equivalence. See [the counterexample](QUEUE.md#chapter-4-exercises).
 
 # Chapter 5 · Integral dependence and valuations
@@ -328,6 +333,12 @@ SHA-256. **24 stated and proved**, comprising **9 propositions, 8 corollaries,
   For 5.23 we invert v, take a closed point after passing to the fraction
   field, then clear denominators for finitely many generators. The witness
   precedes the quantifier over target fields.
+
+Chapter 5 has 26 end exercises proved, 2 with counterexamples and 7 queued.
+Exercise 4 uses ℚ[X² − 1] inside ℚ[X]. An integral inverse of X + 1
+at the point 1 would force X + 1 to be invertible at −1.
+The [Exercise 10(ii) correction](QUEUE.md#exercise-10ii) distinguishes
+going down over A from going down over its image.
 
 See [the exercise ledger](QUEUE.md#chapter-5-exercises) for the zero conventions
 in Exercises 30–31 and the obstruction to the printed Exercise 31.

@@ -53,7 +53,7 @@ private theorem splitPrimary (h : L1 A) (hi : I ≠ ⊤) :
       (fun he ↦ hx (eq ▸ he))
   exact I.add_mem ha (by rw [mul_comm]; exact mem_colon_singleton.mp (hex ▸ hc))
 
-/-- 17. A maximal overideal omitting x cannot admit the split above
+/-- 17. A maximal overideal omitting x cannot have the split above
 unless it already equals its primary factor. -/
 theorem exercise17 (h : L1 A) (I : Ideal A) :
     I = sInf {J : Ideal A | J.IsPrimary ∧ I ≤ J} := by
