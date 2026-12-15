@@ -147,3 +147,45 @@ passed (4848 jobs). The imported namespace contains 60 explicit Chapter 1
 declarations, 70 explicit Chapter 2 declarations and 17 generated proofs.
 All 147 passed `#print axioms` with only `propext`, `Classical.choice` and
 `Quot.sound`. The worktree report includes a replay command.
+
+# Chapter 3 · Rings and modules of fractions
+
+S1, printed pp. 36–43, verified against the inventory SHA-256.
+**16 stated and proved.** The 10 propositions are 3.1, 3.3, 3.5, 3.7–11,
+3.14 and 3.16. The 6 corollaries are 3.2, 3.4, 3.6, 3.12, 3.13 and 3.15.
+There are no numbered theorems or numbered inline exercises.
+Names are relative to `AtiyahMacdonald.Chapter03`.
+
+| Item | Statement | Lean name | Status |
+|---|---|---|---|
+| 3.1 | A map inverting S factors uniquely through localization | factor | proved |
+| 3.2 | Kernel killed elementwise by S and fraction representatives make this factor a unique isomorphism | characterize | proved |
+| 3.3 | Localization preserves exactness | exactFractions | proved |
+| 3.4 | Sums, intersections and quotient modules commute with localization | operations | proved |
+| 3.5 | Unique scalar extension isomorphism sending (a/s) ⊗ m to am/s | baseChange | proved |
+| 3.6 | The localized ring is flat over A | flatRing | proved |
+| 3.7 | Unique tensor comparison multiplying denominators, including S the complement of a prime | tensorFractions | proved |
+| 3.8 | Vanishing detected at primes or maximals | localZero | proved |
+| 3.9 | Injectivity and surjectivity detected at primes or maximals | localInjective, localSurjective | proved |
+| 3.10 | Flatness detected over local rings at primes or maximals | localFlat | proved |
+| 3.11 | Extension, union of colons, unit ideal test, contracted ideals, prime correspondence and four ideal operations | extended, saturation, contracted, primes, idealOperations | proved |
+| 3.12 | Nilradical localizes | nilradicalMap | proved |
+| 3.13 | Primes of the local ring correspond to primes below its center | primesBelow | proved |
+| 3.14 | Annihilators localize for finite modules | annihilatorMap | proved |
+| 3.15 | Colons localize when the second submodule is finitely generated | colonMap | proved |
+| 3.16 | A prime contracts from a prime iff extension followed by contraction fixes it | primeContraction | proved |
+
+In 3.2 the unit denominator is cleared. Mathlib's lift injectivity test
+compares two elements, so the proof applies the printed kernel condition
+to their difference. In 3.4 and 3.11 the binary formulas are the ones
+specified in the text. For 3.5 and 3.7 the underlying equivalences come
+from base change. Tensor induction proves uniqueness in both cases.
+In 3.10 the maximal test in Mathlib uses flatness over A. We transport
+flatness over each local ring back to A before applying it.
+
+In 3.11(iii) the test is that multiplication by each denominator has
+zero kernel in A/I, also valid for the zero quotient. The order
+isomorphisms in 3.11 and 3.13 go from local primes to contractions.
+For 3.15 we compare contractions and multiply finitely many denominators
+on generators. Taking zero and the whole module gives 3.14. For 3.16
+we lift a minimal prime over the contraction of the extended ideal.
