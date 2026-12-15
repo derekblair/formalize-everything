@@ -334,7 +334,9 @@ SHA-256. **24 stated and proved**, comprising **9 propositions, 8 corollaries,
   field, then clear denominators for finitely many generators. The witness
   precedes the quantifier over target fields.
 
-Chapter 5 has 30 end exercises proved, 2 with counterexamples and 3 queued.
+Chapter 5 has 31 end exercises proved, 2 with counterexamples and 2 queued.
+Exercise 26 proves the three topological tests and uses the strict
+prime intersection test of Exercise 23 for the spectral converse.
 Exercise 20 descends a normalization of the generic fiber to one
 principal open by clearing monic equations over the polynomial ring.
 Exercise 16 proves the infinite-field linear refinement by induction on

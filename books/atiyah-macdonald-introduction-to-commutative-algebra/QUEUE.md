@@ -239,7 +239,7 @@ the **ordinary** power for positive exponents.
 
 # Chapter 5 exercises
 
-Source S1, printed pp. 67–73. Of **35 units, 30 proved, 3 queued and 2
+Source S1, printed pp. 67–73. Of **35 units, 31 proved, 2 queued and 2
 refuted as printed**. The corrected version of 31 is separate. All names
 are relative to `AtiyahMacdonald.Chapter05`.
 
@@ -270,7 +270,7 @@ are relative to `AtiyahMacdonald.Chapter05`.
 | 23 | Three Jacobson criteria | Proved | exercise23, jacobsonOfStrict |
 | 24 | Integral and finite-type extensions, integer and field cases | Proved | exercise24, exercise24Int, exercise24Field |
 | 25 | Finite-type fields over a Jacobson ring | Proved | exercise25 tests closed points after localization in the converse |
-| 26 | Very dense subsets and spectra | Queued | Supply the three general topological equivalences and the converse from locally closed singletons |
+| 26 | Very dense subsets and spectra | Proved | exercise26topology and exercise26 in Chapter05VeryDense.lean |
 | 27 | Maximality under domination | Proved | exercise27 |
 | 28 | Ordered ideals, localization and quotient | Proved | exercise28 |
 | 29 | Valuation overrings | Proved | exercise29 identifies the overring inside the field with the localization at a prime |
