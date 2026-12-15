@@ -189,3 +189,43 @@ isomorphisms in 3.11 and 3.13 go from local primes to contractions.
 For 3.15 we compare contractions and multiply finitely many denominators
 on generators. Taking zero and the whole module gives 3.14. For 3.16
 we lift a minimal prime over the contraction of the extended ideal.
+
+# Chapter 4 · Primary decomposition
+
+Source S1, printed pp. 50–55, matched the SHA-256 in [the inventory](EXERCISE_INVENTORY.md).
+All **11 numbered results proved**. There are six propositions, two lemmas,
+two theorems and one corollary. Names are relative to `AtiyahMacdonald.Chapter04`.
+
+| Item | Kind | Statement | Lean name | Status |
+|---|---|---|---|---|
+| 4.1 | Proposition | The radical of a primary ideal is the least prime above it | leastPrime | proved |
+| 4.2 | Proposition | A maximal radical implies primarity, including positive powers of a maximal ideal | maximalRadical, maximalPower | proved |
+| 4.3 | Lemma | A nonempty finite intersection of P-primary ideals is P-primary | primaryIntersection | proved |
+| 4.4 | Lemma | Colons by elements inside Q, outside Q and outside its radical | primaryColon | proved |
+| 4.5 | Theorem | Component radicals are exactly the prime radicals of element colons | firstUniqueness | proved |
+| 4.6 | Proposition | Every prime above I contains a minimal associated prime, and these are precisely the minimal primes over I | minimalPrimes | proved |
+| 4.7 | Proposition | Component radicals cover exactly the multipliers changing the colon, giving the zero-divisors for I = 0 | colonLocus, zeroDivisors | proved |
+| 4.8 | Proposition | Localization kills components meeting the denominators and preserves primary ideals with disjoint radical, with contraction and correspondence | meetsRadical, avoidsRadical, primaryCorrespondence | proved |
+| 4.9 | Proposition | The surviving components give minimal decompositions of the extension and its contraction | localDecomposition | proved |
+| 4.10 | Theorem | The intersection selected by an isolated set agrees across minimal decompositions | secondUniqueness | proved |
+| 4.11 | Corollary | Components at minimal primes are unique | isolatedComponent | proved |
+
+A finite set represents an unordered decomposition. For a decomposable
+ideal, `reduceDecomposition` supplies a minimal witness from any finite
+primary decomposition. A family of length zero has intersection ⊤.
+The powers in 4.2 have positive exponent since the zeroth power is ⊤.
+No numbered result requires a Noetherian ring. The additional
+`noetherianDecomposition` specializes the later existence theorem.
+
+Mathlib treats an ideal as a submodule of the ring. Its colon by the
+whole module equals the ideal, so 4.5 specializes directly with the
+radical retained in `Submodule.IsAssociatedPrime`. In 4.7 the printed
+comparison is with I. The general proof cancels powers using equality
+of the colon with I, without a Noetherian assumption. For 4.9 the proof
+uses contraction to recover both distinct radicals and irredundancy.
+For 4.10 Mathlib identifies a selected intersection with a contraction
+of a localized submodule. Comparing those contractions proves equality
+for any two decompositions. The lower set is relative to the associated
+primes and is finite by 4.5.
+
+Exercise 13(iv) on p. 56 has a false equivalence. See [the counterexample](QUEUE.md#chapter-4-exercises).
