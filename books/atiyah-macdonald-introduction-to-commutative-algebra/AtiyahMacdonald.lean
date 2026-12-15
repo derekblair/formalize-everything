@@ -30,6 +30,9 @@ public import AtiyahMacdonald.Chapter03Exercises
 public import AtiyahMacdonald.Chapter03Nakayama
 public import AtiyahMacdonald.Chapter03Zero
 public import AtiyahMacdonald.Chapter03Fibers
+public import AtiyahMacdonald.Chapter03Torsion
+public import AtiyahMacdonald.Chapter03Support
+public import AtiyahMacdonald.Chapter03Sections
 public import AtiyahMacdonald.Chapter03Sets
 public import AtiyahMacdonald.Chapter04
 public import AtiyahMacdonald.Chapter04Localization

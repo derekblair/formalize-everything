@@ -140,7 +140,7 @@ S1, printed pp. 37 and 43–49. Names are relative to
 **proved** by `fractionOperations`. Both formulas compute operations
 in the commutative ring on equivalence classes.
 
-Of 30 end exercises, **18 proved, 2 with counterexamples, 10 queued**.
+Of 30 end exercises, **23 proved, 2 with counterexamples, 5 queued**.
 A counterexample takes precedence in the count even when other parts
 are proved. Exercise 5 asks whether an implication holds, so its negative
 answer counts as a proof.
@@ -158,19 +158,19 @@ answer counts as a proof.
 | 9 | Total fractions | Proved | exercise09 includes the union of primes, minimal primes, greatest set, regular elements and bijectivity |
 | 10 | Absolute flatness | Proved | exercise10Localization, exercise10 |
 | 11 | Zero-dimensional spectra | Proved | t1OfPrimes, t2OfAbsolute, exercise11 |
-| 12 | Torsion | Queued | Establish the four functorial and fraction field statements for the same submodule |
-| 13 | Torsion and localization | Queued | Compare torsion submodules across scalar rings before applying the local test |
+| 12 | Torsion | Proved | torsionMap, exercise12Exact, exercise12 |
+| 13 | Torsion and localization | Proved | exercise13Localization, exercise13 |
 | 14 | Vanishing above an ideal | Proved | exercise14 adds each element's annihilator to the ideal |
 | 15 | Generators of a finite free module | Counterexample | exercise15 proves independence given spanning. exercise15Bound and exercise15Obstruction cover the cardinality claim below |
 | 16 | Faithful flatness | Proved | exercise16 gives all five tests. Module quantifiers use the maximum of the two ring universes as in Mathlib's tensor criterion |
 | 17 | Descent of flatness | Proved | exercise17 compares the two tensor maps inside the further scalar extension |
 | 18 | Local spectra under flat maps | Proved | exercise18 uses the canonical algebra at a prime over its contraction |
-| 19 | Support | Queued | Assemble all eight identities including arbitrary direct sums and inverse image under base change |
+| 19 | Support | Proved | exercise19Exact, exercise19Sum, exercise19Finite, exercise19Tensor, exercise19Base |
 | 20 | Spectral maps | Proved | exercise20, exercise20Converse uses dual numbers |
 | 21 | Localizations and fibers | Proved | exercise21, exercise21Fiber, exercise21Quotient |
 | 22 | Local spectra and neighborhoods | Proved | exercise22 identifies the image by specialization |
-| 23 | Structure presheaf | Queued | Build coherent restrictions independent of generators and identify the stalk |
-| 24 | Gluing | Queued | Requires the restriction maps in 23 and descent for a basic-open cover |
+| 23 | Structure presheaf | Proved | Sections.sameOpen, res_unique, res_id, res_comp, exercise23Power, exercise23Fraction, germ_compat, exercise23Stalk |
+| 24 | Gluing | Proved | Sections.exercise24 |
 | 25 | Spectrum of a tensor product | Counterexample | exercise25Obstruction rules out the printed map. exercise25 proves the corrected image equality |
 | 26 | Direct limits | Queued | Compare fibers with the directed limit using 21 and Chapter 2 |
 | 27 | Constructible closed sets | Queued | Requires the infinite coproduct in Chapter 2 Exercise 23 and the image identities in 25–26 |
