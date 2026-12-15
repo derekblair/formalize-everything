@@ -407,3 +407,21 @@ which is neither a domain nor a field. For sets avoiding zero,
 case. Extension induces a surjection on class groups even without the
 additional restriction on the set in the second part. Contracting a
 nonzero integral representative gives a preimage.
+
+# Dimension Theory exercises · FE #200 · Chapter10 modules
+
+The brief names Dimension Theory, which is Chapter 11 in S1. These are
+the seven [source exercises](EXERCISE_INVENTORY.md#chapter-11-dimension-theory)
+on pp. 125–126. **3 proved, 4 queued.** Names are relative to
+`AtiyahMacdonald.Chapter10`. The separate Completions exercises are
+outside this topic.
+
+| S1 exercise | Topic | Status | Lean name or remaining work |
+|---|---|---|---|
+| 11.1 | Hypersurface nonsingularity | Queued | Relate the cotangent class of the defining polynomial at a translated point to its partial derivatives, then compute the rank after quotient and localization. Dimension drop alone does not establish the criterion. |
+| 11.2 | Complete ring over a parameter power-series subring | Queued | Extend the lowest homogeneous term argument to infinite series and lift a finite basis modulo the parameter ideal to module generators. The residue surjection in completeQuotient need not hold modulo the parameter ideal. |
+| 11.3 | Arbitrary ground field | Proved | affineDimension proves the function-field formula for all maximal ideals over any field. |
+| 11.4 | Nagata's Noetherian domain of infinite dimension | Queued | Establish prime avoidance for the infinite block family and Noetherianity after localization, then compute each surviving height. |
+| 11.5 | Grothendieck-group series | Queued | Exercise 7.26's universal group remains open. The current induction uses integer-valued additive weights. The reformulation needs coefficients in the group with the polynomial variable acting by index shift. |
+| 11.6 | Polynomial dimension bounds without Noetherianity | Proved | polynomialBounds |
+| 11.7 | One and finitely many variables over a Noetherian ring | Proved | polynomialDimension |

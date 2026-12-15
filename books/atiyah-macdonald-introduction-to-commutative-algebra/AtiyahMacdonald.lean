@@ -47,3 +47,14 @@ public import AtiyahMacdonald.Chapter09
 public import AtiyahMacdonald.Chapter09Factorization
 public import AtiyahMacdonald.Chapter09Local
 public import AtiyahMacdonald.Chapter09Exercises
+public import AtiyahMacdonald.Chapter10
+public import AtiyahMacdonald.Chapter10Affine
+public import AtiyahMacdonald.Chapter10Completion
+public import AtiyahMacdonald.Chapter10Filtration
+public import AtiyahMacdonald.Chapter10Hilbert
+public import AtiyahMacdonald.Chapter10Samuel
+public import AtiyahMacdonald.Chapter10Dimension
+public import AtiyahMacdonald.Chapter10Parameters
+public import AtiyahMacdonald.Chapter10Regular
+public import AtiyahMacdonald.Chapter10Pole
+public import AtiyahMacdonald.Chapter10Grading
