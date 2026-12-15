@@ -44,3 +44,4 @@ public import AtiyahMacdonald.Chapter08Structure
 public import AtiyahMacdonald.Chapter08Exercises
 public import AtiyahMacdonald.Chapter08Components
 public import AtiyahMacdonald.Chapter09
+public import AtiyahMacdonald.Chapter09Factorization
