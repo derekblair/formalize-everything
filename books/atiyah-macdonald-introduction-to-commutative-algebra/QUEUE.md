@@ -16,14 +16,14 @@ All **3 proved** in `Chapter01Inline.lean`, namespace `Inline`.
 
 ## Exercises on pp. 10–16
 
-Of **28** exercises, **23 proved as printed**, **2 with counterexamples and nonzero versions proved**, **3 queued**.
-The namespace is `Exercises` in `Chapter01Exercises.lean`, `Chapter01Series.lean`, `Chapter01Spectral.lean`, `Chapter01Stone.lean`, `Chapter01Functions.lean` and `Chapter01Affine.lean`.
+Of **28** exercises, **25 proved as printed**, **2 with counterexamples and nonzero versions proved**, **1 queued**.
+The namespace is `Exercises` in `Chapter01Exercises.lean`, `Chapter01Several.lean`, `Chapter01Series.lean`, `Chapter01Artin.lean`, `Chapter01Spectral.lean`, `Chapter01Stone.lean`, `Chapter01Functions.lean` and `Chapter01Affine.lean`.
 
 | No. | Topic | Status | Proof or remaining work |
 |---|---|---|---|
 | 1 | Units and nilpotents | Proved | exercise01 |
 | 2 | Polynomial criteria | Proved | exercise02 uses the coefficient ideal for primitivity and McCoy’s theorem for zero-divisors |
-| 3 | Several variables | Queued | Extend all four criteria, including the scalar annihilator argument, to multivariate polynomials |
+| 3 | Several variables | Proved | exercise03, scalarAnnihilator, mvPrimitive |
 | 4 | Polynomial radicals | Proved | exercise04 |
 | 5 | Power series | Proved | exercise05, exercise05Converse (the converse is a question) |
 | 6 | Idempotents outside the nilradical | Proved | exercise06 |
@@ -33,7 +33,7 @@ The namespace is `Exercises` in `Chapter01Exercises.lean`, `Chapter01Series.lean
 | 10 | Unique prime | Counterexample | exercise10Obstruction and exercise10 for nonzero rings |
 | 11 | Boolean rings | Proved | exercise11 states the two-element field property by exhaustion by 0 and 1 in a field |
 | 12 | Local idempotents | Proved | exercise12 |
-| 13 | Algebraic closure | Queued | Formalize Artin’s simultaneous root adjunction and iteration, including properness at each step |
+| 13 | Algebraic closure | Proved | Artin.step_spec, Artin.descend, Artin.unionClosed, Artin.exercise13 |
 | 14 | Ideals of zero-divisors | Counterexample | exercise14Obstruction and exercise14 for nonzero rings |
 | 15 | Closed sets | Proved | exercise15 |
 | 16 | Spectrum pictures | Queued | Give explicit point and specialization descriptions for all five examples |

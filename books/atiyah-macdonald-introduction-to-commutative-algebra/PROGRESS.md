@@ -49,8 +49,8 @@ Maps are unital. Only 1.2 and 1.3 assume a nonzero source explicitly.
 ## Exercises and source exceptions
 
 [QUEUE.md](QUEUE.md) tracks all 3 inline exercises and 28 exercises in the
-final block. All 3 inline and 23 final exercises are proved as printed.
-3 final exercises remain queued. Two more final exercises have both
+final block. All 3 inline and 25 final exercises are proved as printed.
+One final exercise remains queued. Two more final exercises have both
 formal counterexamples and proofs under a nonzero-ring hypothesis.
 
 Page 1 permits the zero ring. On p. 11, Exercise 10(ii) holds there since
@@ -63,7 +63,7 @@ results explicitly require `Nontrivial R`.
 
 ## Verification
 
-Run `lake build` here. The three chapter modules contain 60 explicit
+Run `lake build` here. The original three chapter modules contain 60 explicit
 declarations (24 core, 9 inline, 27 final exercise declarations).
 A separate `#print axioms` check of each found only `propext`,
 `Classical.choice` and `Quot.sound`.
