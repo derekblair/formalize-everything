@@ -94,6 +94,15 @@ theorem idealClosure (I : Ideal A) (x : B) :
     change aeval ((integralClosure A B).val y) p = 0
     rw [aeval_algHom_apply, he, map_zero]
 
+/-- The two closure assertions in 5.14. -/
+theorem idealOperations {I : Ideal A} {x y : B} (hx : IntegralOverIdeal I x)
+    (hy : IntegralOverIdeal I y) : IntegralOverIdeal I (x + y) ∧ IntegralOverIdeal I (x * y) := by
+  simp only [idealClosure] at hx hy ⊢
+  obtain ⟨a, ha, rfl⟩ := hx
+  obtain ⟨b, hb, rfl⟩ := hy
+  let J := (I.map (algebraMap A (integralClosure A B))).radical
+  exact ⟨⟨a+b, J.add_mem ha hb, rfl⟩, ⟨a*b, J.mul_mem_left a hb, rfl⟩⟩
+
 /-- 5.15. Compute the polynomial in an ambient field containing B. -/
 theorem minpolyRadical [FaithfulSMul A B] [IsDomain A] [IsDomain B] [IsIntegrallyClosed A]
     (K L : Type*) [Field K] [Field L] [Algebra A K] [IsFractionRing A K]

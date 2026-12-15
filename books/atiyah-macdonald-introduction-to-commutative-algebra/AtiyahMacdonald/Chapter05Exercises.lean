@@ -289,4 +289,116 @@ theorem exercise34 [IsDomain A] [ValuationRing A] [Algebra A K] [IsFractionRing 
     apply mul_left_cancel₀ (inv_ne_zero hz)
     rw [inv_mul_cancel₀ hz, ← ha, ← map_mul, hc, map_one]⟩
 
+/-- Exercise 30. Reverse the multiplicative valuation order. The last
+inequality is stated wherever the sum represents an element of Kˣ. -/
+theorem exercise30 (V : ValuationSubring K) :
+    ∃ _ : LinearOrder (Kˣ ⧸ V.unitGroup),
+      (∀ x y : Kˣ, (x : Kˣ ⧸ V.unitGroup) ≥ (y : Kˣ ⧸ V.unitGroup) ↔
+        (x : K) * (y : K)⁻¹ ∈ V) ∧
+      (∀ x y z : Kˣ ⧸ V.unitGroup, x ≤ y → x*z ≤ y*z) ∧
+      ∀ x y z : Kˣ, (z : K) = (x : K) + (y : K) →
+        (z : Kˣ ⧸ V.unitGroup) ≥ min (x : Kˣ ⧸ V.unitGroup) (y : Kˣ ⧸ V.unitGroup) := by
+  let f := V.valuation.toMonoidWithZeroHom.toMonoidHom.comp (Units.coeHom K)
+  let g := QuotientGroup.lift V.unitGroup f le_rfl
+  have inj : Function.Injective g := by
+    intro a b
+    obtain ⟨x, rfl⟩ := QuotientGroup.mk_surjective a
+    obtain ⟨y, rfl⟩ := QuotientGroup.mk_surjective b
+    intro e
+    change f x = f y at e
+    rw [QuotientGroup.eq]
+    change f (x⁻¹*y) = 1
+    rw [map_mul, ← e, ← map_mul, inv_mul_cancel, map_one]
+  let ord := LinearOrder.lift' (fun a ↦ OrderDual.toDual (g a)) (OrderDual.toDual.injective.comp inj)
+  refine ⟨ord, ?_, ?_, ?_⟩
+  · intro x y
+    change V.valuation x ≤ V.valuation y ↔ _
+    rw [V.valuation_le_iff]
+    constructor
+    · rintro ⟨a, e⟩
+      rw [← e, mul_assoc, mul_inv_cancel₀ y.ne_zero, mul_one]
+      exact a.property
+    · intro h
+      exact ⟨⟨_, h⟩, by simp [y.ne_zero]⟩
+  · intro x y z h
+    change g (y*z) ≤ g (x*z)
+    rw [map_mul, map_mul]
+    change g y ≤ g x at h
+    exact mul_le_mul_left h (g z)
+  · intro x y z e
+    change min _ _ ≤ _
+    rw [min_def]
+    split
+    · rename_i h
+      change V.valuation y ≤ V.valuation x at h
+      change V.valuation z ≤ V.valuation x
+      rw [e]
+      exact (V.valuation.map_add _ _).trans (max_le le_rfl h)
+    · rename_i h
+      change ¬ V.valuation y ≤ V.valuation x at h
+      change V.valuation z ≤ V.valuation y
+      rw [e]
+      exact (V.valuation.map_add _ _).trans (max_le (le_of_not_ge h) le_rfl)
+
+/-- Exercise 31 as printed excludes zero, even for the trivial valuation. -/
+theorem exercise31Obstruction (K : Type*) [Field K] :
+    ¬ ∃ V : ValuationSubring K, ∀ x : K, x ∈ V ↔ x ≠ 0 ∧ (0 : ℤ) ≤ 0 := by
+  rintro ⟨V, h⟩
+  exact ((h 0).mp V.zero_mem).1 rfl
+
+/-- With zero adjoined. The arbitrary value of v at zero is never used. -/
+theorem exercise31WithZero {Γ : Type*} [AddCommGroup Γ] [LinearOrder Γ]
+    [IsOrderedAddMonoid Γ] (v : K → Γ)
+    (hm : ∀ x y, x ≠ 0 → y ≠ 0 → v (x*y) = v x + v y)
+    (ha : ∀ x y, x ≠ 0 → y ≠ 0 → x+y ≠ 0 → min (v x) (v y) ≤ v (x+y)) :
+    ∃ V : ValuationSubring K, ∀ x, x ∈ V ↔ x = 0 ∨ 0 ≤ v x := by
+  have h1 : v 1 = 0 := by simpa using hm 1 1 one_ne_zero one_ne_zero
+  have hn : v (-1) = 0 := by
+    have e := hm (-1) (-1) (by simp) (by simp)
+    rw [neg_mul_neg, one_mul, h1] at e
+    rcases lt_trichotomy (v (-1)) 0 with h | h | h
+    · exact ((add_neg h h).ne e.symm).elim
+    · exact h
+    · exact ((add_pos h h).ne e).elim
+  let R : Subring K :=
+    { carrier := {x | x = 0 ∨ 0 ≤ v x}
+      one_mem' := Or.inr h1.ge
+      zero_mem' := Or.inl rfl
+      add_mem' := by
+        rintro x y (rfl | hx) hy
+        · simpa
+        rcases hy with rfl | hy
+        · simp [hx]
+        by_cases h : x + y = 0
+        · exact Or.inl h
+        right
+        by_cases hx' : x = 0
+        · simpa [hx']
+        by_cases hy' : y = 0
+        · simpa [hy']
+        exact (le_min hx hy).trans (ha x y hx' hy' h)
+      mul_mem' := by
+        intro x y hx hy
+        by_cases h : x*y = 0
+        · exact Or.inl h
+        obtain ⟨hx', hy'⟩ := mul_ne_zero_iff.mp h
+        right
+        rw [hm x y hx' hy']
+        exact add_nonneg (hx.resolve_left hx') (hy.resolve_left hy')
+      neg_mem' := by
+        intro x hx
+        by_cases h : x = 0
+        · exact Or.inl (by simp [h])
+        right
+        rw [← neg_one_mul x, hm _ _ (by simp) h, hn, zero_add]
+        exact hx.resolve_left h }
+  refine ⟨⟨R, fun x ↦ ?_⟩, fun _ ↦ Iff.rfl⟩
+  by_cases hx : x = 0
+  · exact .inl (.inl hx)
+  rcases le_total 0 (v x) with h | h
+  · exact .inl (.inr h)
+  have e := hm x x⁻¹ hx (inv_ne_zero hx)
+  rw [mul_inv_cancel₀ hx, h1] at e
+  exact .inr (.inr (by rw [eq_neg_of_add_eq_zero_right e.symm]; exact neg_nonneg.mpr h))
+
 end AtiyahMacdonald.Chapter05

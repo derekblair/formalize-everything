@@ -229,3 +229,67 @@ for any two decompositions. The lower set is relative to the associated
 primes and is finite by 4.5.
 
 Exercise 13(iv) on p. 56 has a false equivalence. See [the counterexample](QUEUE.md#chapter-4-exercises).
+
+# Chapter 5 · Integral dependence and valuations
+
+Source S1, printed pp. 59–67, matched the [inventory](EXERCISE_INVENTORY.md)
+SHA-256. **24 stated and proved**, comprising **9 propositions, 8 corollaries,
+4 theorems and 3 lemmas**. Names are relative to `AtiyahMacdonald.Chapter05`.
+
+| Item | Kind | Statement | Lean name | Status |
+|---|---|---|---|---|
+| 5.1 | Proposition | Integrality of x, module finiteness of A[x], containment in a finite subalgebra and existence of a faithful A[x]-module finite over A are equivalent | integralCriteria, integralOfAction | proved |
+| 5.2 | Corollary | Adjoining finitely many integral elements gives a finite module | finiteAdjoin | proved |
+| 5.3 | Corollary | Integral elements form a subring containing the base image | closureSubring | proved |
+| 5.4 | Corollary | Integrality passes up a tower of two integral extensions | transitive | proved |
+| 5.5 | Corollary | The relative integral closure is closed under further integrality in B | closureClosed | proved |
+| 5.6 | Proposition | Integrality descends to quotients by an ideal and its contraction, and to localization at base denominators | quotientIntegral, localizationIntegral | proved |
+| 5.7 | Proposition | For integral inclusions of domains, either ring is a field iff the other is | fieldCriterion | proved |
+| 5.8 | Corollary | A prime upstairs is maximal iff its contraction is maximal | maximalCriterion | proved |
+| 5.9 | Corollary | Comparable primes over the same prime coincide | incomparable | proved |
+| 5.10 | Theorem | Every base prime has a prime above it in an integral extension | lyingOver | proved |
+| 5.11 | Theorem | A lift of an initial segment of an ascending prime chain extends to the full chain | goingUp | proved |
+| 5.12 | Proposition | Integral closure in an arbitrary extension commutes with localization | localClosure | proved |
+| 5.13 | Proposition | A domain is integrally closed iff all prime localizations are, equivalently all maximal localizations | normalLocal | proved |
+| 5.14 | Lemma | Integrality over I cuts out the radical of its extension to the relative closure, hence is stable under sums and products | idealClosure, idealOperations | proved |
+| 5.15 | Proposition | Over a normal domain, an element integral over I is algebraic over the fraction field with every lower minimal-polynomial coefficient in the image of √I | minpolyRadical | proved |
+| 5.16 | Theorem | For an integral inclusion of domains with integrally closed base, partial descending prime chains extend | goingDown | proved |
+| 5.17 | Proposition | In a finite separable extension of the fraction field of a normal domain, some field basis spans a base module containing the integral closure | boundingBasis | proved |
+| 5.18 | Proposition | A valuation ring is local and integrally closed, and all intermediate subrings of the field are valuation rings | valuationProperties | proved |
+| 5.19 | Lemma | A maximal pair has local source with maximal ideal the kernel | localPair | proved |
+| 5.20 | Lemma | For nonzero x the maximal ideal stays proper on adjoining x or its inverse | properSide | proved |
+| 5.21 | Theorem | A maximal subring and map into an algebraically closed field has valuation-ring source | maximalValuation | proved |
+| 5.22 | Corollary | Relative integral closure in a field is the intersection of all valuation overrings there | valuationIntersection | proved |
+| 5.23 | Proposition | For a finite-type inclusion of domains and nonzero v upstairs, one nonzero base element suffices to extend every field-valued map avoiding it to a map avoiding v, for algebraically closed targets | extension | proved |
+| 5.24 | Corollary | A field of finite type over a field is finite dimensional and algebraic | finiteFieldExtension | proved |
+
+## Statement and proof choices
+
+* Base maps are unital algebra maps. `FaithfulSMul` expresses injectivity
+  where needed. Results valid for arbitrary maps specialize to the printed
+  inclusions. In 5.1 the witness lives in B's universe. The separate action
+  lemma works in any universe, by embedding A[x] in the endomorphism ring.
+* Mathlib's one-step lifting results feed `extendChain` for 5.11 and 5.16.
+  A length n chain uses indices 0 through n−1 of a sequence of prime ideals.
+  Entries beyond the bound are ignored. The comparisons are weak and every
+  entry of the prescribed prefix is preserved.
+* In 5.12 the localized subring is described by fractions with numerators
+  in the closure. Clearing a second denominator handles possible zero divisors.
+  For 5.14, `IntegralOverIdeal` puts **every non-leading coefficient in I**.
+  The proof reduces modulo the extended ideal in the closure, and in the
+  converse substitutes a power of X into a monic equation.
+* In 5.15 compatible maps to a common field express the fraction-field
+  polynomial of x. One can take the fraction field of B. Mathlib gives a
+  coefficient bound for a monic divisor over A. We transport that bound
+  to the fraction field. In 5.17 the trace-dual basis gives containment
+  without assuming the base is Noetherian.
+* `MaximalPair` uses actual extensions of the given map. In 5.19 both maps
+  extend to the localization at the kernel. In 5.20 locality suffices.
+  The proof of 5.21 extends the map via a residue field of a simple algebra.
+* Mathlib's finiteness theorem over Jacobson rings gives 5.24 independently.
+  For 5.23 we invert v, take a closed point after passing to the fraction
+  field, then clear denominators for finitely many generators. The witness
+  precedes the quantifier over target fields.
+
+See [the exercise ledger](QUEUE.md#chapter-5-exercises) for the zero conventions
+in Exercises 30–31 and the obstruction to the printed Exercise 31.
