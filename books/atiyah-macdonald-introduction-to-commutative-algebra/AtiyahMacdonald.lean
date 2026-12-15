@@ -25,3 +25,5 @@ public import AtiyahMacdonald.Chapter05Chains
 public import AtiyahMacdonald.Chapter05Closure
 public import AtiyahMacdonald.Chapter05Valuations
 public import AtiyahMacdonald.Chapter05Extension
+public import AtiyahMacdonald.Chapter05Exercises
+public import AtiyahMacdonald.Chapter05Jacobson
