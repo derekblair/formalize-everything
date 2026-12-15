@@ -53,6 +53,15 @@ final block. All 3 inline and 26 final exercises are proved as printed.
 No exercises remain queued. Two more final exercises have both
 formal counterexamples and proofs under a nonzero-ring hypothesis.
 
+For end exercise 13, `Artin.relations_proper` evaluates any proposed
+finite expression for 1 in the splitting field of the product of the
+polynomials involved. `Artin.step_spec` gives roots in every maximal
+quotient above the relations. `Artin.select` supplies one choice, and
+`Artin.exercise13` works for any sequence of choices. The directed limit
+identifies the stages along their field embeddings. Every polynomial over
+the union descends to a stage, so a monic irreducible has a root at the
+next stage. The elements algebraic over the base form an algebraic closure.
+
 Page 1 permits the zero ring. On p. 11, Exercise 10(ii) holds there since
 every element is nilpotent, while no prime exists and the reduced quotient
 is not a field. On p. 12, Exercise 14 has no eligible ideal there. Even
@@ -140,12 +149,17 @@ result is pending. The [queue](QUEUE.md#chapter-2-exercises) covers all
   homomorphism and restricted action. In 2.19 the definition using all
   exact pairs is explicitly related to Mathlib's finite submodule test.
 
-Exercises 24 and 26 use vanishing of homology in free resolutions.
-`positiveTorZero M n N` expresses vanishing in degree n + 1. It quantifies
-over successive free presentations of N in the ring universe, tensoring
-on the right by M in any universe. `homologyTest` proves the local
-exactness criterion at each step. This formulation avoids choosing a
-specific resolution or comparing bundled derived functors.
+Exercises 24 and 26 compute Tor by resolving the test module in the
+ring universe and tensoring on the right by M in any universe.
+`FreeResolution.exactChain` proves exactness of the spliced resolution.
+`FreeResolution.Tor M Q n` is the quotient of cycles by boundaries in
+degree n + 1 after tensoring. `FreeResolution.tor_zero_iff` uses
+`homologyTest` to reduce vanishing to injectivity on the corresponding
+syzygy. `FreeResolution.positiveTorZero_iff` proves that the recursive
+presentation test is equivalent to trivial homology for every such
+resolution. The reverse implication extends a prescribed presentation
+by free covers or by a given resolution of its kernel.
+
 Exercise 25 uses the equational criterion directly. In 27 the definition
 tests modules in the ring universe and `flatOfSummands` gives the result
 in any universe.

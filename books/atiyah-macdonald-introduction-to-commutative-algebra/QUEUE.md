@@ -33,7 +33,7 @@ The namespace is `Exercises` in `Chapter01Exercises.lean`, `Chapter01Several.lea
 | 10 | Unique prime | Counterexample | exercise10Obstruction and exercise10 for nonzero rings |
 | 11 | Boolean rings | Proved | exercise11 states the two-element field property by exhaustion by 0 and 1 in a field |
 | 12 | Local idempotents | Proved | exercise12 |
-| 13 | Algebraic closure | Proved | Artin.step_spec, Artin.descend, Artin.unionClosed, Artin.exercise13 |
+| 13 | Algebraic closure | Proved | Artin.relations_proper, Artin.step_spec, Artin.select, Artin.descend, Artin.unionClosed, Artin.exercise13 |
 | 14 | Ideals of zero-divisors | Counterexample | exercise14Obstruction and exercise14 for nonzero rings |
 | 15 | Closed sets | Proved | exercise15 |
 | 16 | Spectrum pictures | Proved | exercise16PID, exercise16Base, exercise16Lines, polynomialFiber, exercise16Plane |
@@ -127,9 +127,9 @@ once, in line with the inventory.
 | 21 | Ring structure and detection of the zero ring | Proved | identifyLimit, exercise21, exercise21Zero identify the additive limit with the ring limit compatibly on every component |
 | 22 | Nilradicals and domains under directed limits | Proved | nilTransition, exercise22, exercise22Domain |
 | 23 | Tensor product of an arbitrary family of algebras | Proved | Family.transition, Family.intoProduct, Family.exercise23 |
-| 24 | Flatness via higher Tor and first Tor | Proved | homologyTest, positiveTorZero_of_flat, exercise24 |
+| 24 | Flatness via higher Tor and first Tor | Proved | FreeResolution.Tor, FreeResolution.positiveTorZero_iff, positiveTorZero_of_flat, exercise24 |
 | 25 | Flatness in a short exact sequence with flat quotient | Proved | liftToKernel, exercise25 |
-| 26 | First Tor tested on finitely generated ideals | Proved | exercise26 uses the free presentation by the quotient map |
+| 26 | First Tor tested on finitely generated ideals | Proved | FreeResolution.tor_zero_iff, FreeResolution.positiveTorZero_iff, exercise26 |
 | 27 | Absolute flatness and splitting ideals | Proved | exercise27, summandsOfPrincipal, flatOfSummands |
 | 28 | Examples and consequences of absolute flatness | Proved | exercise28Boolean, exercise28Power, exercise28Image, exercise28Local, exercise28Nonunit |
 
