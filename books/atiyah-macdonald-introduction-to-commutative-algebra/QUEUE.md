@@ -16,8 +16,8 @@ All **3 proved** in `Chapter01Inline.lean`, namespace `Inline`.
 
 ## Exercises on pp. 10–16
 
-Of **28** exercises, **16 proved as printed**, **2 with counterexamples and nonzero versions proved**, **10 queued**.
-The namespace is `Exercises` in `Chapter01Exercises.lean`.
+Of **28** exercises, **18 proved as printed**, **2 with counterexamples and nonzero versions proved**, **8 queued**.
+The namespace is `Exercises` in `Chapter01Exercises.lean` and `Chapter01Stone.lean`.
 
 | No. | Topic | Status | Proof or remaining work |
 |---|---|---|---|
@@ -44,8 +44,8 @@ The namespace is `Exercises` in `Chapter01Exercises.lean`.
 | 21 | Spectral maps | Queued | Include all seven parts, especially the final bijection that fails to be a homeomorphism |
 | 22 | Products and disconnectedness | Proved | exercise22Product, exercise22, exercise22Local. Disconnected means admitting a nontrivial clopen partition. The empty spectrum has no such partition |
 | 23 | Boolean spectra | Proved | exercise23 |
-| 24 | Boolean lattices | Queued | Verify the two constructions and their inverse laws |
-| 25 | Stone representation | Queued | Transport the Boolean spectrum result along the lattice correspondence of 24 |
+| 24 | Boolean lattices | Proved | exercise24 |
+| 25 | Stone representation | Proved | stoneIso, exercise25 |
 | 26 | Continuous functions | Queued | Prove the maximal ideal classification and recover the topology |
 | 27 | Affine varieties | Queued | Develop the coordinate ring and point correspondence for the given base field |
 | 28 | Regular maps | Queued | Build on 27 to compare maps with homomorphisms of coordinate rings |
