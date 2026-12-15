@@ -239,7 +239,7 @@ the **ordinary** power for positive exponents.
 
 # Chapter 5 exercises
 
-Source S1, printed pp. 67–73. Of **35 units, 29 proved, 4 queued and 2
+Source S1, printed pp. 67–73. Of **35 units, 30 proved, 3 queued and 2
 refuted as printed**. The corrected version of 31 is separate. All names
 are relative to `AtiyahMacdonald.Chapter05`.
 
@@ -264,7 +264,7 @@ are relative to `AtiyahMacdonald.Chapter05`.
 | 17 | Nonempty affine sets and maximal ideals | Proved | exercise17and19, pointIdeal |
 | 18 | Field-algebra lemma | Proved | finiteFieldExtension |
 | 19 | Deduction of 17 from 18 | Proved | exercise17and19 applies finiteFieldExtension to the residue field and gives explicit coordinate generators |
-| 20 | Relative normalization | Queued | Descend both an independent family and the integral equations to a single principal localization |
+| 20 | Relative normalization | Proved | exercise20 in Chapter05Relative.lean clears the normalization and the equations, then proves integrality of the localized map |
 | 21 | Extension after removing a closed subset | Proved | exercise21, clearGenerators |
 | 22 | Vanishing Jacobson radical | Proved | exercise22 |
 | 23 | Three Jacobson criteria | Proved | exercise23, jacobsonOfStrict |
