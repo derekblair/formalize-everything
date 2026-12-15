@@ -37,3 +37,4 @@ public import AtiyahMacdonald.Chapter07Fields
 public import AtiyahMacdonald.Chapter07Primary
 public import AtiyahMacdonald.Chapter07Exercises
 public import AtiyahMacdonald.Chapter07Geometry
+public import AtiyahMacdonald.Chapter07Examples
