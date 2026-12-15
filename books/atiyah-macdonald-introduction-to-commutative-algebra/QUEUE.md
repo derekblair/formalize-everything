@@ -239,7 +239,7 @@ the **ordinary** power for positive exponents.
 
 # Chapter 5 exercises
 
-Source S1, printed pp. 67–73. Of **35 units, 28 proved, 5 queued and 2
+Source S1, printed pp. 67–73. Of **35 units, 29 proved, 4 queued and 2
 refuted as printed**. The corrected version of 31 is separate. All names
 are relative to `AtiyahMacdonald.Chapter05`.
 
@@ -260,7 +260,7 @@ are relative to `AtiyahMacdonald.Chapter05`.
 | 13 | Prime orbits and finiteness | Proved | exercise13 identifies each orbit with the whole fiber over the invariant ring |
 | 14 | Galois stability and fixed elements | Proved | exercise14 |
 | 15 | Finite fibers of normalization | Proved | exercise15 in Chapter05FiniteFibers.lean uses all field embeddings, allowing repeated roots |
-| 16 | Noether normalization | Queued | The general existence theorem in Mathlib does not supply the linear choices and geometric projection requested for infinite and algebraically closed fields |
+| 16 | Noether normalization | Proved | exercise16, exercise16linear and exercise16projection in Chapter05Normalization.lean |
 | 17 | Nonempty affine sets and maximal ideals | Proved | exercise17and19, pointIdeal |
 | 18 | Field-algebra lemma | Proved | finiteFieldExtension |
 | 19 | Deduction of 17 from 18 | Proved | exercise17and19 applies finiteFieldExtension to the residue field and gives explicit coordinate generators |
@@ -407,7 +407,7 @@ queued. Names are relative to `AtiyahMacdonald.Chapter08.Exercises`.
 | 2 | Discrete spectrum of a Noetherian ring, with or without explicit finiteness | Proved | discreteSpectrum |
 | 3 | Artinian finite-type algebras over a field | Proved | finiteAlgebra |
 | 4 | Discrete fibers, finite fiber algebras and finite fibers | Proved | fibers, finiteIntegral, integralCounterexample |
-| 5 | Uniform bound for the normalization projection | Queued | Chapter 5 Exercise 16 still needs the geometric projection. Exercise 4 gives individual finiteness. A uniform bound needs a comparison of point counts with the size of a single module generating family after base change. |
+| 5 | Uniform bound for the normalization projection | Queued | Chapter 5 Exercise 16 supplies the geometric projection. Exercise 4 gives individual finiteness. A uniform bound needs a comparison of point counts with the size of a single module generating family after base change. |
 | 6 | Bounded lengths and equal maximal lengths of primary chains | Queued | Transport the interval of primary ideals by localization at the radical to the submodule lattice of the local quotient. Prove that this correspondence preserves maximal chains before applying Chapter 6 length theory. |
 
 Exercise 1 uses Chapter 4's saturation definition. Shrinking one

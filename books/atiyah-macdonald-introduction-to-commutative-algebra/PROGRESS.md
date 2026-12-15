@@ -334,7 +334,9 @@ SHA-256. **24 stated and proved**, comprising **9 propositions, 8 corollaries,
   field, then clear denominators for finitely many generators. The witness
   precedes the quantifier over target fields.
 
-Chapter 5 has 28 end exercises proved, 2 with counterexamples and 5 queued.
+Chapter 5 has 29 end exercises proved, 2 with counterexamples and 4 queued.
+Exercise 16 proves the infinite-field linear refinement by induction on
+the given generators. Exercise 2 lifts all points of the target space.
 Exercise 15 contracts one prime in the absolute integral closure along
 the finitely many embeddings. Prime avoidance and 5.9 give equality.
 Exercise 12 uses orbit products twice to clear denominators and then
