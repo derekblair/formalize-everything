@@ -49,8 +49,8 @@ Maps are unital. Only 1.2 and 1.3 assume a nonzero source explicitly.
 ## Exercises and source exceptions
 
 [QUEUE.md](QUEUE.md) tracks all 3 inline exercises and 28 exercises in the
-final block. All 3 inline and 25 final exercises are proved as printed.
-One final exercise remains queued. Two more final exercises have both
+final block. All 3 inline and 26 final exercises are proved as printed.
+No exercises remain queued. Two more final exercises have both
 formal counterexamples and proofs under a nonzero-ring hypothesis.
 
 Page 1 permits the zero ring. On p. 11, Exercise 10(ii) holds there since
@@ -142,8 +142,8 @@ result is pending. The [queue](QUEUE.md#chapter-2-exercises) covers all
 
 ## Package verification
 
-A clean `lake build` with the pinned compiler and cached dependencies
-passed (4848 jobs). The imported namespace contains 60 explicit Chapter 1
+At the original Chapter 2 milestone, a clean `lake build`
+passed (4848 jobs). The imported namespace contained 60 explicit Chapter 1
 declarations, 70 explicit Chapter 2 declarations and 17 generated proofs.
 All 147 passed `#print axioms` with only `propext`, `Classical.choice` and
 `Quot.sound`. The worktree report includes a replay command.

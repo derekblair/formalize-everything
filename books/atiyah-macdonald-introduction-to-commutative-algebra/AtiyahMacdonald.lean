@@ -6,6 +6,7 @@ public import AtiyahMacdonald.Chapter01Exercises
 public import AtiyahMacdonald.Chapter01Several
 public import AtiyahMacdonald.Chapter01Artin
 public import AtiyahMacdonald.Chapter01Series
+public import AtiyahMacdonald.Chapter01Pictures
 public import AtiyahMacdonald.Chapter01Spectral
 public import AtiyahMacdonald.Chapter01Stone
 public import AtiyahMacdonald.Chapter01Functions

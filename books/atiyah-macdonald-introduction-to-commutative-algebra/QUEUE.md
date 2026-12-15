@@ -16,8 +16,8 @@ All **3 proved** in `Chapter01Inline.lean`, namespace `Inline`.
 
 ## Exercises on pp. 10–16
 
-Of **28** exercises, **25 proved as printed**, **2 with counterexamples and nonzero versions proved**, **1 queued**.
-The namespace is `Exercises` in `Chapter01Exercises.lean`, `Chapter01Several.lean`, `Chapter01Series.lean`, `Chapter01Artin.lean`, `Chapter01Spectral.lean`, `Chapter01Stone.lean`, `Chapter01Functions.lean` and `Chapter01Affine.lean`.
+Of **28** exercises, **26 proved as printed**, **2 with counterexamples and nonzero versions proved**, **0 queued**.
+The namespace is `Exercises` in `Chapter01Exercises.lean`, `Chapter01Several.lean`, `Chapter01Series.lean`, `Chapter01Artin.lean`, `Chapter01Pictures.lean`, `Chapter01Spectral.lean`, `Chapter01Stone.lean`, `Chapter01Functions.lean` and `Chapter01Affine.lean`.
 
 | No. | Topic | Status | Proof or remaining work |
 |---|---|---|---|
@@ -36,7 +36,7 @@ The namespace is `Exercises` in `Chapter01Exercises.lean`, `Chapter01Several.lea
 | 13 | Algebraic closure | Proved | Artin.step_spec, Artin.descend, Artin.unionClosed, Artin.exercise13 |
 | 14 | Ideals of zero-divisors | Counterexample | exercise14Obstruction and exercise14 for nonzero rings |
 | 15 | Closed sets | Proved | exercise15 |
-| 16 | Spectrum pictures | Queued | Give explicit point and specialization descriptions for all five examples |
+| 16 | Spectrum pictures | Proved | exercise16PID, exercise16Base, exercise16Lines, polynomialFiber, exercise16Plane |
 | 17 | Basic opens | Proved | exercise17 |
 | 18 | Point closures | Proved | exercise18 |
 | 19 | Irreducibility | Proved | exercise19 |
@@ -49,6 +49,35 @@ The namespace is `Exercises` in `Chapter01Exercises.lean`, `Chapter01Several.lea
 | 26 | Continuous functions | Proved | pointIdeal, exercise26 |
 | 27 | Affine varieties | Proved | value_coord, evalIdeal, exercise27 |
 | 28 | Regular maps | Proved | regularOfHom_bijective, exercise28 |
+
+## Exercise 16 · Specialization diagrams
+
+An arrow points from a point to a distinct point in its closure. Each
+branch in a row represents a family of arrows. Generators differing by
+a unit label the same point.
+
+```text
+Spec ℤ       (0) ──→ (p)                 p a positive prime
+Spec ℝ       (0)
+Spec ℂ[x]    (0) ──→ (x − a)             a complex
+Spec ℝ[x]    (0) ─┬→ (x − a)             a real
+                  └→ (q)                 q irreducible quadratic
+
+Spec ℤ[x]                    generic fiber over (0)
+                    (0) ─────────────────→ (g)
+                     │                       │
+                     ↓                       ↓
+                    (p) ─────────────────→ (p, h)
+                             fiber over (p)
+```
+
+In the last diagram g is primitive and irreducible over ℚ. The right
+arrow exists precisely when the irreducible h over 𝔽p divides g modulo p.
+There is a row for each prime p. Include transitive arrows. In Lean
+`polynomialFiber` identifies every row with the spectrum of a polynomial
+ring over the residue field. `exercise16PID` describes the points within
+each row. `exercise16Plane` tests every arrow by divisibility of the images
+of all integer polynomials, without choosing integral representatives.
 
 # Chapter 2 exercises
 
