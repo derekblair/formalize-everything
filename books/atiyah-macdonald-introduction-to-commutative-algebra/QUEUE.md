@@ -195,7 +195,7 @@ f(x) ⊗ 1 = 1 ⊗ g(x).
 # Chapter 4 exercises
 
 [Inventory](EXERCISE_INVENTORY.md#chapter-4-primary-decomposition), pp. 55–58.
-Of **23** exercises, **12 proved**, **1 with a counterexample**, **10 queued**.
+Of **23** exercises, **13 proved**, **1 with a counterexample**, **9 queued**.
 Names are relative to `AtiyahMacdonald.Chapter04.Exercises`.
 For exercises 1 and 12, use `Chapter04.reduceDecomposition` first if the
 given decomposition is redundant.
@@ -209,7 +209,7 @@ given decomposition is redundant.
 | 5 | Three-variable example | Proved | exercise05 in Chapter04Embedded.lean |
 | 6 | Continuous functions | Proved | exercise06 in Chapter04Functions.lean |
 | 7 | Polynomial extension | Proved | exercise07i–exercise07v in Chapter04Polynomial.lean |
-| 8 | Coordinate primes | Queued | Apply 7 repeatedly after identifying the initial coordinate subring |
+| 8 | Coordinate primes | Proved | exercise08 in Chapter04Coordinates.lean for any subset and positive powers |
 | 9 | Primes minimal over annihilators | Queued | Compare the minimal-over-annihilator definition with radical colons and prove localization compatibility |
 | 10 | Localization kernels | Queued | Relate the kernel radical to minimality and prove separation using the primes in 9 |
 | 11 | Least primary ideals | Queued | Pass 10 to minimal primes and characterize the intersection using isolated components |
