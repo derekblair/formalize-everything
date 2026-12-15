@@ -27,7 +27,7 @@ noncomputable def sumQuotient (L N : Submodule A M) :
   (LinearMap.quotientInfEquivSupQuotient L N).symm
 
 /-- 2.3. Pad by a dummy generator to ensure positive rank even for zero. -/
-theorem finitePresentationByQuotient :
+theorem finiteIffQuotient :
     Module.Finite A M ↔ ∃ n : ℕ, 0 < n ∧ ∃ S : Submodule A (Fin n → A),
       Nonempty (((Fin n → A) ⧸ S) ≃ₗ[A] M) := by
   constructor
@@ -70,10 +70,15 @@ theorem nakayamaSup (I : Ideal A) (N : Submodule A M) (hj : I ≤ Ring.jacobson 
   top_unique (le_of_le_smul_of_le_jacobson Module.Finite.fg_top hj
     (by rw [sup_comm, h]))
 
-/-- 2.8, identifying the reduction with scalar extension to the residue field. -/
+/-- 2.8. Lift a basis of the residue vector space. -/
 theorem liftBasis [IsLocalRing A] {n : ℕ} (x : Fin n → M)
-    (b : Module.Basis (Fin n) (ResidueField A) (ResidueField A ⊗[A] M))
-    (hx : ∀ i, 1 ⊗ₜ[A] x i = b i) : span A (Set.range x) = ⊤ :=
-  span_eq_top_of_tmul_eq_basis x b hx
+    (b : Module.Basis (Fin n) (A ⧸ maximalIdeal A)
+      (M ⧸ (maximalIdeal A • (⊤ : Submodule A M))))
+    (hx : ∀ i, (maximalIdeal A • (⊤ : Submodule A M)).mkQ (x i) = b i) :
+    span A (Set.range x) = ⊤ := by
+  rw [← IsLocalRing.map_mkQ_eq_top, Submodule.map_span,
+    ← Submodule.restrictScalars_span A (A ⧸ maximalIdeal A) Ideal.Quotient.mk_surjective,
+    Submodule.restrictScalars_eq_top_iff, ← Set.range_comp]
+  simp only [Function.comp_def, hx, Module.Basis.span_eq]
 
 end AtiyahMacdonald.Chapter02

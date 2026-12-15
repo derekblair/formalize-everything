@@ -49,3 +49,57 @@ The namespace is `Exercises` in `Chapter01Exercises.lean`.
 | 26 | Continuous functions | Queued | Prove the maximal ideal classification and recover the topology |
 | 27 | Affine varieties | Queued | Develop the coordinate ring and point correspondence for the given base field |
 | 28 | Regular maps | Queued | Build on 27 to compare maps with homomorphisms of coordinate rings |
+
+# Chapter 2 exercises
+
+Source S1, printed pp. 20–35. Names below are relative to
+`AtiyahMacdonald.Chapter02`. All **3 inline exercises proved**.
+
+| Item | Topic | Status | Lean names |
+|---|---|---|---|
+| 2.2 | Annihilator of a sum and colon as a quotient annihilator | Proved | Exercises.annihilators |
+| 2.15 | Associativity across a bimodule | Proved | insertMiddle, exchange, exchangeTwice, bimoduleAssoc, bimoduleAssoc_apply |
+| 2.20 | Flatness under extension of scalars | Proved | flatExtension |
+
+In 2.15, commute the first two factors before forming the outer product.
+This puts the bimodule first, so its B-action gives the tensor product
+its B-module structure. The result on pure tensors specifies the map.
+The two commutation instances express the same law in opposite orders
+(`SMulCommClass.symm`). No map between the rings is assumed.
+
+## Exercises on pp. 31–35
+
+**22 proved, 6 queued** out of 28. Names are in the `Exercises` namespace.
+The source's direct limit construction starts at 14. We count that entry
+once, in line with the inventory.
+
+| No. | Topic | Status | Proof or remaining work |
+|---|---|---|---|
+| 1 | Coprime cyclic factors | Proved | exercise01 uses Bézout on pure tensors |
+| 2 | Tensor with a residue ring | Proved | exercise02 |
+| 3 | Vanishing over a local ring | Proved | exercise03 reduces both factors to the residue field |
+| 4 | Flatness of a direct sum | Proved | exercise04 |
+| 5 | Polynomial algebra is flat | Proved | exercise05 |
+| 6 | Polynomials with module coefficients | Proved | exercise06 uses the polynomial module and its polynomial-linear equivalence |
+| 7 | Extension of prime and maximal ideals to polynomials | Proved | exercise07 gives primality and strict containment in the constant-term preimage |
+| 8 | Flat tensor products and towers | Proved | exercise08a, exercise08b |
+| 9 | Finite generation in an extension | Proved | exercise09 |
+| 10 | Surjectivity detected modulo a Jacobson ideal | Proved | exercise10 tests the composite into the target quotient, equivalent since the source projection is onto |
+| 11 | Free ranks under isomorphisms, surjections and injections | Proved | exercise11, including the affirmative answer for injections |
+| 12 | Kernel of a surjection to a finite free module | Proved | exercise12 |
+| 13 | Split embedding after restriction and extension | Proved | exercise13 gives a complement over the original ring |
+| 14 | Direct sum quotient construction | Proved | exercise14 verifies compatibility for Module.DirectLimit |
+| 15 | Representatives and eventual zero | Proved | exercise15 |
+| 16 | Universal property | Proved | exercise16 gives the unique mediating map |
+| 17 | Directed unions and finite submodules | Proved | exercise17, exercise17Finite |
+| 18 | Maps of systems | Proved | exercise18 |
+| 19 | Exactness of directed limits | Proved | exercise19 |
+| 20 | Tensor commutes with a directed limit | Proved | exercise20 |
+| 21 | Ring structure and detection of the zero ring | Proved | identifyLimit, exercise21, exercise21Zero identify the additive limit with the ring limit compatibly on every component |
+| 22 | Nilradicals and domains under directed limits | Proved | nilTransition, exercise22, exercise22Domain |
+| 23 | Tensor product of an arbitrary family of algebras | Queued | Construct the finite-subset transition homomorphisms and verify coherence before forming the algebra limit |
+| 24 | Flatness via higher Tor and first Tor | Queued | Relate module-level tensor exactness to derived functors and the long exact sequence |
+| 25 | Flatness in a short exact sequence with flat quotient | Queued | Requires the kernel and extension arguments for flat modules, or the Tor criterion from 24 |
+| 26 | First Tor tested on finitely generated ideals | Queued | Identify first Tor for the cyclic quotient with the kernel in the ideal tensor criterion |
+| 27 | Absolute flatness and splitting ideals | Queued | Prove the principal-to-finite ideal step and connect idempotent generators to the tensor test |
+| 28 | Examples and consequences of absolute flatness | Queued | Apply 27 to both examples, quotients, local rings and nonunits |
