@@ -27,3 +27,4 @@ public import AtiyahMacdonald.Chapter05Valuations
 public import AtiyahMacdonald.Chapter05Extension
 public import AtiyahMacdonald.Chapter05Exercises
 public import AtiyahMacdonald.Chapter05Jacobson
+public import AtiyahMacdonald.Chapter06
