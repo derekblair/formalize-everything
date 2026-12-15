@@ -33,6 +33,20 @@ theorem artinianCriterion :
     IsArtinianRing A ↔ IsNoetherianRing A ∧ ∀ p : Ideal A, p.IsPrime → p.IsMaximal := by
   rw [isArtinianRing_iff_isNoetherianRing_krullDimLE_zero, Ring.krullDimLE_zero_iff]
 
+/-- 8.5 with the numerical dimension used on p. 90 for nonzero rings. -/
+theorem dimensionCriterion [Nontrivial A] :
+    IsArtinianRing A ↔ IsNoetherianRing A ∧ ringKrullDim A = 0 := by
+  rw [isArtinianRing_iff_isNoetherianRing_krullDimLE_zero,
+    ringKrullDimZero_iff_ringKrullDim_eq_zero]
+
+/-- Why literal equality with zero cannot be extended to the zero ring
+under the WithBot convention for the dimension of the empty spectrum. -/
+theorem zeroRingDimension [Subsingleton A] :
+    IsArtinianRing A ∧ ringKrullDim A ≠ 0 := by
+  refine ⟨Ring.isArtinian_of_zero_eq_one (Subsingleton.elim _ _), ?_⟩
+  rw [ringKrullDim_eq_bot_of_subsingleton]
+  exact WithBot.bot_ne_coe
+
 /-- 8.6. Stabilization forces the very power at which it occurs to vanish. -/
 theorem powerDichotomy [IsNoetherianRing A] [IsLocalRing A] :
     Xor (∀ n : ℕ, maximalIdeal A ^ n ≠ maximalIdeal A ^ (n + 1))
@@ -41,8 +55,7 @@ theorem powerDichotomy [IsNoetherianRing A] [IsLocalRing A] :
   · refine Or.inl ⟨h, ?_⟩
     rintro ⟨⟨n, hn⟩, _⟩
     exact h n (by rw [pow_succ, hn, zero_mul])
-  · refine Or.inr ⟨?_, ?_⟩
-    all_goals try exact h
+  · refine Or.inr ⟨?_, h⟩
     obtain ⟨n, hn⟩ := not_forall.mp h
     have hz : IsNilpotent (maximalIdeal A) := by
       refine ⟨n, Submodule.eq_bot_of_le_smul_of_le_jacobson _ _
