@@ -57,6 +57,13 @@ theorem primaryColon (h : Q.IsPrimary) (x : A) :
       (mem_colon_singleton.mp ha)).resolve_right hx)
       (fun _ ha ↦ mem_colon_singleton.mpr (Q.mul_mem_right x ha))
 
+/-- A decomposition can always be reduced before applying the uniqueness results. -/
+theorem reduceDecomposition (e : t.inf id = I) (ht : ∀ J ∈ t, J.IsPrimary) :
+    ∃ u : Finset (Ideal A), I.IsMinimalPrimaryDecomposition u := by
+  obtain ⟨u, hu, hp, hd, hm⟩ :=
+    exists_minimal_isPrimary_decomposition_of_isPrimary_decomposition e (fun J ↦ ht J)
+  exact ⟨u, hu, hp, hd, hm⟩
+
 /-- 4.5. Membership in associatedPrimes means primality and equality to √(I:x)
 for some x, even without a chain condition. -/
 theorem firstUniqueness (h : I.IsMinimalPrimaryDecomposition t) :

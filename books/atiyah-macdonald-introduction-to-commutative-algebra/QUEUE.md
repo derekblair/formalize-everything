@@ -162,3 +162,48 @@ In 25 (printed p. 48), take both maps to be the identity of ℤ. Under
 to 4 while adding the two images gives 2. Thus it cannot induce the
 stated spectral map. The canonical algebra map would send x to
 f(x) ⊗ 1 = 1 ⊗ g(x).
+
+# Chapter 4 exercises
+
+[Inventory](EXERCISE_INVENTORY.md#chapter-4-primary-decomposition), pp. 55–58.
+Of **23** exercises, **8 proved**, **1 with a counterexample**, **14 queued**.
+Names are relative to `AtiyahMacdonald.Chapter04.Exercises`.
+For exercises 1 and 12, use `Chapter04.reduceDecomposition` first if the
+given decomposition is redundant.
+
+| No. | Topic | Status | Proof or remaining work |
+|---|---|---|---|
+| 1 | Irreducible components | Proved | exercise01 transfers finiteness through quotient primes |
+| 2 | Radical ideals | Proved | exercise02 excludes embedded primes directly |
+| 3 | Absolute flatness | Proved | exercise03 uses the equational criterion on a residue field |
+| 4 | Primary ideal in ℤ[t] | Queued | Separate the proposed ideal from every maximal ideal power by coefficient tests |
+| 5 | Three-variable example | Queued | Compute the monomial intersection and supply witnesses for irredundancy |
+| 6 | Continuous functions | Queued | Construct arbitrarily large families of disjointly supported nonzero functions |
+| 7 | Polynomial extension | Queued | Lift the zero-divisor criterion through polynomial quotients and reflect irredundancy |
+| 8 | Coordinate primes | Queued | Apply 7 repeatedly after identifying the initial coordinate subring |
+| 9 | Primes minimal over annihilators | Queued | Compare the minimal-over-annihilator definition with radical colons and prove localization compatibility |
+| 10 | Localization kernels | Queued | Relate the kernel radical to minimality and prove separation using the primes in 9 |
+| 11 | Least primary ideals | Queued | Pass 10 to minimal primes and characterize the intersection using isolated components |
+| 12 | Saturation | Proved | exercise12, finiteSaturations |
+| 13 | Symbolic powers | Counterexample | symbolicPrimary, symbolicComponent, symbolicProduct prove (i)–(iii), symbolicObstruction refutes (iv) |
+| 14 | Maximal colons | Proved | exercise14 proves primality without decomposability |
+| 15 | Isolation by one element | Proved | exercise15 selects by avoidance of f and bounds the exponents uniformly |
+| 16 | Localization | Proved | exercise16 applies 4.9 to a contraction |
+| 17 | Condition L1 | Queued | Construct a maximal complementary ideal and justify the limit stages of the intersection argument |
+| 18 | L1 and L2 | Queued | Use 17 and prove termination from stabilization of saturations |
+| 19 | Prescribed primes | Queued | Inductively choose primary ideals retaining irredundancy at earlier primes |
+| 20 | Module radical | Queued | Identify the quotient annihilator and translate the full list of radical identities |
+| 21 | Primary submodules | Queued | Derive the primary ideal and colon tests from the quotient endomorphism criterion |
+| 22 | Module uniqueness | Proved | exercise22 also identifies the primes of zero in the quotient |
+| 23 | Module versions of 4.6–4.11 | Queued | Transfer the zero-divisor and localization arguments, including both minimality checks |
+
+## Exercise 13(iv)
+
+The printed right side tests the symbolic power for primarity. For a
+counterexample take the trivial square-zero extension R = ℤ ⋉ (ℤ/2)
+and P the kernel of projection to ℤ. Then P is prime and P² = 0.
+The element (2,0) lies outside P and kills (0,1), so (0,1) belongs
+to the second symbolic power but is nonzero. Part (i) still gives
+P-primarity of the symbolic power. The separate theorem
+`ordinaryPowerCriterion` proves the equivalence with primarity of
+the **ordinary** power for positive exponents.
