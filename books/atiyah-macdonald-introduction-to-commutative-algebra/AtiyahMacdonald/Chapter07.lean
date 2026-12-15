@@ -3,6 +3,7 @@ module
 public import Mathlib.RingTheory.Localization.Submodule
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.FiniteType
+public import Mathlib.RingTheory.PrincipalIdealDomain
 
 public section
 
@@ -39,5 +40,11 @@ variable (A B) in
 /-- 7.7. Finite type algebras. -/
 theorem finiteType [Algebra A B] [Algebra.FiniteType A B] : IsNoetherianRing B :=
   Algebra.FiniteType.isNoetherianRing A B
+
+/-- 7.7, over the integers and over a field. -/
+theorem finiteTypeRing [Algebra.FiniteType ℤ B] : IsNoetherianRing B := finiteType ℤ B
+
+theorem finiteTypeOverField (k : Type*) [Field k] [Algebra k B] [Algebra.FiniteType k B] :
+    IsNoetherianRing B := finiteType k B
 
 end AtiyahMacdonald.Chapter07
