@@ -293,3 +293,38 @@ SHA-256. **24 stated and proved**, comprising **9 propositions, 8 corollaries,
 
 See [the exercise ledger](QUEUE.md#chapter-5-exercises) for the zero conventions
 in Exercises 30–31 and the obstruction to the printed Exercise 31.
+
+## Chapter 6 — Chain Conditions
+
+S1, pp. 74–79 (PDF 83–88). All **11 numbered results** are proved,
+comprising **9 propositions, 2 corollaries and 0 theorems**. Names are
+relative to `AtiyahMacdonald.Chapter06` in Chapter06 and Chapter06Length.
+
+| Node | Kind | Statement | Lean name | Status |
+|---|---|---|---|---|
+| 6.1 | Proposition | Increasing sequences stabilize iff each nonempty subset of a poset has a maximal element | stationaryIffMaximal | proved |
+| 6.2 | Proposition | ACC on submodules iff every submodule is finitely generated | stationaryIffFG | proved |
+| 6.3 | Proposition | In a short exact sequence the middle module satisfies ACC (resp. DCC) iff both ends do | shortExact | proved |
+| 6.4 | Corollary | Each condition passes to finite direct sums | finiteSum | proved |
+| 6.5 | Proposition | A finite module over a Noetherian (resp. Artinian) ring has the corresponding property | finiteModule | proved |
+| 6.6 | Proposition | Both ring conditions descend to quotients | quotientRing | proved |
+| 6.7 | Proposition | Given a composition series, all have its length and every strict chain admits a composition refinement | compositionSeriesLength | proved |
+| 6.8 | Proposition | Existence of a composition series iff both chain conditions hold | compositionSeriesIff | proved |
+| 6.9 | Proposition | Length adds across short exact sequences of finite-length modules | lengthAdditive | proved |
+| 6.10 | Proposition | Over a field finite dimension, finite length, ACC and DCC are equivalent, with length equal to dimension | vectorSpace | proved |
+| 6.11 | Corollary | If zero is a product of maximal ideals, the ring is Noetherian iff Artinian | maximalProduct | proved |
+
+Mathlib defines Noetherianity by finite generation, so 6.2 explicitly
+starts with stabilization. In 6.4 the finite dependent product is the
+direct sum. In 6.7–8 the series run upwards and consecutive terms are
+covers. The refinement even allows partial chains. Its index embedding
+preserves all terms and hence their order by strict monotonicity.
+The unnumbered Jordan–Hölder observation on p. 77 adds no node.
+
+Mathlib's length takes values in the extended naturals. In 6.9 the
+finite-length hypothesis on the middle term gives finiteness at both
+ends, and the general additivity theorem specializes to these modules.
+For 6.10 we reorder the criteria from Mathlib's Artinian-base theorem
+and specialize to fields. In 6.11 a multiset allows repeated maximal
+ideals. The product condition forces every prime to be maximal, so
+the dimension-zero criterion applies without any extra ring hypothesis.
