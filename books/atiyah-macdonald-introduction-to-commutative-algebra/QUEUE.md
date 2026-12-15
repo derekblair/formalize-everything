@@ -98,7 +98,7 @@ The two commutation instances express the same law in opposite orders
 
 ## Exercises on pp. 31–35
 
-**22 proved, 6 queued** out of 28. Names are in the `Exercises` namespace.
+**26 proved, 2 queued** out of 28. Names are in the `Exercises` namespace.
 The source's direct limit construction starts at 14. We count that entry
 once, in line with the inventory.
 
@@ -126,12 +126,12 @@ once, in line with the inventory.
 | 20 | Tensor commutes with a directed limit | Proved | exercise20 |
 | 21 | Ring structure and detection of the zero ring | Proved | identifyLimit, exercise21, exercise21Zero identify the additive limit with the ring limit compatibly on every component |
 | 22 | Nilradicals and domains under directed limits | Proved | nilTransition, exercise22, exercise22Domain |
-| 23 | Tensor product of an arbitrary family of algebras | Queued | Construct the finite-subset transition homomorphisms and verify coherence before forming the algebra limit |
+| 23 | Tensor product of an arbitrary family of algebras | Proved | Family.transition, Family.intoProduct, Family.exercise23 |
 | 24 | Flatness via higher Tor and first Tor | Queued | Relate module-level tensor exactness to derived functors and the long exact sequence |
-| 25 | Flatness in a short exact sequence with flat quotient | Queued | Requires the kernel and extension arguments for flat modules, or the Tor criterion from 24 |
+| 25 | Flatness in a short exact sequence with flat quotient | Proved | liftToKernel, exercise25 |
 | 26 | First Tor tested on finitely generated ideals | Queued | Identify first Tor for the cyclic quotient with the kernel in the ideal tensor criterion |
-| 27 | Absolute flatness and splitting ideals | Queued | Prove the principal-to-finite ideal step and connect idempotent generators to the tensor test |
-| 28 | Examples and consequences of absolute flatness | Queued | Apply 27 to both examples, quotients, local rings and nonunits |
+| 27 | Absolute flatness and splitting ideals | Proved | exercise27, summandsOfPrincipal, flatOfSummands |
+| 28 | Examples and consequences of absolute flatness | Proved | exercise28Boolean, exercise28Power, exercise28Image, exercise28Local, exercise28Nonunit |
 
 # Chapter 3 exercises
 

@@ -78,7 +78,7 @@ continue through p. 35. Names are relative to `AtiyahMacdonald.Chapter02`.
 separately) and 3 corollaries. Of these, 17 follow the printed statements
 and one requires a documented correction to a codomain. No mathematical
 result is pending. The [queue](QUEUE.md#chapter-2-exercises) covers all
-3 inline exercises and all 28 end exercises.
+3 inline exercises and all 28 end exercises. Of these, 26 end exercises are proved and 2 remain queued.
 
 | Item | Statement | Lean name | Status |
 |---|---|---|---|
