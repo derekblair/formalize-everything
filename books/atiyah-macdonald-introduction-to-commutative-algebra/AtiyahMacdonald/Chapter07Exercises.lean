@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
 public import AtiyahMacdonald.Chapter05Jacobson
 public import Mathlib.RingTheory.Flat.Localization
 public import Mathlib.RingTheory.Flat.Stability
@@ -93,5 +94,21 @@ theorem exercise16 {M : Type*} [AddCommGroup M] [Module A M] [Module.Finite A M]
 theorem exercise17 {M : Type*} [AddCommGroup M] [Module A M] [IsNoetherian A M]
     (N : Submodule A M) : ∃ t : Finset (Submodule A M), N.IsMinimalPrimaryDecomposition t :=
   Submodule.IsLasker.exists_isMinimalPrimaryDecomposition (Submodule.isLasker A M) N
+
+variable (A) (M : Type*) [AddCommGroup M] [Module A M] [IsNoetherianRing A]
+
+/-- The colon of zero by a singleton is the element annihilator.
+An injective linear map identifies its source with a submodule. -/
+theorem exercise18 [Module.Finite A M] (p : Ideal A) (hp : p.IsPrime) :
+    (IsAssociatedPrime p M ↔ ∃ x : M, p = (⊥ : Submodule A M).colon {x}) ∧
+    (IsAssociatedPrime p M ↔ ∃ f : A ⧸ p →ₗ[A] M, Function.Injective f) :=
+  ⟨isAssociatedPrime_iff.trans (and_iff_right hp),
+    (isAssociatedPrime_iff_exists_injective_linearMap p M).trans (and_iff_right hp)⟩
+
+/-- Every successive quotient is nonzero since the corresponding prime is proper. -/
+theorem exercise18Filtration [Module.Finite A M] :
+    ∃ s : RelSeries {(N, P) | Submodule.IsQuotientEquivQuotientPrime (A := A) (M := M) N P},
+      s.head = ⊥ ∧ s.last = ⊤ :=
+  IsNoetherianRing.exists_relSeries_isQuotientEquivQuotientPrime A M
 
 end AtiyahMacdonald.Chapter07
