@@ -200,10 +200,18 @@ For 3.15 we compare contractions and multiply finitely many denominators
 on generators. Taking zero and the whole module gives 3.14. For 3.16
 we lift a minimal prime over the contraction of the extended ideal.
 
-Chapter 3 has 23 end exercises proved as printed, 2 with counterexamples
-and proved corrections, and 5 queued. Exercise 2 uses the module radical
+Chapter 3 has 28 end exercises proved as printed, 2 with counterexamples
+and proved corrections, and none queued. Exercise 2 uses the module radical
 acting on a finite localized module. Exercise 25 uses the canonical map
 to the tensor product and the criterion that a fiber be nonzero.
+
+Exercise 24 indexes the basic open cover by a set of ring elements.
+For 26, ideal membership in the direct limit descends to a stage.
+For 27–29, we generate the topology by principal opens and their complements.
+We prove that its closed sets are exactly the spectral images, with a witness
+algebra in the universe of the base ring. The identity homeomorphism
+identifies this topology with any topology defined by those images.
+Exercise 30 then applies the Hausdorff criterion of Exercise 11.
 
 # Chapter 4 · Primary decomposition
 

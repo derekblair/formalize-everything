@@ -33,6 +33,8 @@ public import AtiyahMacdonald.Chapter03Fibers
 public import AtiyahMacdonald.Chapter03Torsion
 public import AtiyahMacdonald.Chapter03Support
 public import AtiyahMacdonald.Chapter03Sections
+public import AtiyahMacdonald.Chapter03Images
+public import AtiyahMacdonald.Chapter03Patch
 public import AtiyahMacdonald.Chapter03Sets
 public import AtiyahMacdonald.Chapter04
 public import AtiyahMacdonald.Chapter04Localization

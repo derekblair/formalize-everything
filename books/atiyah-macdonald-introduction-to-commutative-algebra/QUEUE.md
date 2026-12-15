@@ -140,7 +140,7 @@ S1, printed pp. 37 and 43–49. Names are relative to
 **proved** by `fractionOperations`. Both formulas compute operations
 in the commutative ring on equivalence classes.
 
-Of 30 end exercises, **23 proved, 2 with counterexamples, 5 queued**.
+Of 30 end exercises, **28 proved, 2 with counterexamples, 0 queued**.
 A counterexample takes precedence in the count even when other parts
 are proved. Exercise 5 asks whether an implication holds, so its negative
 answer counts as a proof.
@@ -172,11 +172,11 @@ answer counts as a proof.
 | 23 | Structure presheaf | Proved | Sections.sameOpen, res_unique, res_id, res_comp, exercise23Power, exercise23Fraction, germ_compat, exercise23Stalk |
 | 24 | Gluing | Proved | Sections.exercise24 |
 | 25 | Spectrum of a tensor product | Counterexample | exercise25Obstruction rules out the printed map. exercise25 proves the corrected image equality |
-| 26 | Direct limits | Queued | Compare fibers with the directed limit using 21 and Chapter 2 |
-| 27 | Constructible closed sets | Queued | Requires the infinite coproduct in Chapter 2 Exercise 23 and the image identities in 25–26 |
-| 28 | Constructible topology | Queued | Compare the clopen-generated topology to the closed sets in 27 |
-| 29 | Spectral maps in the constructible topology | Queued | Apply the compact Hausdorff description from 28 to prove closedness |
-| 30 | Agreement with Zariski | Queued | Combine the separation criterion of 11 with 28 |
+| 26 | Direct limits | Proved | representIdeal, exercise26 |
+| 27 | Constructible closed sets | Proved | exercise27Tensor, exercise27Product, imageInter, imageUnion, exercise28, patchFiner, patchCompact |
+| 28 | Constructible topology | Proved | patchClopen, patchHausdorff, exercise28Identity, exercise28, patchSeparated, patchDisconnected |
+| 29 | Spectral maps in the constructible topology | Proved | exercise29 |
+| 30 | Agreement with Zariski | Proved | exercise30 |
 
 ## Source obstructions
 
