@@ -334,7 +334,9 @@ SHA-256. **24 stated and proved**, comprising **9 propositions, 8 corollaries,
   field, then clear denominators for finitely many generators. The witness
   precedes the quantifier over target fields.
 
-Chapter 5 has 26 end exercises proved, 2 with counterexamples and 7 queued.
+Chapter 5 has 27 end exercises proved, 2 with counterexamples and 6 queued.
+Exercise 12 uses orbit products twice to clear denominators and then
+make the numerator fixed, even in the presence of zero divisors.
 Exercise 4 uses ℚ[X² − 1] inside ℚ[X]. An integral inverse of X + 1
 at the point 1 would force X + 1 to be invertible at −1.
 The [Exercise 10(ii) correction](QUEUE.md#exercise-10ii) distinguishes

@@ -57,6 +57,7 @@ public import AtiyahMacdonald.Chapter05Closure
 public import AtiyahMacdonald.Chapter05Valuations
 public import AtiyahMacdonald.Chapter05Extension
 public import AtiyahMacdonald.Chapter05Exercises
+public import AtiyahMacdonald.Chapter05Invariants
 public import AtiyahMacdonald.Chapter05TwoPoints
 public import AtiyahMacdonald.Chapter05Spectral
 public import AtiyahMacdonald.Chapter05Jacobson

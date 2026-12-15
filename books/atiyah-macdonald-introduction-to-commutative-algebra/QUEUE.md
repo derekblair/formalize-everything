@@ -239,7 +239,7 @@ the **ordinary** power for positive exponents.
 
 # Chapter 5 exercises
 
-Source S1, printed pp. 67–73. Of **35 units, 26 proved, 7 queued and 2
+Source S1, printed pp. 67–73. Of **35 units, 27 proved, 6 queued and 2
 refuted as printed**. The corrected version of 31 is separate. All names
 are relative to `AtiyahMacdonald.Chapter05`.
 
@@ -256,7 +256,7 @@ are relative to `AtiyahMacdonald.Chapter05`.
 | 9 | Polynomial extension of the closure | Proved | exercise09 gives the coefficientwise criterion |
 | 10 | Going up and down versus topology | Counterexample | exercise10up, exercise10imageUp, exercise10imageDown, exercise10obstruction and corrected exercise10down in Chapter05Spectral.lean |
 | 11 | Flat maps | Proved | exercise11 uses the one-step going-down property, iterated by extendChain |
-| 12 | Finite group invariants | Queued | Mathlib gives integrality via Algebra.IsInvariant.isIntegral. The extended action and localization isomorphism remain |
+| 12 | Finite group invariants | Proved | exercise12integral, Invariants.extendsAction and exercise12 in Chapter05Invariants.lean |
 | 13 | Prime orbits and finiteness | Proved | exercise13 identifies each orbit with the whole fiber over the invariant ring |
 | 14 | Galois stability and fixed elements | Proved | exercise14 |
 | 15 | Finite fibers of normalization | Queued | Handle inseparability and descent from a normal extension without a module-finiteness assumption |
