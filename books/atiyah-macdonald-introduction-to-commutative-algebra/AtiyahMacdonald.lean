@@ -63,6 +63,7 @@ public import AtiyahMacdonald.Chapter05Normalization
 public import AtiyahMacdonald.Chapter05Relative
 public import AtiyahMacdonald.Chapter05VeryDense
 public import AtiyahMacdonald.Chapter05Isolated
+public import AtiyahMacdonald.Chapter05Prescribed
 public import AtiyahMacdonald.Chapter05TwoPoints
 public import AtiyahMacdonald.Chapter05Spectral
 public import AtiyahMacdonald.Chapter05Jacobson

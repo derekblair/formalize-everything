@@ -239,7 +239,7 @@ the **ordinary** power for positive exponents.
 
 # Chapter 5 exercises
 
-Source S1, printed pp. 67–73. Of **35 units, 32 proved, 1 queued and 2
+Source S1, printed pp. 67–73. Of **35 units, 33 proved, 0 queued and 2
 refuted as printed**. The corrected version of 31 is separate. All names
 are relative to `AtiyahMacdonald.Chapter05`.
 
@@ -277,7 +277,7 @@ are relative to `AtiyahMacdonald.Chapter05`.
 | 30 | Ordered quotient group | Proved | exercise30 constructs the order on the quotient by the unit group. See the domain convention below |
 | 31 | Ring from an additive valuation | Refuted | exercise31Obstruction, corrected exercise31WithZero |
 | 32 | Isolated subgroups | Proved | ValueGroups.interval, cone, exercise32, localGroup, localCone and residueGroup in Chapter05Isolated.lean |
-| 33 | Prescribed value groups | Queued | Prove the least-support multiplication rule for the group algebra and extend uniquely to fractions |
+| 33 | Prescribed value groups | Proved | Prescribed.domain, least_mul, least_add, extend and exercise33 in Chapter05Prescribed.lean |
 | 34 | Closed spectral maps to a valuation base | Proved | exercise34 contracts a maximal ideal containing the kernel |
 | 35 | Universal closedness | Proved | exercise35 uses polynomial base change for the converse with no restriction on minimal primes |
 
