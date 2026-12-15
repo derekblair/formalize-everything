@@ -95,7 +95,8 @@ theorem snake {X Y Z : Type*} [AddCommGroup X] [Module A X] [AddCommGroup Y] [Mo
       g.comp (ker b).subtype = (ker c).subtype.comp G ∧
       I.comp (range a).mkQ = (range b).mkQ.comp i ∧
       J.comp (range b).mkQ = (range c).mkQ.comp j ∧
-      Injective F ∧ Exact F G ∧ Exact G d ∧ Exact d I ∧ Exact I J ∧ Surjective J := by
+      Injective F ∧ Exact F G ∧ Exact G d ∧ Exact d I ∧ Exact I J ∧ Surjective J ∧
+      ∀ (x : ker c) (m : M), g m = x → ∀ t, i t = b m → d x = (range a).mkQ t := by
   have hu (x : L) : i (a x) = b (f x) := DFunLike.congr_fun u x
   have hv (x : M) : j (b x) = c (g x) := DFunLike.congr_fun v x
   let F := f.restrict (p := ker a) (q := ker b) fun x hx => by
@@ -110,7 +111,8 @@ theorem snake {X Y Z : Type*} [AddCommGroup X] [Module A X] [AddCommGroup Y] [Mo
       _ c.exact_subtype_ker_map _ a.exact_map_mkQ_range hg hi G rfl Subtype.val_injective,
     SnakeLemma.exact_δ'_left a b c f g h i j k u v _ c.exact_subtype_ker_map
       _ a.exact_map_mkQ_range _ b.exact_map_mkQ_range hg hi I rfl (range a).mkQ_surjective,
-    ?_, ?_⟩
+    ?_, ?_, SnakeLemma.δ'_eq a b c f g h i j k u v _ c.exact_subtype_ker_map
+      _ a.exact_map_mkQ_range hg hi⟩
   · intro y
     constructor
     · intro ey

@@ -5,3 +5,5 @@ public import AtiyahMacdonald.Chapter01Inline
 public import AtiyahMacdonald.Chapter01Exercises
 public import AtiyahMacdonald.Chapter02
 public import AtiyahMacdonald.Chapter02Exact
+public import AtiyahMacdonald.Chapter02Tensor
+public import AtiyahMacdonald.Chapter02Flat
