@@ -328,3 +328,55 @@ For 6.10 we reorder the criteria from Mathlib's Artinian-base theorem
 and specialize to fields. In 6.11 a multiset allows repeated maximal
 ideals. The product condition forces every prime to be maximal, so
 the dimension-zero criterion applies without any extra ring hypothesis.
+
+# Chapter 7 · Noetherian rings
+
+Source S1, pp. 80–84 (PDF 89–93), verified against the SHA-256 in
+[the inventory](EXERCISE_INVENTORY.md). Names are relative to
+`AtiyahMacdonald.Chapter07`. There are **17 numbered results**, comprising
+7 propositions, 6 corollaries, 2 theorems and 2 lemmas. All 15 propositions,
+corollaries and theorems are proved. Of the two lemmas, 7.11 is proved
+and 7.12 is refuted as printed and proved for proper ideals.
+
+| Item | Kind | Statement | Lean name | Status |
+|---|---|---|---|---|
+| 7.1 | Proposition | Surjective images of Noetherian rings are Noetherian | image | proved |
+| 7.2 | Proposition | A ring finite as a module over a Noetherian subring is Noetherian | extension | proved |
+| 7.3 | Proposition | Localizing a Noetherian ring at any multiplicative set preserves Noetherianity | localization | proved |
+| 7.4 | Corollary | In particular this holds at a prime | atPrime | proved |
+| 7.5 | Theorem | Hilbert basis theorem in one indeterminate | polynomial | proved |
+| 7.6 | Corollary | Polynomial rings in finitely many variables over a Noetherian ring are Noetherian | polynomials | proved |
+| 7.7 | Corollary | Finite type algebras over a Noetherian base are Noetherian, including the integer and field cases | finiteType, finiteTypeRing, finiteTypeOverField | proved |
+| 7.8 | Proposition | In A ⊆ B ⊆ C with A Noetherian and C of finite type over A, finiteness or integrality over B implies B is of finite type over A | artinTate | proved |
+| 7.9 | Proposition | A field of finite type over a field is a finite algebraic extension | finiteFieldExtension | proved |
+| 7.10 | Corollary | Maximal residue fields of finite type field algebras are finite algebraic, and equal the base up to algebra isomorphism over an algebraically closed field | residueExtension | proved |
+| 7.11 | Lemma | Every ideal in a Noetherian ring is a finite intersection of irreducible ideals | irreducibleDecomposition | proved |
+| 7.12 | Lemma | In a Noetherian ring irreducibility implies primaryness | unitIdealException, primaryOfIrreducible | false as printed, proved for proper ideals |
+| 7.13 | Theorem | Every ideal in a Noetherian ring admits primary decomposition | primaryDecomposition | proved |
+| 7.14 | Proposition | Every ideal in a Noetherian ring contains a positive power of its radical | radicalPower | proved |
+| 7.15 | Corollary | The nilradical of a Noetherian ring is nilpotent | nilradicalNilpotent | proved |
+| 7.16 | Corollary | For maximal m, being m-primary, having radical m and lying between a positive power of m and m are equivalent | maximalPrimary | proved |
+| 7.17 | Proposition | For a proper ideal I in a Noetherian ring the associated primes are the prime colons (I : x) | primeColons | proved |
+
+**Statement conventions.** In 7.2 and 7.8 the inclusions are injective
+algebra maps. Mathlib also allows a noninjective bottom map in these proofs.
+The Artin–Tate lemma in Mathlib takes module finiteness. For the integral
+alternative, finite type over A gives finite type over B, hence finiteness.
+In 7.7 finite generation as a ring means finite type over ℤ. In 7.9–10
+we specialize the Jacobson ring result to fields and include algebraicity
+and the isomorphism in the closed case explicitly.
+
+**The unit ideal.** The binary intersection condition on p. 82
+(`IrreducibleIdeal`) holds for the unit ideal of ℤ, since both factors of
+such an intersection must be the unit ideal. Chapter 4 (p. 50) excludes
+this ideal from primary ideals. Mathlib's `InfIrred` already requires
+properness. For 7.11 we forget that extra condition after decomposing.
+For 7.12 we prove the obstruction and supply properness explicitly in
+the corrected statement. For 7.13 the empty intersection represents
+the unit ideal, as in 7.11. The Chapter 4 result used here even supplies
+a minimal decomposition. For 7.17 Chapter 4 identifies the component
+radicals with associated primes. The Noetherian characterization removes
+the radical from the colon expression.
+
+The chapter ends with Exercise 27 on p. 88. Artin–Rees and Krull
+intersection have no numbered entries here.
