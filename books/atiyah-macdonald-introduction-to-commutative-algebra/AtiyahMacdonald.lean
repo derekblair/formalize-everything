@@ -27,6 +27,9 @@ public import AtiyahMacdonald.Chapter03
 public import AtiyahMacdonald.Chapter03Modules
 public import AtiyahMacdonald.Chapter03Ideals
 public import AtiyahMacdonald.Chapter03Exercises
+public import AtiyahMacdonald.Chapter03Nakayama
+public import AtiyahMacdonald.Chapter03Zero
+public import AtiyahMacdonald.Chapter03Fibers
 public import AtiyahMacdonald.Chapter03Sets
 public import AtiyahMacdonald.Chapter04
 public import AtiyahMacdonald.Chapter04Localization

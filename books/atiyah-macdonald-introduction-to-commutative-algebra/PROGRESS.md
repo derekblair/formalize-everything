@@ -200,6 +200,11 @@ For 3.15 we compare contractions and multiply finitely many denominators
 on generators. Taking zero and the whole module gives 3.14. For 3.16
 we lift a minimal prime over the contraction of the extended ideal.
 
+Chapter 3 has 18 end exercises proved as printed, 2 with counterexamples
+and proved corrections, and 10 queued. Exercise 2 uses the module radical
+acting on a finite localized module. Exercise 25 uses the canonical map
+to the tensor product and the criterion that a fiber be nonzero.
+
 # Chapter 4 · Primary decomposition
 
 Source S1, printed pp. 50–55, matched the SHA-256 in [the inventory](EXERCISE_INVENTORY.md).

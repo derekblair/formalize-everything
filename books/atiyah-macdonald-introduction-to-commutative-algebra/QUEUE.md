@@ -140,7 +140,7 @@ S1, printed pp. 37 and 43–49. Names are relative to
 **proved** by `fractionOperations`. Both formulas compute operations
 in the commutative ring on equivalence classes.
 
-Of 30 end exercises, **13 proved, 2 with counterexamples, 15 queued**.
+Of 30 end exercises, **18 proved, 2 with counterexamples, 10 queued**.
 A counterexample takes precedence in the count even when other parts
 are proved. Exercise 5 asks whether an implication holds, so its negative
 answer counts as a proof.
@@ -148,7 +148,7 @@ answer counts as a proof.
 | No. | Topic | Status | Proof or remaining work |
 |---|---|---|---|
 | 1 | Finite module vanishing | Proved | exercise01 uses 3.14 and the unit ideal test |
-| 2 | Nakayama without determinants | Queued | Show the extended ideal lies in the Jacobson radical and track the determinant-free argument back to 2.5 |
+| 2 | Nakayama without determinants | Proved | exercise02Jacobson, exercise02 via the module radical |
 | 3 | Successive localizations | Proved | exercise03 uses the join for the product of multiplicative sets |
 | 4 | Localization through a map | Proved | exercise04 identifies the module and ring constructions over the localized base |
 | 5 | Reducedness and domains | Proved | exercise05, exercise05Domain. The zero ring has no primes and is not a domain |
@@ -156,8 +156,8 @@ answer counts as a proof.
 | 7 | Saturation | Proved | outsideSaturation, exercise07, exercise07Least, exercise07Translate. For 1 + I take the preimage of the units modulo I |
 | 8 | Comparing nested sets | Proved | exercise08 gives all five criteria for the canonical map |
 | 9 | Total fractions | Proved | exercise09 includes the union of primes, minimal primes, greatest set, regular elements and bijectivity |
-| 10 | Absolute flatness | Queued | Connect the all-modules definition to fields at maximal ideals and transport across localization |
-| 11 | Zero-dimensional spectra | Queued | Relate absolute flatness of the reduction to maximality and prove the separation and disconnectedness claims |
+| 10 | Absolute flatness | Proved | exercise10Localization, exercise10 |
+| 11 | Zero-dimensional spectra | Proved | t1OfPrimes, t2OfAbsolute, exercise11 |
 | 12 | Torsion | Queued | Establish the four functorial and fraction field statements for the same submodule |
 | 13 | Torsion and localization | Queued | Compare torsion submodules across scalar rings before applying the local test |
 | 14 | Vanishing above an ideal | Proved | exercise14 adds each element's annihilator to the ideal |
@@ -166,12 +166,12 @@ answer counts as a proof.
 | 17 | Descent of flatness | Proved | exercise17 compares the two tensor maps inside the further scalar extension |
 | 18 | Local spectra under flat maps | Proved | exercise18 uses the canonical algebra at a prime over its contraction |
 | 19 | Support | Queued | Assemble all eight identities including arbitrary direct sums and inverse image under base change |
-| 20 | Spectral maps | Queued | Complete both implications and the converse question with an explicit example |
-| 21 | Localizations and fibers | Queued | Check the restriction diagrams and topological identification with the residue field fiber |
+| 20 | Spectral maps | Proved | exercise20, exercise20Converse uses dual numbers |
+| 21 | Localizations and fibers | Proved | exercise21, exercise21Fiber, exercise21Quotient |
 | 22 | Local spectra and neighborhoods | Proved | exercise22 identifies the image by specialization |
 | 23 | Structure presheaf | Queued | Build coherent restrictions independent of generators and identify the stalk |
 | 24 | Gluing | Queued | Requires the restriction maps in 23 and descent for a basic-open cover |
-| 25 | Spectrum of a tensor product | Counterexample | exercise25Obstruction rules out the printed map. The corrected image equality remains queued pending the fiber calculation in 21 |
+| 25 | Spectrum of a tensor product | Counterexample | exercise25Obstruction rules out the printed map. exercise25 proves the corrected image equality |
 | 26 | Direct limits | Queued | Compare fibers with the directed limit using 21 and Chapter 2 |
 | 27 | Constructible closed sets | Queued | Requires the infinite coproduct in Chapter 2 Exercise 23 and the image identities in 25–26 |
 | 28 | Constructible topology | Queued | Compare the clopen-generated topology to the closed sets in 27 |
@@ -189,7 +189,7 @@ give a basis even over the zero ring.
 In 25 (printed p. 48), take both maps to be the identity of ℤ. Under
 ℤ ⊗ ℤ ≃ ℤ the displayed assignment becomes squaring. It sends 1 + 1
 to 4 while adding the two images gives 2. Thus it cannot induce the
-stated spectral map. The canonical algebra map would send x to
+stated spectral map. The canonical algebra map sends x to
 f(x) ⊗ 1 = 1 ⊗ g(x).
 
 # Chapter 4 exercises
