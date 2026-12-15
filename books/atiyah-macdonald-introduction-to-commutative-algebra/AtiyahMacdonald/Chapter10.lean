@@ -75,4 +75,30 @@ theorem regularCriteria :
       (maximalIdeal A).spanFinrank = ringKrullDim A := by
   rw [spanFinrank_maximalIdeal_eq_finrank_cotangentSpace]
 
+/-- 11.13. A system of parameters, including the empty system in dimension zero. -/
+theorem parameters :
+    ∃ s : Finset A, (Ideal.span (s : Set A)).IsPrimary ∧
+      (Ideal.span (s : Set A)).radical = maximalIdeal A ∧
+      (s.card : WithBot ℕ∞) = ringKrullDim A := by
+  obtain ⟨s, hs, he⟩ := (maximalIdeal A).exists_finset_card_eq_height_of_isNoetherianRing
+  have hr : (Ideal.span (s : Set A)).radical = maximalIdeal A := by
+    refine le_antisymm ((Ideal.radical_mono hs.1.2).trans ?_) ?_
+    · exact (Ideal.IsPrime.radical (inferInstance : (maximalIdeal A).IsPrime)).le
+    · rw [Ideal.radical_eq_sInf, le_sInf_iff]
+      exact fun J ⟨hJ, hp⟩ => hs.2 ⟨hp, hJ⟩ (le_maximalIdeal hp.ne_top)
+  refine ⟨s, Ideal.isPrimary_of_isMaximal_radical (hr.symm ▸ maximalIdeal.isMaximal A), hr, ?_⟩
+  rw [← maximalIdeal_height_eq_ringKrullDim, ← he]
+  simp
+
+/-- The chain and generator sides of 11.14, expressed by attainment and a lower bound. -/
+theorem parameterMinimum (q : Ideal A) (hq : q.radical = maximalIdeal A) :
+    ringKrullDim A ≤ q.spanFinrank := by
+  have e : q.height = (maximalIdeal A).height := by
+    rw [q.height_eq_inf_minimalPrimes, ← q.radical_minimalPrimes, hq,
+      ← Ideal.height_eq_inf_minimalPrimes]
+  rw [← maximalIdeal_height_eq_ringKrullDim, ← e]
+  have h : q ≠ ⊤ := fun ht => Ideal.IsPrime.ne_top' (I := maximalIdeal A)
+    (by rw [← hq, ht, Ideal.radical_top])
+  exact WithBot.coe_le_coe.mpr (q.height_le_spanFinrank h)
+
 end AtiyahMacdonald.Chapter10
