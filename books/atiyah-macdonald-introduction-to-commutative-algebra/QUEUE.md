@@ -16,8 +16,8 @@ All **3 proved** in `Chapter01Inline.lean`, namespace `Inline`.
 
 ## Exercises on pp. 10–16
 
-Of **28** exercises, **21 proved as printed**, **2 with counterexamples and nonzero versions proved**, **5 queued**.
-The namespace is `Exercises` in `Chapter01Exercises.lean`, `Chapter01Stone.lean`, `Chapter01Functions.lean` and `Chapter01Affine.lean`.
+Of **28** exercises, **23 proved as printed**, **2 with counterexamples and nonzero versions proved**, **3 queued**.
+The namespace is `Exercises` in `Chapter01Exercises.lean`, `Chapter01Series.lean`, `Chapter01Spectral.lean`, `Chapter01Stone.lean`, `Chapter01Functions.lean` and `Chapter01Affine.lean`.
 
 | No. | Topic | Status | Proof or remaining work |
 |---|---|---|---|
@@ -25,7 +25,7 @@ The namespace is `Exercises` in `Chapter01Exercises.lean`, `Chapter01Stone.lean`
 | 2 | Polynomial criteria | Proved | exercise02 uses the coefficient ideal for primitivity and McCoy’s theorem for zero-divisors |
 | 3 | Several variables | Queued | Extend all four criteria, including the scalar annihilator argument, to multivariate polynomials |
 | 4 | Polynomial radicals | Proved | exercise04 |
-| 5 | Power series | Queued | Resolve the nilpotence converse and prove all five claims including the maximal ideal generators |
+| 5 | Power series | Proved | exercise05, exercise05Converse (the converse is a question) |
 | 6 | Idempotents outside the nilradical | Proved | exercise06 |
 | 7 | Power identities | Proved | exercise07 |
 | 8 | Minimal primes | Proved | exercise08 |
@@ -41,7 +41,7 @@ The namespace is `Exercises` in `Chapter01Exercises.lean`, `Chapter01Stone.lean`
 | 18 | Point closures | Proved | exercise18 |
 | 19 | Irreducibility | Proved | exercise19 |
 | 20 | Components | Proved | exercise20, exercise20Spectrum |
-| 21 | Spectral maps | Queued | Include all seven parts, especially the final bijection that fails to be a homeomorphism |
+| 21 | Spectral maps | Proved | exercise21, exercise21vii |
 | 22 | Products and disconnectedness | Proved | exercise22Product, exercise22, exercise22Local. Disconnected means admitting a nontrivial clopen partition. The empty spectrum has no such partition |
 | 23 | Boolean spectra | Proved | exercise23 |
 | 24 | Boolean lattices | Proved | exercise24 |

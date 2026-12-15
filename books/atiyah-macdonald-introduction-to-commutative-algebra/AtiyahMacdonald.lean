@@ -3,6 +3,8 @@ module
 public import AtiyahMacdonald.Chapter01
 public import AtiyahMacdonald.Chapter01Inline
 public import AtiyahMacdonald.Chapter01Exercises
+public import AtiyahMacdonald.Chapter01Series
+public import AtiyahMacdonald.Chapter01Spectral
 public import AtiyahMacdonald.Chapter01Stone
 public import AtiyahMacdonald.Chapter01Functions
 public import AtiyahMacdonald.Chapter01Affine
