@@ -47,3 +47,4 @@ public import AtiyahMacdonald.Chapter09
 public import AtiyahMacdonald.Chapter09Factorization
 public import AtiyahMacdonald.Chapter09Local
 public import AtiyahMacdonald.Chapter09Exercises
+public import AtiyahMacdonald.Chapter10
