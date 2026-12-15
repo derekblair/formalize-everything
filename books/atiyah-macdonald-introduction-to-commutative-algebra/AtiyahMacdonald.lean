@@ -7,3 +7,5 @@ public import AtiyahMacdonald.Chapter02
 public import AtiyahMacdonald.Chapter02Exact
 public import AtiyahMacdonald.Chapter02Tensor
 public import AtiyahMacdonald.Chapter02Flat
+public import AtiyahMacdonald.Chapter02Exercises
+public import AtiyahMacdonald.Chapter02Limits
