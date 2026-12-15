@@ -11,3 +11,4 @@ public import AtiyahMacdonald.Chapter02Exercises
 public import AtiyahMacdonald.Chapter02Limits
 public import AtiyahMacdonald.Chapter02Bimodule
 public import AtiyahMacdonald.Chapter02RingLimits
+public import AtiyahMacdonald.Chapter03
