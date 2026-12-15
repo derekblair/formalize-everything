@@ -491,6 +491,86 @@ invertibility. In 9.8 we convert Mathlib's inverse identity to unit
 membership. In 9.9 the canonical homomorphism from the unit group is
 injective with image precisely the nonzero fractional ideals.
 
+# Completions · printed Chapter 10 · FE #202
+
+S1, printed pp. 100–115 (PDF 109–124), matched the
+[recorded SHA-256](EXERCISE_INVENTORY.md#source-identity-and-verification).
+Names are relative to `AtiyahMacdonald.Completions`. The existing
+`AtiyahMacdonald.Chapter10` modules retain printed Chapter 11, Dimension Theory.
+
+**27 stated and proved** across 11 propositions, 9 corollaries, 4 lemmas
+and 3 theorems. There are no held or corrected numbered results.
+The [exercises](QUEUE.md) are counted separately.
+
+| S1 item | Statement | Lean name | Status |
+|---|---|---|---|
+| Lemma 10.1 | The intersection of zero neighborhoods is the closure subgroup of zero. Its quotient is Hausdorff and triviality characterizes Hausdorffness. | lemma10_1 | proved |
+| Proposition 10.2 | Inverse limits of short exact towers are left exact and preserve surjectivity when the kernel tower has surjective transitions. | proposition10_2 | proved |
+| Corollary 10.3 | Completion preserves short exact sequences with the induced subgroup and quotient filtrations. | Chain.corollary10_3 | proved |
+| Corollary 10.4 | Each completed filtration term embeds with quotient the original discrete quotient. | Chain.corollary10_4 | proved |
+| Proposition 10.5 | The canonical map from the completion to its completion is bijective. | Chain.proposition10_5 | proved |
+| Lemma 10.6 | Stable filtrations have bounded difference and give the adic topology. | lemma10_6, lemma10_6_topology | proved |
+| Proposition 10.7 | A graded ring is Noetherian iff its degree-zero ring is Noetherian and the algebra over it is of finite type. | proposition10_7 | proved |
+| Lemma 10.8 | For a finite module over a Noetherian ring, the Rees module is finite iff the filtration is stable. | lemma10_8 | proved |
+| Proposition 10.9 | Artin–Rees gives stability on intersecting a stable filtration with a submodule. | proposition10_9 | proved |
+| Corollary 10.10 | Beyond a fixed index, intersections with adic powers are obtained by multiplying the intersection at that index. | corollary10_10 | proved |
+| Theorem 10.11 | The intrinsic and induced adic filtrations on a submodule have bounded difference and identical topologies. | theorem10_11, theorem10_11_topology | proved |
+| Proposition 10.12 | Adic completion is exact on finite modules over a Noetherian ring. | proposition10_12 | proved |
+| Proposition 10.13 | The tensor comparison is onto for finite modules and bijective over a Noetherian base. | proposition10_13 | proved |
+| Proposition 10.14 | Completion of a Noetherian ring is flat over the base. | proposition10_14 | proved |
+| Proposition 10.15 | Completion of the ideal agrees with extension and tensor product. Powers and their successive quotients correspond, and the extended ideal lies in the Jacobson radical. | proposition10_15, reflectPower, densePower | proved |
+| Proposition 10.16 | Maximal-adic completion of a Noetherian local ring is local with the extended maximal ideal. | proposition10_16 | proved |
+| Theorem 10.17 | The kernel of completion equals the intersection of the powers acting on the module and consists of elements killed by some member of 1 + I. | theorem10_17 | proved |
+| Corollary 10.18 | The powers of a proper ideal in a Noetherian domain intersect trivially. | corollary10_18 | proved |
+| Corollary 10.19 | An ideal in the Jacobson radical gives a separated filtration on finite modules over a Noetherian ring. | corollary10_19 | proved |
+| Corollary 10.20 | Maximal-adic separation holds for finite modules over a Noetherian local ring and for the ring itself. | corollary10_20, corollary10_20_ring | proved |
+| Corollary 10.21 | The intersection of all primary ideals with a given prime radical equals the kernel of localization there. | corollary10_21 | proved |
+| Proposition 10.22 | The associated graded ring is Noetherian and unchanged by completion. Stable filtrations of finite modules give finite graded modules. | proposition10_22_i, proposition10_22_ii, proposition10_22_iii | proved |
+| Lemma 10.23 | Injectivity or surjectivity on graded groups implies the corresponding property on completions. | Chain.lemma10_23 | proved |
+| Proposition 10.24 | Over a complete base, finite generation of the associated graded lifts for separated filtered modules. | proposition10_24 | proved |
+| Corollary 10.25 | Under the same completeness and separation conditions, graded Noetherianity implies Noetherianity. | corollary10_25 | proved |
+| Theorem 10.26 | Adic completion preserves Noetherianity. | theorem10_26 | proved |
+| Corollary 10.27 | Formal power series in finitely many variables over a Noetherian ring, including a field, form a Noetherian ring. | corollary10_27 | proved |
+
+## Representations and comparison with Mathlib
+
+* `CompletionsLimits` uses abelian groups as ℤ-modules. A tower starts at
+  index zero and has consecutive transition maps. Its limit is the
+  submodule of compatible families. The completion uses the book's
+  quotient tower. The evaluation kernels form its induced filtration.
+  In 10.23 the two conditions on each graded map are written on
+  representatives. The zero terms are the whole groups.
+* `Completions` uses Mathlib's `Ideal.Filtration`, which permits an
+  arbitrary initial submodule. The whole-module starting condition is
+  explicit where the book uses it. Submodule filtrations are written
+  inside the ambient module, so their initial term is the submodule.
+  Equality of neighborhood bases means that exactly the same sets
+  contain a basic neighborhood. Mathlib's fixed-point description in
+  10.17 is converted to the printed annihilator condition by negation.
+* In `CompletionsIdeals`, 10.15 gives injectivity and the image of the
+  map on completed powers for every n, including n = 1. For successive
+  quotients the algebra map reflects membership in the next power
+  and lifts every class modulo that power. In 10.21 the symbolic
+  powers from Chapter 4 give the upper bound after localization.
+* `CompletionsRees` realizes the graded ring as the Rees algebra modulo
+  the extended ideal. Mathlib's coefficient criterion identifies the
+  relations in degree n with the next ideal power. The ring equivalence
+  in 10.22 agrees on every representative with coefficientwise base
+  change, preserving degrees.
+* `CompletionsGraded` expresses finite generation directly on homogeneous
+  representatives. In degree n a generator lifted in degree i contributes
+  the power I^(n−i) times that lift modulo the next term. `GradedFinite`
+  groups finitely many lifts by degree. `GradedNoetherian` tests finite
+  generation for every homogeneous submodule, represented by the images
+  of a subfiltration in the successive quotients. Every homogeneous
+  submodule admits this description by taking degreewise preimages.
+  For 10.25 only the images of intersections with ordinary submodules
+  are needed. The proof of 10.24 sums corrections in a finite module
+  using precompleteness derived from 10.13.
+* For 10.26 the proof uses `Chapter10.completeQuotient` with the extended
+  ideal and the residue surjection. This gives a power-series proof
+  independent of the graded lifting argument.
+
 # Dimension Theory · FE #200 · Chapter10 modules
 
 The ticket and author brief name Dimension Theory, Hilbert functions and

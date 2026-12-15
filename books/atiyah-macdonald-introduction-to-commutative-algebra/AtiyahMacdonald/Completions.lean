@@ -15,6 +15,22 @@ theorem lemma10_6 (F G : I.Filtration M) (f : F.N 0 = ⊤) (g : G.N 0 = ⊤)
     ∃ k, ∀ n, F.N (n + k) ≤ G.N n ∧ G.N (n + k) ≤ F.N n :=
   hf.bounded_difference hg (f.trans g.symm)
 
+/-- Equality of the zero-neighborhood systems specified by two subgroup bases. -/
+private theorem sameBasis (F G : ℕ → Submodule R M)
+    (h : ∃ k, ∀ n, F (n+k) ≤ G n ∧ G (n+k) ≤ F n) (U : Set M) :
+    (∃ n, (F n : Set M) ⊆ U) ↔ ∃ n, (G n : Set M) ⊆ U := by
+  obtain ⟨k, hk⟩ := h
+  exact ⟨fun ⟨n, hn⟩ => ⟨n+k, fun _ hx => hn ((hk n).2 hx)⟩,
+    fun ⟨n, hn⟩ => ⟨n+k, fun _ hx => hn ((hk n).1 hx)⟩⟩
+
+theorem lemma10_6_topology (F : I.Filtration M) (f : F.N 0 = ⊤)
+    (hf : F.Stable) (U : Set M) :
+    (∃ n, (F.N n : Set M) ⊆ U) ↔
+    ∃ n : ℕ, ((I ^ n • ⊤ : Submodule R M) : Set M) ⊆ U :=
+  sameBasis F.N (I.stableFiltration ⊤).N
+    (lemma10_6 I _ _ f (by change I ^ 0 • (⊤ : Submodule R M) = ⊤; simp)
+      hf (I.stableFiltration_stable ⊤)) U
+
 variable [Module.Finite R M]
 
 theorem proposition10_13 :
@@ -25,10 +41,11 @@ theorem proposition10_13 :
 
 variable [IsNoetherianRing R]
 
-theorem lemma10_8 (F : I.Filtration M) : F.submodule.FG ↔ F.Stable :=
+theorem lemma10_8 (F : I.Filtration M) (_start : F.N 0 = ⊤) : F.submodule.FG ↔ F.Stable :=
   F.submodule_fg_iff_stable fun _ => IsNoetherian.noetherian _
 
-theorem proposition10_9 (F : I.Filtration M) (h : F.Stable) (L : Submodule R M) :
+theorem proposition10_9 (F : I.Filtration M) (_start : F.N 0 = ⊤)
+    (h : F.Stable) (L : Submodule R M) :
     (F ⊓ I.trivialFiltration L).Stable :=
   h.inter_right _
 
@@ -43,6 +60,11 @@ theorem theorem10_11 (L : Submodule R M) :
     ((I.stableFiltration_stable ⊤).inter_right (I.trivialFiltration L))
   change I ^ 0 • L = I ^ 0 • ⊤ ⊓ L
   simp
+
+theorem theorem10_11_topology (L : Submodule R M) (U : Set M) :
+    (∃ n : ℕ, ((I ^ n • L : Submodule R M) : Set M) ⊆ U) ↔
+    ∃ n : ℕ, ((I ^ n • ⊤ ⊓ L : Submodule R M) : Set M) ⊆ U :=
+  sameBasis (fun n => I ^ n • L) (fun n => I ^ n • ⊤ ⊓ L) (theorem10_11 I L) U
 
 set_option linter.unusedSectionVars false in
 theorem proposition10_12 [Module.Finite R N] [Module.Finite R P]
@@ -90,6 +112,9 @@ theorem corollary10_19 (h : I ≤ Ring.jacobson R) :
 theorem corollary10_20 [IsLocalRing R] :
     (⨅ n : ℕ, maximalIdeal R ^ n • ⊤ : Submodule R M) = ⊥ :=
   corollary10_19 _ (ringJacobson_eq_maximalIdeal R).ge
+
+theorem corollary10_20_ring [IsLocalRing R] : ⨅ n : ℕ, maximalIdeal R ^ n = ⊥ :=
+  Ideal.iInf_pow_eq_bot_of_isLocalRing _ Ideal.IsPrime.ne_top'
 
 theorem theorem10_26 : IsNoetherianRing (AdicCompletion I R) := by
   have fg := I.fg_of_isNoetherianRing

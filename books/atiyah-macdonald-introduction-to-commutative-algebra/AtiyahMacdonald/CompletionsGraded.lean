@@ -56,7 +56,7 @@ def GradedFinite (F : I.Filtration M) : Prop :=
     ∀ n, F.N n ≤ (⨆ i, ⨆ (_ : i.val ≤ n), I ^ (n-i.val) • T i) ⊔ F.N (n+1)
 
 theorem proposition10_22_iii [IsNoetherianRing R] [Module.Finite R M]
-    (F : I.Filtration M) (h : F.Stable) : GradedFinite F := by
+    (F : I.Filtration M) (_start : F.N 0 = ⊤) (h : F.Stable) : GradedFinite F := by
   obtain ⟨k, hk⟩ := h.exists_pow_smul_eq_of_ge
   refine ⟨k, fun i => F.N i, fun i => ⟨IsNoetherian.noetherian _, le_rfl⟩, fun n => ?_⟩
   apply le_sup_of_le_left
