@@ -207,3 +207,64 @@ to the second symbolic power but is nonzero. Part (i) still gives
 P-primarity of the symbolic power. The separate theorem
 `ordinaryPowerCriterion` proves the equivalence with primarity of
 the **ordinary** power for positive exponents.
+
+# Chapter 5 exercises
+
+Source S1, printed pp. 67–73. Of **35 units, 25 proved, 9 queued and 1
+refuted as printed**. The corrected version of 31 is separate. All names
+are relative to `AtiyahMacdonald.Chapter05`.
+
+| Exercise | Topic | Status | Declaration or remaining work |
+|---|---|---|---|
+| 1 | Closed spectral map | Proved | exercise01 |
+| 2 | Extending maps to algebraically closed fields | Proved | exercise02, liftQuotient |
+| 3 | Base change along an algebra map | Proved | exercise03 uses induction on tensors for the actual map f ⊗ id |
+| 4 | Localization at one maximal ideal upstairs | Queued | Verify the proposed polynomial example with distinct points and exclude integrality of the extra inverse |
+| 5 | Reflection of units and contraction of the Jacobson radical | Proved | exercise05 |
+| 6 | Finite products | Proved | exercise06 multiplies a finite family of monic witnesses |
+| 7 | Multiplicatively closed complement | Proved | exercise07 |
+| 8 | Monic factors, both cases | Proved | exercise08 works for arbitrary commutative rings |
+| 9 | Polynomial extension of the closure | Proved | exercise09 gives the coefficientwise criterion |
+| 10 | Going up and down versus topology | Queued | Prove both implications from closed or open maps and both equivalences with surjectivity on the specified spectra |
+| 11 | Flat maps | Proved | exercise11 uses the one-step going-down property, iterated by extendChain |
+| 12 | Finite group invariants | Queued | Mathlib gives integrality via Algebra.IsInvariant.isIntegral. The extended action and localization isomorphism remain |
+| 13 | Prime orbits and finiteness | Proved | exercise13 identifies each orbit with the whole fiber over the invariant ring |
+| 14 | Galois stability and fixed elements | Proved | exercise14 |
+| 15 | Finite fibers of normalization | Queued | Handle inseparability and descent from a normal extension without a module-finiteness assumption |
+| 16 | Noether normalization | Queued | The general existence theorem in Mathlib does not supply the linear choices and geometric projection requested for infinite and algebraically closed fields |
+| 17 | Nonempty affine sets and maximal ideals | Proved | exercise17and19, pointIdeal |
+| 18 | Field-algebra lemma | Proved | finiteFieldExtension |
+| 19 | Deduction of 17 from 18 | Proved | exercise17and19 applies finiteFieldExtension to the residue field and gives explicit coordinate generators |
+| 20 | Relative normalization | Queued | Descend both an independent family and the integral equations to a single principal localization |
+| 21 | Extension after removing a closed subset | Proved | exercise21, clearGenerators |
+| 22 | Vanishing Jacobson radical | Proved | exercise22 |
+| 23 | Three Jacobson criteria | Proved | exercise23, jacobsonOfStrict |
+| 24 | Integral and finite-type extensions, integer and field cases | Proved | exercise24, exercise24Int, exercise24Field |
+| 25 | Finite-type fields over a Jacobson ring | Proved | exercise25 tests closed points after localization in the converse |
+| 26 | Very dense subsets and spectra | Queued | Supply the three general topological equivalences and the converse from locally closed singletons |
+| 27 | Maximality under domination | Proved | exercise27 |
+| 28 | Ordered ideals, localization and quotient | Proved | exercise28 |
+| 29 | Valuation overrings | Proved | exercise29 identifies the overring inside the field with the localization at a prime |
+| 30 | Ordered quotient group | Proved | exercise30 constructs the order on the quotient by the unit group. See the domain convention below |
+| 31 | Ring from an additive valuation | Refuted | exercise31Obstruction, corrected exercise31WithZero |
+| 32 | Isolated subgroups | Queued | Establish the prime correspondence and identify both induced value groups |
+| 33 | Prescribed value groups | Queued | Prove the least-support multiplication rule for the group algebra and extend uniquely to fractions |
+| 34 | Closed spectral maps to a valuation base | Proved | exercise34 contracts a maximal ideal containing the kernel |
+| 35 | Universal closedness | Proved | exercise35 uses polynomial base change for the converse with no restriction on minimal primes |
+
+## Exercises 30 and 31
+
+On p. 72 the value map is defined on the multiplicative group. The
+sum inequality has a left side in that group only for nonzero sums.
+In 30 the variable z represents the sum as a unit. For a zero sum
+one can instead use the extended value at zero, where the inequality
+is automatic. Mathlib uses a multiplicative valuation with the opposite
+order, so the proof reverses that order on the quotient.
+
+In 31 the stated set lies in the nonzero elements of the field. Even the
+constant-zero additive valuation gives the whole multiplicative group,
+which lacks the additive identity. Taking 1 and −1 also exhibits failure
+of closure under addition. The obstruction holds over every field.
+The corrected theorem includes zero and requires the valuation laws only
+where their arguments are nonzero. It does not depend on any chosen value
+of v at zero.
