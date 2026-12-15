@@ -98,7 +98,7 @@ The two commutation instances express the same law in opposite orders
 
 ## Exercises on pp. 31–35
 
-**26 proved, 2 queued** out of 28. Names are in the `Exercises` namespace.
+**28 proved, 0 queued** out of 28. Names are in the `Exercises` namespace.
 The source's direct limit construction starts at 14. We count that entry
 once, in line with the inventory.
 
@@ -127,9 +127,9 @@ once, in line with the inventory.
 | 21 | Ring structure and detection of the zero ring | Proved | identifyLimit, exercise21, exercise21Zero identify the additive limit with the ring limit compatibly on every component |
 | 22 | Nilradicals and domains under directed limits | Proved | nilTransition, exercise22, exercise22Domain |
 | 23 | Tensor product of an arbitrary family of algebras | Proved | Family.transition, Family.intoProduct, Family.exercise23 |
-| 24 | Flatness via higher Tor and first Tor | Queued | Relate module-level tensor exactness to derived functors and the long exact sequence |
+| 24 | Flatness via higher Tor and first Tor | Proved | homologyTest, positiveTorZero_of_flat, exercise24 |
 | 25 | Flatness in a short exact sequence with flat quotient | Proved | liftToKernel, exercise25 |
-| 26 | First Tor tested on finitely generated ideals | Queued | Identify first Tor for the cyclic quotient with the kernel in the ideal tensor criterion |
+| 26 | First Tor tested on finitely generated ideals | Proved | exercise26 uses the free presentation by the quotient map |
 | 27 | Absolute flatness and splitting ideals | Proved | exercise27, summandsOfPrincipal, flatOfSummands |
 | 28 | Examples and consequences of absolute flatness | Proved | exercise28Boolean, exercise28Power, exercise28Image, exercise28Local, exercise28Nonunit |
 

@@ -78,7 +78,7 @@ continue through p. 35. Names are relative to `AtiyahMacdonald.Chapter02`.
 separately) and 3 corollaries. Of these, 17 follow the printed statements
 and one requires a documented correction to a codomain. No mathematical
 result is pending. The [queue](QUEUE.md#chapter-2-exercises) covers all
-3 inline exercises and all 28 end exercises. Of these, 26 end exercises are proved and 2 remain queued.
+3 inline exercises and all 28 end exercises. All are proved.
 
 | Item | Statement | Lean name | Status |
 |---|---|---|---|
@@ -139,6 +139,16 @@ result is pending. The [queue](QUEUE.md#chapter-2-exercises) covers all
 - In 2.16–2.17 an algebra structure and scalar tower encode the given
   homomorphism and restricted action. In 2.19 the definition using all
   exact pairs is explicitly related to Mathlib's finite submodule test.
+
+Exercises 24 and 26 use vanishing of homology in free resolutions.
+`positiveTorZero M n N` expresses vanishing in degree n + 1. It quantifies
+over successive free presentations of N in the ring universe, tensoring
+on the right by M in any universe. `homologyTest` proves the local
+exactness criterion at each step. This formulation avoids choosing a
+specific resolution or comparing bundled derived functors.
+Exercise 25 uses the equational criterion directly. In 27 the definition
+tests modules in the ring universe and `flatOfSummands` gives the result
+in any universe.
 
 ## Package verification
 
