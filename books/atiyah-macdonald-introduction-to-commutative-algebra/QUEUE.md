@@ -195,7 +195,7 @@ f(x) ⊗ 1 = 1 ⊗ g(x).
 # Chapter 4 exercises
 
 [Inventory](EXERCISE_INVENTORY.md#chapter-4-primary-decomposition), pp. 55–58.
-Of **23** exercises, **8 proved**, **1 with a counterexample**, **14 queued**.
+Of **23** exercises, **22 proved**, **1 with a counterexample**, **0 queued**.
 Names are relative to `AtiyahMacdonald.Chapter04.Exercises`.
 For exercises 1 and 12, use `Chapter04.reduceDecomposition` first if the
 given decomposition is redundant.
@@ -205,26 +205,26 @@ given decomposition is redundant.
 | 1 | Irreducible components | Proved | exercise01 transfers finiteness through quotient primes |
 | 2 | Radical ideals | Proved | exercise02 excludes embedded primes directly |
 | 3 | Absolute flatness | Proved | exercise03 uses the equational criterion on a residue field |
-| 4 | Primary ideal in ℤ[t] | Queued | Separate the proposed ideal from every maximal ideal power by coefficient tests |
-| 5 | Three-variable example | Queued | Compute the monomial intersection and supply witnesses for irredundancy |
-| 6 | Continuous functions | Queued | Construct arbitrarily large families of disjointly supported nonzero functions |
-| 7 | Polynomial extension | Queued | Lift the zero-divisor criterion through polynomial quotients and reflect irredundancy |
-| 8 | Coordinate primes | Queued | Apply 7 repeatedly after identifying the initial coordinate subring |
-| 9 | Primes minimal over annihilators | Queued | Compare the minimal-over-annihilator definition with radical colons and prove localization compatibility |
-| 10 | Localization kernels | Queued | Relate the kernel radical to minimality and prove separation using the primes in 9 |
-| 11 | Least primary ideals | Queued | Pass 10 to minimal primes and characterize the intersection using isolated components |
+| 4 | Primary ideal in ℤ[t] | Proved | exercise04 in Chapter04Examples.lean |
+| 5 | Three-variable example | Proved | exercise05 in Chapter04Embedded.lean |
+| 6 | Continuous functions | Proved | exercise06 in Chapter04Functions.lean |
+| 7 | Polynomial extension | Proved | exercise07i–exercise07v in Chapter04Polynomial.lean |
+| 8 | Coordinate primes | Proved | exercise08 in Chapter04Coordinates.lean for any subset and positive powers |
+| 9 | Primes minimal over annihilators | Proved | exercise09zero, exercise09local, exercise09associated in Chapter04Annihilators.lean |
+| 10 | Localization kernels | Proved | exercise10i–exercise10iv in Chapter04Annihilators.lean |
+| 11 | Least primary ideals | Proved | exercise11least, exercise11nil, exercise11iff in Chapter04Annihilators.lean |
 | 12 | Saturation | Proved | exercise12, finiteSaturations |
 | 13 | Symbolic powers | Counterexample | symbolicPrimary, symbolicComponent, symbolicProduct prove (i)–(iii), symbolicObstruction refutes (iv) |
 | 14 | Maximal colons | Proved | exercise14 proves primality without decomposability |
 | 15 | Isolation by one element | Proved | exercise15 selects by avoidance of f and bounds the exponents uniformly |
 | 16 | Localization | Proved | exercise16 applies 4.9 to a contraction |
-| 17 | Condition L1 | Queued | Construct a maximal complementary ideal and justify the limit stages of the intersection argument |
-| 18 | L1 and L2 | Queued | Use 17 and prove termination from stabilization of saturations |
-| 19 | Prescribed primes | Queued | Inductively choose primary ideals retaining irredundancy at earlier primes |
-| 20 | Module radical | Queued | Identify the quotient annihilator and translate the full list of radical identities |
-| 21 | Primary submodules | Queued | Derive the primary ideal and colon tests from the quotient endomorphism criterion |
+| 17 | Condition L1 | Proved | exercise17 in Chapter04Conditions.lean separates each omitted element by a primary overideal |
+| 18 | L1 and L2 | Proved | exercise18 in Chapter04Conditions.lean uses a descending sequence of saturations |
+| 19 | Prescribed primes | Proved | exercise19kernel, exercise19 in Chapter04Prescribed.lean |
+| 20 | Module radical | Proved | exercise20, exercise20laws in Chapter04Modules.lean |
+| 21 | Primary submodules | Proved | exercise21criterion, exercise21ideal, exercise21intersection, exercise21colon in Chapter04Modules.lean |
 | 22 | Module uniqueness | Proved | exercise22 also identifies the primes of zero in the quotient |
-| 23 | Module versions of 4.6–4.11 | Queued | Transfer the zero-divisor and localization arguments, including both minimality checks |
+| 23 | Module versions of 4.6–4.11 | Proved | ModulePrimes in Chapter04ModulePrimes.lean and Chapter04ModuleLocalization.lean, including localDecomposition and isolatedComponent |
 
 ## Exercise 13(iv)
 
@@ -239,7 +239,7 @@ the **ordinary** power for positive exponents.
 
 # Chapter 5 exercises
 
-Source S1, printed pp. 67–73. Of **35 units, 25 proved, 9 queued and 1
+Source S1, printed pp. 67–73. Of **35 units, 26 proved, 7 queued and 2
 refuted as printed**. The corrected version of 31 is separate. All names
 are relative to `AtiyahMacdonald.Chapter05`.
 
@@ -248,13 +248,13 @@ are relative to `AtiyahMacdonald.Chapter05`.
 | 1 | Closed spectral map | Proved | exercise01 |
 | 2 | Extending maps to algebraically closed fields | Proved | exercise02, liftQuotient |
 | 3 | Base change along an algebra map | Proved | exercise03 uses induction on tensors for the actual map f ⊗ id |
-| 4 | Localization at one maximal ideal upstairs | Queued | Verify the proposed polynomial example with distinct points and exclude integrality of the extra inverse |
+| 4 | Localization at one maximal ideal upstairs | Proved | exercise04 and TwoPoints.obstruction in Chapter05TwoPoints.lean |
 | 5 | Reflection of units and contraction of the Jacobson radical | Proved | exercise05 |
 | 6 | Finite products | Proved | exercise06 multiplies a finite family of monic witnesses |
 | 7 | Multiplicatively closed complement | Proved | exercise07 |
 | 8 | Monic factors, both cases | Proved | exercise08 works for arbitrary commutative rings |
 | 9 | Polynomial extension of the closure | Proved | exercise09 gives the coefficientwise criterion |
-| 10 | Going up and down versus topology | Queued | Prove both implications from closed or open maps and both equivalences with surjectivity on the specified spectra |
+| 10 | Going up and down versus topology | Counterexample | exercise10up, exercise10imageUp, exercise10imageDown, exercise10obstruction and corrected exercise10down in Chapter05Spectral.lean |
 | 11 | Flat maps | Proved | exercise11 uses the one-step going-down property, iterated by extendChain |
 | 12 | Finite group invariants | Queued | Mathlib gives integrality via Algebra.IsInvariant.isIntegral. The extended action and localization isomorphism remain |
 | 13 | Prime orbits and finiteness | Proved | exercise13 identifies each orbit with the whole fiber over the invariant ring |
@@ -280,6 +280,17 @@ are relative to `AtiyahMacdonald.Chapter05`.
 | 33 | Prescribed value groups | Queued | Prove the least-support multiplication rule for the group algebra and extend uniquely to fractions |
 | 34 | Closed spectral maps to a valuation base | Proved | exercise34 contracts a maximal ideal containing the kernel |
 | 35 | Universal closedness | Proved | exercise35 uses polynomial base change for the converse with no restriction on minimal primes |
+
+## Exercise 10(ii)
+
+Page 68 defines going down for the inclusion of the image f(A) in B.
+For ℤ → ℤ/(2), this inclusion is an isomorphism. The zero prime of ℤ
+lies below (2) and has no lift. Thus (b′) does not imply (c′).
+The corrected equivalence uses going down over A. The open-map
+implication holds for both definitions. Going up is equivalent for
+the two definitions because every prime containing a contraction
+also contains the kernel. `exercise10lifting` identifies the two
+specialization conditions with the algebraic lifting properties.
 
 ## Exercises 30 and 31
 

@@ -39,6 +39,17 @@ public import AtiyahMacdonald.Chapter03Sets
 public import AtiyahMacdonald.Chapter04
 public import AtiyahMacdonald.Chapter04Localization
 public import AtiyahMacdonald.Chapter04Exercises
+public import AtiyahMacdonald.Chapter04Examples
+public import AtiyahMacdonald.Chapter04Embedded
+public import AtiyahMacdonald.Chapter04Functions
+public import AtiyahMacdonald.Chapter04Polynomial
+public import AtiyahMacdonald.Chapter04Coordinates
+public import AtiyahMacdonald.Chapter04Annihilators
+public import AtiyahMacdonald.Chapter04Conditions
+public import AtiyahMacdonald.Chapter04Prescribed
+public import AtiyahMacdonald.Chapter04Modules
+public import AtiyahMacdonald.Chapter04ModulePrimes
+public import AtiyahMacdonald.Chapter04ModuleLocalization
 public import AtiyahMacdonald.Chapter04Symbolic
 public import AtiyahMacdonald.Chapter05
 public import AtiyahMacdonald.Chapter05Chains
@@ -46,6 +57,8 @@ public import AtiyahMacdonald.Chapter05Closure
 public import AtiyahMacdonald.Chapter05Valuations
 public import AtiyahMacdonald.Chapter05Extension
 public import AtiyahMacdonald.Chapter05Exercises
+public import AtiyahMacdonald.Chapter05TwoPoints
+public import AtiyahMacdonald.Chapter05Spectral
 public import AtiyahMacdonald.Chapter05Jacobson
 public import AtiyahMacdonald.Chapter06
 public import AtiyahMacdonald.Chapter06Length
