@@ -89,8 +89,11 @@ private theorem extendUnit (h : IsUnit I) : locallyInvertible p (I : Submodule A
       Submodule.mul_mem_mul (intoLocal p _ hx) (intoLocal p _ hy)
   calc
     localize p (1 : Submodule A K) = localize p 1 * 1 := (mul_one _).symm
-    _ ≤ localize p 1 * (localize p I * localize p J) := Submodule.mul_le.mpr fun _ hx _ hy ↦ Submodule.mul_mem_mul hx (hl hy)
-    _ ≤ _ := by rw [← mul_assoc]; exact Submodule.mul_le.mpr fun _ hx _ hy ↦ Submodule.mul_mem_mul (stable p _ hx) hy
+    _ ≤ localize p 1 * (localize p I * localize p J) :=
+      Submodule.mul_le.mpr fun _ hx _ hy ↦ Submodule.mul_mem_mul hx (hl hy)
+    _ ≤ _ := by
+      rw [← mul_assoc]
+      exact Submodule.mul_le.mpr fun _ hx _ hy ↦ Submodule.mul_mem_mul (stable p _ hx) hy
 
 private theorem localInverse (fg : (I : Submodule A K).FG)
     (h : locallyInvertible p (I : Submodule A K)) :
@@ -122,8 +125,10 @@ private theorem localInverse (fg : (I : Submodule A K).FG)
 
 /-- 9.6 -/
 theorem invertibilityCriteria : List.TFAE [IsUnit I,
-    (I : Submodule A K).FG ∧ ∀ p : Ideal A, ∀ _ : p.IsPrime, locallyInvertible p (I : Submodule A K),
-    (I : Submodule A K).FG ∧ ∀ p : Ideal A, ∀ _ : p.IsMaximal, locallyInvertible p (I : Submodule A K)] := by
+    (I : Submodule A K).FG ∧ ∀ p : Ideal A, ∀ _ : p.IsPrime,
+      locallyInvertible p (I : Submodule A K),
+    (I : Submodule A K).FG ∧ ∀ p : Ideal A, ∀ _ : p.IsMaximal,
+      locallyInvertible p (I : Submodule A K)] := by
   tfae_have 1 → 2 := fun h ↦ ⟨I.fg_of_isUnit h, fun p _ ↦ extendUnit p I h⟩
   tfae_have 2 → 3 := fun h ↦ ⟨h.1, fun p hp ↦ h.2 p hp.isPrime⟩
   tfae_have 3 → 1

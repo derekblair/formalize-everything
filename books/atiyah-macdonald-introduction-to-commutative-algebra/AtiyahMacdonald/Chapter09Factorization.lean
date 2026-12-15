@@ -65,11 +65,10 @@ private theorem componentsSubset [Ring.DimensionLEOne A] (hi : I ≠ ⊥)
   exact hk
 
 /-- 9.1. A finset forgets order and radical injectivity rules out repeats. -/
-theorem primaryProduct [IsDomain A] [IsNoetherianRing A] (hd : ringKrullDim A = 1)
+theorem primaryProductOfBound [IsDomain A] [IsNoetherianRing A] [Ring.DimensionLEOne A]
     (hi : I ≠ ⊥) :
     ∃! t : Finset (Ideal A), t.prod id = I ∧ (∀ J ∈ t, J.IsPrimary) ∧
       Set.InjOn Ideal.radical (t : Set (Ideal A)) := by
-  have := dimensionBound A hd
   obtain ⟨t, h⟩ := noetherianDecomposition I
   have inj : Set.InjOn Ideal.radical (t : Set (Ideal A)) := by simpa using h.injOn _ _
   have hp : ∀ J ∈ t, J.IsPrimary := fun _ hj ↦ h.primary hj
@@ -77,6 +76,13 @@ theorem primaryProduct [IsDomain A] [IsNoetherianRing A] (hd : ringKrullDim A = 
   intro u hu
   have k := minimalProduct hi hu
   exact Finset.Subset.antisymm (componentsSubset hi k h) (componentsSubset hi h k)
+
+theorem primaryProduct [IsDomain A] [IsNoetherianRing A] (hd : ringKrullDim A = 1)
+    (hi : I ≠ ⊥) :
+    ∃! t : Finset (Ideal A), t.prod id = I ∧ (∀ J ∈ t, J.IsPrimary) ∧
+      Set.InjOn Ideal.radical (t : Set (Ideal A)) := by
+  have := dimensionBound A hd
+  exact primaryProductOfBound hi
 
 /-- 9.4. Multisets retain multiplicities. -/
 theorem primeProduct [IsDedekindDomain A] (hi : I ≠ ⊥) :
@@ -138,12 +144,11 @@ private theorem localPowers [IsDomain A] [IsNoetherianRing A] [Ring.DimensionLEO
       rw [he, ep, Ideal.map_pow, IsLocalization.AtPrime.map_eq_maximalIdeal p B]
 
 /-- 9.3 -/
-theorem dedekindCriteria (A : Type*) [CommRing A] [IsDomain A] [IsNoetherianRing A]
-    (hd : ringKrullDim A = 1) :
+theorem dedekindCriteriaOfBound (A : Type*) [CommRing A] [IsDomain A] [IsNoetherianRing A]
+    [Ring.DimensionLEOne A] :
     List.TFAE [IsIntegrallyClosed A,
       ∀ Q : Ideal A, Q.IsPrimary → ∃ P : Ideal A, P.IsPrime ∧ ∃ n : ℕ, 0 < n ∧ Q = P ^ n,
       ∀ p : Ideal A, p ≠ ⊥ → ∀ _ : p.IsPrime, IsDiscreteValuationRing (Localization.AtPrime p)] := by
-  have := dimensionBound A hd
   tfae_have 1 → 2
   | _ => by
     have : IsDedekindDomain A := {}
@@ -155,5 +160,13 @@ theorem dedekindCriteria (A : Type*) [CommRing A] [IsDomain A] [IsNoetherianRing
       isDedekindDomain_iff_isDiscreteValuationRing_atPrime.mpr ⟨inferInstance, h⟩
     infer_instance
   tfae_finish
+
+theorem dedekindCriteria (A : Type*) [CommRing A] [IsDomain A] [IsNoetherianRing A]
+    (hd : ringKrullDim A = 1) :
+    List.TFAE [IsIntegrallyClosed A,
+      ∀ Q : Ideal A, Q.IsPrimary → ∃ P : Ideal A, P.IsPrime ∧ ∃ n : ℕ, 0 < n ∧ Q = P ^ n,
+      ∀ p : Ideal A, p ≠ ⊥ → ∀ _ : p.IsPrime, IsDiscreteValuationRing (Localization.AtPrime p)] := by
+  have := dimensionBound A hd
+  exact dedekindCriteriaOfBound A
 
 end AtiyahMacdonald.Chapter09

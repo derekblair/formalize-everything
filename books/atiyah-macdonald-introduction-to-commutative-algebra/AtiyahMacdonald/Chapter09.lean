@@ -53,16 +53,31 @@ theorem dvrCriteria [IsNoetherianRing A] [IsLocalRing A] (hd : ringKrullDim A = 
     exact ⟨x ^ n, hn⟩
   tfae_finish
 
+/-- The numerical dimension condition singles out the nonfields. -/
+theorem dimensionOne (R : Type*) [CommRing R] [IsDedekindDomain R] :
+    ringKrullDim R = 1 ↔ ¬ IsField R := by
+  refine ⟨notField R, fun hf ↦ eq_of_le_of_not_lt
+    (Ring.krullDimLE_iff (n := 1).mp inferInstance) fun h ↦ ?_⟩
+  have : Ring.KrullDimLE 0 R := Ring.krullDimLE_iff.mpr (ENat.WithBot.lt_add_one_iff.mp h)
+  exact hf Ring.KrullDimLE.isField_of_isDomain
+
 /-- 9.5 -/
 theorem integersDedekind (K : Type*) [Field K] [NumberField K] :
-    IsDedekindDomain (𝓞 K) ∧ ¬ IsField (𝓞 K) :=
-  ⟨inferInstance, NumberField.RingOfIntegers.not_isField K⟩
+    IsDedekindDomain (𝓞 K) ∧ ringKrullDim (𝓞 K) = 1 :=
+  ⟨inferInstance, (dimensionOne _).mpr (NumberField.RingOfIntegers.not_isField K)⟩
 
 /-- 9.8, with the dimension convention on p. 93. -/
 theorem fractionalCriterion :
     IsDedekindDomain A ↔ ∀ I : FractionalIdeal A⁰ (FractionRing A), I ≠ 0 → IsUnit I := by
   rw [isDedekindDomain_iff_mul_inv_cancel (K := FractionRing A)]
   simp only [FractionalIdeal.mul_inv_cancel_iff_isUnit, bot_eq_zero]
+
+/-- 9.8 with dimension literally equal to one on the left. -/
+theorem strictFractionalCriterion :
+    (IsDedekindDomain A ∧ ringKrullDim A = 1) ↔
+      (¬ IsField A) ∧ ∀ I : FractionalIdeal A⁰ (FractionRing A), I ≠ 0 → IsUnit I := by
+  rw [← fractionalCriterion]
+  exact ⟨fun h ↦ ⟨notField A h.2, h.1⟩, fun ⟨hf, hd⟩ ↦ ⟨hd, (dimensionOne A).mpr hf⟩⟩
 
 /-- 9.7, excluding the field obstruction. -/
 theorem localFractionalCriterion [IsLocalRing A] (h : ¬ IsField A) :
@@ -83,10 +98,9 @@ theorem fieldObstruction (K : Type*) [Field K] :
 
 /-- 9.9. Units identify with precisely the nonzero fractional ideals. -/
 theorem fractionalGroup (A : Type*) [CommRing A] [IsDedekindDomain A] :
-    ∃ f : (FractionalIdeal A⁰ (FractionRing A))ˣ →* FractionalIdeal A⁰ (FractionRing A),
-      Function.Injective f ∧ Set.range f = {I | I ≠ 0} := by
-  refine ⟨Units.coeHom _,
-    Units.val_injective, ?_⟩
+    let f := Units.coeHom (FractionalIdeal A⁰ (FractionRing A))
+    Function.Injective f ∧ Set.range f = {I | I ≠ 0} := by
+  refine ⟨Units.val_injective, ?_⟩
   ext I
   exact ⟨fun ⟨u, hu⟩ ↦ by subst I; exact u.ne_zero, fun h ↦ (fractionalCriterion A).mp inferInstance I h⟩
 
