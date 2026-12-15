@@ -53,3 +53,4 @@ public import AtiyahMacdonald.Chapter10Completion
 public import AtiyahMacdonald.Chapter10Filtration
 public import AtiyahMacdonald.Chapter10Hilbert
 public import AtiyahMacdonald.Chapter10Samuel
+public import AtiyahMacdonald.Chapter10Dimension
