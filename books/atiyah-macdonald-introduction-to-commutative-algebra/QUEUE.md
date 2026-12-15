@@ -355,3 +355,29 @@ Noetherian base. Both spectra are Noetherian, so all opens are
 retrocompact and Mathlib's constructible sets agree with the book's.
 In 7.24 the reverse implication uses the finite cover of each fiber
 closure by closures of its minimal points.
+
+# Chapter 8 exercises
+
+S1, pp. 91–92 (PDF 100–101). Six exercises, four proved and two
+queued. Names are relative to `AtiyahMacdonald.Chapter08.Exercises`.
+
+| Exercise | Topic | Status | Proof or remaining work |
+|---|---|---|---|
+| 1 | Replacing primary components by symbolic powers | Proved | eventualContainment, replacements, embeddedPowers, infiniteDecompositions |
+| 2 | Discrete spectrum of a Noetherian ring, with or without explicit finiteness | Proved | discreteSpectrum |
+| 3 | Artinian finite-type algebras over a field | Proved | finiteAlgebra |
+| 4 | Discrete fibers, finite fiber algebras and finite fibers | Proved | fibers, finiteIntegral, integralCounterexample |
+| 5 | Uniform bound for the normalization projection | Queued | Chapter 5 Exercise 16 still needs the geometric projection. Exercise 4 gives individual finiteness. A uniform bound needs a comparison of point counts with the size of a single module generating family after base change. |
+| 6 | Bounded lengths and equal maximal lengths of primary chains | Queued | Transport the interval of primary ideals by localization at the radical to the submodule lattice of the local quotient. Prove that this correspondence preserves maximal chains before applying Chapter 6 length theory. |
+
+Exercise 1 uses Chapter 4's saturation definition. Shrinking one
+component with unchanged radical preserves minimality by first
+uniqueness. Isolated components are fixed by second uniqueness.
+For an embedded prime, localization gives strictly decreasing powers,
+and contraction gives an injective family of replacements.
+
+In Exercise 4 the algebra structure specifies the ring map. The final
+question has two readings. With finite type retained, integrality
+already implies finiteness. Without finite type, an algebraic closure
+of a finite field gives an integral extension with singleton spectrum
+and infinite vector space dimension. Both readings are formalized.
