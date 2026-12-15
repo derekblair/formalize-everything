@@ -380,3 +380,45 @@ the radical from the colon expression.
 
 The chapter ends with Exercise 27 on p. 88. Artin–Rees and Krull
 intersection have no numbered entries here.
+
+# Chapter 8 · Artin rings
+
+Source S1, printed pp. 89–91 (PDF 98–100), verified against the
+[recorded SHA-256](EXERCISE_INVENTORY.md). All eight numbered results
+are stated and proved under the source conventions. There are five
+propositions, one corollary, two theorems and no lemmas. Names are
+relative to `AtiyahMacdonald.Chapter08`.
+
+| Item | Statement | Lean name | Status |
+|---|---|---|---|
+| Proposition 8.1 | In an Artinian ring every prime is maximal | primeMaximal | Proved |
+| Corollary 8.2 | The nilradical equals the Jacobson radical in an Artinian ring | radicals | Proved |
+| Proposition 8.3 | An Artinian ring has finitely many maximal ideals | finiteMaximals | Proved |
+| Proposition 8.4 | The nilradical of an Artinian ring is nilpotent | nilpotentRadical | Proved |
+| Theorem 8.5 | Artinian iff Noetherian of dimension zero | artinianCriterion, dimensionCriterion, zeroRingDimension | Proved with the dimension convention detailed below |
+| Proposition 8.6 | In a Noetherian local ring either every consecutive pair of maximal ideal powers differs or some power vanishes and the ring is Artinian, exclusively | powerDichotomy | Proved |
+| Theorem 8.7 | Every Artinian ring is a finite product of Artinian local rings, uniquely up to reindexing and isomorphism | decomposition, uniqueFactors | Proved |
+| Proposition 8.8 | For an Artinian local ring, principality of all ideals, principality of the maximal ideal and cotangent dimension at most one are equivalent | principalCriteria | Proved |
+
+For 8.5 the dimension discussion on p. 90 assumes a nonzero ring.
+`dimensionCriterion` gives equality to zero in that setting. Mathlib's
+Hopkins–Levitzki criterion uses `Ring.KrullDimLE 0`. We also give the
+unrestricted formulation in terms of maximality of every prime, as
+used in the proof. The distinction matters for the zero ring. Its
+spectrum is empty, so Mathlib assigns dimension ⊥. The ring is
+Artinian, disproving a literal extension of the numerical equality
+to this case (`zeroRingDimension`).
+
+For 8.6 the nilpotence criterion alone leaves the case of stabilization
+at a nonzero power open. Nakayama excludes it. For 8.7 Mathlib's
+localization equivalence on a discrete spectrum gives the product,
+including the empty product. Given two decompositions, compose one
+with the inverse of the other and apply `uniqueFactors`. Each output
+coordinate depends on a single input coordinate because one of the
+coordinate idempotents maps to a unit in the local target. Applying
+this argument to the inverse yields inverse index maps and factor
+isomorphisms. This uniqueness argument only needs locality and finiteness.
+
+For 8.8 Mathlib's cotangent criterion applies by Noetherianity. To
+pass from a principal maximal ideal to all ideals, 8.1 and locality
+make every prime principal, so `IsPrincipalIdealRing.of_prime` applies.
