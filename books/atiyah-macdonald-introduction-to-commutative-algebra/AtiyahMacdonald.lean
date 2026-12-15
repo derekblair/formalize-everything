@@ -29,3 +29,5 @@ public import AtiyahMacdonald.Chapter05Exercises
 public import AtiyahMacdonald.Chapter05Jacobson
 public import AtiyahMacdonald.Chapter06
 public import AtiyahMacdonald.Chapter06Length
+public import AtiyahMacdonald.Chapter06Exercises
+public import AtiyahMacdonald.Chapter06Examples
