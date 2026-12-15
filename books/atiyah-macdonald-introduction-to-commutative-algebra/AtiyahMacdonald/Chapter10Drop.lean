@@ -87,4 +87,34 @@ theorem degreeDrop (hq : q.radical = maximalIdeal A) (f : M →ₗ[A] M)
     exact Or.inl (le.trans_lt ((degree_sub_lt_left e.1
       (fun he => hz (degree_eq_bot.mp (e.1.symm.trans (by rw [he, degree_zero])))) e.2).trans_eq e.1))
 
+/-- The literal strict drop in 11.8 holds for a nonzero module. -/
+theorem regularModuleDrop [Nontrivial M] (hq : q.radical = maximalIdeal A) (x : A)
+    (hx : IsSMulRegular M x) (hp : Samuel q M p)
+    (hr : Samuel q (M ⧸ LinearMap.range (x • (LinearMap.id : M →ₗ[A] M))) r) :
+    r.degree < p.degree := by
+  let f : M →ₗ[A] M := x • LinearMap.id
+  refine (degreeDrop hq f hx f.range le_rfl hp hr).resolve_right ?_
+  rintro ⟨hz, _⟩
+  obtain ⟨n, e, hn⟩ := (hp.and (eventually_gt_atTop 0)).exists
+  rw [hz, eval_zero, colength] at e
+  have l := (ENat.toNat_eq_zero.mp (show
+    (Module.length A (M ⧸ q ^ n • (⊤ : Submodule A M))).toNat = 0 by exact_mod_cast e.symm)).resolve_right
+    (Module.length_ne_top_iff.mpr (finitePower hq n))
+  have sub := Module.length_eq_zero_iff.mp l
+  have htop : q ^ n • (⊤ : Submodule A M) = ⊤ := by
+    by_contra h
+    exact (not_nontrivial_iff_subsingleton.mpr sub) (Submodule.Quotient.nontrivial_iff.mpr h)
+  exact top_ne_bot (Submodule.eq_bot_of_le_smul_of_le_jacobson (q ^ n) (⊤ : Submodule A M)
+    (IsNoetherian.noetherian _) htop.ge ((Ideal.pow_le_self hn.ne').trans
+      (Ideal.le_radical.trans (hq.trans (ringJacobson_eq_maximalIdeal A).symm).le)))
+
+omit [IsNoetherianRing A] [IsLocalRing A] [Module.Finite A M] in
+/-- On the zero module multiplication by one is injective, yet both degrees are −1. -/
+theorem zeroModuleObstruction [Subsingleton M] (q : Ideal A) :
+    IsSMulRegular M (1 : A) ∧ Samuel q M 0 ∧
+      Samuel q (M ⧸ LinearMap.range ((1 : A) • (LinearMap.id : M →ₗ[A] M))) 0 ∧
+      ¬ (0 : Polynomial ℚ).degree < (0 : Polynomial ℚ).degree := by
+  refine ⟨fun _ _ _ => Subsingleton.elim _ _, ?_, ?_, lt_irrefl _⟩ <;>
+    exact Eventually.of_forall fun _ => by simp [colength]
+
 end AtiyahMacdonald.Chapter10

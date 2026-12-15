@@ -54,3 +54,7 @@ public import AtiyahMacdonald.Chapter10Filtration
 public import AtiyahMacdonald.Chapter10Hilbert
 public import AtiyahMacdonald.Chapter10Samuel
 public import AtiyahMacdonald.Chapter10Dimension
+public import AtiyahMacdonald.Chapter10Parameters
+public import AtiyahMacdonald.Chapter10Regular
+public import AtiyahMacdonald.Chapter10Pole
+public import AtiyahMacdonald.Chapter10Grading
