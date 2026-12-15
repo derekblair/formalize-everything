@@ -118,6 +118,6 @@ theorem exercise10_6 : I ≤ Ring.jacobson R ↔
     intro n _
     obtain ⟨y, hy, z, hz, he⟩ := Submodule.mem_sup.mp
       (show x ∈ I ^ n ⊔ m by rw [Ideal.pow_sup_eq_top ht]; exact Submodule.mem_top)
-    exact ⟨z, hz, ⟨-y, (I ^ n : Ideal R).neg_mem hy, by rw [← he, add_comm y, add_neg_cancel_right]⟩⟩
+    exact ⟨z, hz, ⟨-y, (I ^ n : Ideal R).neg_mem hy, by simp [← he, add_comm y z]⟩⟩
 
 end AtiyahMacdonald.Completions
