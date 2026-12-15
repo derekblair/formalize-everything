@@ -239,7 +239,7 @@ the **ordinary** power for positive exponents.
 
 # Chapter 5 exercises
 
-Source S1, printed pp. 67–73. Of **35 units, 27 proved, 6 queued and 2
+Source S1, printed pp. 67–73. Of **35 units, 28 proved, 5 queued and 2
 refuted as printed**. The corrected version of 31 is separate. All names
 are relative to `AtiyahMacdonald.Chapter05`.
 
@@ -259,7 +259,7 @@ are relative to `AtiyahMacdonald.Chapter05`.
 | 12 | Finite group invariants | Proved | exercise12integral, Invariants.extendsAction and exercise12 in Chapter05Invariants.lean |
 | 13 | Prime orbits and finiteness | Proved | exercise13 identifies each orbit with the whole fiber over the invariant ring |
 | 14 | Galois stability and fixed elements | Proved | exercise14 |
-| 15 | Finite fibers of normalization | Queued | Handle inseparability and descent from a normal extension without a module-finiteness assumption |
+| 15 | Finite fibers of normalization | Proved | exercise15 in Chapter05FiniteFibers.lean uses all field embeddings, allowing repeated roots |
 | 16 | Noether normalization | Queued | The general existence theorem in Mathlib does not supply the linear choices and geometric projection requested for infinite and algebraically closed fields |
 | 17 | Nonempty affine sets and maximal ideals | Proved | exercise17and19, pointIdeal |
 | 18 | Field-algebra lemma | Proved | finiteFieldExtension |
