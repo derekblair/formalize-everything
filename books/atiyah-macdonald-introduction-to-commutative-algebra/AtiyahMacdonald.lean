@@ -32,3 +32,4 @@ public import AtiyahMacdonald.Chapter06Length
 public import AtiyahMacdonald.Chapter06Exercises
 public import AtiyahMacdonald.Chapter06Examples
 public import AtiyahMacdonald.Chapter06Artinian
+public import AtiyahMacdonald.Chapter07
