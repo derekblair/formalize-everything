@@ -44,6 +44,7 @@ public import AtiyahMacdonald.Chapter04Embedded
 public import AtiyahMacdonald.Chapter04Functions
 public import AtiyahMacdonald.Chapter04Polynomial
 public import AtiyahMacdonald.Chapter04Coordinates
+public import AtiyahMacdonald.Chapter04Annihilators
 public import AtiyahMacdonald.Chapter04Symbolic
 public import AtiyahMacdonald.Chapter05
 public import AtiyahMacdonald.Chapter05Chains

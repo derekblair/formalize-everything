@@ -195,7 +195,7 @@ f(x) ⊗ 1 = 1 ⊗ g(x).
 # Chapter 4 exercises
 
 [Inventory](EXERCISE_INVENTORY.md#chapter-4-primary-decomposition), pp. 55–58.
-Of **23** exercises, **13 proved**, **1 with a counterexample**, **9 queued**.
+Of **23** exercises, **16 proved**, **1 with a counterexample**, **6 queued**.
 Names are relative to `AtiyahMacdonald.Chapter04.Exercises`.
 For exercises 1 and 12, use `Chapter04.reduceDecomposition` first if the
 given decomposition is redundant.
@@ -210,9 +210,9 @@ given decomposition is redundant.
 | 6 | Continuous functions | Proved | exercise06 in Chapter04Functions.lean |
 | 7 | Polynomial extension | Proved | exercise07i–exercise07v in Chapter04Polynomial.lean |
 | 8 | Coordinate primes | Proved | exercise08 in Chapter04Coordinates.lean for any subset and positive powers |
-| 9 | Primes minimal over annihilators | Queued | Compare the minimal-over-annihilator definition with radical colons and prove localization compatibility |
-| 10 | Localization kernels | Queued | Relate the kernel radical to minimality and prove separation using the primes in 9 |
-| 11 | Least primary ideals | Queued | Pass 10 to minimal primes and characterize the intersection using isolated components |
+| 9 | Primes minimal over annihilators | Proved | exercise09zero, exercise09local, exercise09associated in Chapter04Annihilators.lean |
+| 10 | Localization kernels | Proved | exercise10i–exercise10iv in Chapter04Annihilators.lean |
+| 11 | Least primary ideals | Proved | exercise11least, exercise11nil, exercise11iff in Chapter04Annihilators.lean |
 | 12 | Saturation | Proved | exercise12, finiteSaturations |
 | 13 | Symbolic powers | Counterexample | symbolicPrimary, symbolicComponent, symbolicProduct prove (i)–(iii), symbolicObstruction refutes (iv) |
 | 14 | Maximal colons | Proved | exercise14 proves primality without decomposability |
