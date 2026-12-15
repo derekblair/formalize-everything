@@ -74,8 +74,8 @@ Source S1 matches the SHA-256 in [the inventory](EXERCISE_INVENTORY.md).
 The numbered results run from printed pp. 19–29. The end exercises
 continue through p. 35. Names are relative to `AtiyahMacdonald.Chapter02`.
 
-**18 results stated and proved** across 16 propositions (counting 2.12*
-separately) and 2 corollaries. Of these, 17 follow the printed statements
+**18 results stated and proved** across 15 propositions (counting 2.12*
+separately) and 3 corollaries. Of these, 17 follow the printed statements
 and one requires a documented correction to a codomain. No mathematical
 result is pending. The [queue](QUEUE.md#chapter-2-exercises) covers all
 3 inline exercises and all 28 end exercises.

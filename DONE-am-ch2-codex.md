@@ -14,7 +14,7 @@ Coverage includes the starred proposition on printed p. 26 and exercises through
 | Inline exercises | 3 | 3 | 0 | 0 |
 | End exercises | 22 | 22 | 0 | 6 |
 
-All 16 propositions and 2 corollaries have proofs. In 2.12* the printed
+All 15 propositions and 3 corollaries have proofs. In 2.12* the printed
 equality compares maps with different targets. The formalization gives
 the test map the same arbitrary target as the composite. See
 [PROGRESS.md](books/atiyah-macdonald-introduction-to-commutative-algebra/PROGRESS.md#chapter-2--modules)
