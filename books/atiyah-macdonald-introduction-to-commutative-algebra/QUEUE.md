@@ -195,7 +195,7 @@ f(x) ⊗ 1 = 1 ⊗ g(x).
 # Chapter 4 exercises
 
 [Inventory](EXERCISE_INVENTORY.md#chapter-4-primary-decomposition), pp. 55–58.
-Of **23** exercises, **19 proved**, **1 with a counterexample**, **3 queued**.
+Of **23** exercises, **21 proved**, **1 with a counterexample**, **1 queued**.
 Names are relative to `AtiyahMacdonald.Chapter04.Exercises`.
 For exercises 1 and 12, use `Chapter04.reduceDecomposition` first if the
 given decomposition is redundant.
@@ -221,8 +221,8 @@ given decomposition is redundant.
 | 17 | Condition L1 | Proved | exercise17 in Chapter04Conditions.lean separates each omitted element by a primary overideal |
 | 18 | L1 and L2 | Proved | exercise18 in Chapter04Conditions.lean uses a descending sequence of saturations |
 | 19 | Prescribed primes | Proved | exercise19kernel, exercise19 in Chapter04Prescribed.lean |
-| 20 | Module radical | Queued | Identify the quotient annihilator and translate the full list of radical identities |
-| 21 | Primary submodules | Queued | Derive the primary ideal and colon tests from the quotient endomorphism criterion |
+| 20 | Module radical | Proved | exercise20, exercise20laws in Chapter04Modules.lean |
+| 21 | Primary submodules | Proved | exercise21criterion, exercise21ideal, exercise21intersection, exercise21colon in Chapter04Modules.lean |
 | 22 | Module uniqueness | Proved | exercise22 also identifies the primes of zero in the quotient |
 | 23 | Module versions of 4.6–4.11 | Queued | Transfer the zero-divisor and localization arguments, including both minimality checks |
 

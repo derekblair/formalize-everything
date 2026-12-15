@@ -47,6 +47,7 @@ public import AtiyahMacdonald.Chapter04Coordinates
 public import AtiyahMacdonald.Chapter04Annihilators
 public import AtiyahMacdonald.Chapter04Conditions
 public import AtiyahMacdonald.Chapter04Prescribed
+public import AtiyahMacdonald.Chapter04Modules
 public import AtiyahMacdonald.Chapter04Symbolic
 public import AtiyahMacdonald.Chapter05
 public import AtiyahMacdonald.Chapter05Chains
