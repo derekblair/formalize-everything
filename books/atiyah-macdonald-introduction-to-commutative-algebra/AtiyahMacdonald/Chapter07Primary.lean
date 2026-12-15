@@ -10,7 +10,7 @@ namespace AtiyahMacdonald.Chapter07
 variable {A : Type*} [CommRing A]
 
 /-- The displayed binary intersection criterion on p. 82. -/
-def IrreducibleIdeal (I : Ideal A) : Prop :=
+@[expose] def IrreducibleIdeal (I : Ideal A) : Prop :=
   ∀ J K : Ideal A, I = J ⊓ K → I = J ∨ I = K
 
 variable [IsNoetherianRing A]

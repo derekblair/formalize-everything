@@ -38,3 +38,4 @@ public import AtiyahMacdonald.Chapter07Primary
 public import AtiyahMacdonald.Chapter07Exercises
 public import AtiyahMacdonald.Chapter07Geometry
 public import AtiyahMacdonald.Chapter07Examples
+public import AtiyahMacdonald.Chapter07Colons
