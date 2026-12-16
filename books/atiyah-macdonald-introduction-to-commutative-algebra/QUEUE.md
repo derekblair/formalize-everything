@@ -464,7 +464,7 @@ positive, since a summand `A/p⁰ = 0` could otherwise be added freely.
 
 # Completions exercises · printed Chapter 10 · FE #202
 
-S1 pp. 113–115, PDF 122–124. **8 proved, 4 queued** out of 12.
+S1 pp. 113–115, PDF 122–124. **10 proved, 2 queued** out of 12.
 Names are relative to `AtiyahMacdonald.Completions`. Each row covers
 the entire numbered exercise.
 
@@ -478,8 +478,8 @@ the entire numbered exercise.
 | 10.6 | Closed maximal ideals | Proved | exercise10_6 |
 | 10.7 | Faithfully flat completion | Proved | exercise10_7 |
 | 10.8 | Convergent series | Queued | Needs the convergent local algebra, its completion comparison and flat descent along the analytic inclusion. |
-| 10.9 | Hensel factorization | Queued | The simple-root API used in 10.4 does not supply lifts of arbitrary coprime monic factors. A polynomial correction argument is needed. |
-| 10.10 | Root lifting and formal branches | Queued | Requires the simple-root specialization, a 7-adic square root and a two-variable evaluation argument in formal series. |
+| 10.9 | Hensel factorization | Proved | Hensel.exercise10_9 |
+| 10.10 | Root lifting and formal branches | Proved | Hensel.exercise10_10_i, Hensel.exercise10_10_ii, Hensel.exercise10_10_iii |
 | 10.11 | Converse to 10.26 | Queued | Needs a non-Noetherian local example with both Noetherian completion and module finiteness of that completion. |
 | 10.12 | Faithful flatness of power series | Proved | exercise10_12. Flatness passes through the polynomial completion and constant coefficients detect proper extended ideals. |
 

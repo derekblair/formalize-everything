@@ -697,8 +697,8 @@ The [exercises](QUEUE.md) are counted separately.
   independent of the graded lifting argument.
 
 The [Completions exercises](QUEUE.md#completions-exercises--printed-chapter-10--fe-202)
-have **8 proved and 4 queued**. Across the book this gives **200 proved,
-9 with counterexamples and 8 queued** out of 217 end exercises.
+have **10 proved and 2 queued**. Across the book this gives **202 proved,
+9 with counterexamples and 6 queued** out of 217 end exercises.
 
 Exercises 10.1 and 10.2 take `A = ⊕ ℤ/p` and `B = ⊕ ℤ/pᵏ⁺¹` with
 summands indexed from `k = 0`, so `αₖ(1) = pᵏ` is the book's `αₙ` for
@@ -718,6 +718,19 @@ the sum of ideals. The isomorphism is compatible with the maps from `M`.
 `M̂ᵃ → (M / bᵐ M)^ᵃ`. That kernel uses Mathlib's exactness of completion
 and its tensor description. Mathlib proves exactness with the ring and
 modules in one universe, so 10.5 is stated that way.
+
+Exercises 10.9 and 10.10 assume a local ring that is complete for its
+maximal ideal. In 10.9 the factors are corrected one power of the
+maximal ideal at a time, as in the hint. The corrections have degree
+below the factors, so the factors stay monic and converge
+coefficientwise. `Hensel.exists_isRoot_sub_mem` is Newton's method for
+any polynomial over an `I`-adically complete ring. Mathlib's
+`IsAdicComplete.henselianRing` uses the same argument but states it for
+monic polynomials only. 10.10(iii) needs the general version, because
+`f(x, y)` need not be monic in `y`. In 10.10(i) a simple root has root
+multiplicity one, and the lifted root also has a unit derivative. The
+monic hypothesis that (i) inherits from 10.9 is not needed. In (iii),
+`f` lies in `k[X][Y]` with `x` the inner variable.
 
 # Dimension Theory · FE #200 · Chapter10 modules
 
