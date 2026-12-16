@@ -442,9 +442,9 @@ a minimal decomposition. For 7.17 Chapter 4 identifies the component
 radicals with associated primes. The Noetherian characterization removes
 the radical from the colon expression.
 
-The [Chapter 7 exercises](QUEUE.md#chapter-7-exercises) have **20 proved,
-1 with a counterexample and 6 queued**. Across the book this gives **188 proved,
-9 with counterexamples and 20 queued** out of 217 end exercises.
+The [Chapter 7 exercises](QUEUE.md#chapter-7-exercises) have **21 proved,
+1 with a counterexample and 5 queued**. Across the book this gives **189 proved,
+9 with counterexamples and 19 queued** out of 217 end exercises.
 
 Exercise 7.4 uses fractions with denominators nonvanishing on the unit
 circle and represents the two power series rings by analytic germs at

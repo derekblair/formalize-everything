@@ -346,8 +346,8 @@ comparisons unchanged.
 # Chapter 7 exercises
 
 Source S1, pp. 84–88 (PDF 93–97). All 27 [inventory entries](EXERCISE_INVENTORY.md#chapter-7-noetherian-rings)
-are accounted for. **20 proved as printed, 1 refuted as printed and
-proved for proper ideals, 6 queued.** Names are relative to
+are accounted for. **21 proved as printed, 1 refuted as printed and
+proved for proper ideals, 5 queued.** Names are relative to
 `AtiyahMacdonald.Chapter07`.
 
 | Exercise | Topic | Status | Lean name or remaining work |
@@ -370,7 +370,7 @@ proved for proper ideals, 6 queued.** Names are relative to
 | 7.16 | Flatness and local freeness | proved | exercise16 |
 | 7.17 | Primary decomposition for submodules | proved | exercise17 |
 | 7.18 | Element annihilators, cyclic submodules and prime filtration | proved | exercise18, exercise18Filtration |
-| 7.19 | Irreducible decompositions of ideals and submodules | queued | Prove the exchange argument with multiplicities. Equality of the associated prime sets loses repeated radicals. |
+| 7.19 | Irreducible decompositions of ideals and submodules | proved | exercise19, exercise19modules (multisets of radicals) |
 | 7.20 | Boolean combinations of opens and density | queued | Construct the finite union normal form for arbitrary spaces. Mathlib uses retrocompact opens, which can restrict the generators here. |
 | 7.21 | Constructibility on irreducible closed subsets | queued | Prove the relative density criterion by induction on closed subsets, including the reduction to the irreducible case. |
 | 7.22 | Openness on irreducible closed subsets | queued | Show the relative interior condition at every nonempty intersection forces openness by closed-set induction. |
