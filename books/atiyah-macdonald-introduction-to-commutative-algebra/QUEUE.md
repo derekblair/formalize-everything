@@ -346,8 +346,8 @@ comparisons unchanged.
 # Chapter 7 exercises
 
 Source S1, pp. 84–88 (PDF 93–97). All 27 [inventory entries](EXERCISE_INVENTORY.md#chapter-7-noetherian-rings)
-are accounted for. **17 proved as printed, 1 refuted as printed and
-proved for proper ideals, 9 queued.** Names are relative to
+are accounted for. **18 proved as printed, 1 refuted as printed and
+proved for proper ideals, 8 queued.** Names are relative to
 `AtiyahMacdonald.Chapter07`.
 
 | Exercise | Topic | Status | Lean name or remaining work |
@@ -355,7 +355,7 @@ proved for proper ideals, 9 queued.** Names are relative to
 | 7.1 | Maximal ideals among those lacking finite generators, and Cohen's criterion | proved | exercise01 |
 | 7.2 | Nilpotent power series | proved | exercise02 |
 | 7.3 | Irreducibility, primary ideals, saturation and stationary colons | refuted as printed, proved for proper ideals | exercise03Exception, exercise03 |
-| 7.4 | Five complex function rings | queued | Formalize the pole and convergence conditions and the two derivative-defined subrings before classifying them. |
+| 7.4 | Five complex function rings | proved | exercise04, FunctionRings.mem_gap, FunctionRings.mem_alongAxis |
 | 7.5 | Finite group invariants | proved | exercise05 |
 | 7.6 | Fields finitely generated as rings | proved | exercise06 |
 | 7.7 | Finite subfamily of defining equations | proved | exercise07 |
