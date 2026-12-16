@@ -114,3 +114,4 @@ public import AtiyahMacdonald.CompletionsGraded
 public import AtiyahMacdonald.CompletionsRees
 public import AtiyahMacdonald.CompletionsExercises
 public import AtiyahMacdonald.CompletionsExactness
+public import AtiyahMacdonald.CompletionsSuccessive

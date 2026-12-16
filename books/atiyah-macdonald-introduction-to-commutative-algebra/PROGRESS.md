@@ -697,8 +697,8 @@ The [exercises](QUEUE.md) are counted separately.
   independent of the graded lifting argument.
 
 The [Completions exercises](QUEUE.md#completions-exercises--printed-chapter-10--fe-202)
-have **7 proved and 5 queued**. Across the book this gives **199 proved,
-9 with counterexamples and 9 queued** out of 217 end exercises.
+have **8 proved and 4 queued**. Across the book this gives **200 proved,
+9 with counterexamples and 8 queued** out of 217 end exercises.
 
 Exercises 10.1 and 10.2 take `A = ⊕ ℤ/p` and `B = ⊕ ℤ/pᵏ⁺¹` with
 summands indexed from `k = 0`, so `αₖ(1) = pᵏ` is the book's `αₙ` for
@@ -709,6 +709,15 @@ completion is `∏ ℤ/p`. The point `(1, 1, …)` gives an element of `B̂`
 that dies in the completion of `B/α(A)` but does not come from
 `Â = A`. `limOne` is the cokernel of the difference map `diff`, whose
 kernel is the limit.
+
+Exercise 10.5 is stated for Mathlib's `AdicCompletion`, with `a ⊔ b` for
+the sum of ideals. The isomorphism is compatible with the maps from `M`.
+`Successive.comparison` maps a compatible family in `M̂ᵃ / bⁿ M̂ᵃ` to
+`M / (a + b)ⁿ M`. It is bijective because `(a + b)ⁿ⁺ᵐ ⊆ aⁿ + bᵐ` and
+`aⁿ + bⁿ ⊆ (a + b)ⁿ`, and because `bᵐ M̂ᵃ` is the kernel of
+`M̂ᵃ → (M / bᵐ M)^ᵃ`. That kernel uses Mathlib's exactness of completion
+and its tensor description. Mathlib proves exactness with the ring and
+modules in one universe, so 10.5 is stated that way.
 
 # Dimension Theory · FE #200 · Chapter10 modules
 

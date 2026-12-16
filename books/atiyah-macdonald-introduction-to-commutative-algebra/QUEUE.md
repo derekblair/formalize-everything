@@ -464,7 +464,7 @@ positive, since a summand `A/p⁰ = 0` could otherwise be added freely.
 
 # Completions exercises · printed Chapter 10 · FE #202
 
-S1 pp. 113–115, PDF 122–124. **7 proved, 5 queued** out of 12.
+S1 pp. 113–115, PDF 122–124. **8 proved, 4 queued** out of 12.
 Names are relative to `AtiyahMacdonald.Completions`. Each row covers
 the entire numbered exercise.
 
@@ -474,7 +474,7 @@ the entire numbered exercise.
 | 10.2 | Derived inverse limit | Proved | RightExact.exercise10_2_not_right_exact, RightExact.exercise10_2_limOne |
 | 10.3 | Krull intersection and support | Proved | exercise10_3_kernel, exercise10_3_support |
 | 10.4 | Regular elements and domains | Proved | exercise10_4, exercise10_4_counterexample. The class of 3 modulo 6 lifts to a nontrivial idempotent in the completion of ℤ. |
-| 10.5 | Successive completions | Queued | Construct the comparison through the two-index quotient system and prove cofinality for the sum ideal. |
+| 10.5 | Successive completions | Proved | Successive.exercise10_5 |
 | 10.6 | Closed maximal ideals | Proved | exercise10_6 |
 | 10.7 | Faithfully flat completion | Proved | exercise10_7 |
 | 10.8 | Convergent series | Queued | Needs the convergent local algebra, its completion comparison and flat descent along the analytic inclusion. |
