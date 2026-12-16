@@ -346,8 +346,8 @@ comparisons unchanged.
 # Chapter 7 exercises
 
 Source S1, pp. 84–88 (PDF 93–97). All 27 [inventory entries](EXERCISE_INVENTORY.md#chapter-7-noetherian-rings)
-are accounted for. **24 proved as printed, 1 refuted as printed and
-proved for proper ideals, 2 queued.** Names are relative to
+are accounted for. **26 proved as printed, 1 refuted as printed and
+proved for proper ideals, 0 queued.** Names are relative to
 `AtiyahMacdonald.Chapter07`.
 
 | Exercise | Topic | Status | Lean name or remaining work |
@@ -377,8 +377,8 @@ proved for proper ideals, 2 queued.** Names are relative to
 | 7.23 | Constructible images | proved | exercise23 |
 | 7.24 | Openness equivalent to going down | proved | exercise24 |
 | 7.25 | Openness for flat finite type maps | proved | exercise25 |
-| 7.26 | Grothendieck group of finite modules | queued | Build the exact-sequence quotient and prove universality, generation, the PID computation and functorial restriction. |
-| 7.27 | Grothendieck ring of finite flat modules | queued | Requires the preceding quotient, tensor operations on classes, the local calculation, extension of scalars and the projection formula. |
+| 7.26 | Grothendieck group of finite modules | proved | exercise26i, exercise26ii, exercise26iii, exercise26iiiField, exercise26iv |
+| 7.27 | Grothendieck ring of finite flat modules | proved | exercise27i, exercise27ii, exercise27iii, exercise27iv, exercise27v |
 
 In 7.3 the unit ideal of ℤ meets the printed irreducibility condition
 and both colon tests, but fails primaryness. See the discussion of
@@ -398,7 +398,7 @@ closure by closures of its minimal points.
 
 # Chapter 8 exercises
 
-S1, pp. 91–92 (PDF 100–101). Six exercises, four proved and two
+S1, pp. 91–92 (PDF 100–101). Six exercises, all proved and none
 queued. Names are relative to `AtiyahMacdonald.Chapter08.Exercises`.
 
 | Exercise | Topic | Status | Proof or remaining work |
@@ -407,8 +407,8 @@ queued. Names are relative to `AtiyahMacdonald.Chapter08.Exercises`.
 | 2 | Discrete spectrum of a Noetherian ring, with or without explicit finiteness | Proved | discreteSpectrum |
 | 3 | Artinian finite-type algebras over a field | Proved | finiteAlgebra |
 | 4 | Discrete fibers, finite fiber algebras and finite fibers | Proved | fibers, finiteIntegral, integralCounterexample |
-| 5 | Uniform bound for the normalization projection | Queued | Chapter 5 Exercise 16 supplies the geometric projection. Exercise 4 gives individual finiteness. A uniform bound needs a comparison of point counts with the size of a single module generating family after base change. |
-| 6 | Bounded lengths and equal maximal lengths of primary chains | Queued | Transport the interval of primary ideals by localization at the radical to the submodule lattice of the local quotient. Prove that this correspondence preserves maximal chains before applying Chapter 6 length theory. |
+| 5 | Uniform bound for the normalization projection | Proved | finiteCovering |
+| 6 | Bounded lengths and equal maximal lengths of primary chains | Proved | primaryChains |
 
 Exercise 1 uses Chapter 4's saturation definition. Shrinking one
 component with unchanged radical preserves minimality by first
@@ -422,11 +422,20 @@ already implies finiteness. Without finite type, an algebraic closure
 of a finite field gives an integral extension with singleton spectrum
 and infinite vector space dimension. Both readings are formalized.
 
+Exercise 5 restates the projection of Chapter 5 Exercise 16 and adds
+the bound. Points over one point of `L` are homomorphisms to `k` that
+agree on the normalizing subalgebra. Distinct ones are linearly
+independent characters determined by their values on a module
+generating family, so there are at most as many as generators.
+Exercise 6 calls a chain maximal when no primary ideal fits between
+consecutive terms. Every chain, maximal or not, is bounded by the
+length of `A_p/q_p`.
+
 # Chapter 9 exercises
 
 S1, printed p. 99 (PDF 108). Of the [nine exercises](EXERCISE_INVENTORY.md#chapter-9-discrete-valuation-rings-and-dedekind-domains),
-**7 are proved as printed, 1 has a proved correction and obstruction,
-and 1 is queued**. Names are relative to `AtiyahMacdonald.Chapter09.Exercises`.
+**8 are proved as printed, 1 has a proved correction and obstruction,
+and none is queued**. Names are relative to `AtiyahMacdonald.Chapter09.Exercises`.
 
 | Exercise | Topic | Status | Lean names or remaining work |
 |---|---|---|---|
@@ -435,7 +444,7 @@ and 1 is queued**. Names are relative to `AtiyahMacdonald.Chapter09.Exercises`.
 | 3 | Noetherian valuation rings other than fields | Proved | valuationCriterion |
 | 4 | Principal maximal ideal and separated powers in a local nonfield domain | Proved | separated |
 | 5 | Flatness and torsion-freeness of finite modules | Proved | flatCriterion |
-| 6 | Classification of finite torsion modules | Queued | Decompose into primary summands, transport the local PID decompositions back to the base ring and prove uniqueness of the multiset of prime powers. The local PID result alone does not supply these steps. |
+| 6 | Classification of finite torsion modules | Proved | torsionDecomposition, PrimePowerDecomposition |
 | 7 | Principal quotient ideals and two generators | Proved | quotientPrincipal, twoGenerators |
 | 8 | Both ideal distributivity laws | Proved | distributivity |
 | 9 | Pairwise compatibility criterion for simultaneous congruences | Proved | compatible |
@@ -448,41 +457,46 @@ case. Extension induces a surjection on class groups even without the
 additional restriction on the set in the second part. Contracting a
 nonzero integral representative gives a preimage.
 
+Exercise 6 records a decomposition `M ≅ ⊕ A/pᵢ^nᵢ` by the multiset of
+pairs `(pᵢ, nᵢ)`. Every `pᵢ` is a nonzero prime and every `nᵢ` is
+positive, since a summand `A/p⁰ = 0` could otherwise be added freely.
+`torsionDecomposition` states that exactly one such multiset exists.
+
 # Completions exercises · printed Chapter 10 · FE #202
 
-S1 pp. 113–115, PDF 122–124. **5 proved, 7 queued** out of 12.
+S1 pp. 113–115, PDF 122–124. **11 proved, 1 queued** out of 12.
 Names are relative to `AtiyahMacdonald.Completions`. Each row covers
 the entire numbered exercise.
 
 | Exercise | Topic | Status | Lean names or remaining work |
 |---|---|---|---|
-| 10.1 | Failure of right exactness | Queued | Compute both completions of the direct sum of cyclic groups, including the product arising from the induced filtration. |
-| 10.2 | Derived inverse limit | Queued | Requires the tower from 10.1 and a cokernel calculation for the difference map on its product. |
+| 10.1 | Failure of right exactness | Proved | RightExact.exercise10_1_complete, RightExact.exercise10_1_induced, RightExact.exercise10_1_not_exact |
+| 10.2 | Derived inverse limit | Proved | RightExact.exercise10_2_not_right_exact, RightExact.exercise10_2_limOne |
 | 10.3 | Krull intersection and support | Proved | exercise10_3_kernel, exercise10_3_support |
 | 10.4 | Regular elements and domains | Proved | exercise10_4, exercise10_4_counterexample. The class of 3 modulo 6 lifts to a nontrivial idempotent in the completion of ℤ. |
-| 10.5 | Successive completions | Queued | Construct the comparison through the two-index quotient system and prove cofinality for the sum ideal. |
+| 10.5 | Successive completions | Proved | Successive.exercise10_5 |
 | 10.6 | Closed maximal ideals | Proved | exercise10_6 |
 | 10.7 | Faithfully flat completion | Proved | exercise10_7 |
-| 10.8 | Convergent series | Queued | Needs the convergent local algebra, its completion comparison and flat descent along the analytic inclusion. |
-| 10.9 | Hensel factorization | Queued | The simple-root API used in 10.4 does not supply lifts of arbitrary coprime monic factors. A polynomial correction argument is needed. |
-| 10.10 | Root lifting and formal branches | Queued | Requires the simple-root specialization, a 7-adic square root and a two-variable evaluation argument in formal series. |
-| 10.11 | Converse to 10.26 | Queued | Needs a non-Noetherian local example with both Noetherian completion and module finiteness of that completion. |
+| 10.8 | Convergent series | Queued | Mathlib has no ring of power series convergent near 0 in several variables, and nothing links analytic functions to `MvPowerSeries`. `Chapter07.FunctionRings.convergent` is a one-variable germ ring. Needs the subring of ℂ⟦z⟧ of series convergent on a polydisc, closed under products and inverses by majorant bounds, so it is local. Then its 𝔪-adic completion, and that of ℂ[z] localized at 0, must be identified with ℂ⟦z⟧; this needs division by monomials of degree k inside the ring. Flatness then follows from `proposition10_14`, `exercise10_7` and descent along ℂ⟦z⟧ (3.17). |
+| 10.9 | Hensel factorization | Proved | Hensel.exercise10_9 |
+| 10.10 | Root lifting and formal branches | Proved | Hensel.exercise10_10_i, Hensel.exercise10_10_ii, Hensel.exercise10_10_iii |
+| 10.11 | Converse to 10.26 | Proved | Converse.exercise10_11. The example is ℤ_[2] ⊕ ℚ_[2] with zero multiplication on ℚ_[2], in place of the hint's smooth germs. |
 | 10.12 | Faithful flatness of power series | Proved | exercise10_12. Flatness passes through the polynomial completion and constant coefficients detect proper extended ideals. |
 
 # Dimension Theory exercises · FE #200 · Chapter10 modules
 
 The brief names Dimension Theory, which is Chapter 11 in S1. These are
 the seven [source exercises](EXERCISE_INVENTORY.md#chapter-11-dimension-theory)
-on pp. 125–126. **3 proved, 4 queued.** Names are relative to
+on pp. 125–126. **6 proved, 1 queued.** Names are relative to
 `AtiyahMacdonald.Chapter10`. The separate Completions exercises are
 outside this topic.
 
 | S1 exercise | Topic | Status | Lean name or remaining work |
 |---|---|---|---|
-| 11.1 | Hypersurface nonsingularity | Queued | Relate the cotangent class of the defining polynomial at a translated point to its partial derivatives, then compute the rank after quotient and localization. Dimension drop alone does not establish the criterion. |
-| 11.2 | Complete ring over a parameter power-series subring | Queued | Extend the lowest homogeneous term argument to infinite series and lift a finite basis modulo the parameter ideal to module generators. The residue surjection in completeQuotient need not hold modulo the parameter ideal. |
+| 11.1 | Hypersurface nonsingularity | Proved | nonsingularRegular. Any field and any nonzero f; algebraic closure and irreducibility are not needed. |
+| 11.2 | Complete ring over a parameter power-series subring | Proved | parameterSeries. The substitution is the 𝔪-adic limit of truncations; injectivity uses parameterCoefficients (11.20). |
 | 11.3 | Arbitrary ground field | Proved | affineDimension proves the function-field formula for all maximal ideals over any field. |
-| 11.4 | Nagata's Noetherian domain of infinite dimension | Queued | Establish prime avoidance for the infinite block family and Noetherianity after localization, then compute each surviving height. |
-| 11.5 | Grothendieck-group series | Queued | Exercise 7.26's universal group remains open. The current induction uses integer-valued additive weights. The reformulation needs coefficients in the group with the polynomial variable acting by index shift. |
+| 11.4 | Nagata's Noetherian domain of infinite dimension | Proved | nagataDomain. Variables are indexed from 0; the positivity of m₁ is not needed. |
+| 11.5 | Grothendieck-group series | Queued | Exercise 7.26's group is `Chapter07.Grothendieck`. `GradedData.hilbertSerre` and the private steps behind it fix integer weights and `PowerSeries ℤ`. A clean reformulation first generalizes `AdditiveWeight`, `series`, `IntervalLaw` and `rational` to an additive group of values, with `ℤ⟦t⟧` acting on group-valued series by convolution. The integer case and its downstream users then follow as a special case. Reformulating 11.2 also needs a pole order for numerators with coefficients in the group. |
 | 11.6 | Polynomial dimension bounds without Noetherianity | Proved | polynomialBounds |
 | 11.7 | One and finitely many variables over a Noetherian ring | Proved | polynomialDimension |

@@ -83,14 +83,19 @@ public import AtiyahMacdonald.Chapter07Analytic
 public import AtiyahMacdonald.Chapter07Modules
 public import AtiyahMacdonald.Chapter07Exchange
 public import AtiyahMacdonald.Chapter07Constructible
+public import AtiyahMacdonald.Chapter07Grothendieck
+public import AtiyahMacdonald.Chapter07GrothendieckRing
 public import AtiyahMacdonald.Chapter08
 public import AtiyahMacdonald.Chapter08Structure
 public import AtiyahMacdonald.Chapter08Exercises
 public import AtiyahMacdonald.Chapter08Components
+public import AtiyahMacdonald.Chapter08Covering
+public import AtiyahMacdonald.Chapter08PrimaryChains
 public import AtiyahMacdonald.Chapter09
 public import AtiyahMacdonald.Chapter09Factorization
 public import AtiyahMacdonald.Chapter09Local
 public import AtiyahMacdonald.Chapter09Exercises
+public import AtiyahMacdonald.Chapter09Torsion
 public import AtiyahMacdonald.Chapter10
 public import AtiyahMacdonald.Chapter10Affine
 public import AtiyahMacdonald.Chapter10Completion
@@ -100,6 +105,9 @@ public import AtiyahMacdonald.Chapter10Samuel
 public import AtiyahMacdonald.Chapter10Dimension
 public import AtiyahMacdonald.Chapter10Parameters
 public import AtiyahMacdonald.Chapter10Regular
+public import AtiyahMacdonald.Chapter10Hypersurface
+public import AtiyahMacdonald.Chapter10PowerSeries
+public import AtiyahMacdonald.Chapter10Nagata
 public import AtiyahMacdonald.Chapter10Pole
 public import AtiyahMacdonald.Chapter10Grading
 public import AtiyahMacdonald.Completions
@@ -108,3 +116,7 @@ public import AtiyahMacdonald.CompletionsIdeals
 public import AtiyahMacdonald.CompletionsGraded
 public import AtiyahMacdonald.CompletionsRees
 public import AtiyahMacdonald.CompletionsExercises
+public import AtiyahMacdonald.CompletionsExactness
+public import AtiyahMacdonald.CompletionsSuccessive
+public import AtiyahMacdonald.CompletionsHensel
+public import AtiyahMacdonald.CompletionsConverse

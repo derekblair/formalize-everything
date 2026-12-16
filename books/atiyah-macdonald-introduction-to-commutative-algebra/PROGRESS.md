@@ -442,9 +442,8 @@ a minimal decomposition. For 7.17 Chapter 4 identifies the component
 radicals with associated primes. The Noetherian characterization removes
 the radical from the colon expression.
 
-The [Chapter 7 exercises](QUEUE.md#chapter-7-exercises) have **24 proved,
-1 with a counterexample and 2 queued**. Across the book this gives **192 proved,
-9 with counterexamples and 16 queued** out of 217 end exercises.
+The [Chapter 7 exercises](QUEUE.md#chapter-7-exercises) have **26 proved,
+1 with a counterexample and 0 queued**.
 
 Exercise 7.4 uses fractions with denominators nonvanishing on the unit
 circle and represents the two power series rings by analytic germs at
@@ -465,8 +464,19 @@ Both the module and ideal statements compare multisets of radicals.
 
 Exercises 7.20–22 generate the Boolean algebra from all opens. In the
 Noetherian case this agrees with Mathlib's constructible sets. The
-last two criteria share an induction on closed sets. Only the two
-Grothendieck group exercises remain in Chapter 7.
+last two criteria share an induction on closed sets.
+
+Exercises 7.26 and 7.27 share one construction `C/D` for any class of
+modules containing zero, with carriers in the universe of `A`. Every
+finitely generated module has an isomorphic copy there. Exercise 26(ii)
+uses Mathlib's prime filtration induction. The PID case computes ranks
+through the fraction field and kills `A/(a)` by multiplication by `a`.
+In 27 one pairing `γ₁(M)·γ(N) = γ(N ⊗ M)` gives both the ring and the
+module structure. Flatness of the fixed factor keeps `N ⊗ −` exact.
+Exactness of `− ⊗ N` uses flatness of the last term of the sequence.
+Over a local ring, finitely generated flat modules are free and short
+exact sequences of them split, so the rank identifies `K₁(A)` with `ℤ`.
+No part of 27 needs the book's Noetherian hypotheses.
 
 The chapter ends with Exercise 27 on p. 88. Artin–Rees and Krull
 intersection have no numbered entries here.
@@ -512,6 +522,20 @@ isomorphisms. This uniqueness argument only needs locality and finiteness.
 For 8.8 Mathlib's cotangent criterion applies by Noetherianity. To
 pass from a principal maximal ideal to all ideals, 8.1 and locality
 make every prime principal, so `IsPrincipalIdealRing.of_prime` applies.
+
+The [Chapter 8 exercises](QUEUE.md#chapter-8-exercises) have **6 proved
+and 0 queued**.
+
+Exercise 5 extracts the construction of Chapter 5 Exercise 16, which
+also records that the projection of a point fixes the values of the
+normalizing family. Dedekind independence of characters then bounds
+each fiber by the size of a module generating family over the
+normalizing subalgebra. In Exercise 6 extension to `A_p` identifies the
+primary ideals between `q` and `p` with the ideals from `q_p` to the
+maximal ideal, by 4.8 and contraction. Coverings are preserved because
+this image is an interval. `A_p/q_p` is Artinian, so its length bounds
+every chain, and Jordan–Hölder in the modular lattice of ideals of `A_p`
+equates the lengths of maximal chains.
 
 # Chapter 9 · Discrete valuation rings and Dedekind domains
 
@@ -580,6 +604,17 @@ The result includes the zero ideal. For global units Mathlib's
 invertibility. In 9.8 we convert Mathlib's inverse identity to unit
 membership. In 9.9 the canonical homomorphism from the unit group is
 injective with image precisely the nonzero fractional ideals.
+
+The [Chapter 9 exercises](QUEUE.md#chapter-9-exercises) have **8 proved,
+1 with a proved correction and 0 queued**.
+
+For Exercise 6 Mathlib splits a finite torsion module into its primary
+components. A component killed by `pᵉ` equals its localization at `p`,
+because elements outside `p` are units modulo `pᵉ`. The structure
+theorem over the discrete valuation ring `A_p` then gives summands
+`A_p/mⁿ ≅ A/pⁿ`. For uniqueness, `ℓ((A/pᵏ) ⊗ A/qⁿ)` is `min(k, n)` when
+`q = p` and 0 otherwise, so the lengths `ℓ((A/pᵏ) ⊗ M)` count, through
+second differences in `k`, the summands `A/pⁿ` for each `n`.
 
 # Completions · printed Chapter 10 · FE #202
 
@@ -660,6 +695,54 @@ The [exercises](QUEUE.md) are counted separately.
 * For 10.26 the proof uses `Chapter10.completeQuotient` with the extended
   ideal and the residue surjection. This gives a power-series proof
   independent of the graded lifting argument.
+
+The [Completions exercises](QUEUE.md#completions-exercises--printed-chapter-10--fe-202)
+have **11 proved and 1 queued**.
+
+Exercises 10.1 and 10.2 take `A = ⊕ ℤ/p` and `B = ⊕ ℤ/pᵏ⁺¹` with
+summands indexed from `k = 0`, so `αₖ(1) = pᵏ` is the book's `αₙ` for
+`n = k + 1`. `Chain.padic` is the `p`-adic filtration and
+`Chain.hatMap` completes a homomorphism. The subgroup `α⁻¹(pⁿB)`
+consists of the elements whose first `n` coordinates vanish, so its
+completion is `∏ ℤ/p`. The point `(1, 1, …)` gives an element of `B̂`
+that dies in the completion of `B/α(A)` but does not come from
+`Â = A`. `limOne` is the cokernel of the difference map `diff`, whose
+kernel is the limit.
+
+Exercise 10.5 is stated for Mathlib's `AdicCompletion`, with `a ⊔ b` for
+the sum of ideals. The isomorphism is compatible with the maps from `M`.
+`Successive.comparison` maps a compatible family in `M̂ᵃ / bⁿ M̂ᵃ` to
+`M / (a + b)ⁿ M`. It is bijective because `(a + b)ⁿ⁺ᵐ ⊆ aⁿ + bᵐ` and
+`aⁿ + bⁿ ⊆ (a + b)ⁿ`, and because `bᵐ M̂ᵃ` is the kernel of
+`M̂ᵃ → (M / bᵐ M)^ᵃ`. That kernel uses Mathlib's exactness of completion
+and its tensor description. Mathlib proves exactness with the ring and
+modules in one universe, so 10.5 is stated that way.
+
+Exercises 10.9 and 10.10 assume a local ring that is complete for its
+maximal ideal. In 10.9 the factors are corrected one power of the
+maximal ideal at a time, as in the hint. The corrections have degree
+below the factors, so the factors stay monic and converge
+coefficientwise. `Hensel.exists_isRoot_sub_mem` is Newton's method for
+any polynomial over an `I`-adically complete ring. Mathlib's
+`IsAdicComplete.henselianRing` uses the same argument but states it for
+monic polynomials only. 10.10(iii) needs the general version, because
+`f(x, y)` need not be monic in `y`. In 10.10(i) a simple root has root
+multiplicity one, and the lifted root also has a unit derivative. The
+monic hypothesis that (i) inherits from 10.9 is not needed. In (iii),
+`f` lies in `k[X][Y]` with `x` the inner variable.
+
+Exercise 10.11 asks for a local ring that is not Noetherian although
+its completion is Noetherian and finite over it. The hint's example,
+germs of smooth functions, needs Borel's theorem, which Mathlib lacks.
+`Converse.exercise10_11` uses `ℤ_[2] ⊕ ℚ_[2]` instead, with zero
+multiplication on `ℚ_[2]`. The hint's argument goes through unchanged.
+Since `2` divides every element of `ℚ_[2]`, each power of the maximal
+ideal contains `ℚ_[2]`. So the intersection of the powers is nonzero,
+Krull's intersection theorem fails and the ring is not Noetherian. The
+ring maps onto its completion, and the completion is a quotient of
+`ℤ_[2]`. The general construction is stated for any complete Noetherian
+local ring `R` and nonzero module `M` on which some element of the
+maximal ideal acts surjectively.
 
 # Dimension Theory · FE #200 · Chapter10 modules
 
@@ -785,3 +868,52 @@ the local ring is nontrivial, so one can use `natDegree` directly.
   going down yield the result over every field. The contraction lemma
   uses faithful scalar action to express an inclusion and needs no
   Noetherian hypothesis.
+
+The [Dimension Theory exercises](QUEUE.md#dimension-theory-exercises--fe-200--chapter10-modules)
+have **6 proved and 1 queued**. Across the book this gives **206 proved,
+9 with counterexamples and 2 queued** out of 217 end exercises.
+
+Exercise 11.1 is `nonsingularRegular`. The maximal ideal of
+`A = k[x]/(f)` at `P` is given by its preimage, the ideal `M` of
+polynomials vanishing at `P`. The map `k[x]_M → A_𝔪` is onto with
+kernel `(f)`. `quotientRegular` shows that the quotient of a regular
+local ring by a non-zero-divisor `x` of its maximal ideal is regular
+exactly when `x ∉ 𝔪²`. It combines Mathlib's dimension drop with its
+count of generators under a surjection. Mathlib supplies the regularity
+of `k[x]_M`. `taylorRemainder` is the first-order Taylor expansion at
+`P`, so `f ∈ M²` iff every `∂f/∂xᵢ` vanishes at `P`. The proof needs
+only `f ≠ 0` and works over any field. The book's hypotheses that `k`
+is algebraically closed and `f` irreducible are not used.
+
+Exercise 11.2 is `parameterSeries`. `substitute` sends a series to the
+`𝔪`-adic limit of the values at `x` of its truncations. It is built from
+Mathlib's `AdicCompletion.liftRingHom` and the total-degree truncations
+of `MvPowerSeries`. Krull's intersection theorem shows that every ideal
+is `𝔪`-adically closed. So the value of a series differs from that of
+its truncation below degree `n` by an element of `(x)ⁿ`. For a nonzero
+series in the kernel, the lowest homogeneous part of degree `s` then
+takes a value in `(x)ˢ⁺¹`. By `parameterCoefficients` (11.20) its
+coefficients lie in `𝔪`, and since they come from `k` they vanish. For
+finiteness, monomials in generators of `𝔪` span `A` over `k` modulo a
+power of `𝔪` inside `(x)`. `exists_approxSeq` refines an approximation by
+combinations of these monomials one degree at a time, which is the
+successive approximation behind the hint (10.24). The coefficients
+converge to power series.
+
+Exercise 11.4 is `nagataDomain`. The variables of `k[x₁, x₂, …]` are
+indexed from `0`, so `X n` is the book's `x_{n+1}` and `m i` is the
+book's `m_{i+1}`. `nagataBlock k m i` is the ideal of the `i`-th block of
+variables and `nagataSet k m` is the complement of their union. An ideal
+disjoint from `S` lies in one block (`exists_le_nagataBlock`). A nonzero
+`f` in the ideal lies in only finitely many blocks. For `g` in the ideal
+and `v` the first variable of a block beyond the variables of `g`, the
+block containing `g + f · X v` contains `g`, and also `f` unless `g = 0`.
+Finite prime avoidance finishes. So the maximal ideals of `S⁻¹A` are the
+`S⁻¹pᵢ`, and each nonzero element lies in finitely many of them.
+`splitVars` writes `A` as a polynomial ring over the polynomial ring in
+the other variables. So `A_{pᵢ}` is a localization of `K[X_j]` for the
+block variables, with `K` a fraction field, and is Noetherian. Exercise
+7.9 then gives that `S⁻¹A` is Noetherian. The height of `pᵢ` is at least
+the number of its variables through the chain of variable ideals, and at
+most that number by Krull's height theorem in `A_{pᵢ}`. The book's
+positivity of `m₁` is not used.
