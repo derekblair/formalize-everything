@@ -477,7 +477,7 @@ the entire numbered exercise.
 | 10.5 | Successive completions | Proved | Successive.exercise10_5 |
 | 10.6 | Closed maximal ideals | Proved | exercise10_6 |
 | 10.7 | Faithfully flat completion | Proved | exercise10_7 |
-| 10.8 | Convergent series | Queued | Needs the convergent local algebra, its completion comparison and flat descent along the analytic inclusion. |
+| 10.8 | Convergent series | Queued | Mathlib has no ring of power series convergent near 0 in several variables, and nothing links analytic functions to `MvPowerSeries`. `Chapter07.FunctionRings.convergent` is a one-variable germ ring. Needs the subring of ℂ⟦z⟧ of series convergent on a polydisc, closed under products and inverses by majorant bounds, so it is local. Then its 𝔪-adic completion, and that of ℂ[z] localized at 0, must be identified with ℂ⟦z⟧; this needs division by monomials of degree k inside the ring. Flatness then follows from `proposition10_14`, `exercise10_7` and descent along ℂ⟦z⟧ (3.17). |
 | 10.9 | Hensel factorization | Proved | Hensel.exercise10_9 |
 | 10.10 | Root lifting and formal branches | Proved | Hensel.exercise10_10_i, Hensel.exercise10_10_ii, Hensel.exercise10_10_iii |
 | 10.11 | Converse to 10.26 | Proved | Converse.exercise10_11. The example is ℤ_[2] ⊕ ℚ_[2] with zero multiplication on ℚ_[2], in place of the hint's smooth germs. |
