@@ -110,6 +110,7 @@ public import AtiyahMacdonald.Chapter10PowerSeries
 public import AtiyahMacdonald.Chapter10Nagata
 public import AtiyahMacdonald.Chapter10Pole
 public import AtiyahMacdonald.Chapter10Grading
+public import AtiyahMacdonald.Chapter10Grothendieck
 public import AtiyahMacdonald.Completions
 public import AtiyahMacdonald.CompletionsLimits
 public import AtiyahMacdonald.CompletionsIdeals

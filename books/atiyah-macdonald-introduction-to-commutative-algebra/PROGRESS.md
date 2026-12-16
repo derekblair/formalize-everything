@@ -828,7 +828,10 @@ the local ring is nontrivial, so one can use `natDegree` directly.
   in this interface. There is no separate conversion from a bundled
   Mathlib grading. An additive invariant is restricted to submodules,
   evaluated on a subquotient by subtraction. Its exactness law is the
-  first isomorphism theorem for a map into a quotient. The induction
+  first isomorphism theorem for a map into a quotient. The invariant may
+  take values in any abelian group. Integral polynomials act on its
+  coefficient sequences through the shift (`convolve`), which for integer
+  values is multiplication in `ℤ⟦t⟧`. The induction
   passes to the graded kernel and cokernel of the last operator.
   Mathlib's Hilbert polynomial starts with a rational series. The
   denominator proof precedes that step here, and truncation detects
@@ -870,8 +873,8 @@ the local ring is nontrivial, so one can use `natDegree` directly.
   Noetherian hypothesis.
 
 The [Dimension Theory exercises](QUEUE.md#dimension-theory-exercises--fe-200--chapter10-modules)
-have **6 proved and 1 queued**. Across the book this gives **206 proved,
-9 with counterexamples and 2 queued** out of 217 end exercises.
+have **7 proved and 0 queued**. Across the book this gives **207 proved,
+9 with counterexamples and 1 queued** out of 217 end exercises.
 
 Exercise 11.1 is `nonsingularRegular`. The maximal ideal of
 `A = k[x]/(f)` at `P` is given by its preimage, the ideal `M` of
@@ -917,3 +920,20 @@ block variables, with `K` a fraction field, and is Noetherian. Exercise
 the number of its variables through the chain of variable ideals, and at
 most that number by Krull's height theorem in `A_{pᵢ}`. The book's
 positivity of `m₁` is not used.
+
+Exercise 11.5 is `GradedData.grothendieckSeries`. The printed exercise asks
+to reformulate 11.1 in terms of `K(A₀)` and cites Chapter 7, Exercise 25.
+The Grothendieck group is constructed in Exercise 26, `Chapter07.Grothendieck`.
+`GradedData.hilbertSerreGroup` is 11.1 for an additive weight with values in
+any abelian group `G`. A series in `G⟦t⟧` is its coefficient sequence, and
+`convolve` lets `ℤ[t]` act through the shift. The conclusion is that
+`∏ (1 − t^{kᵢ}) · ∑ λ(Mₙ) tⁿ` has finitely many nonzero coefficients, so it
+lies in `G[t]`. `hilbertSerre` and the Samuel function of 11.4 are the
+integer case, where the action is multiplication of power series.
+`AdditiveWeight.ofAdditive` restricts an additive function on finitely
+generated modules to finitely generated submodules. Its subquotient law
+compares two short exact sequences with the same quotient `(V + fU)/V`.
+With `γ` as the weight, `P(M, t) = ∑ γ(Mₙ) tⁿ` satisfies the statement in
+`K(A₀)[t]`. Every integer-valued additive `λ` factors as `λ₀ ∘ γ` by
+7.26(i). Applying `λ₀` coefficientwise therefore recovers 11.1 for `λ`.
+The theorem proves that specialization as its second clause.
