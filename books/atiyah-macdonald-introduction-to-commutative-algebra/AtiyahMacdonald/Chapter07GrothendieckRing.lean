@@ -315,7 +315,8 @@ theorem of_eq_finrank_smul (M : Type u) [AddCommGroup M] [Module A M] [Module.Fi
   have : Module.Free A M := Module.free_of_flat_of_isLocalRing
   rw [of_eq_of_equiv (Module.finBasis A M).equivFun, of_pi]
 
-theorem intCast_rankHom (x : FlatGrothendieck A) : ((rankHom A x : ℤ) : FlatGrothendieck A) = x := by
+theorem intCast_rankHom (x : FlatGrothendieck A) :
+    ((rankHom A x : ℤ) : FlatGrothendieck A) = x := by
   induction x using FlatGrothendieck.induction_on with
   | of M =>
     change ((rankHom A (of A M) : ℤ) : FlatGrothendieck A) = of A M

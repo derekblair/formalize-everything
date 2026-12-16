@@ -398,7 +398,7 @@ closure by closures of its minimal points.
 
 # Chapter 8 exercises
 
-S1, pp. 91–92 (PDF 100–101). Six exercises, four proved and two
+S1, pp. 91–92 (PDF 100–101). Six exercises, all proved and none
 queued. Names are relative to `AtiyahMacdonald.Chapter08.Exercises`.
 
 | Exercise | Topic | Status | Proof or remaining work |
@@ -407,8 +407,8 @@ queued. Names are relative to `AtiyahMacdonald.Chapter08.Exercises`.
 | 2 | Discrete spectrum of a Noetherian ring, with or without explicit finiteness | Proved | discreteSpectrum |
 | 3 | Artinian finite-type algebras over a field | Proved | finiteAlgebra |
 | 4 | Discrete fibers, finite fiber algebras and finite fibers | Proved | fibers, finiteIntegral, integralCounterexample |
-| 5 | Uniform bound for the normalization projection | Queued | Chapter 5 Exercise 16 supplies the geometric projection. Exercise 4 gives individual finiteness. A uniform bound needs a comparison of point counts with the size of a single module generating family after base change. |
-| 6 | Bounded lengths and equal maximal lengths of primary chains | Queued | Transport the interval of primary ideals by localization at the radical to the submodule lattice of the local quotient. Prove that this correspondence preserves maximal chains before applying Chapter 6 length theory. |
+| 5 | Uniform bound for the normalization projection | Proved | finiteCovering |
+| 6 | Bounded lengths and equal maximal lengths of primary chains | Proved | primaryChains |
 
 Exercise 1 uses Chapter 4's saturation definition. Shrinking one
 component with unchanged radical preserves minimality by first
@@ -421,6 +421,15 @@ question has two readings. With finite type retained, integrality
 already implies finiteness. Without finite type, an algebraic closure
 of a finite field gives an integral extension with singleton spectrum
 and infinite vector space dimension. Both readings are formalized.
+
+Exercise 5 restates the projection of Chapter 5 Exercise 16 and adds
+the bound. Points over one point of `L` are homomorphisms to `k` that
+agree on the normalizing subalgebra. Distinct ones are linearly
+independent characters determined by their values on a module
+generating family, so there are at most as many as generators.
+Exercise 6 calls a chain maximal when no primary ideal fits between
+consecutive terms. Every chain, maximal or not, is bounded by the
+length of `A_p/q_p`.
 
 # Chapter 9 exercises
 

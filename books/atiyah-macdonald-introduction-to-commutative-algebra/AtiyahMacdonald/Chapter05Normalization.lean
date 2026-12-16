@@ -201,17 +201,23 @@ private theorem lift [IsAlgClosed k] {r : ℕ} {y : Fin r → A}
 
 end Normalization
 
-/-- Exercise 16, geometric form. For every proper defining ideal, a linear
-map onto an r-dimensional subspace is already onto there on the zero set.
-The same r counts the independent normalizing linear forms. -/
-theorem exercise16projection [IsAlgClosed k] {n : ℕ}
+namespace Normalization
+
+/-- The construction behind the geometric form of Exercise 16. Besides the
+properties stated there, the projection of a rational point of the zero set
+determines the values of the normalizing family at that point. -/
+theorem projection [IsAlgClosed k] {n : ℕ}
     (I : Ideal (MvPolynomial (Fin n) k)) (hI : I ≠ ⊤) :
     ∃ (r : ℕ) (y : Fin r → MvPolynomial (Fin n) k ⧸ I),
       AlgebraicIndependent k y ∧ Algebra.IsIntegral (adjoin k (Set.range y))
         (MvPolynomial (Fin n) k ⧸ I) ∧
       ∃ (L : Submodule k (Fin n → k)) (π : (Fin n → k) →ₗ[k] L),
         Module.finrank k L = r ∧ Function.Surjective π ∧
-        Set.SurjOn π (zeroLocus k I) Set.univ := by
+        Set.SurjOn π (zeroLocus k I) Set.univ ∧
+        ∀ g g' : MvPolynomial (Fin n) k ⧸ I →ₐ[k] k,
+          π (fun i ↦ g (Ideal.Quotient.mk I (X i))) =
+              π (fun i ↦ g' (Ideal.Quotient.mk I (X i))) →
+            ∀ i, g (y i) = g' (y i) := by
   let A := MvPolynomial (Fin n) k ⧸ I
   have : Nontrivial A := Ideal.Quotient.nontrivial_iff.mpr hI
   let q := Ideal.Quotient.mkₐ k I
@@ -220,11 +226,11 @@ theorem exercise16projection [IsAlgClosed k] {n : ℕ}
     rw [adjoin_range_eq_range_aeval, show aeval x = q from by ext; simp [x]]
     exact (AlgHom.range_eq_top q).mpr Ideal.Quotient.mk_surjective
   obtain ⟨r, hr, y, hlin, hi, hint⟩ := exercise16linear x hx
-  choose l hl using fun i ↦ Normalization.form x (hlin i)
+  choose l hl using fun i ↦ form x (hlin i)
   let F := LinearMap.pi l
   have hs : Set.SurjOn F (zeroLocus k I) Set.univ := by
     intro b _
-    obtain ⟨g, hg⟩ := Normalization.lift hi b
+    obtain ⟨g, hg⟩ := lift hi b
     refine ⟨g ∘ x, ?_, funext fun i ↦ (hl i g).trans (hg i)⟩
     have he : aeval (g ∘ x) = g.comp q := by ext; simp [x]
     intro p hp
@@ -237,10 +243,28 @@ theorem exercise16projection [IsAlgClosed k] {n : ℕ}
     rintro ⟨_, b, rfl⟩ _
     obtain ⟨a, ha, e⟩ := hs (Set.mem_univ b)
     exact ⟨a, ha, Subtype.ext (congrArg j e)⟩
-  refine ⟨r, y, hi, hint, LinearMap.range j, π, ?_, ?_, hπ⟩
+  refine ⟨r, y, hi, hint, LinearMap.range j, π, ?_, ?_, hπ, fun g g' e i ↦ ?_⟩
   · simp [LinearMap.finrank_range_of_inj hj]
   · intro b
     obtain ⟨a, _, e⟩ := hπ (Set.mem_univ b)
     exact ⟨a, e⟩
+  · have e' : l i (g ∘ x) = l i (g' ∘ x) := congrFun (hj (congrArg Subtype.val e)) i
+    exact (hl i g).symm.trans (e'.trans (hl i g'))
+
+end Normalization
+
+/-- Exercise 16, geometric form. For every proper defining ideal, a linear
+map onto an r-dimensional subspace is already onto there on the zero set.
+The same r counts the independent normalizing linear forms. -/
+theorem exercise16projection [IsAlgClosed k] {n : ℕ}
+    (I : Ideal (MvPolynomial (Fin n) k)) (hI : I ≠ ⊤) :
+    ∃ (r : ℕ) (y : Fin r → MvPolynomial (Fin n) k ⧸ I),
+      AlgebraicIndependent k y ∧ Algebra.IsIntegral (adjoin k (Set.range y))
+        (MvPolynomial (Fin n) k ⧸ I) ∧
+      ∃ (L : Submodule k (Fin n → k)) (π : (Fin n → k) →ₗ[k] L),
+        Module.finrank k L = r ∧ Function.Surjective π ∧
+        Set.SurjOn π (zeroLocus k I) Set.univ := by
+  obtain ⟨r, y, hi, hint, L, π, hr, hπ, hon, -⟩ := Normalization.projection I hI
+  exact ⟨r, y, hi, hint, L, π, hr, hπ, hon⟩
 
 end AtiyahMacdonald.Chapter05

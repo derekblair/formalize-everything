@@ -282,7 +282,8 @@ variable [IsDomain A]
 
 variable (A) in
 /-- The rank is additive on finitely generated modules over a domain. -/
-theorem rank_additive : KGroup.Additive (finiteClass A) fun M : FGModule A ↦ (Module.finrank A M : ℤ) := by
+theorem rank_additive :
+    KGroup.Additive (finiteClass A) fun M : FGModule A ↦ (Module.finrank A M : ℤ) := by
   intro M' M M'' f g hf hfg hg
   dsimp only
   have h := LinearMap.rank_eq_of_surjective hg

@@ -443,8 +443,7 @@ radicals with associated primes. The Noetherian characterization removes
 the radical from the colon expression.
 
 The [Chapter 7 exercises](QUEUE.md#chapter-7-exercises) have **26 proved,
-1 with a counterexample and 0 queued**. Across the book this gives **194 proved,
-9 with counterexamples and 14 queued** out of 217 end exercises.
+1 with a counterexample and 0 queued**.
 
 Exercise 7.4 uses fractions with denominators nonvanishing on the unit
 circle and represents the two power series rings by analytic germs at
@@ -523,6 +522,21 @@ isomorphisms. This uniqueness argument only needs locality and finiteness.
 For 8.8 Mathlib's cotangent criterion applies by Noetherianity. To
 pass from a principal maximal ideal to all ideals, 8.1 and locality
 make every prime principal, so `IsPrincipalIdealRing.of_prime` applies.
+
+The [Chapter 8 exercises](QUEUE.md#chapter-8-exercises) have **6 proved
+and 0 queued**. Across the book this gives **196 proved, 9 with
+counterexamples and 12 queued** out of 217 end exercises.
+
+Exercise 5 extracts the construction of Chapter 5 Exercise 16, which
+also records that the projection of a point fixes the values of the
+normalizing family. Dedekind independence of characters then bounds
+each fiber by the size of a module generating family over the
+normalizing subalgebra. In Exercise 6 extension to `A_p` identifies the
+primary ideals between `q` and `p` with the ideals from `q_p` to the
+maximal ideal, by 4.8 and contraction. Coverings are preserved because
+this image is an interval. `A_p/q_p` is Artinian, so its length bounds
+every chain, and Jordan–Hölder in the modular lattice of ideals of `A_p`
+equates the lengths of maximal chains.
 
 # Chapter 9 · Discrete valuation rings and Dedekind domains
 
