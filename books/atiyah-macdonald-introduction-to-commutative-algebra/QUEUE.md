@@ -464,7 +464,7 @@ positive, since a summand `A/p⁰ = 0` could otherwise be added freely.
 
 # Completions exercises · printed Chapter 10 · FE #202
 
-S1 pp. 113–115, PDF 122–124. **11 proved, 1 queued** out of 12.
+S1 pp. 113–115, PDF 122–124. **12 proved, 0 queued** out of 12.
 Names are relative to `AtiyahMacdonald.Completions`. Each row covers
 the entire numbered exercise.
 
@@ -477,7 +477,7 @@ the entire numbered exercise.
 | 10.5 | Successive completions | Proved | Successive.exercise10_5 |
 | 10.6 | Closed maximal ideals | Proved | exercise10_6 |
 | 10.7 | Faithfully flat completion | Proved | exercise10_7 |
-| 10.8 | Convergent series | Queued | Mathlib has no ring of power series convergent near 0 in several variables, and nothing links analytic functions to `MvPowerSeries`. `Chapter07.FunctionRings.convergent` is a one-variable germ ring. Needs the subring of ℂ⟦z⟧ of series convergent on a polydisc, closed under products and inverses by majorant bounds, so it is local. Then its 𝔪-adic completion, and that of ℂ[z] localized at 0, must be identified with ℂ⟦z⟧; this needs division by monomials of degree k inside the ring. Flatness then follows from `proposition10_14`, `exercise10_7` and descent along ℂ⟦z⟧ (3.17). |
+| 10.8 | Convergent series | Proved | Convergent.exercise10_8. `B` is `Convergent.series n`, with convergence at every point of a neighbourhood of 0 as printed. `A` is `Convergent.Origin n`. `Convergent.completion` identifies the completion with ℂ⟦z⟧ as `B`-algebras. Flatness assumes that `B` is Noetherian, as the exercise does. |
 | 10.9 | Hensel factorization | Proved | Hensel.exercise10_9 |
 | 10.10 | Root lifting and formal branches | Proved | Hensel.exercise10_10_i, Hensel.exercise10_10_ii, Hensel.exercise10_10_iii |
 | 10.11 | Converse to 10.26 | Proved | Converse.exercise10_11. The example is ℤ_[2] ⊕ ℚ_[2] with zero multiplication on ℚ_[2], in place of the hint's smooth germs. |
@@ -487,7 +487,7 @@ the entire numbered exercise.
 
 The brief names Dimension Theory, which is Chapter 11 in S1. These are
 the seven [source exercises](EXERCISE_INVENTORY.md#chapter-11-dimension-theory)
-on pp. 125–126. **6 proved, 1 queued.** Names are relative to
+on pp. 125–126. **7 proved, 0 queued.** Names are relative to
 `AtiyahMacdonald.Chapter10`. The separate Completions exercises are
 outside this topic.
 
@@ -497,6 +497,6 @@ outside this topic.
 | 11.2 | Complete ring over a parameter power-series subring | Proved | parameterSeries. The substitution is the 𝔪-adic limit of truncations; injectivity uses parameterCoefficients (11.20). |
 | 11.3 | Arbitrary ground field | Proved | affineDimension proves the function-field formula for all maximal ideals over any field. |
 | 11.4 | Nagata's Noetherian domain of infinite dimension | Proved | nagataDomain. Variables are indexed from 0; the positivity of m₁ is not needed. |
-| 11.5 | Grothendieck-group series | Queued | Exercise 7.26's group is `Chapter07.Grothendieck`. `GradedData.hilbertSerre` and the private steps behind it fix integer weights and `PowerSeries ℤ`. A clean reformulation first generalizes `AdditiveWeight`, `series`, `IntervalLaw` and `rational` to an additive group of values, with `ℤ⟦t⟧` acting on group-valued series by convolution. The integer case and its downstream users then follow as a special case. Reformulating 11.2 also needs a pole order for numerators with coefficients in the group. |
+| 11.5 | Grothendieck-group series | Proved | GradedData.grothendieckSeries. The printed cross-reference names Chapter 7, Exercise 25; `K(A)` is 7.26, `Chapter07.Grothendieck`. `GradedData.hilbertSerreGroup` proves 11.1 for weights in any abelian group, with `ℤ[t]` acting on coefficient sequences by `convolve`. 11.1 and 11.4 follow as the integer case. |
 | 11.6 | Polynomial dimension bounds without Noetherianity | Proved | polynomialBounds |
 | 11.7 | One and finitely many variables over a Noetherian ring | Proved | polynomialDimension |

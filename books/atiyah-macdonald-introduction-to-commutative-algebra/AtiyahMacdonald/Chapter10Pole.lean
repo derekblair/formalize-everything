@@ -36,7 +36,7 @@ def shiftedImage (P : ℕ → Submodule R M) (u : M →ₗ[R] M) (k n : ℕ) : S
 
 /-- 11.3. The operator may be multiplication by any homogeneous regular
 element, independent of the chosen algebra generators. -/
-theorem regularPole (w : AdditiveWeight R M) (P : ℕ → Submodule R M)
+theorem regularPole (w : AdditiveWeight R M ℤ) (P : ℕ → Submodule R M)
     (fin : ∀ n, (P n).FG) (u : M →ₗ[R] M) (inj : Function.Injective u)
     (k : ℕ) (hk : 0 < k) (hu : ∀ n, (P n).map u ≤ P (n+k)) (d : ℕ)
     (h : HasPoleOrder (PowerSeries.mk fun n => w.val (P n)) (d+1)) :
@@ -64,7 +64,7 @@ theorem regularPole (w : AdditiveWeight R M) (P : ℕ → Submodule R M)
 
 /-- The identically zero additive function is allowed, even on nonzero modules. -/
 def zeroWeight (R M : Type*) [CommRing R] [AddCommGroup M] [Module R M] :
-    AdditiveWeight R M where
+    AdditiveWeight R M ℤ where
   val _ := 0
   zero := rfl
   exact _ _ _ _ _ := rfl

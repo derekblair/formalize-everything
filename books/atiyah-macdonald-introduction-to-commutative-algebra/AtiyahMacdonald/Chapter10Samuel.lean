@@ -80,21 +80,15 @@ private theorem layerLaw (hq : q.radical = maximalIdeal A) (F : q.Filtration M)
         mono := fun n => (hp.1 (n+1)).trans ((bl n).trans (le n))
         smul_le := fun n => spanAction q.span_generators (fun i => hp.2 i n) }
     obtain ⟨b, hb⟩ := stable.of_le (F' := G) hp.1
-    let H := GradedData.series (fun U => -colength U) P Q
-    refine ⟨trunc (b+1) H, ?_⟩
-    ext n
-    rw [Polynomial.coeff_coe, coeff_trunc]
-    split
-    · rfl
-    · next hn =>
-      obtain _ | n := n
-      · omega
-      have eq : P (n+1) = Q (n+1) := by
-        refine le_antisymm ?_ (le _)
-        change G.N (n+1) ≤ _
-        rw [← hb n (by omega)]
-        exact spanAction q.span_generators (fun i => kill i n)
-      simp [GradedData.series, eq]
+    refine ⟨b+1, fun n hn => ?_⟩
+    obtain _ | n := n
+    · omega
+    have eq : P (n+1) = Q (n+1) := by
+      refine le_antisymm ?_ (le _)
+      change G.N (n+1) ≤ _
+      rw [← hb n (by omega)]
+      exact spanAction q.span_generators (fun i => kill i n)
+    simp [GradedData.values, eq]
   · intro P Q hp hQ le bl i n
     have fin (k : ℕ) := filtrationLength hq F hF (k+1)
     have e := colengthDifference (P n) (Q (n+1)) ((layers F).op i)
@@ -123,7 +117,7 @@ theorem filtrationPolynomial (hq : q.radical = maximalIdeal A) (F : q.Filtration
   let D := layers F
   have hb : D.Stable (fun n => F.N (n+1)) :=
     ⟨F.mono, fun i n => D.action i (n+1)⟩
-  obtain ⟨p, hp⟩ := D.rational _ (layerLaw hq F hF stable) Finset.univ
+  obtain ⟨p, hp⟩ := D.rationalSeries (layerLaw hq F hF stable) Finset.univ
     (P := F.N) ⟨le_rfl, D.action⟩ hb F.mono le_rfl (by simp)
   let L := PowerSeries.mk fun n => colength (F.N n)
   let H := GradedData.series (fun U => -colength U) F.N (fun n => F.N (n+1))

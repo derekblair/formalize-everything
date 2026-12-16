@@ -110,6 +110,7 @@ public import AtiyahMacdonald.Chapter10PowerSeries
 public import AtiyahMacdonald.Chapter10Nagata
 public import AtiyahMacdonald.Chapter10Pole
 public import AtiyahMacdonald.Chapter10Grading
+public import AtiyahMacdonald.Chapter10Grothendieck
 public import AtiyahMacdonald.Completions
 public import AtiyahMacdonald.CompletionsLimits
 public import AtiyahMacdonald.CompletionsIdeals
@@ -118,5 +119,6 @@ public import AtiyahMacdonald.CompletionsRees
 public import AtiyahMacdonald.CompletionsExercises
 public import AtiyahMacdonald.CompletionsExactness
 public import AtiyahMacdonald.CompletionsSuccessive
+public import AtiyahMacdonald.CompletionsConvergent
 public import AtiyahMacdonald.CompletionsHensel
 public import AtiyahMacdonald.CompletionsConverse
