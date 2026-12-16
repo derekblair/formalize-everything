@@ -697,7 +697,7 @@ The [exercises](QUEUE.md) are counted separately.
   independent of the graded lifting argument.
 
 The [Completions exercises](QUEUE.md#completions-exercises--printed-chapter-10--fe-202)
-have **11 proved and 1 queued**.
+have **12 proved and 0 queued**.
 
 Exercises 10.1 and 10.2 take `A = ⊕ ℤ/p` and `B = ⊕ ℤ/pᵏ⁺¹` with
 summands indexed from `k = 0`, so `αₖ(1) = pᵏ` is the book's `αₙ` for
@@ -717,6 +717,26 @@ the sum of ideals. The isomorphism is compatible with the maps from `M`.
 `M̂ᵃ → (M / bᵐ M)^ᵃ`. That kernel uses Mathlib's exactness of completion
 and its tensor description. Mathlib proves exactness with the ring and
 modules in one universe, so 10.5 is stated that way.
+
+Exercise 10.8 is `Convergent.exercise10_8`. `Convergent.series n` is the
+subalgebra of `ℂ⟦z₁, …, zₙ⟧` of series that converge at every point of
+some neighbourhood of the origin. Convergence at `z` means that the
+family `f_α z^α` is summable over all multi-indices. `Convergent.Origin n`
+localizes `ℂ[z]` at the polynomials with `g(0) ≠ 0`, which is the book's
+ring of rational functions `f/g`. The weight `∑ ‖f_α‖ r^{|α|}` in `[0, ∞]`
+is finite for some `r > 0` exactly when `f` converges. It is
+submultiplicative, and the geometric series bounds the weight of
+`(1 - g)⁻¹` when `g(0) = 0`. So a convergent series with `f(0) ≠ 0` is a
+unit, and `B` is local. Each monomial divided by its first variable
+writes a series of order `≥ k + 1` as `∑ zᵢ gᵢ`, with convergent `gᵢ` of
+order `≥ k`. Hence `𝔪_Bᵏ` consists of the convergent series of order
+`≥ k`. `Convergent.completionEquiv` then builds the completion from
+total-degree truncations. The hint reads the flatness of `C` over `A`
+from `C = Â`. Here `C` is the completion of `ℂ[z]` at the origin, through
+Mathlib's `MvPowerSeries.toAdicCompletionAlgEquiv`. So `C` is flat over
+`ℂ[z]` and therefore over its localization `A`. If `B` is Noetherian,
+`C = B̂` is faithfully flat over `B` by 10.7, and 3.17 makes `B` flat
+over `A`. The Noetherian hypothesis is assumed, as in the exercise.
 
 Exercises 10.9 and 10.10 assume a local ring that is complete for its
 maximal ideal. In 10.9 the factors are corrected one power of the
@@ -873,8 +893,8 @@ the local ring is nontrivial, so one can use `natDegree` directly.
   Noetherian hypothesis.
 
 The [Dimension Theory exercises](QUEUE.md#dimension-theory-exercises--fe-200--chapter10-modules)
-have **7 proved and 0 queued**. Across the book this gives **207 proved,
-9 with counterexamples and 1 queued** out of 217 end exercises.
+have **7 proved and 0 queued**. Across the book this gives **208 proved,
+9 with counterexamples and 0 queued** out of 217 end exercises.
 
 Exercise 11.1 is `nonsingularRegular`. The maximal ideal of
 `A = k[x]/(f)` at `P` is given by its preimage, the ideal `M` of

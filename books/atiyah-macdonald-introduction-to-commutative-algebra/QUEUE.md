@@ -464,7 +464,7 @@ positive, since a summand `A/p⁰ = 0` could otherwise be added freely.
 
 # Completions exercises · printed Chapter 10 · FE #202
 
-S1 pp. 113–115, PDF 122–124. **11 proved, 1 queued** out of 12.
+S1 pp. 113–115, PDF 122–124. **12 proved, 0 queued** out of 12.
 Names are relative to `AtiyahMacdonald.Completions`. Each row covers
 the entire numbered exercise.
 
@@ -477,7 +477,7 @@ the entire numbered exercise.
 | 10.5 | Successive completions | Proved | Successive.exercise10_5 |
 | 10.6 | Closed maximal ideals | Proved | exercise10_6 |
 | 10.7 | Faithfully flat completion | Proved | exercise10_7 |
-| 10.8 | Convergent series | Queued | Mathlib has no ring of power series convergent near 0 in several variables, and nothing links analytic functions to `MvPowerSeries`. `Chapter07.FunctionRings.convergent` is a one-variable germ ring. Needs the subring of ℂ⟦z⟧ of series convergent on a polydisc, closed under products and inverses by majorant bounds, so it is local. Then its 𝔪-adic completion, and that of ℂ[z] localized at 0, must be identified with ℂ⟦z⟧; this needs division by monomials of degree k inside the ring. Flatness then follows from `proposition10_14`, `exercise10_7` and descent along ℂ⟦z⟧ (3.17). |
+| 10.8 | Convergent series | Proved | Convergent.exercise10_8. `B` is `Convergent.series n`, with convergence at every point of a neighbourhood of 0 as printed. `A` is `Convergent.Origin n`. `Convergent.completion` identifies the completion with ℂ⟦z⟧ as `B`-algebras. Flatness assumes that `B` is Noetherian, as the exercise does. |
 | 10.9 | Hensel factorization | Proved | Hensel.exercise10_9 |
 | 10.10 | Root lifting and formal branches | Proved | Hensel.exercise10_10_i, Hensel.exercise10_10_ii, Hensel.exercise10_10_iii |
 | 10.11 | Converse to 10.26 | Proved | Converse.exercise10_11. The example is ℤ_[2] ⊕ ℚ_[2] with zero multiplication on ℚ_[2], in place of the hint's smooth germs. |

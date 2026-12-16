@@ -119,5 +119,6 @@ public import AtiyahMacdonald.CompletionsRees
 public import AtiyahMacdonald.CompletionsExercises
 public import AtiyahMacdonald.CompletionsExactness
 public import AtiyahMacdonald.CompletionsSuccessive
+public import AtiyahMacdonald.CompletionsConvergent
 public import AtiyahMacdonald.CompletionsHensel
 public import AtiyahMacdonald.CompletionsConverse
