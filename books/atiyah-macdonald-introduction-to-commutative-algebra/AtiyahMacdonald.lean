@@ -83,6 +83,8 @@ public import AtiyahMacdonald.Chapter07Analytic
 public import AtiyahMacdonald.Chapter07Modules
 public import AtiyahMacdonald.Chapter07Exchange
 public import AtiyahMacdonald.Chapter07Constructible
+public import AtiyahMacdonald.Chapter07Grothendieck
+public import AtiyahMacdonald.Chapter07GrothendieckRing
 public import AtiyahMacdonald.Chapter08
 public import AtiyahMacdonald.Chapter08Structure
 public import AtiyahMacdonald.Chapter08Exercises

@@ -442,9 +442,9 @@ a minimal decomposition. For 7.17 Chapter 4 identifies the component
 radicals with associated primes. The Noetherian characterization removes
 the radical from the colon expression.
 
-The [Chapter 7 exercises](QUEUE.md#chapter-7-exercises) have **24 proved,
-1 with a counterexample and 2 queued**. Across the book this gives **192 proved,
-9 with counterexamples and 16 queued** out of 217 end exercises.
+The [Chapter 7 exercises](QUEUE.md#chapter-7-exercises) have **26 proved,
+1 with a counterexample and 0 queued**. Across the book this gives **194 proved,
+9 with counterexamples and 14 queued** out of 217 end exercises.
 
 Exercise 7.4 uses fractions with denominators nonvanishing on the unit
 circle and represents the two power series rings by analytic germs at
@@ -465,8 +465,19 @@ Both the module and ideal statements compare multisets of radicals.
 
 Exercises 7.20–22 generate the Boolean algebra from all opens. In the
 Noetherian case this agrees with Mathlib's constructible sets. The
-last two criteria share an induction on closed sets. Only the two
-Grothendieck group exercises remain in Chapter 7.
+last two criteria share an induction on closed sets.
+
+Exercises 7.26 and 7.27 share one construction `C/D` for any class of
+modules containing zero, with carriers in the universe of `A`. Every
+finitely generated module has an isomorphic copy there. Exercise 26(ii)
+uses Mathlib's prime filtration induction. The PID case computes ranks
+through the fraction field and kills `A/(a)` by multiplication by `a`.
+In 27 one pairing `γ₁(M)·γ(N) = γ(N ⊗ M)` gives both the ring and the
+module structure. Flatness of the fixed factor keeps `N ⊗ −` exact.
+Exactness of `− ⊗ N` uses flatness of the last term of the sequence.
+Over a local ring, finitely generated flat modules are free and short
+exact sequences of them split, so the rank identifies `K₁(A)` with `ℤ`.
+No part of 27 needs the book's Noetherian hypotheses.
 
 The chapter ends with Exercise 27 on p. 88. Artin–Rees and Krull
 intersection have no numbered entries here.

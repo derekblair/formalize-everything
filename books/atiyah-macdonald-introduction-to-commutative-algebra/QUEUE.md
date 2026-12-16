@@ -346,8 +346,8 @@ comparisons unchanged.
 # Chapter 7 exercises
 
 Source S1, pp. 84–88 (PDF 93–97). All 27 [inventory entries](EXERCISE_INVENTORY.md#chapter-7-noetherian-rings)
-are accounted for. **24 proved as printed, 1 refuted as printed and
-proved for proper ideals, 2 queued.** Names are relative to
+are accounted for. **26 proved as printed, 1 refuted as printed and
+proved for proper ideals, 0 queued.** Names are relative to
 `AtiyahMacdonald.Chapter07`.
 
 | Exercise | Topic | Status | Lean name or remaining work |
@@ -377,8 +377,8 @@ proved for proper ideals, 2 queued.** Names are relative to
 | 7.23 | Constructible images | proved | exercise23 |
 | 7.24 | Openness equivalent to going down | proved | exercise24 |
 | 7.25 | Openness for flat finite type maps | proved | exercise25 |
-| 7.26 | Grothendieck group of finite modules | queued | Build the exact-sequence quotient and prove universality, generation, the PID computation and functorial restriction. |
-| 7.27 | Grothendieck ring of finite flat modules | queued | Requires the preceding quotient, tensor operations on classes, the local calculation, extension of scalars and the projection formula. |
+| 7.26 | Grothendieck group of finite modules | proved | exercise26i, exercise26ii, exercise26iii, exercise26iiiField, exercise26iv |
+| 7.27 | Grothendieck ring of finite flat modules | proved | exercise27i, exercise27ii, exercise27iii, exercise27iv, exercise27v |
 
 In 7.3 the unit ideal of ℤ meets the printed irreducibility condition
 and both colon tests, but fails primaryness. See the discussion of
@@ -483,6 +483,6 @@ outside this topic.
 | 11.2 | Complete ring over a parameter power-series subring | Queued | Extend the lowest homogeneous term argument to infinite series and lift a finite basis modulo the parameter ideal to module generators. The residue surjection in completeQuotient need not hold modulo the parameter ideal. |
 | 11.3 | Arbitrary ground field | Proved | affineDimension proves the function-field formula for all maximal ideals over any field. |
 | 11.4 | Nagata's Noetherian domain of infinite dimension | Queued | Establish prime avoidance for the infinite block family and Noetherianity after localization, then compute each surviving height. |
-| 11.5 | Grothendieck-group series | Queued | Exercise 7.26's universal group remains open. The current induction uses integer-valued additive weights. The reformulation needs coefficients in the group with the polynomial variable acting by index shift. |
+| 11.5 | Grothendieck-group series | Queued | Exercise 7.26's group is `Chapter07.Grothendieck`. The current induction uses integer-valued additive weights. The reformulation needs coefficients in the group with the polynomial variable acting by index shift. |
 | 11.6 | Polynomial dimension bounds without Noetherianity | Proved | polynomialBounds |
 | 11.7 | One and finitely many variables over a Noetherian ring | Proved | polynomialDimension |
