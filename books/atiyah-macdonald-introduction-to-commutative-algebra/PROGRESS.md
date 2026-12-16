@@ -870,8 +870,8 @@ the local ring is nontrivial, so one can use `natDegree` directly.
   Noetherian hypothesis.
 
 The [Dimension Theory exercises](QUEUE.md#dimension-theory-exercises--fe-200--chapter10-modules)
-have **5 proved and 2 queued**. Across the book this gives **205 proved,
-9 with counterexamples and 3 queued** out of 217 end exercises.
+have **6 proved and 1 queued**. Across the book this gives **206 proved,
+9 with counterexamples and 2 queued** out of 217 end exercises.
 
 Exercise 11.1 is `nonsingularRegular`. The maximal ideal of
 `A = k[x]/(f)` at `P` is given by its preimage, the ideal `M` of
@@ -899,3 +899,21 @@ power of `𝔪` inside `(x)`. `exists_approxSeq` refines an approximation by
 combinations of these monomials one degree at a time, which is the
 successive approximation behind the hint (10.24). The coefficients
 converge to power series.
+
+Exercise 11.4 is `nagataDomain`. The variables of `k[x₁, x₂, …]` are
+indexed from `0`, so `X n` is the book's `x_{n+1}` and `m i` is the
+book's `m_{i+1}`. `nagataBlock k m i` is the ideal of the `i`-th block of
+variables and `nagataSet k m` is the complement of their union. An ideal
+disjoint from `S` lies in one block (`exists_le_nagataBlock`). A nonzero
+`f` in the ideal lies in only finitely many blocks. For `g` in the ideal
+and `v` the first variable of a block beyond the variables of `g`, the
+block containing `g + f · X v` contains `g`, and also `f` unless `g = 0`.
+Finite prime avoidance finishes. So the maximal ideals of `S⁻¹A` are the
+`S⁻¹pᵢ`, and each nonzero element lies in finitely many of them.
+`splitVars` writes `A` as a polynomial ring over the polynomial ring in
+the other variables. So `A_{pᵢ}` is a localization of `K[X_j]` for the
+block variables, with `K` a fraction field, and is Noetherian. Exercise
+7.9 then gives that `S⁻¹A` is Noetherian. The height of `pᵢ` is at least
+the number of its variables through the chain of variable ideals, and at
+most that number by Krull's height theorem in `A_{pᵢ}`. The book's
+positivity of `m₁` is not used.

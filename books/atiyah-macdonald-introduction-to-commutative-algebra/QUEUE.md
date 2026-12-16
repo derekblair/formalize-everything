@@ -487,7 +487,7 @@ the entire numbered exercise.
 
 The brief names Dimension Theory, which is Chapter 11 in S1. These are
 the seven [source exercises](EXERCISE_INVENTORY.md#chapter-11-dimension-theory)
-on pp. 125–126. **5 proved, 2 queued.** Names are relative to
+on pp. 125–126. **6 proved, 1 queued.** Names are relative to
 `AtiyahMacdonald.Chapter10`. The separate Completions exercises are
 outside this topic.
 
@@ -496,7 +496,7 @@ outside this topic.
 | 11.1 | Hypersurface nonsingularity | Proved | nonsingularRegular. Any field and any nonzero f; algebraic closure and irreducibility are not needed. |
 | 11.2 | Complete ring over a parameter power-series subring | Proved | parameterSeries. The substitution is the 𝔪-adic limit of truncations; injectivity uses parameterCoefficients (11.20). |
 | 11.3 | Arbitrary ground field | Proved | affineDimension proves the function-field formula for all maximal ideals over any field. |
-| 11.4 | Nagata's Noetherian domain of infinite dimension | Queued | Establish prime avoidance for the infinite block family and Noetherianity after localization, then compute each surviving height. |
+| 11.4 | Nagata's Noetherian domain of infinite dimension | Proved | nagataDomain. Variables are indexed from 0; the positivity of m₁ is not needed. |
 | 11.5 | Grothendieck-group series | Queued | Exercise 7.26's group is `Chapter07.Grothendieck`. `GradedData.hilbertSerre` and the private steps behind it fix integer weights and `PowerSeries ℤ`. A clean reformulation first generalizes `AdditiveWeight`, `series`, `IntervalLaw` and `rational` to an additive group of values, with `ℤ⟦t⟧` acting on group-valued series by convolution. The integer case and its downstream users then follow as a special case. Reformulating 11.2 also needs a pole order for numerators with coefficients in the group. |
 | 11.6 | Polynomial dimension bounds without Noetherianity | Proved | polynomialBounds |
 | 11.7 | One and finitely many variables over a Noetherian ring | Proved | polynomialDimension |
