@@ -44,6 +44,11 @@ namespace AtiyahMacdonald.Completions.Convergent
 open MvPowerSeries Finsupp
 open scoped ENNReal NNReal Topology
 
+/-! ### Order
+
+`above k` is the ideal of series of order at least `k`: every term has total degree
+at least `k`. -/
+
 section Order
 
 variable {σ K : Type*} [CommRing K]
@@ -112,6 +117,12 @@ theorem truncTotal_sub_mem_above [Finite σ] (k : ℕ) (f : MvPowerSeries σ K) 
 
 end Order
 
+/-! ### The completion from truncations
+
+Let `R` be a ring with maps `K[σ] → R → K⟦σ⟧` whose composite is the inclusion of the
+polynomials. Suppose `Iᵏ` consists of the elements of `R` of order at least `k`. Then the
+truncations below total degree `k` identify the `I`-adic completion of `R` with `K⟦σ⟧`. -/
+
 section Criterion
 
 variable {σ K R : Type*} [Finite σ] [CommRing K] [CommRing R] [Algebra R (MvPowerSeries σ K)]
@@ -162,7 +173,7 @@ theorem toCompletion_surjective : Function.Surjective (toCompletion I ψ hψ hI)
   intro x
   obtain ⟨s, rfl⟩ := AdicCompletion.mk_surjective I R x
   have compat {m k : ℕ} (hle : m ≤ k) : s.val k - s.val m ∈ I ^ m := by
-    have := (SModEq.sub_mem.mp (s.property hle))
+    have := SModEq.sub_mem.mp (s.property hle)
     rw [smul_eq_mul, Ideal.mul_top] at this
     rw [← neg_sub]
     exact neg_mem this
@@ -190,6 +201,8 @@ def completionEquiv : AdicCompletion I R ≃ₐ[R] MvPowerSeries σ K :=
     exact truncTotal_sub_mem_above k _
 
 end Criterion
+
+/-! ### The weight of a power series -/
 
 section Weight
 
@@ -283,7 +296,8 @@ theorem weight_mul_radius_le {t : ℝ≥0} (ht : t ≤ 1) (r : ℝ≥0) {f : MvP
           gcongr
           exact pow_le_of_le_one zero_le ht hd
 
-/-- The inverse of `1 - g` is the geometric series, so its weight is at most `(1 - ‖g‖)⁻¹`. -/
+/-- The inverse of `1 - g` is the geometric series in `g`, so its weight is at most
+`(1 - weight r g)⁻¹`. -/
 theorem weight_inv_le (r : ℝ≥0) {g : MvPowerSeries σ ℂ} (hg : constantCoeff g = 0) :
     weight r (1 - g)⁻¹ ≤ (1 - weight r g)⁻¹ := by
   set h := (1 - g)⁻¹
@@ -313,6 +327,8 @@ theorem weight_inv_le (r : ℝ≥0) {g : MvPowerSeries σ ℂ} (hg : constantCoe
 
 end Weight
 
+/-! ### The ring `B` of convergent power series -/
+
 section Series
 
 variable {n : ℕ}
@@ -322,6 +338,7 @@ def Converges (f : MvPowerSeries (Fin n) ℂ) : Prop :=
   ∃ U ∈ 𝓝 (0 : Fin n → ℂ), ∀ z ∈ U,
     Summable fun α : Fin n →₀ ℕ => coeff α f * ∏ i, z i ^ α i
 
+/-- A series converges near `0` exactly when its weight is finite for some radius. -/
 theorem converges_iff {f : MvPowerSeries (Fin n) ℂ} :
     Converges f ↔ ∃ r : ℝ≥0, 0 < r ∧ weight r f < ⊤ := by
   constructor
@@ -395,6 +412,7 @@ theorem one_sub_inv_mem {g : MvPowerSeries (Fin n) ℂ} (hg : g ∈ series n)
   refine mem_series.mpr ⟨min t 1 * R, mul_pos (lt_min ht one_pos) hR, ?_⟩
   exact (weight_inv_le _ h0).trans_lt (ENNReal.inv_lt_top.mpr (tsub_pos_of_lt hlt))
 
+/-- The units of `B` are the series with nonzero constant term. -/
 theorem isUnit_iff {f : series n} :
     IsUnit f ↔ constantCoeff (f : MvPowerSeries (Fin n) ℂ) ≠ 0 := by
   constructor
@@ -422,12 +440,15 @@ instance : IsLocalRing (series n) :=
       simp [h]
     · exact Or.inl (isUnit_iff.mpr h)
 
+/-- The maximal ideal of `B` consists of the series vanishing at the origin. -/
 theorem mem_maximalIdeal {f : series n} :
     f ∈ IsLocalRing.maximalIdeal (series n) ↔
       constantCoeff (f : MvPowerSeries (Fin n) ℂ) = 0 := by
   rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, isUnit_iff, not_not]
 
 end Series
+
+/-! ### Powers of the maximal ideal and the completion of `B` -/
 
 section Division
 
@@ -553,6 +574,8 @@ def completion :
   completionEquiv _ (polynomial n) (fun _ => rfl) fun _ _ => mem_maximalIdeal_pow
 
 end Division
+
+/-! ### The local ring of the origin and flatness -/
 
 section Origin
 
