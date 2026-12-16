@@ -334,11 +334,26 @@ SHA-256. **24 stated and proved**, comprising **9 propositions, 8 corollaries,
   field, then clear denominators for finitely many generators. The witness
   precedes the quantifier over target fields.
 
-Chapter 5 has 26 end exercises proved, 2 with counterexamples and 7 queued.
-Exercise 4 uses ℚ[X² − 1] inside ℚ[X]. An integral inverse of X + 1
-at the point 1 would force X + 1 to be invertible at −1.
-The [Exercise 10(ii) correction](QUEUE.md#exercise-10ii) distinguishes
-going down over A from going down over its image.
+Chapter 5 has **33 end exercises proved, 2 with counterexamples and 0 queued**.
+
+- Exercise 4 uses ℚ[X² − 1] inside ℚ[X]. An integral inverse of X + 1
+  at the point 1 would force X + 1 to be invertible at −1.
+- The [Exercise 10(ii) correction](QUEUE.md#exercise-10ii) distinguishes
+  going down over A from going down over its image.
+- Exercise 12 uses orbit products twice to clear denominators and then
+  make the numerator fixed, even in the presence of zero divisors.
+- Exercise 15 contracts one prime in the absolute integral closure along
+  the finitely many embeddings. Prime avoidance and 5.9 give equality.
+- Exercise 16 proves the infinite-field linear refinement by induction on
+  the given generators. Exercise 2 lifts all points of the target space.
+- Exercise 20 descends a normalization of the generic fiber to one
+  principal open by clearing monic equations over the polynomial ring.
+- Exercise 26 proves the three topological tests and uses the strict
+  prime intersection test of Exercise 23 for the spectral converse.
+- Exercise 32 identifies the ordered groups by their nonnegative cones.
+  The localization gives Γ/Δ and the quotient gives Δ.
+- Exercise 33 proves the least-exponent laws and uniqueness on fractions.
+  Each exponent occurs on a nonzero monomial.
 
 See [the exercise ledger](QUEUE.md#chapter-5-exercises) for the zero conventions
 in Exercises 30–31 and the obstruction to the printed Exercise 31.

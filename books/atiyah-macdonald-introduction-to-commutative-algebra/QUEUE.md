@@ -239,7 +239,7 @@ the **ordinary** power for positive exponents.
 
 # Chapter 5 exercises
 
-Source S1, printed pp. 67–73. Of **35 units, 26 proved, 7 queued and 2
+Source S1, printed pp. 67–73. Of **35 units, 33 proved, 0 queued and 2
 refuted as printed**. The corrected version of 31 is separate. All names
 are relative to `AtiyahMacdonald.Chapter05`.
 
@@ -256,28 +256,28 @@ are relative to `AtiyahMacdonald.Chapter05`.
 | 9 | Polynomial extension of the closure | Proved | exercise09 gives the coefficientwise criterion |
 | 10 | Going up and down versus topology | Counterexample | exercise10up, exercise10imageUp, exercise10imageDown, exercise10obstruction and corrected exercise10down in Chapter05Spectral.lean |
 | 11 | Flat maps | Proved | exercise11 uses the one-step going-down property, iterated by extendChain |
-| 12 | Finite group invariants | Queued | Mathlib gives integrality via Algebra.IsInvariant.isIntegral. The extended action and localization isomorphism remain |
+| 12 | Finite group invariants | Proved | exercise12integral, Invariants.extendsAction and exercise12 in Chapter05Invariants.lean |
 | 13 | Prime orbits and finiteness | Proved | exercise13 identifies each orbit with the whole fiber over the invariant ring |
 | 14 | Galois stability and fixed elements | Proved | exercise14 |
-| 15 | Finite fibers of normalization | Queued | Handle inseparability and descent from a normal extension without a module-finiteness assumption |
-| 16 | Noether normalization | Queued | The general existence theorem in Mathlib does not supply the linear choices and geometric projection requested for infinite and algebraically closed fields |
+| 15 | Finite fibers of normalization | Proved | exercise15 in Chapter05FiniteFibers.lean uses all field embeddings, allowing repeated roots |
+| 16 | Noether normalization | Proved | exercise16, exercise16linear and exercise16projection in Chapter05Normalization.lean |
 | 17 | Nonempty affine sets and maximal ideals | Proved | exercise17and19, pointIdeal |
 | 18 | Field-algebra lemma | Proved | finiteFieldExtension |
 | 19 | Deduction of 17 from 18 | Proved | exercise17and19 applies finiteFieldExtension to the residue field and gives explicit coordinate generators |
-| 20 | Relative normalization | Queued | Descend both an independent family and the integral equations to a single principal localization |
+| 20 | Relative normalization | Proved | exercise20 in Chapter05Relative.lean clears the normalization and the equations, then proves integrality of the localized map |
 | 21 | Extension after removing a closed subset | Proved | exercise21, clearGenerators |
 | 22 | Vanishing Jacobson radical | Proved | exercise22 |
 | 23 | Three Jacobson criteria | Proved | exercise23, jacobsonOfStrict |
 | 24 | Integral and finite-type extensions, integer and field cases | Proved | exercise24, exercise24Int, exercise24Field |
 | 25 | Finite-type fields over a Jacobson ring | Proved | exercise25 tests closed points after localization in the converse |
-| 26 | Very dense subsets and spectra | Queued | Supply the three general topological equivalences and the converse from locally closed singletons |
+| 26 | Very dense subsets and spectra | Proved | exercise26topology and exercise26 in Chapter05VeryDense.lean |
 | 27 | Maximality under domination | Proved | exercise27 |
 | 28 | Ordered ideals, localization and quotient | Proved | exercise28 |
 | 29 | Valuation overrings | Proved | exercise29 identifies the overring inside the field with the localization at a prime |
 | 30 | Ordered quotient group | Proved | exercise30 constructs the order on the quotient by the unit group. See the domain convention below |
 | 31 | Ring from an additive valuation | Refuted | exercise31Obstruction, corrected exercise31WithZero |
-| 32 | Isolated subgroups | Queued | Establish the prime correspondence and identify both induced value groups |
-| 33 | Prescribed value groups | Queued | Prove the least-support multiplication rule for the group algebra and extend uniquely to fractions |
+| 32 | Isolated subgroups | Proved | ValueGroups.interval, cone, exercise32, localGroup, localCone and residueGroup in Chapter05Isolated.lean |
+| 33 | Prescribed value groups | Proved | Prescribed.domain, least_mul, least_add, extend and exercise33 in Chapter05Prescribed.lean |
 | 34 | Closed spectral maps to a valuation base | Proved | exercise34 contracts a maximal ideal containing the kernel |
 | 35 | Universal closedness | Proved | exercise35 uses polynomial base change for the converse with no restriction on minimal primes |
 
@@ -407,7 +407,7 @@ queued. Names are relative to `AtiyahMacdonald.Chapter08.Exercises`.
 | 2 | Discrete spectrum of a Noetherian ring, with or without explicit finiteness | Proved | discreteSpectrum |
 | 3 | Artinian finite-type algebras over a field | Proved | finiteAlgebra |
 | 4 | Discrete fibers, finite fiber algebras and finite fibers | Proved | fibers, finiteIntegral, integralCounterexample |
-| 5 | Uniform bound for the normalization projection | Queued | Chapter 5 Exercise 16 still needs the geometric projection. Exercise 4 gives individual finiteness. A uniform bound needs a comparison of point counts with the size of a single module generating family after base change. |
+| 5 | Uniform bound for the normalization projection | Queued | Chapter 5 Exercise 16 supplies the geometric projection. Exercise 4 gives individual finiteness. A uniform bound needs a comparison of point counts with the size of a single module generating family after base change. |
 | 6 | Bounded lengths and equal maximal lengths of primary chains | Queued | Transport the interval of primary ideals by localization at the radical to the submodule lattice of the local quotient. Prove that this correspondence preserves maximal chains before applying Chapter 6 length theory. |
 
 Exercise 1 uses Chapter 4's saturation definition. Shrinking one
