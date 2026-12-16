@@ -721,9 +721,10 @@ modules in one universe, so 10.5 is stated that way.
 Exercise 10.8 is `Convergent.exercise10_8`. `Convergent.series n` is the
 subalgebra of `ℂ⟦z₁, …, zₙ⟧` of series that converge at every point of
 some neighbourhood of the origin. Convergence at `z` means that the
-family `f_α z^α` is summable over all multi-indices. `Convergent.Origin n`
-localizes `ℂ[z]` at the polynomials with `g(0) ≠ 0`, which is the book's
-ring of rational functions `f/g`. The weight `∑ ‖f_α‖ r^{|α|}` in `[0, ∞]`
+family `f_α z^α` is summable over all multi-indices, which in `ℂ` is
+absolute convergence. `Convergent.Origin n` localizes `ℂ[z]` at the
+polynomials with `g(0) ≠ 0`, which is the book's ring of rational
+functions `f/g`. The weight `∑ ‖f_α‖ r^{|α|}` in `[0, ∞]`
 is finite for some `r > 0` exactly when `f` converges. It is
 submultiplicative, and the geometric series bounds the weight of
 `(1 - g)⁻¹` when `g(0) = 0`. So a convergent series with `f(0) ≠ 0` is a
@@ -731,12 +732,13 @@ unit, and `B` is local. Each monomial divided by its first variable
 writes a series of order `≥ k + 1` as `∑ zᵢ gᵢ`, with convergent `gᵢ` of
 order `≥ k`. Hence `𝔪_Bᵏ` consists of the convergent series of order
 `≥ k`. `Convergent.completionEquiv` then builds the completion from
-total-degree truncations. The hint reads the flatness of `C` over `A`
-from `C = Â`. Here `C` is the completion of `ℂ[z]` at the origin, through
-Mathlib's `MvPowerSeries.toAdicCompletionAlgEquiv`. So `C` is flat over
-`ℂ[z]` and therefore over its localization `A`. If `B` is Noetherian,
-`C = B̂` is faithfully flat over `B` by 10.7, and 3.17 makes `B` flat
-over `A`. The Noetherian hypothesis is assumed, as in the exercise.
+total-degree truncations. The queued plan took the flatness of `C` over
+`A` from 10.14 by identifying `C` with `Â`. Instead, `C` is the
+completion of `ℂ[z]` at the origin, through Mathlib's
+`MvPowerSeries.toAdicCompletionAlgEquiv`. So `C` is flat over `ℂ[z]` and
+therefore over its localization `A`. If `B` is Noetherian, `C = B̂` is
+faithfully flat over `B` by 10.7, and 3.17 makes `B` flat over `A`.
+The Noetherian hypothesis is assumed, as in the exercise.
 
 Exercises 10.9 and 10.10 assume a local ring that is complete for its
 maximal ideal. In 10.9 the factors are corrected one power of the
