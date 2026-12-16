@@ -697,8 +697,7 @@ The [exercises](QUEUE.md) are counted separately.
   independent of the graded lifting argument.
 
 The [Completions exercises](QUEUE.md#completions-exercises--printed-chapter-10--fe-202)
-have **11 proved and 1 queued**. Across the book this gives **203 proved,
-9 with counterexamples and 5 queued** out of 217 end exercises.
+have **11 proved and 1 queued**.
 
 Exercises 10.1 and 10.2 take `A = ⊕ ℤ/p` and `B = ⊕ ℤ/pᵏ⁺¹` with
 summands indexed from `k = 0`, so `αₖ(1) = pᵏ` is the book's `αₙ` for
@@ -869,3 +868,19 @@ the local ring is nontrivial, so one can use `natDegree` directly.
   going down yield the result over every field. The contraction lemma
   uses faithful scalar action to express an inclusion and needs no
   Noetherian hypothesis.
+
+The [Dimension Theory exercises](QUEUE.md#dimension-theory-exercises--fe-200--chapter10-modules)
+have **4 proved and 3 queued**. Across the book this gives **204 proved,
+9 with counterexamples and 4 queued** out of 217 end exercises.
+
+Exercise 11.1 is `nonsingularRegular`. The maximal ideal of
+`A = k[x]/(f)` at `P` is given by its preimage, the ideal `M` of
+polynomials vanishing at `P`. The map `k[x]_M → A_𝔪` is onto with
+kernel `(f)`. `quotientRegular` shows that the quotient of a regular
+local ring by a non-zero-divisor `x` of its maximal ideal is regular
+exactly when `x ∉ 𝔪²`. It combines Mathlib's dimension drop with its
+count of generators under a surjection. Mathlib supplies the regularity
+of `k[x]_M`. `taylorRemainder` is the first-order Taylor expansion at
+`P`, so `f ∈ M²` iff every `∂f/∂xᵢ` vanishes at `P`. The proof needs
+only `f ≠ 0` and works over any field. The book's hypotheses that `k`
+is algebraically closed and `f` irreducible are not used.

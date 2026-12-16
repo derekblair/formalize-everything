@@ -487,13 +487,13 @@ the entire numbered exercise.
 
 The brief names Dimension Theory, which is Chapter 11 in S1. These are
 the seven [source exercises](EXERCISE_INVENTORY.md#chapter-11-dimension-theory)
-on pp. 125–126. **3 proved, 4 queued.** Names are relative to
+on pp. 125–126. **4 proved, 3 queued.** Names are relative to
 `AtiyahMacdonald.Chapter10`. The separate Completions exercises are
 outside this topic.
 
 | S1 exercise | Topic | Status | Lean name or remaining work |
 |---|---|---|---|
-| 11.1 | Hypersurface nonsingularity | Queued | Relate the cotangent class of the defining polynomial at a translated point to its partial derivatives, then compute the rank after quotient and localization. Dimension drop alone does not establish the criterion. |
+| 11.1 | Hypersurface nonsingularity | Proved | nonsingularRegular. Any field and any nonzero f; algebraic closure and irreducibility are not needed. |
 | 11.2 | Complete ring over a parameter power-series subring | Queued | Extend the lowest homogeneous term argument to infinite series and lift a finite basis modulo the parameter ideal to module generators. The residue surjection in completeQuotient need not hold modulo the parameter ideal. |
 | 11.3 | Arbitrary ground field | Proved | affineDimension proves the function-field formula for all maximal ideals over any field. |
 | 11.4 | Nagata's Noetherian domain of infinite dimension | Queued | Establish prime avoidance for the infinite block family and Noetherianity after localization, then compute each surviving height. |
