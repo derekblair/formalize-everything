@@ -100,7 +100,7 @@ open PrimaryInterval
 
 /-- Exercise 6. Let `q` be `p`-primary in a Noetherian ring. Chains of primary
 ideals between `q` and `p` have bounded length. Maximal chains from `q` to `p`
-(those that admit no further primary ideal between consecutive terms) all have
+(with no further primary ideal between consecutive terms) all have
 the same length. -/
 theorem primaryChains [IsNoetherianRing A] (q p : Ideal A) (hq : q.IsPrimary)
     (hqp : q.radical = p) :
