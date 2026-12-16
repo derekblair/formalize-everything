@@ -355,7 +355,7 @@ proved for proper ideals, 2 queued.** Names are relative to
 | 7.1 | Maximal ideals among those lacking finite generators, and Cohen's criterion | proved | exercise01 |
 | 7.2 | Nilpotent power series | proved | exercise02 |
 | 7.3 | Irreducibility, primary ideals, saturation and stationary colons | refuted as printed, proved for proper ideals | exercise03Exception, exercise03 |
-| 7.4 | Five complex function rings | proved | exercise04, FunctionRings.mem_gap, FunctionRings.mem_alongAxis |
+| 7.4 | Five complex function rings | proved | exercise04, FunctionRings.mem_convergent, FunctionRings.mem_entire, FunctionRings.mem_gap, FunctionRings.mem_alongAxis |
 | 7.5 | Finite group invariants | proved | exercise05 |
 | 7.6 | Fields finitely generated as rings | proved | exercise06 |
 | 7.7 | Finite subfamily of defining equations | proved | exercise07 |

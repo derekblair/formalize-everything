@@ -78,6 +78,39 @@ def entire : Subring (ℂ → ℂ) where
   add_mem' := fun h k z ↦ (h z).add (k z)
   mul_mem' := fun h k z ↦ (h z).mul (k z)
 
+/-- A germ lies in (ii) exactly when it is the sum of a unique
+positive-radius series. In dimension one the multilinear coefficients
+are determined by their values on the constant tuple of ones. -/
+theorem mem_convergent (x : Germ (𝓝 (0 : ℂ)) ℂ) :
+    x ∈ convergent ↔ ∃! p : FormalMultilinearSeries ℂ ℂ ℂ,
+      0 < p.radius ∧ (p.sum : Germ (𝓝 (0 : ℂ)) ℂ) = x := by
+  constructor
+  · rintro ⟨f,⟨p,r,hp⟩,rfl⟩
+    refine ⟨p,⟨hp.radius_pos, Germ.coe_eq.mpr ?_⟩,?_⟩
+    · filter_upwards [Metric.eball_mem_nhds 0 hp.r_pos] with z hz
+      simpa using (hp.sum hz).symm
+    · rintro q ⟨hq,he⟩
+      exact ((q.hasFPowerSeriesOnBall hq).hasFPowerSeriesAt.congr
+        (Germ.coe_eq.mp he)).eq_formalMultilinearSeries hp.hasFPowerSeriesAt
+  · rintro ⟨p,⟨hp,rfl⟩,_⟩
+    exact ⟨_,(p.hasFPowerSeriesOnBall hp).analyticAt,rfl⟩
+
+theorem mem_entire (f : ℂ → ℂ) : f ∈ entire ↔
+    ∃! p : FormalMultilinearSeries ℂ ℂ ℂ, p.radius = ⊤ ∧ p.sum = f := by
+  constructor
+  · intro h
+    have hd : Differentiable ℂ f := fun z ↦ (h z).differentiableAt
+    have hp := hd.hasFPowerSeriesOnBall 0 zero_lt_one
+    refine ⟨_,⟨top_unique hp.r_le,?_⟩,?_⟩
+    · funext z
+      simpa using (hp.sum (y := z) (by simp)).symm
+    · rintro q ⟨hq,rfl⟩
+      exact (q.hasFPowerSeriesOnBall (by simp [hq])).hasFPowerSeriesAt.eq_formalMultilinearSeries
+        hp.hasFPowerSeriesAt
+  · rintro ⟨p,⟨hp,rfl⟩,_⟩ z
+    exact (p.hasFPowerSeriesOnBall (by simp [hp])).analyticAt_of_mem
+      (by simp [hp])
+
 open Complex in
 theorem entire_not_noetherian : ¬ IsNoetherianRing entire := by
   intro h
