@@ -442,9 +442,9 @@ a minimal decomposition. For 7.17 Chapter 4 identifies the component
 radicals with associated primes. The Noetherian characterization removes
 the radical from the colon expression.
 
-The [Chapter 7 exercises](QUEUE.md#chapter-7-exercises) have **21 proved,
-1 with a counterexample and 5 queued**. Across the book this gives **189 proved,
-9 with counterexamples and 19 queued** out of 217 end exercises.
+The [Chapter 7 exercises](QUEUE.md#chapter-7-exercises) have **24 proved,
+1 with a counterexample and 2 queued**. Across the book this gives **192 proved,
+9 with counterexamples and 16 queued** out of 217 end exercises.
 
 Exercise 7.4 uses fractions with denominators nonvanishing on the unit
 circle and represents the two power series rings by analytic germs at
@@ -456,6 +456,17 @@ two polynomial rings, the derivative conditions are proved equivalent
 to the membership tests. The fourth case uses Artin–Tate and the fifth
 bounds the w-degree of the coefficient of z in polynomials vanishing
 along the axis.
+
+Exercise 7.10 passes to the quotient by the module annihilator using
+6.4 and transports the polynomial action coefficientwise. Exercise 7.15
+uses the Chapter 2 free-resolution construction of Tor. For 7.19 the
+exchange proof keeps the matched components in a common intersection.
+Both the module and ideal statements compare multisets of radicals.
+
+Exercises 7.20–22 generate the Boolean algebra from all opens. In the
+Noetherian case this agrees with Mathlib's constructible sets. The
+last two criteria share an induction on closed sets. Only the two
+Grothendieck group exercises remain in Chapter 7.
 
 The chapter ends with Exercise 27 on p. 88. Artin–Rees and Krull
 intersection have no numbered entries here.
