@@ -346,8 +346,8 @@ comparisons unchanged.
 # Chapter 7 exercises
 
 Source S1, pp. 84–88 (PDF 93–97). All 27 [inventory entries](EXERCISE_INVENTORY.md#chapter-7-noetherian-rings)
-are accounted for. **18 proved as printed, 1 refuted as printed and
-proved for proper ideals, 8 queued.** Names are relative to
+are accounted for. **20 proved as printed, 1 refuted as printed and
+proved for proper ideals, 6 queued.** Names are relative to
 `AtiyahMacdonald.Chapter07`.
 
 | Exercise | Topic | Status | Lean name or remaining work |
@@ -361,12 +361,12 @@ proved for proper ideals, 8 queued.** Names are relative to
 | 7.7 | Finite subfamily of defining equations | proved | exercise07 |
 | 7.8 | Descent from the polynomial ring | proved | exercise08 |
 | 7.9 | Local Noetherianity with finite maximal support | proved | exercise09 |
-| 7.10 | Polynomial module over a general base | queued | A Noetherian module need not have a Noetherian base. Pass to the quotient by its annihilator and transport the polynomial action, or prove a module version of the basis theorem. |
+| 7.10 | Polynomial module over a general base | proved | exercise10 |
 | 7.11 | Localizations at all primes do not suffice | proved | exercise11 |
 | 7.12 | Faithfully flat descent | proved | exercise12 |
 | 7.13 | Noetherian fibers on spectra | proved | exercise13 |
 | 7.14 | Strong Nullstellensatz | proved | exercise14 |
-| 7.15 | Four local freeness tests | queued | Relate the first Tor group over the residue field to the kernel of the tensor map from the maximal ideal. The flat-to-free implication alone is insufficient. |
+| 7.15 | Four local freeness tests | proved | exercise15 |
 | 7.16 | Flatness and local freeness | proved | exercise16 |
 | 7.17 | Primary decomposition for submodules | proved | exercise17 |
 | 7.18 | Element annihilators, cyclic submodules and prime filtration | proved | exercise18, exercise18Filtration |
