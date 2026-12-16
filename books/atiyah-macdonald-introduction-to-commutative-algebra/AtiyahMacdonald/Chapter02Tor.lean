@@ -184,6 +184,15 @@ end FreeResolution
 
 open FreeResolution
 
+/-- Specialize the resolution test to the presentation I → R → R/I. -/
+theorem injective_of_tor_quotient_zero (I : Ideal R)
+    (h : vanishes (R := R) M 0 ⟨R ⧸ I⟩) :
+    Function.Injective (I.subtype.rTensor M) := by
+  have ht := (positiveTorZero_iff M _ _).mpr h
+  rw [positiveTorZero] at ht
+  exact ker_eq_bot.mp (ht I R I.subtype I.mkQ I.injective_subtype
+    (exact_subtype_mkQ I) I.mkQ_surjective)
+
 theorem exercise26 :
     Flat R M ↔ ∀ I : Ideal R, I.FG → vanishes (R := R) M 0 ⟨R ⧸ I⟩ := by
   constructor
@@ -192,10 +201,7 @@ theorem exercise26 :
   · intro h
     apply Flat.iff_rTensor_injective.mpr
     intro I hI
-    have ht := (positiveTorZero_iff M _ _).mpr (h I hI)
-    rw [positiveTorZero] at ht
-    exact ker_eq_bot.mp (ht I R I.subtype I.mkQ I.injective_subtype
-      (exact_subtype_mkQ I) I.mkQ_surjective)
+    exact injective_of_tor_quotient_zero M I (h I hI)
 
 theorem exercise24 :
     List.TFAE [Flat R M,
