@@ -870,8 +870,8 @@ the local ring is nontrivial, so one can use `natDegree` directly.
   Noetherian hypothesis.
 
 The [Dimension Theory exercises](QUEUE.md#dimension-theory-exercises--fe-200--chapter10-modules)
-have **4 proved and 3 queued**. Across the book this gives **204 proved,
-9 with counterexamples and 4 queued** out of 217 end exercises.
+have **5 proved and 2 queued**. Across the book this gives **205 proved,
+9 with counterexamples and 3 queued** out of 217 end exercises.
 
 Exercise 11.1 is `nonsingularRegular`. The maximal ideal of
 `A = k[x]/(f)` at `P` is given by its preimage, the ideal `M` of
@@ -884,3 +884,18 @@ of `k[x]_M`. `taylorRemainder` is the first-order Taylor expansion at
 `P`, so `f ∈ M²` iff every `∂f/∂xᵢ` vanishes at `P`. The proof needs
 only `f ≠ 0` and works over any field. The book's hypotheses that `k`
 is algebraically closed and `f` irreducible are not used.
+
+Exercise 11.2 is `parameterSeries`. `substitute` sends a series to the
+`𝔪`-adic limit of the values at `x` of its truncations. It is built from
+Mathlib's `AdicCompletion.liftRingHom` and the total-degree truncations
+of `MvPowerSeries`. Krull's intersection theorem shows that every ideal
+is `𝔪`-adically closed. So the value of a series differs from that of
+its truncation below degree `n` by an element of `(x)ⁿ`. For a nonzero
+series in the kernel, the lowest homogeneous part of degree `s` then
+takes a value in `(x)ˢ⁺¹`. By `parameterCoefficients` (11.20) its
+coefficients lie in `𝔪`, and since they come from `k` they vanish. For
+finiteness, monomials in generators of `𝔪` span `A` over `k` modulo a
+power of `𝔪` inside `(x)`. `exists_approxSeq` refines an approximation by
+combinations of these monomials one degree at a time, which is the
+successive approximation behind the hint (10.24). The coefficients
+converge to power series.
