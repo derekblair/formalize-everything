@@ -524,8 +524,7 @@ pass from a principal maximal ideal to all ideals, 8.1 and locality
 make every prime principal, so `IsPrincipalIdealRing.of_prime` applies.
 
 The [Chapter 8 exercises](QUEUE.md#chapter-8-exercises) have **6 proved
-and 0 queued**. Across the book this gives **196 proved, 9 with
-counterexamples and 12 queued** out of 217 end exercises.
+and 0 queued**.
 
 Exercise 5 extracts the construction of Chapter 5 Exercise 16, which
 also records that the projection of a point fixes the values of the
@@ -605,6 +604,19 @@ The result includes the zero ideal. For global units Mathlib's
 invertibility. In 9.8 we convert Mathlib's inverse identity to unit
 membership. In 9.9 the canonical homomorphism from the unit group is
 injective with image precisely the nonzero fractional ideals.
+
+The [Chapter 9 exercises](QUEUE.md#chapter-9-exercises) have **8 proved,
+1 with a proved correction and 0 queued**. Across the book this gives
+**197 proved, 9 with counterexamples and 11 queued** out of 217 end
+exercises.
+
+For Exercise 6 Mathlib splits a finite torsion module into its primary
+components. A component killed by `pᵉ` equals its localization at `p`,
+because elements outside `p` are units modulo `pᵉ`. The structure
+theorem over the discrete valuation ring `A_p` then gives summands
+`A_p/mⁿ ≅ A/pⁿ`. For uniqueness, `ℓ((A/pᵏ) ⊗ A/qⁿ)` is `min(k, n)` when
+`q = p` and 0 otherwise, so the lengths `ℓ((A/pᵏ) ⊗ M)` count, through
+second differences in `k`, the summands `A/pⁿ` for each `n`.
 
 # Completions · printed Chapter 10 · FE #202
 

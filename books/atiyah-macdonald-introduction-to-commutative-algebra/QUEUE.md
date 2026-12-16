@@ -434,8 +434,8 @@ length of `A_p/q_p`.
 # Chapter 9 exercises
 
 S1, printed p. 99 (PDF 108). Of the [nine exercises](EXERCISE_INVENTORY.md#chapter-9-discrete-valuation-rings-and-dedekind-domains),
-**7 are proved as printed, 1 has a proved correction and obstruction,
-and 1 is queued**. Names are relative to `AtiyahMacdonald.Chapter09.Exercises`.
+**8 are proved as printed, 1 has a proved correction and obstruction,
+and none is queued**. Names are relative to `AtiyahMacdonald.Chapter09.Exercises`.
 
 | Exercise | Topic | Status | Lean names or remaining work |
 |---|---|---|---|
@@ -444,7 +444,7 @@ and 1 is queued**. Names are relative to `AtiyahMacdonald.Chapter09.Exercises`.
 | 3 | Noetherian valuation rings other than fields | Proved | valuationCriterion |
 | 4 | Principal maximal ideal and separated powers in a local nonfield domain | Proved | separated |
 | 5 | Flatness and torsion-freeness of finite modules | Proved | flatCriterion |
-| 6 | Classification of finite torsion modules | Queued | Decompose into primary summands, transport the local PID decompositions back to the base ring and prove uniqueness of the multiset of prime powers. The local PID result alone does not supply these steps. |
+| 6 | Classification of finite torsion modules | Proved | torsionDecomposition, PrimePowerDecomposition |
 | 7 | Principal quotient ideals and two generators | Proved | quotientPrincipal, twoGenerators |
 | 8 | Both ideal distributivity laws | Proved | distributivity |
 | 9 | Pairwise compatibility criterion for simultaneous congruences | Proved | compatible |
@@ -456,6 +456,11 @@ which is neither a domain nor a field. For sets avoiding zero,
 case. Extension induces a surjection on class groups even without the
 additional restriction on the set in the second part. Contracting a
 nonzero integral representative gives a preimage.
+
+Exercise 6 records a decomposition `M ≅ ⊕ A/pᵢ^nᵢ` by the multiset of
+pairs `(pᵢ, nᵢ)`. Every `pᵢ` is a nonzero prime and every `nᵢ` is
+positive, since a summand `A/p⁰ = 0` could otherwise be added freely.
+`torsionDecomposition` states that exactly one such multiset exists.
 
 # Completions exercises · printed Chapter 10 · FE #202
 
