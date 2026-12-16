@@ -606,9 +606,7 @@ membership. In 9.9 the canonical homomorphism from the unit group is
 injective with image precisely the nonzero fractional ideals.
 
 The [Chapter 9 exercises](QUEUE.md#chapter-9-exercises) have **8 proved,
-1 with a proved correction and 0 queued**. Across the book this gives
-**197 proved, 9 with counterexamples and 11 queued** out of 217 end
-exercises.
+1 with a proved correction and 0 queued**.
 
 For Exercise 6 Mathlib splits a finite torsion module into its primary
 components. A component killed by `pᵉ` equals its localization at `p`,
@@ -697,6 +695,20 @@ The [exercises](QUEUE.md) are counted separately.
 * For 10.26 the proof uses `Chapter10.completeQuotient` with the extended
   ideal and the residue surjection. This gives a power-series proof
   independent of the graded lifting argument.
+
+The [Completions exercises](QUEUE.md#completions-exercises--printed-chapter-10--fe-202)
+have **7 proved and 5 queued**. Across the book this gives **199 proved,
+9 with counterexamples and 9 queued** out of 217 end exercises.
+
+Exercises 10.1 and 10.2 take `A = ⊕ ℤ/p` and `B = ⊕ ℤ/pᵏ⁺¹` with
+summands indexed from `k = 0`, so `αₖ(1) = pᵏ` is the book's `αₙ` for
+`n = k + 1`. `Chain.padic` is the `p`-adic filtration and
+`Chain.hatMap` completes a homomorphism. The subgroup `α⁻¹(pⁿB)`
+consists of the elements whose first `n` coordinates vanish, so its
+completion is `∏ ℤ/p`. The point `(1, 1, …)` gives an element of `B̂`
+that dies in the completion of `B/α(A)` but does not come from
+`Â = A`. `limOne` is the cokernel of the difference map `diff`, whose
+kernel is the limit.
 
 # Dimension Theory · FE #200 · Chapter10 modules
 

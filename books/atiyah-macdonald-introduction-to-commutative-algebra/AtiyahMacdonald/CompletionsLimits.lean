@@ -35,6 +35,20 @@ def limit (a : ∀ n, A (n+1) →ₗ[ℤ] A n) : Submodule ℤ (∀ n, A n) wher
   add_mem' {x y} hx hy n := by simp only [Pi.add_apply, map_add, hx n, hy n]
   smul_mem' r x hx n := by simp only [Pi.smul_apply, map_smul, hx n]
 
+/-- The map `d(xₙ) = xₙ - aₙ(xₙ₊₁)` on `∏ Aₙ` from the proof of 10.2.
+Its kernel is the limit. -/
+def diff (a : ∀ n, A (n+1) →ₗ[ℤ] A n) : (∀ n, A n) →ₗ[ℤ] ∀ n, A n :=
+  LinearMap.pi fun n => LinearMap.proj n - (a n).comp (LinearMap.proj (n+1))
+
+theorem ker_diff (a : ∀ n, A (n+1) →ₗ[ℤ] A n) : LinearMap.ker (diff a) = limit a := by
+  ext x
+  simp only [LinearMap.mem_ker, diff, funext_iff, LinearMap.pi_apply, LinearMap.sub_apply,
+    LinearMap.proj_apply, LinearMap.comp_apply, Pi.zero_apply, sub_eq_zero]
+  exact forall_congr' fun n => eq_comm
+
+/-- The first derived limit `lim¹ Aₙ = coker d`. -/
+abbrev limOne (a : ∀ n, A (n+1) →ₗ[ℤ] A n) := (∀ n, A n) ⧸ LinearMap.range (diff a)
+
 variable {a : ∀ n, A (n+1) →ₗ[ℤ] A n} {b : ∀ n, B (n+1) →ₗ[ℤ] B n}
   {c : ∀ n, C (n+1) →ₗ[ℤ] C n}
 
@@ -283,6 +297,62 @@ theorem lemma10_23 (D : Chain H) (hF : F.N 0 = ⊤) (hD : D.N 0 = ⊤)
         change z - f (w+u) ∈ D.N (n+1)
         rw [map_add, ← sub_sub]
         exact hu'
+
+section Adic
+variable (p : ℤ)
+
+/-- The `p`-adic filtration `G ⊇ pG ⊇ p²G ⊇ ⋯`. -/
+def padic (G : Type u) [AddCommGroup G] : Chain G where
+  N n := LinearMap.range ((p ^ n) • LinearMap.id : G →ₗ[ℤ] G)
+  down m n h := by
+    rintro _ ⟨x, rfl⟩
+    refine ⟨p ^ (n - m) • x, ?_⟩
+    simp only [LinearMap.smul_apply, LinearMap.id_apply, smul_smul, ← pow_add,
+      Nat.add_sub_cancel' h]
+
+variable {p}
+
+theorem mem_padic {n : ℕ} {x : G} : x ∈ (padic p G).N n ↔ ∃ y, p ^ n • y = x :=
+  LinearMap.mem_range
+
+variable (p)
+
+theorem padic_le_comap (f : G →ₗ[ℤ] H) (n : ℕ) : (padic p G).N n ≤ ((padic p H).N n).comap f := by
+  rintro _ ⟨y, rfl⟩
+  exact ⟨f y, (f.map_smul _ y).symm⟩
+
+/-- `p`-adic completion of a homomorphism. -/
+def hatMap (f : G →ₗ[ℤ] H) : (padic p G).Hat →ₗ[ℤ] (padic p H).Hat :=
+  extend f (padic_le_comap p f)
+
+theorem hatMap_eta (f : G →ₗ[ℤ] H) (x : G) :
+    hatMap p f ((padic p G).eta x) = (padic p H).eta (f x) :=
+  rfl
+
+end Adic
+
+/-- A filtration reaching zero has completion the group itself. -/
+theorem eta_bijective_of_eq_bot {m : ℕ} (h : F.N m = ⊥) : Bijective F.eta := by
+  have hbot {n : ℕ} (hn : m ≤ n) : F.N n = ⊥ := eq_bot_iff.mpr (h ▸ F.down hn)
+  constructor
+  · intro x y e
+    have e := (Submodule.Quotient.eq _).mp (congrArg (fun z : F.Hat => z.val m) e)
+    rwa [h, Submodule.mem_bot, sub_eq_zero] at e
+  · intro y
+    obtain ⟨x, hx⟩ := (F.N m).mkQ_surjective (F.ev m y)
+    refine ⟨x, Subtype.ext (funext fun n => ?_)⟩
+    change (F.N n).mkQ x = F.ev n y
+    rcases le_total n m with hn | hn
+    · rw [← F.factor_ev hn y, ← hx]
+      rfl
+    · obtain ⟨z, hz⟩ := (F.N n).mkQ_surjective (F.ev n y)
+      rw [← hz]
+      have e : (F.N m).mkQ z = (F.N m).mkQ x := by
+        rw [hx, ← F.factor_ev hn y, ← hz, Submodule.factor_mk]
+      have e := (Submodule.Quotient.eq _).mp e
+      rw [h, Submodule.mem_bot] at e
+      apply (Submodule.Quotient.eq _).mpr
+      rw [hbot hn, Submodule.mem_bot, ← neg_sub, e, neg_zero]
 
 end Chain
 end
