@@ -697,8 +697,8 @@ The [exercises](QUEUE.md) are counted separately.
   independent of the graded lifting argument.
 
 The [Completions exercises](QUEUE.md#completions-exercises--printed-chapter-10--fe-202)
-have **10 proved and 2 queued**. Across the book this gives **202 proved,
-9 with counterexamples and 6 queued** out of 217 end exercises.
+have **11 proved and 1 queued**. Across the book this gives **203 proved,
+9 with counterexamples and 5 queued** out of 217 end exercises.
 
 Exercises 10.1 and 10.2 take `A = ⊕ ℤ/p` and `B = ⊕ ℤ/pᵏ⁺¹` with
 summands indexed from `k = 0`, so `αₖ(1) = pᵏ` is the book's `αₙ` for
@@ -731,6 +731,19 @@ monic polynomials only. 10.10(iii) needs the general version, because
 multiplicity one, and the lifted root also has a unit derivative. The
 monic hypothesis that (i) inherits from 10.9 is not needed. In (iii),
 `f` lies in `k[X][Y]` with `x` the inner variable.
+
+Exercise 10.11 asks for a local ring that is not Noetherian although
+its completion is Noetherian and finite over it. The hint's example,
+germs of smooth functions, needs Borel's theorem, which Mathlib lacks.
+`Converse.exercise10_11` uses `ℤ_[2] ⊕ ℚ_[2]` instead, with zero
+multiplication on `ℚ_[2]`. The hint's argument goes through unchanged.
+Since `2` divides every element of `ℚ_[2]`, each power of the maximal
+ideal contains `ℚ_[2]`. So the intersection of the powers is nonzero,
+Krull's intersection theorem fails and the ring is not Noetherian. The
+ring maps onto its completion, and the completion is a quotient of
+`ℤ_[2]`. The general construction is stated for any complete Noetherian
+local ring `R` and nonzero module `M` on which some element of the
+maximal ideal acts surjectively.
 
 # Dimension Theory · FE #200 · Chapter10 modules
 

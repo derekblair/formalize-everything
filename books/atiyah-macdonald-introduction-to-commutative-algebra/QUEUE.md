@@ -464,7 +464,7 @@ positive, since a summand `A/p⁰ = 0` could otherwise be added freely.
 
 # Completions exercises · printed Chapter 10 · FE #202
 
-S1 pp. 113–115, PDF 122–124. **10 proved, 2 queued** out of 12.
+S1 pp. 113–115, PDF 122–124. **11 proved, 1 queued** out of 12.
 Names are relative to `AtiyahMacdonald.Completions`. Each row covers
 the entire numbered exercise.
 
@@ -480,7 +480,7 @@ the entire numbered exercise.
 | 10.8 | Convergent series | Queued | Needs the convergent local algebra, its completion comparison and flat descent along the analytic inclusion. |
 | 10.9 | Hensel factorization | Proved | Hensel.exercise10_9 |
 | 10.10 | Root lifting and formal branches | Proved | Hensel.exercise10_10_i, Hensel.exercise10_10_ii, Hensel.exercise10_10_iii |
-| 10.11 | Converse to 10.26 | Queued | Needs a non-Noetherian local example with both Noetherian completion and module finiteness of that completion. |
+| 10.11 | Converse to 10.26 | Proved | Converse.exercise10_11. The example is ℤ_[2] ⊕ ℚ_[2] with zero multiplication on ℚ_[2], in place of the hint's smooth germs. |
 | 10.12 | Faithful flatness of power series | Proved | exercise10_12. Flatness passes through the polynomial completion and constant coefficients detect proper extended ideals. |
 
 # Dimension Theory exercises · FE #200 · Chapter10 modules
